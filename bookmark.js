@@ -438,4 +438,3 @@ const CONFIG = {
     attachToQuestions();
   }
 })();
-})();
