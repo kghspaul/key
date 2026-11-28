@@ -236,3 +236,181 @@ const CONFIG = {
 
   injectQuestionButtons();
 })();
+/* === 自動加入「🤖 複製問 AI」按鈕 === */
+(function initAskAIButtons() {
+  // 1. 注入按鈕樣式與練習模式防劇透規則
+  const style = document.createElement('style');
+  style.textContent = `
+    .ai-copy-btn {
+      padding: 2px 9px;
+      margin-left: 6px;
+      border: 1px solid var(--acc, #9a3b2e);
+      border-radius: 99px;
+      background: var(--card, #fff);
+      color: var(--acc, #9a3b2e);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+    .ai-copy-btn:hover {
+      background: var(--acc, #9a3b2e);
+      color: #fff;
+    }
+    .ai-copy-btn.copied {
+      background: var(--ok, #1f7a4d);
+      border-color: var(--ok, #1f7a4d);
+      color: #fff;
+    }
+    /* 練習模式且尚未批改前隱藏按鈕，避免劇透 */
+    body.practice-mode details.q:not(.graded) .ai-copy-btn,
+    body.practice-mode .pas:not(.graded) .ai-copy-btn {
+      display: none !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 2. 將含黃底答案(.bl)的英文區塊還原成乾淨的空格文字
+  function getCleanEnglish(el) {
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.bl').forEach(bl => {
+      const qNum = bl.getAttribute('data-q');
+      bl.replaceWith(qNum ? ` ____(第${qNum}題)____ ` : ' ____ ');
+    });
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  // 3. 往上尋找題目所屬的文章區塊（適用於克漏字、文意選填、閱測）
+  function findParentPassage(qEl) {
+    let prev = qEl.previousElementSibling;
+    while (prev) {
+      if (prev.tagName === 'H2') return null; // 遇到新大題標題即停止
+      if (prev.classList.contains('pas') && prev.id !== 'pas-trans') {
+        return prev;
+      }
+      prev = prev.previousElementSibling;
+    }
+    return null;
+  }
+
+  // 4. 寫入剪貼簿（含舊版瀏覽器備援）
+  function copyText(text, btn) {
+    const done = () => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製，去貼給 AI';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    callback();
+  }
+
+  // 5. 幫所有選擇題 (details.q) 加上按鈕
+  function attachToQuestions() {
+    document.querySelectorAll('details.q').forEach(qEl => {
+      const summary = qEl.querySelector('summary');
+      if (!summary || summary.querySelector('.ai-copy-btn')) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ai-copy-btn';
+      btn.textContent = '🤖 複製問 AI';
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation(); // 避免觸發 details 展開/收合
+
+        const qNum = qEl.querySelector('.n')?.textContent.trim() || '';
+        const ans = qEl.querySelector('.ans')?.textContent.replace('答案：', '').trim() || '';
+        const stemEn = getCleanEnglish(qEl.querySelector('.stem .en'));
+
+        // 抓取選項（只取粗體選項本身，排除中文與詳解）
+        const opts = Array.from(qEl.querySelectorAll('ul.op li')).map(li => {
+          const b = li.querySelector('b');
+          return b ? b.textContent.trim() : '';
+        }).filter(Boolean).join('\n');
+
+        // 檢查是否有對應文章（克漏字／文意選填／閱測）
+        const pasEl = findParentPassage(qEl);
+        let pasText = '';
+        if (pasEl) {
+          const sentences = Array.from(pasEl.querySelectorAll('.en')).map(getCleanEnglish);
+          pasText = sentences.join(' ');
+        }
+
+        let prompt = `你是一位台灣高中英文老師，請用繁體中文、簡潔好懂的方式回答我的問題。\n\n`;
+        if (pasText) {
+          prompt += `【文章上下文】\n${pasText}\n\n`;
+        }
+        if (stemEn) {
+          prompt += `【第 ${qNum} 題題目】\n${stemEn}\n\n`;
+        } else {
+          prompt += `【題號】第 ${qNum} 題\n\n`;
+        }
+        if (opts) {
+          prompt += `【選項】\n${opts}\n`;
+        }
+        if (ans) {
+          prompt += `【標準答案】${ans}\n\n`;
+        }
+        prompt += `【我的問題】\n這題為什麼不能選（ ）／為什麼不能寫「  」？`;
+
+        copyText(prompt, btn);
+      });
+
+      summary.appendChild(btn);
+    });
+
+    // 6. 幫中譯英 (#pas-trans) 加上專屬按鈕
+    const transEl = document.getElementById('pas-trans');
+    if (transEl && !transEl.querySelector('.ai-copy-btn')) {
+      const h3 = transEl.querySelector('h3');
+      if (h3) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ai-copy-btn';
+        btn.textContent = '🤖 複製翻譯題問 AI';
+
+        btn.addEventListener('click', () => {
+          const prompts = Array.from(transEl.querySelectorAll('.prompt-text')).map(el => el.textContent.trim()).join('\n');
+          const answers = Array.from(transEl.querySelectorAll('.trans-ans')).map(el => el.textContent.trim()).join('\n');
+
+          const text = `你是一位台灣高中英文老師，請用繁體中文批改並回答我的中譯英問題。\n\n` +
+            `【題目】\n${prompts}\n\n` +
+            (answers ? `【參考正解】\n${answers}\n\n` : '') +
+            `【我的寫法與問題】\n如果我寫成「  」，這樣對嗎？哪裡需要修改？`;
+
+          copyText(text, btn);
+        });
+        h3.appendChild(btn);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachToQuestions);
+  } else {
+    attachToQuestions();
+  }
+})();
