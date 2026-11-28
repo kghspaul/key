@@ -236,7 +236,7 @@ const CONFIG = {
 
   injectQuestionButtons();
 })();
-/* === 自動加入「🤖 複製問 AI」按鈕 === */
+/* === 自動加入「🤖 複製問 AI」按鈕（支援混合題完整上下文） === */
 (function initAskAIButtons() {
   // 1. 注入按鈕樣式與練習模式防劇透規則
   const style = document.createElement('style');
@@ -271,31 +271,56 @@ const CONFIG = {
   `;
   document.head.appendChild(style);
 
-  // 2. 將含黃底答案(.bl)的英文區塊還原成乾淨的空格文字
-  function getCleanEnglish(el) {
+  // 2. 將含黃底答案(.bl)的區塊還原成乾淨的空格文字
+  function getCleanText(el) {
     if (!el) return '';
     const clone = el.cloneNode(true);
+    clone.querySelectorAll('.zh, .note, .ai-copy-btn').forEach(node => node.remove());
     clone.querySelectorAll('.bl').forEach(bl => {
       const qNum = bl.getAttribute('data-q');
       bl.replaceWith(qNum ? ` ____(第${qNum}題)____ ` : ' ____ ');
     });
-    return clone.textContent.replace(/\s+/g, ' ').trim();
+    return clone.textContent.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  // 3. 往上尋找題目所屬的文章區塊（適用於克漏字、文意選填、閱測）
-  function findParentPassage(qEl) {
+  // 3. 往上收集「整個題組」所有的文章區塊（支援克漏字、閱測、以及多段/含圖表的混合題）
+  function findParentPassages(qEl) {
+    const passages = [];
     let prev = qEl.previousElementSibling;
+    let foundPas = false;
+
     while (prev) {
-      if (prev.tagName === 'H2') return null; // 遇到新大題標題即停止
+      // 遇到新大題標題或上一題組的批改面板即停止
+      if (prev.tagName === 'H2' || prev.classList.contains('grade-box')) break;
+      // 如果已經找到文章，又往前遇到更早的題目，代表跨到上一個題組，立即停止
+      if (foundPas && prev.matches('details.q')) break;
+
       if (prev.classList.contains('pas') && prev.id !== 'pas-trans') {
-        return prev;
+        passages.unshift(prev); // 維持文章原本由上到下的順序
+        foundPas = true;
       }
       prev = prev.previousElementSibling;
     }
-    return null;
+    return passages;
   }
 
-  // 4. 寫入剪貼簿（含舊版瀏覽器備援）
+  // 4. 擷取單一文章區塊的乾淨內容（自動相容 .en、.prompt-text 與表格）
+  function extractPassageText(pasEl) {
+    const title = pasEl.querySelector('h3')?.textContent.trim() || '';
+    const blocks = pasEl.querySelectorAll('.en, .prompt-text, table');
+    let body = '';
+
+    if (blocks.length > 0) {
+      body = Array.from(blocks).map(el => getCleanText(el)).filter(Boolean).join('\n');
+    } else {
+      const clone = pasEl.cloneNode(true);
+      clone.querySelectorAll('h3').forEach(h => h.remove());
+      body = getCleanText(clone);
+    }
+    return title ? `${title}\n${body}` : body;
+  }
+
+  // 5. 寫入剪貼簿（含舊版瀏覽器備援）
   function copyText(text, btn) {
     const done = () => {
       const orig = btn.textContent;
@@ -326,7 +351,7 @@ const CONFIG = {
     callback();
   }
 
-  // 5. 幫所有選擇題 (details.q) 加上按鈕
+  // 6. 幫所有題目卡片 (details.q，含選擇題與混合題) 加上按鈕
   function attachToQuestions() {
     document.querySelectorAll('details.q').forEach(qEl => {
       const summary = qEl.querySelector('summary');
@@ -339,32 +364,31 @@ const CONFIG = {
 
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        e.stopPropagation(); // 避免觸發 details 展開/收合
+        e.stopPropagation();
 
         const qNum = qEl.querySelector('.n')?.textContent.trim() || '';
         const ans = qEl.querySelector('.ans')?.textContent.replace('答案：', '').trim() || '';
-        const stemEn = getCleanEnglish(qEl.querySelector('.stem .en'));
 
-        // 抓取選項（只取粗體選項本身，排除中文與詳解）
+        // 抓取題幹（同時相容英文 .en 與混合題的中文/填空題幹 .stem）
+        const stemEl = qEl.querySelector('.stem');
+        const stemText = stemEl ? getCleanText(stemEl) : '';
+
+        // 抓取選項（混合題若為填空/簡答則為空，不影響）
         const opts = Array.from(qEl.querySelectorAll('ul.op li')).map(li => {
           const b = li.querySelector('b');
           return b ? b.textContent.trim() : '';
         }).filter(Boolean).join('\n');
 
-        // 檢查是否有對應文章（克漏字／文意選填／閱測）
-        const pasEl = findParentPassage(qEl);
-        let pasText = '';
-        if (pasEl) {
-          const sentences = Array.from(pasEl.querySelectorAll('.en')).map(getCleanEnglish);
-          pasText = sentences.join(' ');
-        }
+        // 收集該題組所有對應文章
+        const pasList = findParentPassages(qEl);
+        const pasText = pasList.map(extractPassageText).filter(Boolean).join('\n\n');
 
         let prompt = `你是一位台灣高中英文老師，請用繁體中文、簡潔好懂的方式回答我的問題。\n\n`;
         if (pasText) {
-          prompt += `【文章上下文】\n${pasText}\n\n`;
+          prompt += `【文章與題組上下文】\n${pasText}\n\n`;
         }
-        if (stemEn) {
-          prompt += `【第 ${qNum} 題題目】\n${stemEn}\n\n`;
+        if (stemText) {
+          prompt += `【第 ${qNum} 題題目】\n${stemText}\n\n`;
         } else {
           prompt += `【題號】第 ${qNum} 題\n\n`;
         }
@@ -382,7 +406,7 @@ const CONFIG = {
       summary.appendChild(btn);
     });
 
-    // 6. 幫中譯英 (#pas-trans) 加上專屬按鈕
+    // 7. 幫中譯英 (#pas-trans) 加上專屬按鈕
     const transEl = document.getElementById('pas-trans');
     if (transEl && !transEl.querySelector('.ai-copy-btn')) {
       const h3 = transEl.querySelector('h3');
@@ -413,4 +437,5 @@ const CONFIG = {
   } else {
     attachToQuestions();
   }
+})();
 })();
