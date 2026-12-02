@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>308 Blackboard</title>
+<title>308 Blackboard 完整互動詳解</title>
 <style>
 :root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
 @media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
@@ -12,9 +12,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC",
 .top{max-width:900px;margin:auto;padding:28px 18px 10px}
 .top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
 .top p{margin:2px 0;color:var(--mut);font-size:.92rem}
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
 nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
 main{max-width:900px;margin:auto;padding:0 16px 70px}
 h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
@@ -23,27 +26,148 @@ h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
 .en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+.prompt-text{color:var(--fg);font-size:.96rem;line-height:1.8}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;line-height:1.7}
 .bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.02rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
+.tag.src{border-color:var(--mut);color:var(--mut)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
 .stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.qb h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--bg);border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.75}
+.supp h4{margin:0 0 4px;font-size:.94rem;color:var(--ok)}
+table.gtbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+table.gtbl th,table.gtbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.gtbl th{background:var(--hl);color:var(--fg)}
 ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:6px;border:1px solid var(--line);font-size:.94rem;transition:background 0.2s;cursor:pointer}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
 ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
 ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
 li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px;line-height:1.7}
 small{color:var(--mut)}
+code{background:color-mix(in srgb,var(--acc) 10%,transparent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode details.q:not(.graded) .ans { visibility: hidden; }
+body.practice-mode details.q:not(.graded) .clue { display: none; }
+body.practice-mode details.q:not(.graded) .supp { display: none; }
+body.practice-mode details.q:not(.graded) .tag:not(.src) { display: none; }
+body.practice-mode details.q:not(.graded) .stem .zh { display: none; }
+body.practice-mode .pas:not(.graded) .zh { display: none; }
+body.practice-mode .pas:not(.graded) .trans-ans { display: none; }
+body.practice-mode .pas:not(.graded) .note { display: none; }
+.trans-input {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode .trans-input { display: block; }
+body.practice-mode .bl:not(.revealed) {
+  color: transparent;
+  background: var(--bg);
+  border-bottom: 2px solid var(--acc);
+  padding: 0 18px;
+  user-select: none;
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+}
+body.practice-mode .bl:not(.revealed) sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+body.practice-mode details.q:not(.graded) ul.op li small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line); background: transparent; }
+body.practice-mode details.q:not(.graded) ul.op li i { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li .exp { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl); }
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+
+/* 已批改題目的作答回饋樣式 */
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+.user-status { font-weight: 700; font-size: .88rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box {
+  background: var(--card);
+  border: 2px dashed var(--acc);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  padding: 20px 22px;
+  margin: 30px 0 40px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.02rem; }
+.all-box .grade-title { font-size: 1.2rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.all-box .btn-grade, .all-box .btn-reset { padding: 8px 22px; font-size: 1rem; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
+
 footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
 footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
 footer a:hover{text-decoration:underline;}
@@ -51,11 +175,22 @@ footer a:hover{text-decoration:underline;}
 </head>
 <body>
 <div class="top">
-  <h1>308 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <h1><span id="exam-title">308 Blackboard 完整互動詳解</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>對照 308 blackboard.doc 補齊全部缺漏內容並勘誤，每題含：考點與詞性標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部錯誤選項「為何錯＋如何才對」剖析</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動挖空題幹答案並隱藏中譯與解析（含中譯英答案與詳解）；直接點選各題選項作答後，可點擊各題組下方的「<b>✅ 批改本題組</b>」或單選題最後的「<b>🏆 一次批改全卷</b>」查看得分並自動展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！若對詳解仍有疑問，可點擊每題右上角的「<b>🤖 複製問 AI</b>」一鍵複製題目與文章上下文，貼給 AI 追問；點擊「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span> <span class="tag src">出處／行數</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
 </div>
-<nav id="nav"></nav>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
 <main id="app"></main>
 <footer>
   限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
@@ -64,246 +199,1039 @@ footer a:hover{text-decoration:underline;}
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+const fx=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl"'+(n?' data-q="'+n+'"':'')+'>'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
 const SENT={};
-function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+const Q_ANS={};
+
+function passage(title,paras,note,gid,extraCls){
+  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[(\d+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
+  return '<section class="pas'+(extraCls?' '+extraCls:'')+'"'+(gid?' id="pas-'+gid+'"':'')+'><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<div class="note">'+note+'</div>':'')+'</section>';
 }
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+function st(en,zh){return '<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';}
 const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
+const supp=(title,t)=>'<div class="supp"><h4>'+title+'</h4>'+t+'</div>';
+function ops(list,ans,lab){
+  lab=lab||'ABCDEF';
+  return '<ul class="op">'+list.map((o,i)=>{
+    const optCode = (lab==='ABCDEF'&&list.length<=4) ? L[i] : lab[i];
+    const k=ans.indexOf(optCode)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+optCode+'" onclick="selectOpt(this)"><b>('+optCode+') '+fx(o[0])+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
 function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+  Q_ANS[n] = ans;
+  return '<details class="q" id="q'+n+'" open><summary><span class="n">Q'+n+'</span>'+tags.map(t=>{
+    let cls='tag';
+    if(t.indexOf('詞性')===0) cls+=' pos';
+    else if(t.indexOf('考點')!==0) cls+=' src';
+    return '<span class="'+cls+'">'+t+'</span>';
+  }).join('')+'<span class="user-status" id="st'+n+'" style="display:none"></span><span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
 }
 
-const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ) {
+  ptsPerQ = ptsPerQ || 1;
+  const totalPts = (endQ - startQ + 1) * ptsPerQ;
+  return '<div class="grade-box" id="gbox-'+gid+'">' +
+    '<div class="grade-title">📝 '+title+'（第 '+startQ+'–'+endQ+' 題，共 '+totalPts+' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-'+gid+'"></div>' +
+  '</div>';
+}
 
-/* === Part 1: L1 ~ L46 課文講解 === */
-const h1 = '<h2 id="p1">L1 ~ L46 課文講解</h2>' + [
-  card("L1", ["關係代名詞", "數量詞 + of whom"], "C",
-    st("Every year, Thailand sees millions of tourists, [[L1|many of whom]] have a lot of fun riding elephants.", "每年泰國吸引數以百萬計的遊客，其中許多人在騎大象中獲得很多樂趣。") +
-    clue("<code>many of whom = and many of them</code>。在介系詞 <code>of</code> 後，用受格關代 <code>whom</code> 代替先行詞 <code>tourists</code>，引導非限定形容詞子句。") +
-    ops([
-      ["many", "", "缺連接詞（→ and many of them）。"],
-      ["many of them", "", "缺連接詞（→ and many of them）。"],
-      ["many of whom", "", "關代 whom = 連接詞 + 代名詞。"],
-      ["with many of them", "", "with + O + OC，後方應接現在分詞 having... 而非動詞 have。"]
-    ], "C")
-  ),
-
-  card("L3", ["存在句型", "there is a dark side to..."], "C",
-    st("However, [[L3|there]] is a dark side to elephant tourism that would horrify many travelers.", "然而，大象旅遊業有一個會讓許多遊客感到恐懼的黑暗面。") +
-    clue("<code>there is a dark side to...</code> 表示「…有黑暗面」（類似 <i>There is more to a person than meets the eye</i>）。") +
-    ops([
-      ["it", "", "若為分裂句，後面需有明顯強調對比，此處為存在句。"],
-      ["what", "", "名詞子句當主詞會導致整句缺主要動詞。"],
-      ["there", "有", "存在句型 there is...。"],
-      ["that", "", "一般代名詞，語意不合。"]
-    ], "C")
-  ),
-
-  card("L5", ["字彙", "expanded 擴大"], "A",
-    st("Due to high demand in Thailand’s tourism industry, the illegal trade of young elephants has [[L5|expanded]].", "由於泰國旅遊業的高需求，小象的非法交易擴大了。") +
-    ops([
-      ["expanded", "擴展，擴大", "符合非法貿易規模擴大之語意。"],
-      ["developed", "發展，形成", ""],
-      ["existed", "存在", ""],
-      ["intensified", "加強，加劇", "常指衝突、疼痛或程度加劇。"]
-    ], "A")
-  ),
-
-  card("L7", ["字彙", "social creatures 群居生物"], "A",
-    st("Being highly [[L7|social]] creatures in their natural habitat, elephants often travel great distances in herds which are led by females.", "作為自然棲息地中高度群居的生物，大象經常在母象的帶領下成群結隊地長途跋涉。") +
-    ops([
-      ["social", "群居的 / 社交的", "<code>social creatures</code> 群居生物。"],
-      ["socializing", "與...交際", "不及物動詞現在分詞。"],
-      ["socialized", "", "過去分詞。"],
-      ["socialize", "", "原形動詞。"]
-    ], "A")
-  ),
-
-  card("L10", ["介系詞平行結構", "lured away from... and into..."], "C",
-    st("Unfortunately, a number of young wild elephants are lured away from their mothers and [[L10|into]] traps by brutal trappers.", "不幸的是，許多野生小象被殘忍的捕獸者誘離母親並誘入陷阱。") +
-    clue("平行結構：<code>are lured <b>away from</b> their mothers and (lured) <b>into</b> traps</code>（被誘離母親並被誘入陷阱）。") +
-    ops([
-      ["caught", "", "應加介系詞 in：<code>(are) caught in traps</code>。"],
-      ["hidden", "", "應加介系詞 into：<code>into hidden traps</code>。"],
-      ["into", "進入", "<code>(lured) into traps</code>。"],
-      ["fallen", "", "fall 為不及物動詞，不可作被動，且應搭配 into。"]
-    ], "C")
-  ),
-
-  card("L12", ["關係副詞", "That is when..."], "D",
-    st("The elephants that fall victim to the traps are then sold to tour operators. That is [[L12|when]] the real horror begins, as the elephants are often violently abused.", "那些落入陷阱成為受害者的大象接著被賣給旅遊業者。那正是真正的恐怖開始的時候，因為大象經常遭到暴力的虐待。") +
-    clue("<code>That is when... = That is (the time/moment) when + 完整子句</code>（名詞子句／關係副詞子句作主詞補語）。") +
-    ops([
-      ["what", "", "what + 不完整子句（但 the real horror begins 已完整）。"],
-      ["why", "", "語意不合。"],
-      ["how", "", "語意不合。"],
-      ["when", "當...的時候", "後接完整子句 the real horror begins。"]
-    ], "D")
-  ),
-
-  card("L15", ["轉折語", "Furthermore 此外"], "D",
-    st("These young elephants are confined in very small cages. [[L15|Furthermore]], they are beaten without mercy for days and even struck with sharp nails.", "這些小象被關在非常小的籠子裡。此外，牠們被無情地連續毆打好幾天，甚至被尖銳的釘子刺打。") +
-    clue("前後為遞進補充關係（除了關在小籠子裡，還被無情毆打），故用 <code>Furthermore</code>（此外）。") +
-    ops([
-      ["In other words", "換句話說", ""],
-      ["In contrast", "相比之下", ""],
-      ["On the other hand", "另一方面", "用於前後對立的句子。"],
-      ["Furthermore", "此外", "表遞進補充。"]
-    ], "D")
-  ),
-
-  card("L18", ["關係代名詞", "both of which"], "B",
-    st("Such psychological torture and physical abuse, [[L18|both of which]] cause extreme suffering, are committed in order to make them obedient to their human trainers.", "這種造成極度痛苦的心理折磨和肉體虐待被實施，是為了讓牠們服從人類訓練員。") +
-    clue("<code>both of which = and both of them</code>。先行詞為 <code>psychological torture and physical abuse</code>（共兩項事物），兩個逗號中間為非限定關係子句。") +
-    ops([
-      ["both of them", "", "缺連接詞。"],
-      ["both of which", "", "關代 which = 連接詞 + 代名詞（指前面兩項事物）。"],
-      ["they both", "", "缺連接詞。"],
-      ["and either", "", "缺 of 且會破壞主詞與後方主要動詞 are committed 的結構。"]
-    ], "B")
-  ),
-
-  card("L21", ["代名詞", "Many of them (獨立句)"], "D",
-    st("Once the elephants are tamed, they are forced into a life of slavery. Many of [[L21|them]] are made to carry people on their backs at tourist attractions and elephant camps.", "一旦大象被馴服，牠們就被迫過著奴役的生活。牠們之中的許多被迫在旅遊景點和大象營地背著人。") +
-    clue("注意！此處兩句中間是<b>句號（<code>.</code>）</b>而非逗號！既然已經斷句成獨立的新句子，就<b>不需要連接詞</b>，直接使用受格代名詞 <code>them</code>！") +
-    ops([
-      ["which", "", "前為句號，本句只有一個動詞 are made，不需連接詞 which。"],
-      ["whom", "", "不需連接詞且指動物。"],
-      ["what", "", "不合文法。"],
-      ["them", "牠們", "獨立句中作介系詞 of 的受詞。"]
-    ], "D")
-  ),
-
-  card("L24", ["字彙搭配", "vulnerable to 易受…傷害的"], "D",
-    st("Since an elephant’s spine is [[L24|vulnerable]] to pressure from above, carrying heavy tourists for hours every day can lead to painful, permanent back injuries.", "由於大象的脊椎容易受到來自上方的壓力傷害，每天背負沉重的遊客好幾個小時會導致痛苦且永久的背部損傷。") +
-    clue("雖然四個選項字義都與脆弱有關，但只有 <code>vulnerable</code> 固定搭配介系詞 <code><b>to</b></code>（<code>be vulnerable to...</code> 易受…傷害的）！") +
-    ops([
-      ["softened", "軟化的", "不搭配 to。"],
-      ["fragile", "脆弱的", "不搭配 to。"],
-      ["delicate", "精緻的；柔弱的", "不搭配 to。"],
-      ["vulnerable", "易受...傷害的", "固定搭配 <code>vulnerable to</code>。"]
-    ], "D")
-  ),
-
-  card("L25", ["動名詞當主詞", "carrying ... can lead to ..."], "C",
-    st("Since an elephant’s spine is vulnerable to pressure from above, [[L25|carrying]] heavy tourists for hours every day can lead to painful, permanent back injuries.", "由於大象的脊椎容易受到來自上方的壓力傷害，每天背負沉重的遊客好幾個小時會導致痛苦且永久的背部損傷。") +
-    clue("前半句為 <code>Since</code> 引導的副詞子句，逗號後為主要子句，動詞為 <code>can lead to</code>，需要動名詞片語 <code>carrying heavy tourists...</code> 作為主要子句的主詞。") +
-    ops([
-      ["which carries", "", "多連接詞與動詞，導致主要子句缺主詞。"],
-      ["which is carried", "", "同上。"],
-      ["carrying", "背負", "動名詞片語作主要子句主詞。"],
-      ["and carry", "", "從屬子句與主要子句之間不可加對等連接詞 and。"]
-    ], "C")
-  ),
-
-  card("L27", ["非限定關係代名詞", ", which 代替前文整句話"], "D",
-    st("What’s more, they are denied an adequate amount of food and water, [[L27|which]] further contributes to their exhaustion.", "更重要的是，牠們被拒絕給予充足的食物和水，這進一步導致了牠們的疲憊。") +
-    clue("<code>, which</code> 指代前面整句話「牠們沒有獲得充足的食物與水（<code>= and that</code>）」，並作單數動詞 <code>contributes</code> 的主詞。") +
-    ops([
-      ["thus", "因此", "副詞，缺少連接詞與主詞（應為 <i>thus further contributing</i>）。"],
-      ["so that", "以便", "後需接完整子句（缺主詞）。"],
-      ["and", "", "缺主詞（應為 <i>and this/that</i>）。"],
-      ["which", "這件事", "非限定關代代替前方整句話，並作 contributes 的主詞。"]
-    ], "D")
-  ),
-
-  card("L30", ["假設語氣", "It is (high) time that + S + V-ed"], "C",
-    st("Supply never comes without demand, and it is time [[L30|that we dealt]] with the roots of this problem.", "沒有需求就沒有供給，我們是時候處理這個問題的根源了。") +
-    clue("核心句型：<code>It is (high / about) time that + S + V-ed (過去式動詞)</code>（早該是做…的時候了），that 子句中動詞必須用<b>過去式</b>，表與現在事實相反的假設語氣（若用不定詞則是 <code>It is time (for us) to deal with...</code>）。") +
-    ops([
-      ["to have dealt", "", "若用不定詞應為現在式 <code>to deal</code>。"],
-      ["to be dealt", "", "我們是主動處理問題，應為 <code>(for us) to deal</code>。"],
-      ["that we dealt", "", "<code>It is time that + S + V-ed</code> 假設語氣過去式。"],
-      ["that we will deal", "", "不可用未來式 will deal。"]
-    ], "C")
-  ),
-
-  card("L32", ["祈使句強調", "do + VR 務必…"], "B",
-    st("When you visit Thailand, [[L32|do avoid]] companies profiting from elephant tourism.", "當你造訪泰國時，務必避開從大象旅遊中獲利的公司。") +
-    clue("前半句為 <code>When</code> 時間副詞子句，逗號後為主要子句（祈使句），在原形動詞前加上助動詞 <code>do</code>（<code>do avoid</code>）表示強烈語氣「務必要避開」！") +
-    ops([
-      ["which avoids", "", "會導致整句話只有從屬子句，缺乏主要子句。"],
-      ["do avoid", "務必避開", "祈使句加助動詞 do 表強調。"],
-      ["to avoid", "", "不定詞不能作主要子句動詞。"],
-      ["in which avoid", "", "缺主要子句動詞。"]
-    ], "B")
-  ),
-
-  card("L34", ["介系詞", "As an alternative 作為替代方案"], "A",
-    st("[[L34|As]] an alternative, visit one of Thailand’s three national parks where wild elephants roam free.", "作為替代方案，可以參觀泰國三個能讓野生大象自由漫步的國家公園之一。") +
-    clue("<code>As an alternative</code>（作為替代方案），逗號後接祈使句動詞 <code>visit...</code>。") +
-    ops([
-      ["As", "作為", "介系詞構成 <code>As an alternative</code>。"],
-      ["Try", "", "若用動詞 Try，逗號後的動詞 visit 就缺連接詞。"],
-      ["Here’s", "", "同上，會造成兩個句子無連接詞。"],
-      ["With", "", "語意不合。"]
-    ], "A") +
-    passage("L36 ~ L38 課文結尾段落", [[
-      ["There, you can take pleasure in seeing these complex, intelligent animals as they happily go about their lives in peace.", "在那裡，你可以從看著這些複雜、聰明的動物平靜而快樂地過日子中獲得樂趣。"]
-    ]])
-  )
-].join('');
-
-/* === Part 2: 綜合文法題 - 基本題 (B1~B10) & 進階題 (A1~A12) === */
-const h2 = '<h2 id="p2">綜合文法題 - 基本題 (B1~B10) ＆ 進階題 (A1~A12)</h2>' +
-  passage("各種子句題型解題黃金法則", [[
-    ["1. 動詞與連接詞數量公式：每 2 個動詞需 1 個連接詞（含對等連接詞、從屬連接詞、關係詞、疑問詞），3 個動詞需 2 個連接詞，依此類推。", "先數動詞與連接詞數量，可瞬間秒殺缺連接詞或多連接詞的選項！"],
-    ["2. 關係代名詞（who / whom / which / what）後接「不完整子句（缺主詞、受詞或補語）」：which / who / whom 前面有先行詞名詞；what (= the thing that) 前面沒有先行詞名詞。", "區分 which 與 what 的關鍵。"],
-    ["3. that + 不完整子句 ＝ 形容詞子句（關係子句，不可置於逗號或介系詞後）；that + 完整子句 ＝ 名詞子句（當主詞、受詞、補語或同位語）。", "that 的雙重身分。"],
-    ["4. 關係副詞（where / when / why）與「介系詞 + which/whom」後面必接「完整子句」！", "判斷選 which 還是 in/of/to which 的鐵則。"]
-  ]]) + [
-  card("B1", ["綜合關代", "many of which"], "D", st("B1. Whenever we need answers to the questions of life, we can always refer to the wise lines of poems, [[B1|many of which have become]] proverbs: \"Good fences make good neighbors,\" \"To err is human, to forgive, divine,\" \"What's done cannot be undone,\" to name but a few.", "每當我們需要解答人生問題時，總能參考那些已經成為諺語的智慧詩句：「好籬笆造就好鄰居」、「人非聖賢，孰能無過」、「覆水難收」，僅舉幾例。") + ops([["many of those","","缺連接詞與動詞。"],["many of them","","缺連接詞与動詞。"],["many of what have become","","已有先行詞 lines of poems，不可用 what。"],["many of which have become","","= and many of these lines have become。"]], "D")),
-  card("B2", ["複合關代", "what happened"], "A", st("B2. She only gave me a vague description of [[B2|what]] happened here yesterday. I still don't have a clear picture.", "她只對昨天這裡發生的事給了個模糊的描述。我仍然沒有一個清晰的概念。") + ops([["what","","= the thing(s) which/that，當介系詞 of 的受詞並作 happened 的主詞。"],["of which","","介+關代不可當主詞，且與前面的 of 重複。"],["things","","缺少關代 that/which。"],["that","","介系詞 of 後不可直接接 that。"]], "A")),
-  card("B3", ["數量詞 + 關代", "only seven of which"], "D", st("B3. Emily Dickinson wrote thousands of poems, [[B3|only seven of which]] were published in her lifetime.", "艾蜜莉・狄金生寫了數千首詩，其中只有七首在她生前出版。") + ops([["only seven of them","","缺連接詞。"],["and only seven of which","","多了連接詞 and（and 與 which 重複）。"],["only a few (of them)","","缺連接詞。"],["only seven of which","","= and only seven of them。"]], "D")),
-  card("B4", ["數量詞 + 關代", "most of which"], "C", st("B4. When he was very young, Stephen King discovered a box of his father's books, [[B4|most of which]] were horror novels. After reading them, King was hooked on the genre.", "史蒂芬・金小時候發現了他父親的一箱書，其中大部分是恐怖小說。讀完後，金就迷上了這個類型。") + ops([["most (of them)","","缺連接詞。"],["mostly","","副詞，缺連接詞與主詞。"],["most of which","","= and most of them。"],["most of them","","缺連接詞。"]], "C")),
-  card("B5", ["關係代名詞與插入語", "which (I think) you might be interested in"], "A", st("B5. There is a program specifically meant for teenagers, [[B5|which]] I think you might be interested in.", "有一個專為青少年設計的節目，我想你可能會感興趣。") + clue("<code>I think</code> 為插入語，暫時遮住後即可發現句尾介系詞 <code>in</code> 缺受詞（<code>you might be interested in the program</code>），故用 <code>which</code>。") + ops([["which","","代替單數先行詞 a program，作句尾 in 的受詞。"],["some of whom","","先行詞為單數事物 program。"],["some of which","","單一節目不用 some of。"],["one of what","","錯誤用法。"]], "A")),
-  card("B6", ["介系詞 + 複合關代", "of what must be done"], "C", st("B6. Environmentalists around the world are working together to raise awareness [[B6|of what]] must be done to save our environment.", "世界各地的環保人士正攜手合作，以提升人們對拯救環境必須採取何種行動的意識。") + clue("<code>raise awareness of + what (= the things that) must be done...</code>。") + ops([["in which","","後接完整子句，但 must be done 缺主詞。"],["of things","","少了關代 that。"],["of what","","of + 複合關代名詞子句。"],["that","","若 that 為關代代指 awareness，變成意識必須被做，語意不通。"]], "C")),
-  card("B7", ["獨立分詞構句", "some of them + V-ing"], "A", st("B7. Many scientists, some of [[B7|them]] using Albert Einstein's Theory of Relativity as a basis for their arguments, have published theories on the possibility of time travel.", "許多科學家發表了關於時間旅行可能性的理論，其中一些人將愛因斯坦的相對論作為其論點的基礎。") + clue("關鍵看後面的 <code><b>using</b></code> 是現在分詞，而非具備時態的動詞！<br>• 若後面是分詞 <code>using</code>：不需連接詞，選代名詞 <code>them</code> 構成獨立分詞構句（<code>some of them using...</code>）！<br>• 若選關代 <code>whom</code>：後面必須是具備時態的動詞（<code>some of whom used / are using...</code>）！") + ops([["them","","搭配分詞 using 構成獨立分詞構句。"],["whom","","後面是分詞 using 而非動詞，不可用連接詞 whom。"],["those","","不合結構。"],["which","","科學家為人，且後方為分詞。"]], "A")),
-  card("B8", ["非限定關係代名詞", ", which 指代前文整件事"], "D", st("B8. The chicken virus was found in Hong Kong in 1997. Though bird flu viruses usually do not infect humans, this one did, killing six of 18 people who got it, [[B8|which]] was a very high death rate for an infectious disease.", "禽流感病毒於 1997 年在香港被發現。雖然禽流感病毒通常不感染人類，但這次卻感染了，並造成 18 名感染者中的 6 人死亡，這對於傳染病來說是極高的致死率。") + clue("<code>, which</code> 指代前面「18 名感染者中有 6 人死亡」整件事實。") + ops([["some of what","","不合語意。"],["some of which","","動詞是單數 was，且指代整件事。"],["what","","逗號後不接 what 修飾前句。"],["which","","指代前一句話的事實。"]], "D")),
-  card("B9", ["數量詞 + 關代", "of which only ten (= only ten of which)"], "B", st("B9. In 1995, the International Shark Attack File recorded 59 shark attacks worldwide, [[B9|of which]] only ten resulted in fatalities.", "1995 年，國際鯊魚攻擊檔案記錄了全球 59 起鯊魚攻擊事件，其中只有 10 起導致死亡。") + clue("<code>of which only ten resulted... = only ten of which resulted...</code>（= and only ten of them resulted...）。") + ops([["where","","attacks 不是地點。"],["of which","","構成 of which only ten...。"],["that","","逗號後不可用 that。"],["so that","","語意不合。"]], "B")),
-  card("B10", ["所屬關係代名詞", "of which the industrial waste"], "D", st("B10. Each year, in total, we produce more than 20 million tons of garbage, [[B10|of which]] the industrial waste accounts for 60 percent.", "每年我們總共製造超過 2000 萬噸垃圾，其中工業廢棄物佔了百分之 60。") + clue("<code>the industrial waste of which (= of the 20 million tons of garbage) accounts for 60 percent</code>，將 <code>of which</code> 移至子句句首。") + ops([["where","",""],["what","",""],["for which","",""],["of which","","= of the 20 million tons of garbage。"]], "D")),
-
-  card("A1", ["對等連接詞與主要動詞", "but today ... makes"], "D", st("A1. For yesterday is but a dream, and tomorrow is only a vision, but today, (when it is) well lived, [[A1|makes]] every yesterday a dream of happiness, and every tomorrow a vision of hope.", "因為昨天不過是一場夢，明天只是個幻影；但是今天若好好度過，就能使每個昨天成為快樂的夢，使每個明天成為希望的幻影。") + clue("對等連接詞 <code>but</code> 後方的主詞是單數的 <code>today</code>，兩個逗號中間的 <code>, (when it is) well lived,</code> 為簡化的時間分詞片語，因此空格需要填 <code>today</code> 的單數現在式主要動詞 <code>makes</code>！") + ops([["which makes","","多了連接詞 which，導致主詞 today 無主要動詞。"],["when making","","缺主要動詞。"],["made","","前後文皆為現在簡單式（is ... is ...）。"],["makes","使...","主詞 today 的主要動詞（make + O + OC）。"]], "D")),
-  card("A2", ["介系詞 + 關代", "of which our solar system is a small part"], "B", st("A2. Scientists previously believed that the whole universe consisted of the Milky Way, the belt of stars [[A2|of which]] our solar system is just a small part. It was Hubble who discovered that the Milky Way was only one of countless similar galaxies.", "科學家以前認為整個宇宙由銀河系組成，而我們的太陽系只是這條星帶的一小部分。是哈伯發現銀河系只是無數類似星系中的一個。") + clue("還原後方子句：<code>our solar system is just a small part <b>of</b> the belt of stars (the Milky Way)</code>，將介系詞 <code>of</code> 移至關代前即為 <code>of which</code>。") + ops([["where","","搭配 a small part 須用介系詞 of 而非 in/where。"],["of which","","a small part of which。"],["that","","缺介系詞 of。"],["what","","前已有先行詞 the belt of stars。"]], "B")),
-  card("A3", ["獨立分詞構句", "many of them stolen"], "B", st("A3. St. Mark's Basilica, a spectacular church in Venice, is decorated with priceless treasures, many of [[A3|them]] stolen from other countries when medieval Venice was a leading sea power.", "聖馬可大教堂是一座位於威尼斯的壯麗教堂，裝飾著無價的珍寶，其中許多是在中世紀威尼斯作為主要海上強權時從其他國家掠奪來的。") + clue("注意空格後面是過去分詞 <code><b>stolen</b></code>（省略了 <code>were</code>，並非完整動詞）！<br>• 因為沒有完整動詞 <code>were</code>，不能選連接詞 <code>which</code>，必須選代名詞 <code>them</code> 構成獨立分詞構句 <code>many of them (being) stolen...</code>！") + ops([["which","","後面是分詞 stolen 而非完整動詞 were stolen，不可用 which！"],["them","","獨立分詞構句 many of them (being) stolen。"],["what was","","不合結構。"],["those were","","缺連接詞。"]], "B")),
-  card("A4", ["介系詞 + 關代", "a job at which"], "D", st("A4. Tom is looking for a job [[A4|at which]] he will be able to fulfill himself. He hopes he can develop his abilities to the full.", "湯姆正在找一份能讓他實現自我的工作。他希望他能充分發揮自己的能力。") + clue("「在某份工作上實現自我」介系詞搭配 <code><b>at</b> a job</code>，故用 <code>at which</code>。") + ops([["of which","","語意不合。"],["of what","","前已有先行詞 a job。"],["that","","後方 he will be able to fulfill himself 已完整，不可用關代 that。"],["at which","","= and at this job。"]], "D")),
-  card("A5", ["介系詞 + 複合關代", "the opposite of what..."], "C", st("A5. There are some people who just can't make up their own mind. They frequently ask the advice of their friends and then do quite the opposite [[A5|of what]] their friends have suggested.", "有些人就是無法自己下決定。他們經常徵求朋友的建議，然後做與朋友所建議的完全相反的事情。") + clue("<code>the opposite <b>of</b> + N</code>（與…相反的事物），而「朋友所建議的事」為 <code>what (= the thing that) their friends have suggested</code>。") + ops([["for which","","suggest 缺受詞且 the opposite 搭配 of。"],["after what","","語意不通。"],["of what","","= of the thing that their friends have suggested。"],["of which","","後方 suggested 缺受詞，且前無指代建議內容的先行詞。"]], "C")),
-  card("A6", ["獨立分詞構句", "each representing"], "B", st("A6. Scientists at Macquarie University in Australia found that chickens actually chat during mealtimes. They have a vocabulary of some 20 sounds, [[A6|each]] representing a different kind of food.", "澳洲麥覺理大學的科學家發現雞在吃飯時實際上會聊天。牠們有大約 20 種聲音的詞彙量，每一種都代表不同種類的食物。") + clue("空格後面是現在分詞 <code><b>representing</b></code>（非完整動詞 represents）！因此不需連接詞，直接填代名詞 <code>each</code> 構成獨立分詞構句 <code>, each representing...</code>（= <code>, and each represents...</code> = <code>, each of which represents...</code>）。") + ops([["and they all","","有了連接詞 and，後方就必須是完整動詞 represent 而非分詞 representing。"],["each","","獨立分詞構句 each representing...。"],["which","","有了關代 which，後方就必須是完整動詞 represent。"],["each of which","","有了關代 which，後方就必須是完整動詞 represents。"]], "B")),
-  card("A7", ["最高級 + of which", "the best of which"], "A", st("A7. Nie Xiaoqian is probably the most famous Chinese ghost tale, and has been turned into numerous films, the best of [[A7|which]] is the kung fu horror-comedy A Chinese Ghost Story, by Tsui Hark.", "《聶小倩》可能是最著名的中國鬼故事，並被翻拍成無數電影，其中最棒的就是徐克執導的功夫恐怖喜劇《倩女幽魂》。") + clue("後方有完整動詞 <code>is</code>，且兩句以逗號連接無連接詞，故選關代 <code>which</code>（指代 numerous films）。") + ops([["which","","the best of which is...。"],["them","","缺連接詞。"],["what","","前有先行詞 films，且 of 後不接 what 指特定群體之一。"],["those","","缺連接詞。"]], "A")),
-  card("A8", ["獨立分詞構句", "each of them trying"], "C", st("A8. When the two sisters first started, they are said to have been in keen competition, [[A8|each of them trying]] to attract more readers than the other.", "當這兩姊妹剛起步時，據說她們處於激烈的競爭中，兩人都試圖吸引比對方更多的讀者。") + clue("逐一檢查時態與單複數：<br>• (A) <code>each of whom tries</code>：過去的事情，時態應為過去式 <code>tried</code>（✘）<br>• (B) <code>and each of them were trying</code>：<code>each</code> 為單數主詞，應配單數 <code>was trying</code>（✘）<br>• (C) <code>each of them trying</code>：無連接詞 + 代名詞 them + 現在分詞 trying，標準獨立分詞構句（✔）<br>• (D) <code>each of whom trying</code>：用了連接詞 whom 卻沒有完整動詞（✘）") + ops([["each of whom tries","","時態與過去背景不合（應為 tried）。"],["and each of them were trying","","each 為單數，應接 was trying。"],["each of them trying","","標準獨立分詞構句（= and each of them was trying）。"],["each of whom trying","","用了關代 whom 卻無完整動詞。"]], "C")),
-  card("A9", ["省略 being 之獨立分詞構句", "many of them (being) N"], "D", st("A9. In a flea market, you'll find aisles lined with odds and ends, many of [[A9|them]] comic books, shoes, garden tools, and just about anything you can think of.", "在跳蚤市場，你會發現走道旁擺滿了各種零碎小東西，其中許多是漫畫書、鞋子、園藝工具，以及幾乎任何你能想到的東西。") + clue("注意空格後面只有名詞 <code>comic books, shoes...</code>，<b>沒有動詞 <code>are</code></b>！<br>原句為 <code>, and many of them are comic books...</code>，轉為獨立分詞構句 <code>, many of them (being) comic books...</code> 後省略了 <code>being</code>，故只能填代名詞 <code>them</code>！") + ops([["which being","","關代 which 後必須接完整動詞 are，不可接分詞 being。"],["them are","","缺少連接詞 and。"],["which","","後面沒有動詞 are！"],["them","代名詞","many of them (being) comic books... 獨立分詞構句。"]], "D")),
-  card("A10", ["複合關係代名詞", "in what today is America"], "A", st("A10. Before the United States became a country, there were 13 colonies in [[A10|what]] today is America, all of them belonging to Great Britain.", "在美國建國之前，在今天稱為美國的地方有 13 個殖民地，全部隸屬於英國。") + clue("<code>in what today is America = in the place/land that is America today</code>（在今日是美國的那塊土地上）。") + ops([["what","","複合關代作 in 的受詞並當 is 的主詞。"],["which","","前無先行詞，且缺主詞。"],["whose","","後無被修飾的名詞。"],["that","","介系詞 in 後不接 that 且缺主詞。"]], "A")),
-  card("A11", ["平行名詞子句", "say (that)... and that..."], "D", st("A11. Some people say that aliens have kept an eye on what happens on Earth, and are responsible for quite a few legends, and [[A11|that]] the ancient Greek and Roman gods were in fact \"space people\" living here.", "有些人說外星人一直關注地球上發生的事，並且是許多傳說的源頭，而且（說）古希臘和羅馬神話中的神其實是住在這的「太空人」。") + clue("當一個動詞（<code>say</code>）後面連接兩個平行的受詞名詞子句時：第一個 <code>that</code> 可省略，但<b>第二個 <code>and that + 完整子句</code> 中的 <code>that</code> 絕對不可省略</b>（以免與主要子句混淆）！") + ops([["what","","後方子句已完整。"],["some of which","","語意與結構皆不合。"],["so","","語意不合。"],["that","連接第二個名詞子句","say that S1 + V1... and that S2 + V2...。"]], "D")),
-  card("A12", ["非限定關係副詞子句動詞", "when John Wesley Powell ... led"], "C", st("A12. Though it took millions of years for the Colorado River to create the Grand Canyon, which runs almost 350 kilometers in length, 8 to 25 kilometers in width, and 1900 meters deep, it was not on any map until 1869, when John Wesley Powell, a geologist, [[A12|led]] a team down the treacherous Colorado River and discovered its secrets.", "雖然科羅拉多河花了數百萬年才創造出長近 350 公里、寬 8 到 25 公里、深 1900 公尺的大峽谷，但直到 1869 年它才出現在任何地圖上，那年地質學家約翰・韋斯利・鮑威爾帶領一支隊伍沿著危險的科羅拉多河而下，並發現了它的秘密。") + clue("在 <code>when</code> 引導的關係副詞子句中，主詞是 <code>John Wesley Powell (, a geologist,)</code>，後面需要與 <code>and discovered</code> 平行對稱的過去式主要動詞 <code>led</code>（帶領）！") + ops([["who was led","","多了關代 who 且主動變被動。"],["leading","","分詞不能當 when 子句的主要動詞。"],["led","帶領","過去式動詞，與後方的 and discovered 平行。"],["with whom","","缺動詞。"]], "C"))
-].join('');
-
-/* === Part 3: 課本句型實例 1 & 2 === */
-const h3 = '<h2 id="p3">課本句型實例 1 ＆ 句型 2</h2>' + [
-  card("句1-1", ["句型1：數量詞 + of which", "part of which"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 敵人轟炸 (bomb) 了這個城市，城市的一部分已被全毀。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The enemy bombed the city, part of which had been totally destroyed.]]")+'</div></div>'),
-  card("句1-2", ["句型1：數量詞 + of which", "only one of which"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. Andy 申請了六間大學，只有一間錄取 (accept) 他。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Andy applied to six universities, only one of which accepted him.]]")+'</div></div>'),
-  card("句1-3", ["句型1：數量詞 + of which", "the majority of which"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 台灣有很多便利商店，絕大部分 (majority) 都設有自動提款機 (ATM)。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|There are many convenience stores (in Taiwan), the majority of which are equipped with an ATM.]]")+'</div></div>'),
-  card("句1-4", ["句型1：數量詞 + of which", "many of which"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">4. 每年有數百起的交通事故，其中許多是酒駕引起的。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|There are hundreds of traffic accidents every year, many of which are caused by drunk driving.]]")+'</div></div>'),
-  card("句1-5", ["句型1：數量詞 + of which", "ten of which"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">5. 這間飯店有 60 間房間，其中 10 間已經為殘障人士改建 (adapt)。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The hotel has sixty rooms, ten of which have been adapted for the disabled (visitors).]]")+'</div></div>'),
-
-  card("句2-1", ["句型2：It is (about/high) time that + V-ed", "learned table manners"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 該是 Tina 學習餐桌禮儀的時候了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|It is about/high time that Tina learned table manners.]]")+'</div></div>'),
-  card("句2-2", ["句型2：It is high time that + V-ed", "stepped out ... and tried"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. 早該是你踏出舒適圈、嘗試新事物的時候了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|It is high time that you stepped out of your comfort zone and tried new things.]]")+'</div></div>'),
-  card("句2-3", ["句型2：It is high time that + V-ed", "did something to solve"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 政府早該做點事來解決市區的交通問題。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|It is high time that the government did something to solve the downtown traffic problems.]]")+'</div></div>')
-].join('');
-
-document.getElementById('app').innerHTML = h1 + h2 + h3;
-const secs=[['p1','L1~L46 課文講解'],['p2','綜合文法題 (基本 & 進階)'],['p3','句型1 & 句型2']];
-document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
-document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest('details.q');
+  if (qEl && qEl.classList.contains('graded')) {
+    qEl.classList.remove('graded');
+    const qNum = qEl.id.replace('q', '');
+    const stEl = document.getElementById('st' + qNum);
+    if (stEl) stEl.style.display = 'none';
+  }
+  li.parentNode.querySelectorAll('li').forEach(el => el.classList.remove('selected'));
+  li.classList.add('selected');
 };
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.add('revealed'));
+
+  const sel = qEl.querySelector('ul.op li.selected');
+  const stEl = document.getElementById('st' + n);
+  const ans = Q_ANS[n];
+
+  if (!sel) {
+    if (stEl) {
+      stEl.className = 'user-status st-blank';
+      stEl.textContent = '⚠️ 未作答';
+      stEl.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+
+  const userOpt = sel.getAttribute('data-opt');
+  if (ans.indexOf(userOpt) >= 0) {
+    if (stEl) {
+      stEl.className = 'user-status st-ok';
+      stEl.textContent = '✔ 答對 (' + userOpt + ')';
+      stEl.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (stEl) {
+      stEl.className = 'user-status st-no';
+      stEl.textContent = '✘ 答錯 (選 ' + userOpt + ')';
+      stEl.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) {
+      qEl.classList.remove('graded');
+      qEl.querySelectorAll('ul.op li').forEach(li => li.classList.remove('selected'));
+    }
+    const stEl = document.getElementById('st' + n);
+    if (stEl) stEl.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+window.gradeTrans = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  document.querySelectorAll('.pas-trans-block').forEach(el => el.classList.add('graded'));
+  const resEl = document.getElementById('gres-trans');
+  if (resEl) {
+    resEl.innerHTML = '<div>✅ 已展開全部中譯英參考正解、老師訂正重點與補充筆記，請自行核對作答內容！</div>';
+    resEl.classList.add('show');
+  }
+};
+
+window.resetTrans = function() {
+  enablePracticeMode();
+  document.querySelectorAll('.pas-trans-block').forEach(el => {
+    el.classList.remove('graded');
+    el.querySelectorAll('.trans-input').forEach(inp => inp.value = '');
+  });
+  const resEl = document.getElementById('gres-trans');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+
+if(comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+  if(comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+const ALL_GROUPS = [
+  { gid: 'p1', title: 'Part 1：L1~L46 課文講解與混合題', startQ: 1, endQ: 19, ptsPerQ: 1 },
+  { gid: 'p2', title: 'Part 2：第 8 課講義小測試', startQ: 20, endQ: 21, ptsPerQ: 1 },
+  { gid: 'p3', title: 'Part 3：綜合文法基本題（B1–B10）', startQ: 22, endQ: 31, ptsPerQ: 1 },
+  { gid: 'p4', title: 'Part 4：綜合文法進階題（A1–A12）', startQ: 32, endQ: 43, ptsPerQ: 1 }
+];
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, totalEarned = 0, totalMax = 0;
+  let allWrong = [], allBlank = [];
+
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.startQ, g.endQ, g.ptsPerQ);
+    for (let n = g.startQ; n <= g.endQ; n++) {
+      totalQ++;
+      totalMax += g.ptsPerQ;
+      const qEl = document.getElementById('q' + n);
+      const sel = qEl ? qEl.querySelector('ul.op li.selected') : null;
+      const ans = Q_ANS[n];
+      if (!sel) allBlank.push(n);
+      else if (ans.indexOf(sel.getAttribute('data-opt')) >= 0) {
+        totalOk++;
+        totalEarned += g.ptsPerQ;
+      } else {
+        allWrong.push(n);
+      }
+    }
+  });
+
+  const resEl = document.getElementById('gres-all');
+  let html = '<div style="font-size:1.05rem;"><b>🏆 全卷選擇題總成績：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題，總分 <b style="color:var(--acc);font-size:1.25rem;">' + totalEarned + ' / ' + totalMax + '</b> 分' + (totalOk === totalQ ? ' 🎉 滿分太強了！' : '') + '</div>';
+  if (allWrong.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>全卷答錯題號（點擊跳轉）：</b>' + allWrong.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  if (allBlank.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>全卷未作答題號（點擊跳轉）：</b>' + allBlank.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.startQ, g.endQ));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+/* === Part 1: L1 ~ L46 課文講解與混合題 (Q1–Q19) === */
+const h1 = '<h2 id="p1">Part 1：L1 ~ L46 課文講解與混合題（Q1–Q19）</h2>' + [
+  card(1, ["L1・挑戰題1", "考點：本課句型 1（數量詞＋of whom）", "詞性需求：數量詞＋介系詞＋受格關代"], "C",
+    st("Every year, Thailand sees millions of tourists, [[1|many of whom]] have a lot of fun riding elephants.", "每年泰國吸引數以百萬計的遊客，其中許多人在騎大象中獲得很多樂趣。") +
+    clue("先數動詞數量：前半句已有 V1 <code>sees</code>，空格後有 V2 <code>have</code>，中間只有逗號而沒有連接詞！<br>• 兩個動詞需要一個連接詞 → <code>many of whom = and many of them</code>（關代 <code>whom</code> 兼具連接詞與代名詞功能，因為在介系詞 <code>of</code> 後面故用受格 <code>whom</code> 代替 <code>tourists</code>）。") +
+    ops([
+      ["many", "代名詞", "<b>為何錯：</b><code>many</code> 不是連接詞，放入句中會造成兩個動詞（<code>sees</code> 與 <code>have</code>）之間僅用逗號隔開（逗號拼接錯誤）。<br><b>如何才對：</b>補上對等連接詞 <code>and</code>，改為 <code>and many (of them) have...</code>。"],
+      ["many of them", "代名詞片語", "<b>為何錯：</b>全班 60% 踩雷選項！<code>them</code> 只是一般受格代名詞，沒有連接詞功能，無法連接兩個子句。<br><b>如何才對：</b>補上連接詞 <code>and</code>（<code>and many of them have...</code>），或把 <code>have</code> 改為分詞 <code>having</code> 構成獨立分詞構句。"],
+      ["many of whom", "數量詞＋of＋受格關代", "<code>whom = and + them (= tourists)</code>，同時提供連接詞與代名詞功能，引導非限定形容詞子句，完全正確。"],
+      ["with many of them", "介系詞片語（with + O + OC）", "<b>為何錯：</b><code>with + O + OC</code> 結構中，受詞補語（OC）必須用形容詞、分詞（V-ing / p.p.）或介片，不可接具備時態的動詞 <code>have</code>。<br><b>如何才對：</b>將 <code>have</code> 改為現在分詞 <code>having</code>，即 <code>with many of them <b>having</b> a lot of fun...</code>。"]
+    ], "C") +
+    supp("📌 L1 ~ L2 必考句型與課文補充",
+      "• <b><code>with + O + OC</code> (OC = adj. / p.p. / V-ing / 介片)</b>：表狀態或原因，譯為「在…的情況下／而…」。<br>" +
+      "　例：<i>I can't do my homework <b>with all this noise going on</b>. (= when all this noise is going on.)</i>（在這麼吵的情況下，我沒辦法寫作業。）<br>" +
+      "• <b>【補齊】L1 無靈主詞 <code>時/地 + has seen / sees + 事</code>（＝事 happens in + 時/地）</b>：<br>" +
+      "　例 1：<i>This year <b>has seen</b> a big increase in road accidents.</i><br>" +
+      "　例 2：<i>The city <b>has seen</b> plenty of violence over the years.</i><br>" +
+      "　例 3：<i>This stadium <b>has seen</b> many thrilling football matches.</i><br>" +
+      "• <b>【補齊】L2 課文：</b><i>In fact, this activity is often the highlight of a visitor's vacation, and these rides <b>bring</b> a lot of money <b>into</b> the Thai economy.</i>"
+    )
+  ),
+
+  card(2, ["L5", "考點：存在句型 there is ... to N", "詞性需求：虛主詞（引導存在句）"], "C",
+    st("However, [[2|there]] is a dark side to elephant tourism that would horrify many travelers.", "然而，大象旅遊業有一個會讓許多遊客感到恐懼的黑暗面。") +
+    clue("本句要表達「大象旅遊<b>存在</b>一個黑暗面」，固定句型為 <code>there is ... to N</code>（其中的 <code>to</code> ≒ <code>related to</code>「關於…的」），而後方的 <code>that would horrify many travelers</code> 則是修飾 <code>a dark side</code> 的關係子句。") +
+    ops([
+      ["it", "虛主詞／分裂句", "<b>為何錯：</b>全班 30% 誤選！若填入 <code>it</code> 變成強調分裂句（<code>It is ... that ...</code>），應先翻譯 <code>that</code> 子句，意思會變成「會嚇到許多遊客的『正是大象旅遊的黑暗面』」，但前文並未提及「有人以為是光明面嚇到遊客」，毫無對比語境。<br><b>如何才對：</b>前一句須有對比對象才用分裂句，例：<i>Many think the bright side of elephant tourism would horrify many travelers. However, <b>it is the dark side of elephant tourism that</b> would horrify many travelers.</i>"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>若填 <code>what</code>，從 <code>what</code> 到句點為止（<code>what is a dark side ... travelers</code>）整段都會變成一個名詞子句當主詞，導致整個主要子句<b>缺少動詞</b>。<br><b>如何才對：</b>須補上主要子句動詞，例如：<i><b>What</b> horrifies many travelers <b>is</b> the dark side of elephant tourism.</i>"],
+      ["there", "存在句引導詞（有）", "<code>there is a dark side to...</code> 精準表達「…存在一個黑暗面」，文法與上下文語意完全契合。"],
+      ["that", "指示代名詞（那個）", "<b>為何錯：</b><code>that</code> 指「那個」，前方並無指代某個特定黑暗面的名詞，且說「那個是一個黑暗面」語意不通。<br><b>如何才對：</b>前面必須先點出具體行為，例如：<i>Beating elephants—<b>that</b> is the dark side of elephant tourism.</i>"]
+    ], "C") +
+    supp("📌 【補齊】L5 經典句型：there is ... to N ＆ 準關代 than",
+      "• <code>There is nothing to it.</code> ≒ It's easy. / It's not important.（沒什麼大不了的／很簡單。）<br>" +
+      "• <code>There is more to a soul/person <b>than meets the eye</b>.</code>（…不是表面上這麼單純；<code>than</code> 在此為<b>準關代</b> = <code>than what</code> = <code>than the thing that/which</code>）<br>" +
+      "• <code>There is more to life <b>than</b> striving to meet other people's expectations and someone else's definition of success.</code>（人生的意義並非只是…）<br>" +
+      "• <code>There is more to us <b>than</b> we know. If we can learn to see it, perhaps for the rest of our lives we will be unwilling to <b>settle for</b> less.</code>（<code>settle for</code> 勉強接受不夠好的東西）"
+    )
+  ),
+
+  card(3, ["L7・挑戰題2・已勘誤", "考點：字彙辨析（develop 形成／發展）", "詞性需求：過去分詞（完成式）"], "B",
+    st("Due to high demand in Thailand’s tourism industry, the illegal trade of young elephants has [[3|developed]].", "由於泰國旅遊業的高需求，小象的非法交易便應運而生（發展形成）。") +
+    clue("<b>【勘誤提醒】</b>原版 HTML 誤植為 (A)，依 <code>308 blackboard.doc</code> 與課文原字，正解為 <b>(B) developed</b>！<br>• 句意強調因觀光業需求高，使得小象非法交易「從無到有發展形成」，<code>develop</code>（發展、形成）最貼合語境。") +
+    ops([
+      ["expanded", "v. 擴展，擴大", "<b>為何錯：</b><code>expand</code> 強調「既有物體或規模的膨脹擴大」（例：<i>The balloon <b>expanded</b> as it filled with air.</i>），而課文此處要表達的是因觀光需求而「產生、發展出」非法交易。<br><b>如何才對：</b>當語境強調「原本已存在、規模進一步擴張」時用 <code>expand</code>，例如：<i>The company has <b>expanded</b> its business into Southeast Asia.</i>"],
+      ["developed", "v. 發展，形成", "課文原字正解！指現象、產業或問題逐漸形成並發展出來（例：<i>The small town <b>developed</b> into a big city.</i>）。"],
+      ["existed", "v. 存在", "<b>為何錯：</b><code>exist</code> 是靜態動詞，僅表示「處於存在狀態」（例：<i>The old library still <b>exists</b> in the heart of the city.</i>），無法表現「因為高需求而導致非法交易形成」的動態因果變化。<br><b>如何才對：</b>單純陳述某事物存在已久時才用 <code>exist</code>，例如：<i>This problem has <b>existed</b> for decades.</i>"],
+      ["intensified", "v. 加強，增強", "<b>為何錯：</b><code>intensify</code> 通常搭配「衝突、雨勢、競爭、痛苦」等表強度劇增（例：<i>The rain <b>intensified</b> during the night.</i>），較不直接搭配 <code>trade</code> 表非法交易的興起。<br><b>如何才對：</b>用於程度或衝突加劇，例如：<i>The competition between the two companies has <b>intensified</b>.</i>"]
+    ], "B") +
+    supp("📌 L7 介系詞片語補充", "<code>due to = because of = owing to = as a result of</code> 因為（介系詞片語，後接名詞）。例：<i>The bus was delayed <b>due to</b> heavy snow.</i>")
+  ),
+
+  card(4, ["【補齊】混合題2", "考點：Inference Question 推論題", "詞性需求：閱讀推論"], "B",
+    st("What broader issue does the passage reveal?", "本文揭示了什麼更廣泛的問題？") +
+    clue("串連 L7（<code>Due to high demand in Thailand's tourism industry, the illegal trade... has developed</code>）與 L37（<code>Supply never comes without demand</code>），可知全文核心直指：<b>遊客的市場需求推動了不道德的虐待與非法交易</b>。") +
+    ops([
+      ["The lack of animal protection laws", "缺乏動物保護法規。", "<b>為何錯：</b>文章重點並非探討泰國法規是否缺失，而是將矛頭指向觀光需求如何催生並維繫殘忍的產業鏈。<br><b>如何才對：</b>若文章主要討論「政府未立法處罰捕象者」，才選此項。"],
+      ["Tourist demand driving unethical practices", "遊客需求推動了不道德行為。", "精準呼應「沒有需求就沒有供給」的全文主軸，完全正確。"],
+      ["Economic challenges in developing countries", "發展中國家的經濟挑戰。", "<b>為何錯：</b>文章雖在 L2 提到大象旅遊為泰國經濟帶來金錢，但並非在探討開發中國家的經濟困境。<br><b>如何才對：</b>若文章聚焦貧窮國家因缺乏其他產業而被迫依賴動物觀光，才選此項。"],
+      ["Cultural differences in animal treatment", "動物待遇上的文化差異。", "<b>為何錯：</b>作者明確將虐待大象定調為殘忍且不道德的商業剝削，而非中立的「文化差異」。<br><b>如何才對：</b>若文章客觀比較不同文化如何看待大象角色，才選此項。"]
+    ], "B")
+  ),
+
+  card(5, ["【補齊】混合題5", "考點：Scenario-Based Question 情境應用題", "詞性需求：批判性思考"], "C",
+    st("A tour guide claims their elephants are \"well-treated.\" How might you respond?", "一位導遊聲稱他們的大象受到了「良好的對待」。你會如何回應？") +
+    clue("本文揭露許多看似歡樂的大象旅遊營地背後，其實隱藏著殘酷的馴化（<code>torture and abuse</code>）與奴役，因此面對業者單方面宣稱「善待大象」，最負責任的態度是<b>保持懷疑並進一步查證</b>。") +
+    ops([
+      ["Trust them with caution", "小心地信任他們。", "<b>為何錯：</b>導遊與旅遊業者本身是利益相關者，盲目信任容易間接資助不道德產業。<br><b>如何才對：</b>只有經過獨立第三方動保機構認證的庇護所，才值得信任。"],
+      ["Ask for more information about their practices", "詢問更多有關其操作的資訊。", "<b>為何錯：</b>雖然詢問資訊比盲信好，但只聽信導遊的口頭解釋仍可能被話術誤導，不如先保持懷疑並自行透過客觀資料深入研究（research further）可靠。<br><b>如何才對：</b>若同時搭配「獨立查證外部評價」，才較為周全。"],
+      ["Be doubtful and research further", "保持懷疑並進一步研究。", "最符合本文倡導的批判意識與負責任旅遊精神，為最佳回應。"],
+      ["Ignore the potential issues", "忽視潛在問題。", "<b>為何錯：</b>忽視問題等於縱容虐待行為持續發生，與作者呼籲「避開剝削大象的公司」完全背道而馳。<br><b>如何才對：</b>應主動了解真相並拒絕支持不道德業者。"]
+    ], "C")
+  ),
+
+  card(6, ["L8", "考點：字彙與詞性（social vs. socialize）", "詞性需求：形容詞"], "A",
+    st("Being highly [[6|social]] creatures in their natural habitat, elephants often travel great distances in herds which are led by females.", "作為自然棲息地中高度群居的生物，大象經常在母象的帶領下成群結隊地長途跋涉。") +
+    clue("副詞 <code>highly</code> 後面修飾名詞 <code>creatures</code>，需要一個<b>形容詞</b>表達「群居的／喜歡群體生活的」。<br>• <code>social</code> (adj.) 除了「社會的、社交的」，用於動物時專指「<b>群居的</b>」（<code>social creatures</code>）。") +
+    ops([
+      ["social", "adj. 社會的／社交的／喜歡社交的／群居的", "<code>highly social creatures</code>（高度群居的生物），完全符合大象成群結隊移動的特性。（例：<i>I had an active <b>social</b> life when I was at college.</i>）"],
+      ["socializing", "V-ing 與…交際", "<b>為何錯：</b><code>socialize</code> 是不及物動詞「交際、參加社交活動」，<code>socializing creatures</code> 無法精準表達生物學上的「群居動物」。<br><b>如何才對：</b>用於描述人類互動，例如：<i>Some people don't like <b>socializing</b> with their colleagues.</i>"],
+      ["socialized", "p.p.／adj. 社會化的", "<b>為何錯：</b><code>socialized</code> 指「經過後天社會化訓練的」或「國有化的」，但本句強調的是大象在自然棲息地（<code>in their natural habitat</code>）天生的群居本性。<br><b>如何才對：</b>用於受過人類社會化訓練的寵物，例如：<i>A well-<b>socialized</b> dog gets along with strangers.</i>"],
+      ["socialize", "Vi. 與…交際", "<b>為何錯：</b><code>socialize</code> 是原形動詞，不能放在副詞 <code>highly</code> 與名詞 <code>creatures</code> 之間當形容詞。<br><b>如何才對：</b>當動詞使用，例如：<i>Some people don't like to <b>socialize</b> with their colleagues.</i>"]
+    ], "A") +
+    supp("📌 【補齊】L8 ~ L10 易混淆字、混合題 6 與介系詞整理",
+      "• <b><code>sociable</code> (adj.) 喜歡社交的</b>：<i>She is very <b>sociable / social</b>, enjoying dancing and all kinds of parties.</i><br>" +
+      "• <b>【補齊】混合題 6（Short Answer 簡答題）：</b><i>What type of herds do elephants naturally travel in?</i>（大象在什麼樣的群體中移動？）<br>" +
+      "　→ <b>答案：</b><code>Female-led herds. / Herds (that are) led by females.</code>（母象領導的群體。）<br>" +
+      "• <b>【補齊】L10 介系詞 <code>in</code> 表「成群／成對」：</b><br>" +
+      "　<code>in herds</code>（動物）成群地｜<code>Students stand <b>in groups</b>.</code>（人）成群地｜<code>Lions often hunt <b>in pairs</b>.</code> 成對地｜<code>People began to arrive <b>in twos and threes</b>.</code> 三三兩兩地。"
+    )
+  ),
+
+  card(7, ["L11", "考點：and 平行結構（away from ... and into ...）", "詞性需求：介系詞"], "C",
+    st("Unfortunately, a number of young wild elephants are lured away from their mothers and [[7|into]] traps by brutal trappers.", "不幸的是，許多野生小象被殘忍的捕獸者誘離母親並誘入陷阱。") +
+    clue("抓出 <code>and</code> 前後的<b>平行結構</b>！<br><code>are lured [A: <b>away from</b> their mothers] and [B: (lured) <b>into</b> traps]</code>。<br>前後都是修飾被動動詞 <code>lured</code> 的方向介系詞片語，因此空格只需填入介系詞 <code>into</code>（誘進陷阱裡）！") +
+    ops([
+      ["caught", "p.p. 被抓住", "<b>為何錯：</b>全班 28% 誤選！<code>catch</code> 若接「陷阱（traps）」，不能直接說 <s>caught traps</s>（變成「被抓了陷阱」），缺少介系詞 <code>in</code>。<br><b>如何才對：</b>須補上介系詞 <code>in</code>，改為 <code>and (are) <b>caught in</b> traps</code>。"],
+      ["hidden", "p.p.／adj. 隱藏的", "<b>為何錯：</b>只填 <code>hidden</code> 會變成 <code>lured away from their mothers and hidden traps</code>，缺少將小象「誘入」陷阱的介系詞 <code>into</code>。<br><b>如何才對：</b>改為 <code><b>into</b> (hidden) traps</code> 或 <code><b>caught in</b> (hidden) traps</code>。"],
+      ["into", "prep. 進入", "與前面的 <code>away from</code> 完美對稱：<code>lured away from their mothers and (lured) into traps</code>。"],
+      ["fallen", "p.p. 掉入", "<b>為何錯：</b>全班 44% 踩雷選項！<code>fall</code>（掉落）是<b>不及物動詞</b>，沒有被動語態（不可接在 <code>are</code> 後面變成 <s>are fallen</s>），而且也少了介系詞 <code>into</code>。<br><b>如何才對：</b>改為主動分詞並加 <code>into</code>，即 <code><b>falling into</b> traps</code>。"]
+    ], "C") +
+    supp("📌 【補齊】L13 課文原句", "<i>Any females from the herd which try to protect their innocent babies may be shot mercilessly.</i>（象群中任何試圖保護無辜寶寶的母象都可能慘遭無情槍殺。）")
+  ),
+
+  card(8, ["L14", "考點：名詞子句作主詞補語（That is when...）", "詞性需求：連接副詞／關係副詞"], "D",
+    st("The elephants that fall victim to the traps are then sold to tour operators. That is [[8|when]] the real horror begins, as the elephants are often violently abused.", "那些落入陷阱成為受害者的大象接著被賣給旅遊業者。那正是真正的恐怖開始的時候，因為大象經常遭到暴力的虐待。") +
+    clue("抓出前句的時間副詞 <code>then</code>（接著／那時）與本句主詞 <code>That</code>（指「被賣給旅遊業者的那一刻」）！<br>• 空格後方 <code>the real horror begins</code> 是<b>完整子句</b>（<code>begin</code> 為不及物動詞）。<br>• <code>That is when... = That is (the time/moment) when + 完整子句</code>（名詞子句當主詞補語 S.C.），表「那就是真正恐怖開始的時候」。") +
+    ops([
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 後面必須接<b>不完整子句</b>（缺主詞或受詞），但 <code>the real horror begins</code> 已經是完整子句。<br><b>如何才對：</b>後方缺受詞才用 <code>what</code>，例如：<i>That is <b>what</b> the elephants have to endure.</i>"],
+      ["why", "為何（＋完整子句）", "<b>為何錯：</b>雖然 <code>why</code> 後接完整子句，但「被賣給旅遊業者」並不是恐怖開始的「原因」（後方的 <code>as the elephants are often violently abused</code> 才是原因），語意不合理。<br><b>如何才對：</b>前句須是原因才用 <code>That is why...</code>，例如：<i>The elephants are brutally abused. That is <b>why</b> we should boycott elephant rides.</i>"],
+      ["how", "如何（＋完整子句）", "<b>為何錯：</b>全班 37% 誤選！<code>how</code> 強調「方式／過程」，但前句並未描述虐待的「方式」，而是點出「被賣掉」這個時間轉折點（<code>then</code>），後面才用 <code>as</code> 說明恐怖之處。<br><b>如何才對：</b>若前句詳細描述馴化手法，才用 <code>That is <b>how</b>...</code>，例如：<i>They beat the calves into submission. That is <b>how</b> the training works.</i>"],
+      ["when", "當…的時候（＋完整子句）", "<code>when = (the time/moment) when</code>，精準呼應「被賣給業者 → 那正是恐怖開始的時刻」，文法與語意皆正確。"]
+    ], "D") +
+    supp("📌 【補齊】L15 ~ L16 必背片語與連接詞",
+      "• <b>L15 <code>fall victim to</code></b>：成為……的受害者。例：<i>Many tourists <b>fall victim to</b> scams* in foreign countries.</i>（*<code>scam</code> n./vt. 詐騙）<br>" +
+      "• <b>L16 <code>as = because</code></b>（連接詞，因為）。例：<i>I would do anything for you, <b>as</b> you are my best friend.</i>"
+    )
+  ),
+
+  card(9, ["L17", "考點：轉折語辨析（Furthermore 遞進）", "詞性需求：轉折副詞"], "D",
+    st("These young elephants are confined in very small cages. [[9|Furthermore]], they are beaten without mercy for days and even struck with sharp nails.", "這些小象被關在非常小的籠子裡。此外，牠們被無情地連續毆打好幾天，甚至被尖銳的釘子刺打。") +
+    clue("前句講小象遭受的第一種虐待（關在極小的籠子裡），後句加上更殘酷的虐待（連日無情毆打、用尖釘刺打）。前後皆為<b>同方向（負面）的遞進補充</b>，故選 <code>Furthermore</code>（此外／而且）。") +
+    ops([
+      ["In other words", "換句話說", "<b>為何錯：</b>用於「用不同字眼重述同樣的事」，但「被毆打與釘子刺打」和「被關在小籠子」是兩種不同的虐待手段，並非同義改寫。<br><b>如何才對：</b>前後語意須完全等價，例如：<i>They are confined in tiny cages; <b>in other words</b>, they have almost no room to move.</i>"],
+      ["In contrast", "相比之下", "<b>為何錯：</b>用於對比兩種相反的情況或主體，但前後兩句皆在描寫小象受虐的慘況，並無對比。<br><b>如何才對：</b>對比不同對象，例如：<i>Wild elephants roam freely. <b>In contrast</b>, captive elephants are kept in small cages.</i>"],
+      ["On the other hand", "另一方面（≒ however）", "<b>為何錯：</b><code>on the other hand</code> 意思接近 <code>however</code>，<b>只能用在前後對立（一正一反）的句子</b>，不可用來累加兩件同樣負面的事！<br><b>如何才對：</b>用於前後立場對立，例 1：<i>The steak was terrible. The fries, <b>on the other hand</b>, were terrific.</i>｜例 2：<i>I'd like to eat out, but <b>on the other hand</b> I should be trying to save money.</i>"],
+      ["Furthermore", "此外；而且", "表同立場的遞進補充（＝moreover / besides / in addition / what's more），完全符合語意。"]
+    ], "D")
+  ),
+
+  card(10, ["【補齊】L17 截圖補充題", "考點：What's more vs. On the other hand", "詞性需求：轉折副詞片語"], "C",
+    st("I've been fortunate to find a career that I love. [[10|What's more]], I get well paid for it.", "我很幸運地找到了自己熱愛的職業，而且我還為此獲得了高薪。") +
+    clue("前句「找到熱愛的職業」（正面），後句「還獲得高薪」（正面）。<b>前後立場相近（皆正面或皆負面）</b>時，必須用遞進補充詞（<code>besides / moreover / in addition / what's more / furthermore</code>），千萬別誤用對立詞 <code>On the other hand</code>！") +
+    ops([
+      ["That is to say", "換句話說（＝in other words）", "<b>為何錯：</b>「熱愛工作」與「薪水高」是兩件不同的好事，並非同義解釋。<br><b>如何才對：</b>前後須同義，例如：<i>I get well paid; <b>that is to say</b>, my salary is very generous.</i>"],
+      ["Therefore", "因此", "<b>為何錯：</b>找到熱愛的工作並不會必然「導致」高薪，兩者並非因果關係。<br><b>如何才對：</b>用於因果推論，例如：<i>I love my job; <b>therefore</b>, I look forward to going to work every day.</i>"],
+      ["What's more", "而且；更有甚者", "精準銜接兩件同方向（正面）的好消息，完全正確。"],
+      ["On the other hand", "另一方面（≒ however）", "<b>為何錯：</b>只能用在前後對立的句子（如「我很愛這份工作，但另一方面薪水很低」）。<br><b>如何才對：</b>後句改為負面訊息，例如：<i>I love my career. <b>On the other hand</b>, the working hours are extremely long.</i>"]
+    ], "C") +
+    supp("📌 【補齊】L19 介系詞 with", "<code>with</code>：用（工具／身體部位）。例：<i>She wiped her lipstick off <b>with</b> a tissue.</i>")
+  ),
+
+  card(11, ["L20", "考點：數量詞＋of which（both of which）", "詞性需求：數量詞＋介系詞＋關代"], "B",
+    st("Such psychological torture and physical abuse, [[11|both of which]] cause extreme suffering, are committed in order to make them obedient to their human trainers.", "這種造成極度痛苦的心理折磨和肉體虐待被實施，是為了讓牠們服從人類訓練員。") +
+    clue("先數動詞：兩個逗號中間有 V1 <code>cause</code>，後面主要子句有 V2 <code>are committed</code>，共 2 個動詞 → 需要 1 個連接詞！<br>先行詞為兩項事物（<code>psychological torture and physical abuse</code>），故選 <code>both of which</code>（<code>= and both of them</code>）。") +
+    ops([
+      ["both of them", "代名詞片語", "<b>為何錯：</b>全班 22% 誤選！沒有連接詞，無法在兩個逗號間引入第二個動詞 <code>cause</code>。<br><b>如何才對：</b>若放句尾且加連接詞可寫 <code>..., and both of them cause...</code>，或將 <code>cause</code> 改為分詞 <code>causing</code>（<code>both of them causing...</code>）。"],
+      ["both of which", "數量詞＋of＋關代", "<code>both of which cause = and both (of them) cause</code>，同時具備連接詞與複數主詞功能，完全正確。"],
+      ["they both", "代名詞＋同位語", "<b>為何錯：</b>沒有連接詞，不能連接兩個動詞。<br><b>如何才對：</b>須加上對等連接詞 <code>and</code> 並置於平行子句中（<code>and they both cause...</code>，其中 <code>both</code> 當 <code>they</code> 的同位語）。"],
+      ["and either", "連接詞＋單數代名詞", "<b>為何錯：</b>(1) <code>either</code> 當主詞為<b>單數</b>，動詞應為 <code>causes</code>；(2) 對等連接詞 <code>and</code> 不能塞在主詞與主要動詞 <code>are committed</code> 之間作插入子句。<br><b>如何才對：</b>用非限定關代單數寫法 <code><b>either of which causes</b></code>，或獨立並列子句 <code>...and either causes...</code>。"]
+    ], "B") +
+    supp("📌 L20 句型等價代換總整理",
+      "• <code>both of which cause</code> = <code>and both (of them) cause</code>（<code>both</code> 為代名詞當主詞）<br>" +
+      "• <code>= and they both cause</code>（<code>both</code> 為代名詞當 <code>they</code> 的同位語）<br>" +
+      "• <code>= either of which cause<b>s</b></code> = <code>and either cause<b>s</b></code>（<code>either</code> 為單數！）"
+    )
+  ),
+
+  card(12, ["【補齊】混合題1", "考點：Main Idea Comprehension 主旨理解題", "詞性需求：文章主旨歸納"], "D",
+    st("The author's central argument can best be summarized as:", "作者的核心論點可以總結為：") +
+    clue("綜觀全文：作者揭露大象旅遊背後的捕獵、囚禁、毆打、脊椎傷害與奴役，並在結尾強烈呼籲「務必避開從大象旅遊中獲利的公司（<code>do avoid companies profiting from elephant tourism</code>）」，立場鮮明地反對此產業。") +
+    ops([
+      ["Tourists should enjoy elephant rides in a responsible manner.", "遊客應以負責任的方式享受騎大象的樂趣。", "<b>為何錯：</b>作者並非建議「負責任地騎大象」，而是明確指出騎乘本身就會造成大象永久性脊椎損傷，呼籲完全避開。<br><b>如何才對：</b>應改為「避開騎大象，改去國家公園遠觀野生大象」。"],
+      ["The economic benefits of elephant tourism outweigh its negative impacts.", "大象旅遊的經濟利益超過其負面影響。", "<b>為何錯：</b>作者開頭雖提及經濟利益，隨即以 <code>However</code> 大幅揭露其可怕的黑暗面，立場與此項完全相反。<br><b>如何才對：</b>負面道德代價遠大於經濟利益。"],
+      ["Elephant tourism is a complex ethical dilemma with no clear solution.", "大象旅遊是一個沒有明確解決方案的複雜道德困境。", "<b>為何錯：</b>作者在文末給出了非常明確的解決方案：拒絕消費剝削大象的公司，改去國家公園欣賞野生大象。<br><b>如何才對：</b>作者認為有明確的消費者抵制解方。"],
+      ["The elephant tourism industry is fundamentally unethical and harmful.", "大象旅遊產業本質上不道德且有害。", "完整概括作者全篇揭弊與呼籲抵制的核心論點，完全正確。"]
+    ], "D")
+  ),
+
+  card(13, ["L23・挑戰題3", "考點：句號斷句 → 獨立句不需連接詞（them）", "詞性需求：受格代名詞"], "D",
+    st("Once the elephants are tamed, they are forced into a life of slavery. Many of [[13|them]] are made to carry people on their backs at tourist attractions and elephant camps.", "一旦大象被馴服，牠們就被迫過著奴役的生活。牠們之中的許多被迫在旅遊景點和大象營地背著人。") +
+    clue("看標點符號救命！前一句結尾是<b>句號（<code>.</code>）</b>，不是逗號！<br>• <code>Many of ____ are made to carry...</code> 是一個全新的獨立句子，全句只有<b>一個動詞</b>（<code>are made</code>），因此<b>絕對不需要連接詞</b>！直接填受格代名詞 <code>them</code>。") +
+    ops([
+      ["which", "關係代名詞（＝連接詞＋名詞）", "<b>為何錯：</b>全班 13% 誤選！本句只有 1 個動詞 <code>are made</code>，不需要連接詞 <code>which</code>，否則會多出連接詞導致句子不完整。<br><b>如何才對：</b>把前面的句號改為<b>逗號</b>，變成 <code>..., many of <b>which</b> are made to carry...</code> 才對。"],
+      ["whom", "受格關代（指人）", "<b>為何錯：</b>(1) 本句不需連接詞；(2) <code>whom</code> 指人，而先行詞 <code>elephants</code> 是動物。<br><b>如何才對：</b>前為逗號且指人時才用，例：<i>...tourists, many of <b>whom</b>...</i>"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 具連接詞功能，填入會導致結構錯誤（無第二個動詞可搭配）。<br><b>如何才對：</b>須搭配兩個動詞且無先行詞，例如：<i><b>What</b> they are forced to do <b>is</b> cruel.</i>"],
+      ["them", "受格代名詞（牠們）", "位於獨立新句的介系詞 <code>of</code> 後面，指代前句的 <code>the elephants</code>，完全正確。"]
+    ], "D") +
+    supp("📌 【補齊】L23 ~ L24 四大必考重點整理",
+      "• <b>L23 <code>once</code> 一字多義：</b><br>" +
+      "　1) 連接詞（一旦）：<i><b>Once</b> I get home, I will call you.</i><br>" +
+      "　2) 副詞（一次）：<i>Kevin has been to Japan <b>once</b>, not twice.</i><br>" +
+      "　3) 副詞（曾經）：<i>Sandy was <b>once</b> my best friend, but we don't talk to each other anymore.</i><br>" +
+      "• <b>L23 <code>force ... into sth.</code></b>（強迫……做……／強迫進入某狀態）：<i>The general manager <b>was forced into</b> early retirement after the company's profits dropped drastically.</i><br>" +
+      "• <b>L24 <code>of + 抽象 N. = Adj. + N.</code></b>：<code>a life of misery = a miserable life</code>｜<code>a man of importance = an important man</code>。<br>" +
+      "• <b>L24 使役動詞 <code>make</code> 的被動用法</b>（*注意：使役動詞中<b>只有 make 有被動用法</b>：<code>be made <b>to</b> + VR</code>，原本省略的 <code>to</code> 要還原！）：<br>" +
+      "　主動：<i>Rachel's father <b>made her eat</b> the vegetables in her bowl.</i><br>" +
+      "　被動：<i>Rachel <b>was made to eat</b> the vegetables in her bowl by her father.</i>"
+    )
+  ),
+
+  card(14, ["L26", "考點：介系詞搭配（be vulnerable to）", "詞性需求：形容詞"], "D",
+    st("Since an elephant’s spine is [[14|vulnerable]] to pressure from above, carrying heavy tourists for hours every day can lead to painful, permanent back injuries.", "由於大象的脊椎容易受到來自上方的壓力傷害，每天背負沉重的遊客好幾個小時會導致痛苦且永久的背部損傷。") +
+    clue("本題四個選項語意上幾乎都能合理修飾 <code>spine</code>（脊椎），解題的唯一秒殺線索是空格後方的介系詞 <code><b>to</b></code>！<br>• 只有 <code>vulnerable</code> 可以與介系詞 <code>to</code> 搭配（<code>be vulnerable to sth</code> 易受…傷害的）。") +
+    ops([
+      ["softened", "p.p.／adj. 被軟化的", "<b>為何錯：</b><code>soften</code> (v. 軟化，例：<i>Her tone <b>softened</b> as she spoke to her kid.</i>)，不與介系詞 <code>to</code> 搭配表達「容易受壓力傷害」。<br><b>如何才對：</b>用於質地變軟或語氣緩和，不加 <code>to + 傷害源</code>。"],
+      ["fragile", "adj. 脆弱的", "<b>為何錯：</b>全班 20% 踩雷選項！<code>fragile</code> 指物體本身易碎脆弱（例：<i>The vase is <b>fragile</b>, so handle it with care.</i>），但文法上<b>不能接 <code>to + 名詞</code></b>（不可說 <s>fragile to pressure</s>）。<br><b>如何才對：</b>單獨作補語或修飾名詞，例如：<i>An elephant's spine is <b>fragile</b>.</i>"],
+      ["delicate", "adj. 精緻的；柔弱的", "<b>為何錯：</b><code>delicate</code> 指精巧細緻或嬌弱（例：<i>The chef prepared a <b>delicate</b> dessert.</i>），同樣不搭配 <code>to + 傷害源</code>。<br><b>如何才對：</b>用於形容精緻易損之物或微妙處境，例如：<i>a <b>delicate</b> situation</i>。"],
+      ["vulnerable", "adj. 易受…傷害的", "固定搭配 <code>be vulnerable to + 傷害／攻擊源</code>（例：<i>The young bird is <b>vulnerable to</b> snakes without its mother.</i>），完全正確。"]
+    ], "D") +
+    supp("📌 【補齊】L26 連接詞 since", "<code>since</code> 連接詞：因為。例：<i><b>Since</b> we've got a few minutes to wait for the train, let's have a cup of coffee.</i>")
+  ),
+
+  card(15, ["L27", "考點：動名詞片語當主要子句主詞", "詞性需求：動名詞（V-ing）"], "C",
+    st("Since an elephant’s spine is vulnerable to pressure from above, [[15|carrying]] heavy tourists for hours every day can lead to painful, permanent back injuries.", "由於大象的脊椎容易受到來自上方的壓力傷害，每天背負沉重的遊客好幾個小時會導致痛苦且永久的背部損傷。") +
+    clue("數動詞與連接詞：<br>• <code>Since</code>（連接詞 1）引導副詞子句（V1 = <code>is</code>）；逗號後方是主要子句（V2 = <code>can lead to</code>）。<br>• 2 個動詞已經有 1 個連接詞 <code>Since</code>，<b>不可再多加任何連接詞或動詞</b>！主要子句只缺一個「主詞」，故用動名詞 <code>carrying</code>（<code>carrying heavy tourists...</code> 整段當主詞）。") +
+    ops([
+      ["which carries", "關代＋動詞", "<b>為何錯：</b>全班 17% 誤選！既多了一個連接詞 <code>which</code>，又多了一個動詞 <code>carries</code>，且導致主要子句動詞 <code>can lead to</code> 沒有主詞。<br><b>如何才對：</b>刪除 <code>which</code> 並改為動名詞 <code>carrying</code>。"],
+      ["which is carried", "關代＋被動動詞", "<b>為何錯：</b>同 (A)，多了連接詞與動詞，且語意變成被動「被背負」，邏輯錯誤。<br><b>如何才對：</b>改為主動動名詞 <code>carrying</code> 當主詞。"],
+      ["carrying", "動名詞（當主詞）", "動名詞片語 <code>carrying heavy tourists for hours every day</code> 作為 <code>can lead to</code> 的主詞，結構與語意完全正確。"],
+      ["and carry", "對等連接詞＋原形動詞", "<b>為何錯：</b>從屬連接詞 <code>Since</code> 已經連接前後子句，絕不可再用 <code>and</code> 連接；且原形動詞 <code>carry</code> 不能當主詞。<br><b>如何才對：</b>刪去 <code>and</code> 並改為動名詞 <code>carrying</code>。"]
+    ], "C") +
+    supp("📌 【補齊】L28 必背同義詞", "<code>lead to = result in = give rise to = cause</code> 導致。例：<i>Reducing speed limits should <b>lead to</b> fewer deaths on the roads.</i>")
+  ),
+
+  card(16, ["L28", "考點：非限定關代 , which 指代前面整句話", "詞性需求：關係代名詞（＝and that）"], "D",
+    st("What’s more, they are denied an adequate amount of food and water, [[16|which]] further contributes to their exhaustion.", "更重要的是，牠們被拒絕給予充足的食物和水，這進一步促成了牠們的疲憊。") +
+    clue("數動詞與連接詞：前句有 V1 <code>are denied</code>，空格後有 V2 <code>contributes</code>，中間只有逗號 → 需要<b>「連接詞＋單數主詞」</b>！<br>• <code>, which</code> 指代前面整句話（<code>= and that</code>），作單數動詞 <code>contributes</code> 的主詞。") +
+    ops([
+      ["thus", "adv. 因此", "<b>為何錯：</b><code>thus</code> 是<b>副詞</b>而非連接詞，放入句中少連接詞也少主詞（無法接動詞 <code>contributes</code>）。<br><b>如何才對：</b>須把動詞改為分詞 <code>thus further <b>contributing</b></code>，或前加 <code>and</code> 與主詞（<code>and thus it further contributes</code>）。"],
+      ["so that", "conj. 以便；以至於", "<b>為何錯：</b><code>so that</code> 是從屬連接詞，後面必須接<b>完整子句（要有主詞！）</b>，但本句空格後直接接動詞 <code>contributes</code>（缺主詞）。<br><b>如何才對：</b>補上主詞，例：<i>(X) He saved up his money so that can go traveling abroad.</i> → <i>(O) He saved up his money <b>so that he</b> can go traveling abroad.</i>"],
+      ["and", "對等連接詞", "<b>為何錯：</b>雖有連接詞，但缺少主詞（若無主詞會被誤認為和前句複數主詞 <code>they</code> 共用，動詞卻是單數 <code>contributes</code>）。<br><b>如何才對：</b>補上一般代名詞主詞 <code>that / this</code>，即 <code><b>and that</b> further contributes...</code>。"],
+      ["which", "非限定關係代名詞", "<code>, which = and that</code>（指代前面整句話的事實），同時充當連接詞與單數主詞，完全正確。"]
+    ], "D") +
+    supp("📌 【補齊】L29 ~ L35 課文與單字片語總整理",
+      "• <b>L29 <code>deny sb sth</code></b> (vt. 拒絕給予某人某物)：<i>No one should be <b>denied</b> the right to a fair trial in court.</i><br>" +
+      "• <b>L29 <code>a(n) ... amount of + 不可數名詞</code></b>：<i>The new tax caused a huge <b>amount of</b> public anger.</i><br>" +
+      "• <b>L30 <code>further</code></b>：(adv. 程度上更進一步) <i>We had tried different approaches, but we didn't get much <b>further</b> in the research.</i>｜(adj. 進一步的) <i>If there are no <b>further</b> questions, then the class is dismissed.</i><br>" +
+      "• <b>L30 <code>contribute to</code></b>：<b>促成（為原因之一）</b>（✘ 勿直接翻成唯一導致／造成）。例：<i>Alcohol <b>contributes to</b> 100,000 deaths a year in the US.</i><br>" +
+      "• <b>L31 課文：</b><i>Worse still, these elephants are beaten as they work; their flesh is struck with bullhooks.</i><br>" +
+      "• <b>L32 & L35 課文：</b><i>On average, more than 13 million tourists ride elephants in Thailand every year. This puts money in the pockets of <b>those who</b> capture and take advantage of them, which allows the cruel elephant trade to continue.</i>（<code>those who</code> …的人；例：<i>God helps <b>those who</b> help themselves.</i> 天助自助者）"
+    )
+  ),
+
+  card(17, ["L37・挑戰題4", "考點：本課句型 2（It is time that + S + V-ed）", "詞性需求：that 子句（假設語氣過去式）"], "C",
+    st("Supply never comes without demand, and it is time [[17|that we dealt]] with the roots of this problem.", "沒有需求就沒有供給，早該是我們處理這個問題根源的時候了。") +
+    clue("必背假設語氣句型：<br>• <code>It is (high / about) time <b>that + S + were / V-ed</b></code>（該是做……的時候了）<br>• <code>= It is (high / about) time <b>(for sb) to VR</b></code><br>• 此句型中的 <code>that</code> 子句必須用<b>過去式動詞</b>，表示「早就該做卻還沒做（與現在事實相反）」的假設語氣（類比 <i>I wish I <b>were</b> you</i>）。") +
+    ops([
+      ["to have dealt", "完成式不定詞", "<b>為何錯：</b>全班 34% 踩雷！<code>It is time to VR</code> 只用一般原形不定詞 <code>to deal</code>，不可用完成式 <code>to have dealt</code>。<br><b>如何才對：</b>改為 <code><b>to deal</b> with the roots...</code>。"],
+      ["to be dealt", "被動不定詞", "<b>為何錯：</b>全班 25% 誤選！空格後面是 <code>with the roots</code>，若用被動 <code>to be dealt with</code> 沒有受詞可以當主詞（<code>it</code> 是虛主詞而非 <code>the roots</code>）。<br><b>如何才對：</b>改為主動 <code><b>(for us) to deal</b> with the roots...</code>。"],
+      ["that we dealt", "that＋S＋過去式動詞", "標準假設語氣句型 <code>It is time that we dealt with...</code>，完全正確。"],
+      ["that we will deal", "that＋S＋未來式", "<b>為何錯：</b>中式直譯陷阱！本句型規定用過去式表假設語氣，絕不可用未來式 <code>will deal</code>。<br><b>如何才對：</b>將 <code>will deal</code> 改為過去式 <code><b>dealt</b></code>。"]
+    ], "C") +
+    supp("📌 【補齊】L37 雙重否定句型", "<code>no / not / never ... without</code> 為雙重否定用法，表「必定」（例：<i>Supply <b>never</b> comes <b>without</b> demand.</i> 有供給必定是因為有需求）。")
+  ),
+
+  card(18, ["L38", "考點：祈使句強調語氣（do + VR）", "詞性需求：助動詞＋原形動詞（主要子句）"], "B",
+    st("When you visit Thailand, [[18|do avoid]] companies profiting from elephant tourism.", "當你造訪泰國時，務必避開從大象旅遊中獲利的公司。") +
+    clue("抓出整句架構：<code>When you visit Thailand</code> 是 <code>When</code> 引導的<b>時間副詞子句</b>，因此逗號後面必須是一個<b>獨立的主要子句</b>！<br>• 祈使句省略主詞 <code>you</code>，直接用原形動詞開頭；加上助動詞 <code>do</code>（<code>do avoid</code>）表示強烈語氣「<b>務必要做</b>」。") +
+    ops([
+      ["which avoids", "形容詞子句", "<b>為何錯：</b>若填 <code>which avoids...</code>，會變成修飾 <code>Thailand</code> 的形容詞子句，導致整句話只有副詞子句，<b>完全缺少主要子句</b>！<br><b>如何才對：</b>刪去 <code>which</code>，直接用主要子句祈使句 <code>(do) avoid...</code> 或 <code>you should avoid...</code>。"],
+      ["do avoid", "強調祈使句（務必避開）", "<code>do + VR</code> 作為主要子句動詞並加強語氣「務必避開」，文法與語意完全正確。"],
+      ["to avoid", "不定詞", "<b>為何錯：</b>全班 23% 誤選！不定詞 <code>to avoid</code> 不是具備時態的主要動詞，會導致整句沒有主要子句。<br><b>如何才對：</b>去掉 <code>to</code> 改成祈使句 <code>(do) avoid</code>。"],
+      ["in which avoid", "介系詞＋關代＋動詞", "<b>為何錯：</b>(1) <code>in which</code> 引導形容詞子句修飾 <code>Thailand</code>，同樣導致全句缺少主要子句；(2) <code>in which</code> 後方須接完整子句，卻缺少主詞 <code>you</code>。<br><b>如何才對：</b>去掉 <code>in which</code>，直接使用主要子句 <code>(do) avoid</code>。"]
+    ], "B") +
+    supp("📌 【補齊】L39 必背片語", "<code>profit from</code>：從……中受益／獲利。例：<i>Many patients will <b>profit from</b> this cutting-edge technology.</i>")
+  ),
+
+  card(19, ["L40", "考點：介系詞 As（作為）vs. 動詞缺連接詞", "詞性需求：介系詞"], "A",
+    st("[[19|As]] an alternative, visit one of Thailand’s three national parks where wild elephants roam free.", "作為替代方案，不妨參觀泰國三個野生大象可以自由漫步的國家公園之一。") +
+    clue("先看逗號後面已經有祈使句動詞 <code>visit</code>（V1），且句中無對等連接詞！<br>• 因此空格處<b>不能再放動詞</b>（否則兩個動詞缺連接詞），必須填入介系詞 <code>As</code> 構成副詞片語 <code>As an alternative</code>（作為替代方案）。") +
+    ops([
+      ["As", "prep. 作為", "<code>As an alternative</code>（作為替代方案），修飾後方主要祈使句 <code>visit...</code>，完全正確。"],
+      ["Try", "v. 嘗試", "<b>為何錯：</b><code>Try</code> 是動詞，會與逗號後方的動詞 <code>visit</code> 形成兩個祈使句卻缺少連接詞（逗號拼接錯誤）。<br><b>如何才對：</b>用句號或冒號隔開（<code>Try an alternative: visit...</code>）或加連接詞。"],
+      ["Here's", "Here is（主詞＋動詞）", "<b>為何錯：</b><code>Here's</code> 含動詞 <code>is</code>，同樣與後方 <code>visit</code> 之間缺少連接詞。<br><b>如何才對：</b>改用冒號或句號隔開，例如：<i><b>Here's</b> an alternative: visit one of Thailand's national parks.</i>"],
+      ["With", "prep. 帶著／隨著", "<b>為何錯：</b>雖然是介系詞，但 <code>With an alternative</code>（帶著一個替代方案去參觀國家公園）語意不通，參觀國家公園「本身就是」替代方案，應用 <code>As</code>。<br><b>如何才對：</b>表伴隨狀態才用 <code>With</code>，例如：<i><b>With</b> better awareness, tourists can make ethical choices.</i>"]
+    ], "A") +
+    supp("📌 【補齊】L41 課文與關係副詞",
+      "• <b>L41 <code>where</code></b> 為關係副詞 → 後加完整子句（此處 <code>where = in which</code>，指在國家公園裡）。<br>" +
+      "• <b>L41 課文結尾：</b><i>There, you can <b>take pleasure in</b> seeing these complex, intelligent animals as they happily go about their lives in peace.</i>（在那裡，你可以從看著這些複雜、聰明的動物平靜快樂地生活而獲得樂趣。）"
+    )
+  )
+].join('') + groupGradeBox('p1', 'Part 1：L1~L46 課文講解與混合題', 1, 19, 1);
+
+/* === Part 2: 【補齊】第 8 課講義第 1 頁（11 大子句解題關鍵 ＋ 小測試 Q20–Q21） === */
+const h2 = '<h2 id="p2">Part 2：【補齊】第 8 課講義第 1 頁（11 大解題關鍵 ＆ 小測試 Q20–Q21）</h2>' +
+  '<section class="pas graded">' +
+    '<h3>核心觀念例題（複選）：每 2 個動詞需 1 個連接詞</h3>' +
+    '<div class="stem">' +
+      '<div class="en">Nepal<sup>S</sup>, a small country located between Tibet and India, has<sup>V1</sup> a population of 11.3 million, ______ Mongol or Aryan. (複選)</div>' +
+      '<div class="zh">尼泊爾是位於西藏與印度之間的小國，擁有 1,130 萬人口，其中多數人說蒙古語系或雅利安語系。</div>' +
+    '</div>' +
+    '<table class="gtbl">' +
+      '<thead><tr><th>選項</th><th>判定</th><th>結構解析與修正方式</th></tr></thead>' +
+      '<tbody>' +
+        '<tr><td>(A) most of them speak</td><td style="color:var(--no)"><b>✘</b></td><td><code>speak</code> 為 V2，卻<b>少連接詞</b> → 須改為 <code>and most of them speak</code> 或 <code>most of whom speak</code>。</td></tr>' +
+        '<tr><td>(B) most of them speaking</td><td style="color:var(--ok)"><b>✔ 正解</b></td><td><code>= <s>and</s> most of them <s>are</s> speaking</code>（前後主詞不同時，只省連接詞與 be 動詞，構成獨立分詞構句）。</td></tr>' +
+        '<tr><td>(C) and most of them speak</td><td style="color:var(--ok)"><b>✔ 正解</b></td><td>2 個動詞（<code>has</code>、<code>speak</code>）配 1 個連接詞（<code>and</code>），完全正確。</td></tr>' +
+        '<tr><td>(D) and most of them speaking</td><td style="color:var(--no)"><b>✘</b></td><td>全句只有 1 個動詞（<code>has</code>），卻<b>多了一個連接詞 <code>and</code></b> → 改為 <code>and most of them speak</code>。</td></tr>' +
+        '<tr><td>(E) most of whom speaking</td><td style="color:var(--no)"><b>✘</b></td><td>全句只有 1 個動詞（<code>has</code>），卻<b>多了一個連接詞 <code>whom</code></b> → 改為 <code>most of whom speak</code> 或 <code>most of them speaking</code>。</td></tr>' +
+        '<tr><td>(F) most of whom speak</td><td style="color:var(--ok)"><b>✔ 正解</b></td><td>關代 <code>whom = and + them</code>，2 個動詞配 1 個連接詞，完全正確。</td></tr>' +
+      '</tbody>' +
+    '</table>' +
+  '</section>' +
+
+  '<section class="pas graded">' +
+    '<h3>各種子句題型 11 大解題關鍵（完整黑板筆記）</h3>' +
+    '<div class="prompt-text" style="font-size:.93rem;">' +
+      '<b>1. 關代／關副／疑問詞都可當連接詞 → 可引導子句（必有動詞）</b><br>' +
+      '　• <b>Tip：</b>現在分詞為形容詞而非動詞；過去分詞可能當動詞（完成式）或形容詞。<br>' +
+      '　• 例：<s>He remembered the day when Paula walking into his life.</s> → <i>He remembered the day <b>when Paula walked</b> into his life.</i><br><br>' +
+      '<b>2. <code>what / which / who / whom</code> ＋ 不完整子句（缺主詞、受詞或補語）</b><br>' +
+      '　• <b>which 和 what 怎麼選：</b><code>which</code> 前通常有名詞（先行詞）；<code>what (= the thing(s) + which)</code> 前通常沒有名詞。<br>' +
+      '　• 例：<i>Show me <b>the things (which)</b> you bought. = Show me <b>what</b> you bought.</i><br>' +
+      '　• <b>【額外補充】<code>what</code> 前有名詞的 2 種特例：</b><br>' +
+      '　　① 前面動詞需要二個受詞：<i>Tell <b>me</b> what you want.</i>（<code>tell sb sth</code>）<br>' +
+      '　　② 句子依「短前長後」原則重組：<i>She puts <b>in the box</b> what she values most. (= She puts what she values most in the box.)</i>／<i>He records <b>in the diary</b> what happened during his travels.</i><br><br>' +
+      '<b>3. <code>whose</code> ＝ 連＋所有格，故 <code>whose</code> 後缺所有格（不缺主／受／補）</b><br>' +
+      '　• 例：<i>Solar energy is an idea <b>whose</b> (= and its) time has come.</i>（S + Vi，不需受詞）<br><br>' +
+      '<b>4. <code>that</code> ＋ 不完整子句 ＝ 關係子句／形容詞子句（修飾前面名詞）</b><br>' +
+      '　• 例：<i>The details were in the letter <b>(that/which)</b> I sent you last week.</i>（少第 2 個受詞：sent you <u>the letter</u>）<br><br>' +
+      '<b>5. <code>that</code> ＋ 完整子句 ＝ 名詞子句（當主詞、受詞、補語或同位語）</b><br>' +
+      '　• 例：<i>She claims <b>(that) she was at home when the shooting took place</b>.</i>（當 claims 的受詞）<br>' +
+      '　• <b>小練習：</b>他是你兄弟的事實不該影響你的決定 → <i><b>The fact that he is your brother</b> should not affect your decision.</i>（當 fact 的同位語）<br><br>' +
+      '<b>6. 關係副詞 <code>where / when / why / how</code> ＋ 完整子句</b>（地方、時間、理由、方法皆為副詞，不能當主／受／補）<br>' +
+      '　• 例：<i>I want to know <b>how / where / when / why</b> he got so much money.</i><br><br>' +
+      '<b>7. <code>介系詞 + which / whom</code> ＝ 關係副詞 → 後接完整子句</b>（∵ 介＋N ＝ 形容詞或副詞）<br>' +
+      '　• 例：<i>Sunday is the day <b>on which</b> (= <b>when</b>) very few people go to work.</i><br><br>' +
+      '<b>8. <code>名詞 + of which / whom</code> ＋ 不完整子句</b>（∵ N + of which/whom ＝ 名詞＋形容詞，本身當主／受／補）<br>' +
+      '　• 例：<i>He found three boxes, <b>the first (box) of which</b> contained some jewels.</i>（缺主詞）<br><br>' +
+      '<b>9. 動詞與連接詞公式：</b>2 個動詞需 1 個連接詞（含關代／關副／疑問詞），3 個動詞需 2 個連接詞，依此類推。<br>' +
+      '　• 例：<i>We haven\'t met<sup>V1</sup> the people <b>that</b><sup>關代/連</sup> live<sup>V2</sup> next door.</i><br><br>' +
+      '<b>10. 缺乏足夠連接詞時，多餘的動詞需改為分詞或省略：</b><br>' +
+      '　• 例：<s>Heavy rain caused<sup>V1</sup> a landslide, resulting in people left<sup>V2</sup> their homes.</s> → <i>Heavy rain caused a landslide, resulting in people <b>leaving</b> their homes.</i><br><br>' +
+      '<b>11. 分詞構句省略規則：</b><br>' +
+      '　• <b>前後主詞相同時</b>可省「連接詞＋主詞＋be」（連接詞在語意有需要時可保留，寫作／翻譯請避免只省主詞+be）：<br>' +
+      '　　<i>Although <s>she was</s> in poor health, she continued to carry out her duties. = In poor health, she continued to carry out her duties.</i><br>' +
+      '　• <b>前後主詞不同時</b>，只省「連接詞和 be 動詞」（<b>此時連接詞不可保留！</b>）：<br>' +
+      '　　<i><s>After</s> His homework <s>was</s> done, Tom went out to play.</i>' +
+    '</div>' +
+  '</section>' + [
+  card(20, ["【補齊】講義關鍵9・小測試1", "考點：副詞 thus + V-ing vs. 連接詞", "詞性需求：結果副詞"], "D",
+    st("The oil producers will raise prices, [[20|thus]] gaining more profits.", "產油國將提高油價，從而獲得更多利潤。") +
+    clue("數動詞數量！前句有動詞 <code>will raise</code>（V1），空格後是<b>現在分詞 <code>gaining</code></b>（不是具備時態的動詞）！<br>• 全句只有 <b>1 個動詞</b> → <b>不可放連接詞</b>！只能選<b>副詞</b> <code>thus</code>（＝therefore / thereby / consequently / hence）修飾分詞片語。") +
+    ops([
+      ["so", "對等連接詞（所以）", "<b>為何錯：</b><code>so</code> 是連接詞，後面必須接具備時態的完整子句（主詞＋動詞），不能接分詞 <code>gaining</code>。<br><b>如何才對：</b>改為 <code><b>so they will gain</b> more profits</code>。"],
+      ["as", "從屬連接詞（因為／當…）", "<b>為何錯：</b><code>as</code> 是連接詞，本句只有 1 個動詞，多了連接詞會導致結構不完整。<br><b>如何才對：</b>接完整子句，例如：<i>...<b>as</b> they want to gain more profits.</i>"],
+      ["and", "對等連接詞（而且）", "<b>為何錯：</b>用了對等連接詞 <code>and</code>，後方動詞應與 <code>(will) raise</code> 對稱用原形 <code>gain</code>，不能接分詞 <code>gaining</code>。<br><b>如何才對：</b>改為 <code><b>and gain</b> more profits</code>。"],
+      ["thus", "adv. 因此；從而", "副詞不佔連接詞名額，用來修飾分詞構句 <code>gaining more profits</code>，完全正確。"]
+    ], "D")
+  ),
+
+  card(21, ["【補齊】講義關鍵10・小測試2", "考點：介系詞 lead to + N / V-ing（動詞計數）", "詞性需求：動名詞（被動）"], "D",
+    st("Garry is the one who saves Liam’s crops, which leads to Garry [[21|being]] rewarded in the end.", "Garry 是拯救了 Liam 農作物的人，這導致 Garry 最後獲得了獎賞。") +
+    clue("兩招雙重鎖定：<br>1. <b>數動詞與連接詞：</b><code>is</code>(V1)、<code>who</code>(連1) <code>saves</code>(V2)、<code>which</code>(連2) <code>leads</code>(V3) → 已經 3 個動詞配 2 個連接詞，<b>完全沒有額外連接詞可以再接第 4 個動詞</b>！<br>2. <b>介系詞搭配：</b><code>lead to</code>（＝result in）的 <code>to</code> 是<b>介系詞</b>，後方必須接名詞或動名詞（<code>Garry</code> 為 <code>being rewarded</code> 的意義上主詞），故選 <code>being</code>！") +
+    ops([
+      ["was", "過去式動詞", "<b>為何錯：</b>會多出第 4 個動詞卻無連接詞，且介系詞 <code>to</code> 後不可接子句。<br><b>如何才對：</b>將 <code>to</code> 後改為動名詞 <code>being</code>。"],
+      ["would be", "助動詞＋原形動詞", "<b>為何錯：</b>同 (A)，多了第 4 個動詞且違反介系詞 <code>to</code> 後接 N / V-ing 的規則。<br><b>如何才對：</b>改為 <code>being</code>。"],
+      ["be", "原形動詞", "<b>為何錯：</b>把 <code>lead to</code> 的 <code>to</code> 誤看成不定詞 <code>to VR</code>！<code>lead to</code> 的 <code>to</code> 是介系詞，後面不能接原形動詞 <code>be</code>。<br><b>如何才對：</b>改為動名詞 <code><b>being</b> rewarded</code>。"],
+      ["being", "動名詞（lead to + sb + V-ing）", "<code>leads to Garry being rewarded</code>（動名詞被動結構當介系詞 <code>to</code> 的受詞），完全正確。"]
+    ], "D")
+  )
+].join('') + groupGradeBox('p2', 'Part 2：第 8 課講義小測試', 20, 21, 1);
+
+/* === Part 3: 綜合文法題 - 基本題 B1~B10 (Q22–Q31) === */
+const h3 = '<h2 id="p3">Part 3：綜合文法基本題（B1–B10 → Q22–Q31）</h2>' + [
+  card(22, ["基本題 1", "考點：數量詞＋of which（動詞計數）", "詞性需求：數量詞＋of＋關代"], "D",
+    st("Whenever we need answers to the questions of life, we can always refer to the wise lines of poems, [[22|many of which]] have become proverbs: \"Good fences make good neighbors,\" \"To err is human, to forgive, divine,\" \"What's done cannot be undone,\" to name but a few.", "每當我們需要解答人生問題時，總能參考那些充滿智慧的詩句，其中許多已經成為諺語：「好籬笆造就好鄰居」、「人非聖賢，孰能無過」、「覆水難收」，僅略舉數例。") +
+    clue("數動詞與連接詞：<code>Whenever</code>(連1) <code>need</code>(V1)、<code>can refer</code>(V2)、空格後 <code>have become</code>(V3) → 3 個動詞需要 <b>2 個連接詞</b>！<br>• 逗號後缺「連接詞＋複數主詞」，先行詞是事物 <code>the wise lines of poems</code>，故選 <code>many of which</code>（<code>= and many of these lines</code>）。") +
+    ops([
+      ["many of those", "代名詞片語", "<b>為何錯：</b>沒有連接詞，導致 3 個動詞只有 1 個連接詞 <code>Whenever</code>。<br><b>如何才對：</b>前加連接詞 <code>and</code>（<code>and many of those</code>）。"],
+      ["many of them", "代名詞片語", "<b>為何錯：</b>全班 12% 誤選！<code>them</code> 不是連接詞，缺少第 2 個連接詞。<br><b>如何才對：</b>補上 <code>and</code>（<code>and many of them</code>）。"],
+      ["many of what", "介系詞＋複合關代", "<b>為何錯：</b><code>what have become proverbs</code> 整段是一個名詞子句（相當於名詞 N），會把原本的 V3 <code>have become</code> 吃進名詞子句裡，導致 <code>many of + N</code> 變成單純名詞片語（缺主要動詞），且前已有先行詞 <code>lines</code>。<br><b>如何才對：</b><code>what</code> 子句當主詞須搭配另一個動詞，例：<i><b>Some of what have become proverbs</b> <u>are</u> in the following.</i>（有些已變成諺語的句子如下。）"],
+      ["many of which", "數量詞＋of＋關代", "<code>many of which = and many of these lines</code>（關代＝連＋N），完美補上第 2 個連接詞與主詞。"]
+    ], "D") +
+    supp("📌 單字與片語補充", "<code>refer to</code> 參考（<code>reference book</code> 參考書）｜<code>err</code> (vi.) 犯錯｜<code>divine</code> (adj.) 神一般的｜<code>to name but a few</code> 僅略舉數例（≒ and so on 等等）。")
+  ),
+
+  card(23, ["基本題 2", "考點：複合關代 what（＝the thing(s) which）", "詞性需求：複合關係代名詞"], "A",
+    st("She only gave me a vague description of [[23|what]] happened here yesterday. I still don't have a clear picture.", "她只對昨天這裡發生的事給了個模糊的描述。我仍然沒有一個清晰的概念。") +
+    clue("數動詞：<code>gave</code>(V1) 與 <code>happened</code>(V2) → 需要 1 個連接詞。<br>• 空格前面是介系詞 <code>of</code>（<b>前面沒有先行詞名詞</b>），空格後面直接接動詞 <code>happened</code>（<b>缺主詞</b>）！<br>• 同時扮演「介系詞受詞（先行詞）＋連接詞＋主詞」三位一體的字就是 <code>what</code>（<code>= the thing(s) which/that</code>）！") +
+    ops([
+      ["what", "複合關代（＝the thing(s) which/that）", "同時作為 <code>of</code> 的受詞與 <code>happened</code> 的主詞，完全正確。"],
+      ["of which", "介系詞＋關代（＝關副）", "<b>為何錯：</b>全班 24% 踩雷！<code>介＋關代＝關係副詞</code>，不能當動詞 <code>happened</code> 的主詞，且與前面的介系詞 <code>of</code> 重複。<br><b>如何才對：</b>改用複合關代 <code>what</code>，或先給先行詞名詞再接 <code>which</code>（<code>of the events which happened...</code>）。"],
+      ["things", "名詞", "<b>為何錯：</b>少了連接詞（關代），導致 <code>gave</code> 與 <code>happened</code> 兩個動詞之間無連接詞。<br><b>如何才對：</b>改為 <code>(those) things <b>that / which</b> happened...</code>。"],
+      ["that", "關係代名詞／連接詞", "<b>為何錯：</b>(1) 介系詞 <code>of</code> 後面不可直接接 <code>that</code>；(2) 前面沒有先行詞名詞。<br><b>如何才對：</b>補上先行詞，改為 <code><b>the thing that</b> happened...</code>。"]
+    ], "A") +
+    supp("📌 單字補充", "<code>vague</code> (adj.) 模糊的。")
+  ),
+
+  card(24, ["基本題 3", "考點：數量詞＋of which（避免連接詞重複）", "詞性需求：數量詞＋of＋關代"], "D",
+    st("Emily Dickinson wrote thousands of poems, [[24|only seven of which]] were published in her lifetime.", "艾蜜莉・狄金生寫了數千首詩，其中只有七首在她生前出版。") +
+    clue("數動詞：<code>wrote</code>(V1) 與 <code>were published</code>(V2) → 2 個動詞剛好需要 <b>1 個連接詞</b>！<br>• 選 <code>only seven of which</code>（關代 <code>which</code> 已經內建 1 個連接詞），千萬不可多加 <code>and</code>！") +
+    ops([
+      ["only seven of them", "代名詞片語", "<b>為何錯：</b>缺連接詞（2 個動詞 0 個連接詞）。<br><b>如何才對：</b>前加 <code>and</code>，改為 <code><b>and</b> only seven of them</code>。"],
+      ["and only seven of which", "對等連接詞＋關代", "<b>為何錯：</b>全班 12% 誤選！<code>and</code> 與 <code>which</code> 都是連接詞，2 個動詞卻放了 <b>2 個連接詞（多連接詞）</b>。<br><b>如何才對：</b>刪去 <code>and</code>（留 <code>only seven of which</code>），或把 <code>which</code> 改為 <code>them</code>（<code>and only seven of them</code>）。"],
+      ["only a few (of them)", "代名詞片語", "<b>為何錯：</b>同 (A)，缺少連接詞。<br><b>如何才對：</b>補上 <code>and</code> 或改為 <code>only a few of <b>which</b></code>。"],
+      ["only seven of which", "數量詞＋of＋關代", "<code>which</code> 指代 <code>thousands of poems</code>，同時具備連接詞與代名詞功能，完全正確。"]
+    ], "D")
+  ),
+
+  card(25, ["基本題 4", "考點：數量詞＋of which（3 動詞需 2 連接詞）", "詞性需求：數量詞＋of＋關代"], "C",
+    st("When he was very young, Stephen King discovered a box of his father's books, [[25|most of which]] were horror novels. After reading them, King was hooked on the genre.", "史蒂芬・金小時候發現了他父親的一箱書，其中大部分是恐怖小說。讀完後，金就迷上了這個類型。") +
+    clue("數動詞與連接詞：<code>When</code>(連1) <code>was</code>(V1)、<code>discovered</code>(V2)、<code>were</code>(V3) → 3 個動詞需要 <b>2 個連接詞</b>！空格須提供第 2 個連接詞並當 <code>were</code> 的主詞，先行詞是 <code>books</code>（物），故選 <code>most of which</code>。") +
+    ops([
+      ["most (of them)", "代名詞片語", "<b>為何錯：</b>缺少第 2 個連接詞。<br><b>如何才對：</b>前加 <code>and</code>（<code>and most (of them)</code>）。"],
+      ["mostly", "adv. 大部分地", "<b>為何錯：</b><code>mostly</code> 是副詞，既缺連接詞又缺主詞，無法接動詞 <code>were</code>。<br><b>如何才對：</b>副詞只能修飾動詞或形容詞，如 <i>The books were <b>mostly</b> horror novels.</i>"],
+      ["most of which", "數量詞＋of＋關代", "<code>= and most of them</code>，提供第 2 個連接詞與主詞，完全正確。"],
+      ["most of them", "代名詞片語", "<b>為何錯：</b>全班 11% 誤選！缺少連接詞。<br><b>如何才對：</b>改為 <code><b>and</b> most of them</code>，或將 <code>were</code> 刪除變成省略 <code>being</code> 的獨立分詞構句（<code>most of them horror novels</code>）。"]
+    ], "C") +
+    supp("📌 單字與片語補充", "<code>genre</code> (n.)（藝術、文學、電影作品的）類型；<code>be hooked on</code> 迷上／對…上癮。")
+  ),
+
+  card(26, ["基本題 5", "考點：插入語（I think）與關代受格 which", "詞性需求：關係代名詞受格"], "A",
+    st("There is a program (which is) specifically meant for teenagers, [[26|which]] I think you might be interested in.", "有一個專門為青少年設計的節目，我想你可能會對它感興趣。") +
+    clue("<b>Tip：</b><code>sb thinks / believes / says / guesses</code> 等皆可視為<b>插入語</b>，解題時直接暫時遮住（刪除不影響句構）！<br>• 遮掉 <code>I think</code> 後剩下：<code>____ you might be interested in [缺受詞！]</code>。<br>• 先行詞為<b>單數</b>名詞 <code>a program</code>，因此只需單純用關代 <code>which</code>（<code>= program</code>）作 <code>in</code> 的受詞！") +
+    ops([
+      ["which", "關係代名詞（＝a program）", "代替單數先行詞 <code>a program</code>，作句尾介系詞 <code>in</code> 的受詞，完全正確。"],
+      ["some of whom", "數量詞＋of＋關代（指人）", "<b>為何錯：</b>全班 12% 誤選！你感興趣的是「節目（program）」，不是「青少年（teenagers）」，不可用指人的 <code>whom</code>。<br><b>如何才對：</b>指人且複數才用 <code>some of whom</code>，例如：<i>...teenagers, <b>some of whom</b> you might know.</i>"],
+      ["some of which", "數量詞＋of＋關代（指複數物）", "<b>為何錯：</b>全班 32% 踩雷！先行詞是<b>單數的 <code>a program</code>（一個節目）</b>，不能說「其中一些（some of which）」。<br><b>如何才對：</b>先行詞須為複數才用 <code>some of which</code>，例如：<i>There are several <b>programs</b>, <b>some of which</b> you might be interested in.</i>"],
+      ["one of what", "錯誤結構", "<b>為何錯：</b>前已有先行詞 <code>a program</code>，且沒有 <code>one of what</code> 這種關代寫法。<br><b>如何才對：</b>改用單純關代 <code>which</code>。"]
+    ], "A") +
+    supp("📌 片語補充：be meant / intended for（為某人或某目的而被製作／設計／準備）",
+      "• <i>These books are not <b>meant for</b> children.</i>（這些書不是寫給小孩看的。）<br>" +
+      "• <i>The building was <b>meant for</b> storage.</i>（這棟建築是被興建／買來作倉庫的。）"
+    )
+  ),
+
+  card(27, ["基本題 6", "考點：介系詞＋複合關代（raise awareness of what）", "詞性需求：介系詞＋複合關係代名詞"], "C",
+    st("Environmentalists around the world are working together to raise awareness [[27|of what]] must be done to save our environment.", "世界各地的環保人士正攜手合作，以提高人們對「為了拯救環境必須採取哪些行動」的意識。") +
+    clue("兩大線索：<br>1. 固定搭配：<code>raise awareness <b>of</b> + N</code>（提升對…的意識）。<br>2. 空格後方 <code>must be done</code> 缺主詞，且「必須被做的」是<b>事情（the things）</b>，不是「意識（awareness）」！<br>• 因此選 <code>of what (= of the thing(s) that) must be done</code>！") +
+    ops([
+      ["in which", "介系詞＋關代（＝關係副詞）", "<b>為何錯：</b><code>in which</code> 等同關係副詞，後須接完整子句，不能當 <code>must be done</code> 的主詞，且 <code>awareness</code> 搭配介系詞 <code>of</code> 而非 <code>in</code>。<br><b>如何才對：</b>後方完整且搭配 <code>in</code> 才用，例如：<i>the way <b>in which</b> we save the environment</i>。"],
+      ["of things", "介系詞＋名詞", "<b>為何錯：</b>少了連接詞（關代），導致 <code>are working</code> 與 <code>must be done</code> 兩個動詞間無連接詞。<br><b>如何才對：</b>補上關代 <code>that / which</code>，即 <code>of things <b>that</b> must be done</code>。"],
+      ["of what", "介系詞＋複合關代", "<code>raise awareness of the thing(s) that must be done</code>，文法、搭配與語意皆完美。"],
+      ["that", "關係代名詞", "<b>為何錯：</b>全班 39% 踩雷選項！若填 <code>that (= which = awareness)</code>，還原後會變成 <code>raise awareness and this awareness must be done (= We must do awareness)</code>（我們必須「做」意識？），語意荒謬！<br><b>如何才對：</b>只有當後方是完整子句說明意識的「內容」時才用同位語 <code>that</code>，例如：<i>raise awareness <b>that</b> we must save our environment.</i>"]
+    ], "C")
+  ),
+
+  card(28, ["基本題 7", "考點：獨立分詞構句（some of them + V-ing）", "詞性需求：受格代名詞"], "A",
+    st("Many scientists, some of [[28|them]] using Albert Einstein's Theory of Relativity as a basis for their arguments, have published theories on the possibility of time travel.", "許多科學家發表了關於時間旅行可能性的理論，其中一些人將愛因斯坦的相對論作為其論點的基礎。") +
+    clue("全班 57% 掉進陷阱的經典大考題！<br>• 先數動詞：整句只有 <b>1 個動詞</b> <code>have published</code>（V1）！逗號中間的 <code><b>using</b></code> 是現在分詞，<b>不是具備時態的動詞</b>！<br>• 原句是 <code>Many scientists have published..., <s>and</s> some of them <s>are</s> using...</code>（因放句尾距離 scientists 太遠而移到主詞後方作插入）。因為前後主詞不同，省略 <code>and</code> 和 <code>are</code> 後，只留代名詞 <code>them</code>！") +
+    ops([
+      ["them", "受格代名詞（獨立分詞構句）", "<code>some of them using...</code>（省略 <code>and</code> 與 <code>are</code>），全句維持 1 動詞 0 連接詞，完全正確。"],
+      ["whom", "受格關代（＝連接詞＋代名詞）", "<b>為何錯：</b>全班 57% 誤選！用了連接詞 <code>whom</code>，後面就<b>必須搭配具備時態的動詞</b>，不能配現在分詞 <code>using</code>！<br><b>如何才對：</b>把 <code>using</code> 改成過去式或進行式動詞，即 <code>some of whom <b>used / are using</b>...</code>。"],
+      ["those", "指示代名詞", "<b>為何錯：</b><code>those</code> 代替前面名詞時後面須加介片或關子作限定對比，不直接寫 <code>some of those</code> 代替同一批 <code>Many scientists</code>。<br><b>如何才對：</b>改用人稱代名詞 <code>them</code>。"],
+      ["which", "關係代名詞（指物）", "<b>為何錯：</b>(1) <code>which</code> 是連接詞，後面不能接分詞 <code>using</code>；(2) 先行詞 <code>scientists</code> 是人，不能用 <code>which</code>。<br><b>如何才對：</b>改為代名詞 <code>them</code>。"]
+    ], "A")
+  ),
+
+  card(29, ["基本題 8", "考點：非限定關代 , which 指代前一句話", "詞性需求：關係代名詞"], "D",
+    st("The chicken virus was found in Hong Kong in 1997. Though bird flu viruses usually do not infect humans, this one did, killing six of 18 people who got it, [[29|which]] was a very high death rate for an infectious disease.", "禽流感病毒於 1997 年在香港被發現。雖然禽流感病毒通常不感染人類，但這次卻感染了，並造成 18 名感染者中的 6 人死亡，這對於傳染病來說是極高的致死率。") +
+    clue("數動詞與連接詞：<code>Though</code>(連1) <code>do not infect</code>(V1)、<code>did</code>(V2)、<code>who</code>(連2) <code>got</code>(V3)、<code>was</code>(V4) → 4 個動詞需要 <b>3 個連接詞</b>！<br>• 空格後動詞為<b>單數 <code>was</code></b>，指代前面「18 名感染者中有 6 人死亡（死亡率高達 1/3）」整件事實，故選非限定關代 <code>which</code>。") +
+    ops([
+      ["some of what", "錯誤結構", "<b>為何錯：</b>前句並非提供一組事物讓人挑選「其中一些」，且 <code>what</code> 不可接在逗號後作非限定用法。<br><b>如何才對：</b>直接用 <code>which</code> 指代前句整件事。"],
+      ["some of which", "數量詞＋of＋關代", "<b>為何錯：</b>前文沒有適當的複數事物名詞可配「其中一些」來當「極高致死率」的主詞（總不能說「有些病毒／人是很高的致死率」）。<br><b>如何才對：</b>改為指代整件事的單數 <code>which</code>。"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>逗號後方若要回指前一句話，必須用非限定關代 <code>, which</code>，不可用 <code>, what</code>。<br><b>如何才對：</b>若要用 <code>what</code> 須另起新句，如 <i><b>What</b> shocked experts <b>was</b> the high death rate.</i>"],
+      ["which", "非限定關係代名詞", "指代前一句話「18 人感染、6 人死亡」的整體事實，作單數動詞 <code>was</code> 的主詞，完全正確。"]
+    ], "D")
+  ),
+
+  card(30, ["基本題 9", "考點：of which 倒裝提前（of which only ten）", "詞性需求：介系詞＋關係代名詞"], "B",
+    st("In 1995, the International Shark Attack File recorded 59 shark attacks worldwide, [[30|of which]] only ten resulted in fatalities.", "1995 年，國際鯊魚攻擊檔案記錄了全球 59 起鯊魚攻擊事件，其中只有 10 起導致死亡。") +
+    clue("數動詞：<code>recorded</code>(V1) 與 <code>resulted</code>(V2) → 需要 1 個連接詞。<br>• 正常語序為 <code>only ten <b>of which</b> resulted in fatalities (= and only ten of them resulted...)</code>，將 <code>of which</code> 移至子句最前面即成 <code><b>of which</b> only ten resulted...</code>！") +
+    ops([
+      ["where", "關係副詞（指地點）", "<b>為何錯：</b>全班 28% 誤選！被修飾的先行詞是 <code>59 shark attacks</code>（59 起攻擊事件，不是地點），不能說「在這些攻擊事件的地方只有 10 起致死」。<br><b>如何才對：</b>先行詞須為地點，例如：<i>the beaches <b>where</b> shark attacks occurred</i>。"],
+      ["of which", "介系詞＋關代（＝only ten of which）", "精準表達「在這 59 起攻擊之中，只有 10 起造成死亡」，文法與語意皆正確。"],
+      ["that", "關係代名詞", "<b>為何錯：</b>全班 28% 踩雷！(1) <code>that</code> 前面<b>不可有逗點或介系詞</b>；(2) 後方 <code>only ten resulted in fatalities</code> 結構已完整，缺少介系詞 <code>of</code> 來表達「59 起中的 10 起」。<br><b>如何才對：</b>改為 <code>of which</code>。"],
+      ["so that", "conj. 以便；以至於", "<b>為何錯：</b>記錄 59 起攻擊並不是「為了讓」10 起致死，邏輯荒謬。<br><b>如何才對：</b>用於目的子句，例如：<i>They recorded the attacks <b>so that</b> swimmers could stay safe.</i>"]
+    ], "B")
+  ),
+
+  card(31, ["基本題 10", "考點：所屬關係 of which 提前（60% of which）", "詞性需求：介系詞＋關係代名詞"], "D",
+    st("Each year, in total, we produce more than 20 million tons of garbage, [[31|of which]] the industrial waste accounts for 60 percent.", "每年我們總共製造超過 2,000 萬噸垃圾，其中工業廢棄物佔了百分之 60。") +
+    clue("還原關係子句原句：<code>the industrial waste accounts for 60 percent <b>of the 20 million tons of garbage</b></code>（＝<code>the industrial waste <b>of which</b> accounts for 60 percent</code>）。<br>• 把 <code>of which</code> 提前到關係子句開頭，即得 <code>, of which the industrial waste accounts for 60 percent</code>！") +
+    ops([
+      ["where", "關係副詞（指地點）", "<b>為何錯：</b>先行詞 <code>20 million tons of garbage</code> 是垃圾量（事物），不是地點，不能用 <code>where</code>。<br><b>如何才對：</b>改用表「在這些垃圾之中」的 <code>of which</code>。"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 後面須接不完整子句，且逗號後不可用 <code>what</code> 修飾前文名詞。<br><b>如何才對：</b>改為 <code>of which</code>。"],
+      ["for which", "介系詞＋關代", "<b>為何錯：</b><code>account for</code> 後方已經有介系詞 <code>for</code> 和受詞 <code>60 percent</code>，再填 <code>for which</code> 會導致介系詞重複且語意不通。<br><b>如何才對：</b>表達「2,000 萬噸垃圾中的 60%」須用介系詞 <code>of</code>（<code>of which</code>）。"],
+      ["of which", "介系詞＋關代（＝of the garbage）", "<code>of which</code> 還原回 <code>60 percent of the 20 million tons of garbage</code>，完全正確。"]
+    ], "D")
+  )
+].join('') + groupGradeBox('p3', 'Part 3：綜合文法基本題（B1–B10）', 22, 31, 1);
+
+/* === Part 4: 綜合文法題 - 進階題 A1~A12 (Q32–Q43) === */
+const h4 = '<h2 id="p4">Part 4：綜合文法進階題（A1–A12 → Q32–Q43）</h2>' + [
+  card(32, ["進階題 1", "考點：動詞與連接詞計數（2 連接詞需 3 動詞）", "詞性需求：單數現在式主要動詞"], "D",
+    st("For yesterday is but (= only) a dream, and tomorrow is only a vision, but today, (when it is) well lived, [[32|makes]] every yesterday a dream of happiness, and every tomorrow a vision of hope.", "因為昨天不過是一場夢，明天只是個幻影；但是今天若好好度過，就能使每個昨天成為快樂的夢，並使每個明天成為希望的幻影。") +
+    clue("數動詞與連接詞（注意：<code>for, and, but, or</code> 放句首時可視為副詞，不算句中連接詞）：<br>• 句中共有 2 個連接子句的對等連接詞：<code>and</code>(連1)、<code>but</code>(連2)（最後的 <code>and</code> 只連接兩組受詞名詞片語，不連接子句）→ 因此需要 <b>3 個動詞</b>！<br>• 目前只有 <code>is</code>(V1) 與 <code>is</code>(V2)，逗號間的 <code>well lived</code> 是省略 <code>when it is</code> 的分詞片語，故主詞 <code>today</code> 缺第 3 個動詞（現在簡單式單數 <code>makes</code>）！") +
+    ops([
+      ["which makes", "關代＋動詞", "<b>為何錯：</b>全班 45% 踩雷！多了 1 個連接詞 <code>which</code>，導致主詞 <code>today</code> 沒有主要動詞。<br><b>如何才對：</b>刪去 <code>which</code>，直接用動詞 <code>makes</code>。"],
+      ["when making", "連接詞＋分詞", "<b>為何錯：</b>既多了 1 個連接詞 <code>when</code>，又沒有具備時態的主要動詞。<br><b>如何才對：</b>直接用主要動詞 <code>makes</code>。"],
+      ["made", "過去式動詞", "<b>為何錯：</b>時態不對！前文 <code>is ... is ...</code> 皆為表達永恆格言的現在簡單式，不可突然切過去式。<br><b>如何才對：</b>改為現在式第三人稱單數 <code><b>makes</b></code>。"],
+      ["makes", "單數現在式動詞", "<code>today makes every yesterday (O) a dream of happiness (OC), and (makes) every tomorrow (O) a vision of hope (OC)</code>，完全正確。"]
+    ], "D")
+  ),
+
+  card(33, ["進階題 2", "考點：介系詞＋關代（a small part of which）", "詞性需求：介系詞＋關係代名詞"], "B",
+    st("Scientists previously believed that the whole universe consisted of the Milky Way, the belt of stars [[33|of which]] our solar system is just a small part. It was Hubble who discovered that the Milky Way was only one of countless similar galaxies.", "科學家以前認為整個宇宙由銀河系組成，而我們的太陽系只是這條星帶的一小部分。是哈伯發現銀河系只是無數類似星系中的一個。") +
+    clue("先看結構：<code>the belt of stars</code> 是 <code>the Milky Way</code> 的<b>同位語</b>。<br>• 還原後方子句：<code>our solar system (S) is (V3) just a small part (SC) <b>of the belt of stars (= the Milky Way)</b></code>。<br>• 把 <code>of the Milky Way</code> 換成 <code>of which</code> 提前到子句開頭，即成 <code>of which + 完整子句</code>！") +
+    ops([
+      ["where", "關係副詞（在…裡）", "<b>為何錯：</b>動詞是 <code>is just a small part</code>（是…的一小部分），搭配的介系詞是 <code>of</code> 而非 <code>in / where</code>。<br><b>如何才對：</b>只有當後方動詞換成 <code>plays a small part</code>（在其中扮演小角色）時，才用 <code>where</code>（<code>where our solar system plays a small part</code>）。"],
+      ["of which", "介系詞＋關代（＋完整子句）", "還原為 <code>our solar system is just a small part <b>of the Milky Way</b></code>，文法與語意完美。"],
+      ["that", "關係代名詞／連接詞", "<b>為何錯：</b>全班 28% 誤選！(1) 當關代時句尾缺少介系詞 <code>of</code>；(2) 當同位語連接詞時 <code>the belt of stars</code> 不是抽象名詞。<br><b>如何才對：</b>在句尾補上 <code>of</code>（<code>that our solar system is just a small part <b>of</b></code>）或改用 <code>of which</code>。"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>前面已有先行詞 <code>the belt of stars</code>，且後方子句缺的是 <code>of + N</code> 而非名詞。<br><b>如何才對：</b>改用 <code>of which</code>。"]
+    ], "B") +
+    supp("📌 單字與片語補充", "<code>consist of</code> 由…組成｜<code>the Milky Way</code> 銀河系｜<code>galaxy</code> 星系。")
+  ),
+
+  card(34, ["進階題 3", "考點：獨立分詞構句（many of them stolen）", "詞性需求：受格代名詞"], "B",
+    st("St. Mark's Basilica, a spectacular church in Venice, is decorated with priceless treasures, many of [[34|them]] stolen from other countries when medieval Venice was a leading sea power.", "聖馬可大教堂是一座位於威尼斯的壯麗教堂，裝飾著無價的珍寶，其中許多是在中世紀威尼斯作為海上強權時從其他國家掠奪來的。") +
+    clue("全班 37% 踩雷的高難度分詞構句題！<br>• 數動詞：<code>is decorated</code>(V1) 與 <code>when</code>(連1) <code>was</code>(V2) → 2 個動詞已經有 1 個連接詞 <code>when</code>！<br>• 空格後方只有過去分詞 <code><b>stolen</b></code>（沒有 <code>were</code>，不是完整動詞！），原句為 <code>, <s>and</s> many of them <s>were</s> stolen...</code>，省掉連接詞與 <code>were</code> 後只能填代名詞 <code>them</code>！") +
+    ops([
+      ["which", "關係代名詞", "<b>為何錯：</b>全班 37% 誤選！<code>which</code> 是連接詞，後面必須接具備時態的動詞，但後方只有分詞 <code>stolen</code>（缺 <code>were</code>）。<br><b>如何才對：</b>補上被動助動詞 <code>were</code>，改為 <code>many of <b>which were</b> stolen...</code>。"],
+      ["them", "受格代名詞（獨立分詞構句）", "<code>many of them (being) stolen...</code>，與前後動詞、連接詞數量完全吻合。"],
+      ["what was", "複合關代＋動詞", "<b>為何錯：</b><code>what was stolen from other countries</code> 整段變成名詞子句，會讓 <code>many of + N</code> 無法合理修飾前面已提過的複數名詞 <code>priceless treasures</code>。<br><b>如何才對：</b>改用 <code>them</code>（或 <code>which were</code>）。"],
+      ["those were", "指示代名詞＋動詞", "<b>為何錯：</b>全班 21% 誤選！有了動詞 <code>were</code> 卻缺少連接詞，導致 3 動詞只有 1 連接詞。<br><b>如何才對：</b>刪去 <code>were</code> 並改為 <code>them</code>，或補上 <code>and</code>（<code>and many of those were stolen</code>）。"]
+    ], "B") +
+    supp("📌 單字補充", "<code>power</code> (n.) 強權國家（<code>sea power</code> 海上強權）｜<code>medieval</code> 中古時期的｜<code>basilica</code> 長方型教堂／大教堂。")
+  ),
+
+  card(35, ["進階題 4", "考點：介系詞＋關代（at a job）vs. 同位語陷阱", "詞性需求：介系詞＋關係代名詞"], "D",
+    st("Tom is looking for a job [[35|at which]] he will be able to fulfill himself. He hopes he can develop his abilities to the full.", "湯姆正在找一份能讓他自我實現的工作。他希望自己能充分發揮能力。") +
+    clue("全班 48% 誤選 (C) that 的魔鬼題！<br>• 後方 <code>he will be able to fulfill himself</code> 是<b>完整子句</b>（不缺主詞也不缺受詞）。<br>• 為什麼不能選 (C) <code>that</code>？因為 <code>that + 完整子句</code> 是<b>同位語名詞子句</b>，但「工作的同位語是工作、人的同位語是人、事的同位語是事」，<code>he will be able to fulfill himself</code> 是一件事，不能當「一份工作（job）」的同位語！<br>• 「在工作上／工作場所」搭配介系詞 <code><b>at</b></code>（<code>at a/the job = at work</code>），故選 <code>at which</code>（<code>= and at this job</code>）！") +
+    ops([
+      ["of which", "介系詞＋關代", "<b>為何錯：</b>還原會變成 <code>he'll be able to fulfill himself <b>of the job</b></code>，介系詞 <code>of</code> 與 <code>fulfill oneself</code> 搭配完全不通。<br><b>如何才對：</b>改用表「在工作上」的 <code><b>at which</b></code>（或 <code>in which</code>）。"],
+      ["of what", "介系詞＋複合關代", "<b>為何錯：</b>前面已有先行詞 <code>a job</code>，且後方為完整子句。<br><b>如何才對：</b>改用 <code>at which</code>。"],
+      ["that", "同位語連接詞／關代", "<b>為何錯：</b>全班 48% 踩雷！<code>job</code> 不可接 <code>that + 完整子句</code> 當同位語；若當關代又缺介系詞 <code>at</code>。<br><b>如何才對：</b>(1) 補上合理同位語名詞＋<code>at which</code>：<i>looking for a job, <b>one / a good job at which</b> he will be able to fulfill himself</i>；或 (2) 句尾補 <code>at</code>（<code>a job that he will be able to fulfill himself at</code>）。"],
+      ["at which", "介系詞＋關代（＝and at this job）", "<code>at a/the job = at work</code>（在工作上），後接完整子句，文法與語意完全正確。"]
+    ], "D") +
+    supp("📌 片語補充", "<code>fulfill oneself</code>（自我實現）＝ <code>develop one's abilities to the full</code>（充分發揮自身能力）。")
+  ),
+
+  card(36, ["進階題 5", "考點：the opposite of what（及物動詞缺受詞）", "詞性需求：介系詞＋複合關係代名詞"], "C",
+    st("There are some people who just can't make up their own mind. They frequently ask the advice of their friends and then do quite the opposite [[36|of what]] their friends have suggested.", "有些人就是無法自己做決定。他們經常徵求朋友的建議，然後做出與朋友所建議的完全相反的事。") +
+    clue("兩大鐵證：<br>1. 固定搭配：<code>(quite) the opposite <b>of</b> ...</code>（與…完全相反的人事物）。<br>2. 空格後方 <code>their friends have suggested</code> 中，<code>suggest</code> 是<b>及物動詞</b>，後面<b>缺受詞（不完整子句）</b>！<br>• 介系詞 <code>of</code> 後接不完整子句（無先行詞），只能選複合關代 <code>what (= the thing(s) that/which)</code> → <code>of what</code>！") +
+    ops([
+      ["for which", "介系詞＋關代（＋完整子句）", "<b>為何錯：</b>全班 31% 誤選！(1) <code>the opposite</code> 搭配 <code>of</code> 而非 <code>for</code>；(2) <code>介＋關代</code> 後須接完整子句，但 <code>suggested</code> 明顯缺受詞。<br><b>如何才對：</b>改為 <code><b>of what</b></code>。"],
+      ["after what", "介系詞＋複合關代", "<b>為何錯：</b><code>the opposite</code> 不搭配 <code>after</code>（變成「在朋友建議之後做相反的事」，少了「與…相反」的對象）。<br><b>如何才對：</b>將 <code>after</code> 改為 <code>of</code>（<code>of what</code>）。"],
+      ["of what", "介系詞＋複合關代", "<code>do quite the opposite of the thing that their friends have suggested</code>，結構與語意完全正確。"],
+      ["of which", "介系詞＋關代（＋完整子句）", "<b>為何錯：</b>(1) <code>of which</code> 後須接完整子句，但 <code>suggested</code> 缺受詞；(2) <code>which</code> 無法同時充當先行詞（若指 <code>opposite</code> 語意會變成「朋友建議相反的事」，邏輯顛倒）。<br><b>如何才對：</b>改為 <code>of <b>what(ever)</b> (= of anything that)</code>。"]
+    ], "C")
+  ),
+
+  card(37, ["進階題 6", "考點：獨立分詞構句（each representing）", "詞性需求：不定代名詞"], "B",
+    st("Scientists at Macquarie University in Australia found that chickens actually chat during mealtimes. They have a vocabulary of some 20 sounds, [[37|each]] representing a different kind of food.", "澳洲麥覺理大學的科學家發現雞在吃飯時竟然會聊天。牠們有大約 20 種聲音的詞彙庫，每一種聲音都代表一種不同的食物。") +
+    clue("看空格後面是現在分詞 <code><b>representing</b></code>（非完整動詞），整句只有 <b>1 個動詞</b> <code>have</code>(V1)！<br>• 因此<b>不可放任何連接詞</b>！原句為 <code>, <s>and</s> each (sound) <s>is</s> representing...</code>（註：分詞構句中的 V-ing 不一定是進行式，有時只是為了符合無連接詞的文法需求，與一般動詞意義相同），故選單純代名詞 <code>each</code>！") +
+    ops([
+      ["and they all", "對等連接詞＋代名詞", "<b>為何錯：</b>全班 13% 誤選！用了對等連接詞 <code>and</code>，後方就必須接具備時態的動詞，不能接分詞 <code>representing</code>（且「每種聲音」代表一種食物，用 <code>each</code> 比 <code>they all</code> 精準）。<br><b>如何才對：</b>改為 <code>and each represents...</code>。"],
+      ["each", "代名詞（獨立分詞構句）", "<code>each (sound) representing...</code>，不佔連接詞名額，與分詞 <code>representing</code> 完美配合。"],
+      ["which", "關係代名詞", "<b>為何錯：</b>(1) 用了連接詞 <code>which</code> 後方不能接分詞 <code>representing</code>；(2) 即使改成 <code>which represent</code>，因 <code>which = some 20 sounds</code>，語意會變成「20 種聲音合起來代表一種食物」，不如「每一種代表一種」準確！<br><b>如何才對：</b>改為 <code><b>each of which represents</b></code>。"],
+      ["each of which", "數量詞＋of＋關代", "<b>為何錯：</b>全班 27% 踩雷！用了連接詞 <code>which</code>，後方就必須接單數動詞 <code>represents</code>，不能配分詞 <code>representing</code>。<br><b>如何才對：</b>將 <code>representing</code> 改為動詞 <code><b>represents</b></code>（<code>each of which represents...</code>）。"]
+    ], "B") +
+    supp("📌 單字補充", "<code>some + 數字 = 大約</code>（<code>some 20 sounds</code> 大約 20 種聲音）｜<code>vocabulary</code> 某語言的字彙庫。")
+  ),
+
+  card(38, ["進階題 7", "考點：最高級＋of which（the best of which）", "詞性需求：關係代名詞"], "A",
+    st("Nie Xiaoqian is probably the most famous Chinese ghost tale, and has been turned into numerous films, the best of [[38|which]] is the kung fu horror-comedy A Chinese Ghost Story, by Tsui Hark.", "《聶小倩》可能是最著名的中國鬼故事，並被翻拍成無數電影，其中最棒的就是徐克執導的功夫恐怖喜劇《倩女幽魂》。") +
+    clue("數動詞與連接詞：<code>is</code>(V1)、<code>and</code>(連1) <code>has been turned</code>(V2)、<code>is</code>(V3) → 3 個動詞需要 <b>2 個連接詞</b>！<br>• 空格前是介系詞 <code>of</code>，先行詞是複數事物 <code>numerous films</code>，故選關代 <code>which</code>（<code>the best of which is... = and the best of them is...</code>）。") +
+    ops([
+      ["which", "關係代名詞（＝numerous films）", "同時提供第 2 個連接詞並作介系詞 <code>of</code> 的受詞，完全正確。"],
+      ["them", "受格代名詞", "<b>為何錯：</b>缺少第 2 個連接詞（3 動詞只有 1 連接詞 <code>and</code>）。<br><b>如何才對：</b>補上 <code>and</code>，改為 <code><b>and</b> the best of them is...</code>。"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>前面已有明確先行詞 <code>numerous films</code>，若放 <code>what</code> 前後語意不合理且無先行詞可承接。<br><b>如何才對：</b>改用關代 <code>which</code>。"],
+      ["those", "指示代名詞", "<b>為何錯：</b>同 (B)，缺少連接詞。<br><b>如何才對：</b>改為 <code>which</code>，或加連接詞 <code>and</code>。"]
+    ], "A")
+  ),
+
+  card(39, ["進階題 8", "考點：獨立分詞構句（時態、單複數、連接詞三關檢驗）", "詞性需求：獨立分詞構句"], "C",
+    st("When the two sisters first started, they are said to have been in keen competition, [[39|each of them trying]] to attract more readers than the other.", "當這對姊妹剛起步時，據說她們處於激烈的競爭之中，每個人都試圖吸引比對方更多的讀者。") +
+    clue("數動詞與連接詞：<code>When</code>(連1) <code>started</code>(V1)、<code>are said</code>(V2) → 2 個動詞已配 1 個連接詞！<br>這題考驗三項細節：<b>(1) 過去時態、(2) <code>each</code> 為單數、(3) 分詞構句不可加連接詞</b>。") +
+    ops([
+      ["each of whom tries", "關代＋現在式動詞", "<b>為何錯：</b>全班 19% 踩雷！由 <code>first started</code> 與 <code>to have been</code> 可知是<b>過去</b>發生的事，動詞不可用現在式 <code>tries</code>！<br><b>如何才對：</b>將 <code>tries</code> 改為過去式 <code><b>tried</b></code>（<code>each of whom tried</code>）。"],
+      ["and each of them were trying", "連接詞＋複數動詞", "<b>為何錯：</b>主詞是單數的 <code>each</code>（<code>each of them</code>），be 動詞不可用複數 <code>were</code>！<br><b>如何才對：</b>改為單數 <code>and each of them <b>was</b> trying</code>。"],
+      ["each of them trying", "獨立分詞構句", "<code>= <s>and</s> each of them <s>was</s> trying</code>，無連接詞搭配現在分詞，避開時態與主詞單複數陷阱，完全正確。"],
+      ["each of whom trying", "關代＋現在分詞", "<b>為何錯：</b>全班 20% 誤選！用了連接詞 <code>whom</code>，後面卻沒有具備時態的動詞（只有分詞 <code>trying</code>）。<br><b>如何才對：</b>將 <code>trying</code> 改為過去式動詞 <code><b>tried</b></code>（或將 <code>whom</code> 改為 <code>them</code>）。"]
+    ], "C")
+  ),
+
+  card(40, ["進階題 9", "考點：省略 being 的獨立分詞構句（many of them + N）", "詞性需求：受格代名詞"], "D",
+    st("In a flea market, you'll find aisles (which are) lined with odds and ends, many of [[40|them]] comic books, shoes, garden tools, and just about anything (which) you can think of.", "在跳蚤市場裡，你會發現走道旁擺滿了各種小東西，其中許多是漫畫書、鞋子、園藝工具，以及幾乎任何你能想到的東西。") +
+    clue("全班高達 68% 踩雷的魔王題！<br>• 睜大眼睛看空格後面：<code>comic books, shoes, garden tools...</code> 全部都是<b>名詞</b>，<b>完全沒有動詞 <code>are</code></b>！<br>• 依規則「前後主詞不同時，只省連接詞＋be」：原句 <code>, <s>and</s> many of them <s>are</s> comic books...</code> 省略 <code>and</code> 與 <code>are</code> 後，直接留下 <code>many of <b>them</b> comic books...</code>！") +
+    ops([
+      ["which being", "關代＋分詞", "<b>為何錯：</b>全班 23% 誤選！用了連接詞 <code>which</code>，後面必須接具備時態的動詞 <code>are</code>，不能接分詞 <code>being</code>。<br><b>如何才對：</b>改為 <code>many of <b>which are</b> comic books...</code>。"],
+      ["them are", "代名詞＋動詞", "<b>為何錯：</b>全班 37% 踩雷！多了動詞 <code>are</code> 卻<b>缺少連接詞 <code>and</code></b>。<br><b>如何才對：</b>前加 <code>and</code>，改為 <code><b>and</b> many of <b>them are</b> comic books...</code>。"],
+      ["which", "關係代名詞", "<b>為何錯：</b>用了連接詞 <code>which</code> 卻沒有對應的動詞 <code>are</code>。<br><b>如何才對：</b>補上動詞 <code>are</code>，改為 <code>many of <b>which are</b>...</code>。"],
+      ["them", "受格代名詞（獨立分詞構句）", "<code>= <s>and</s> many of them <s>are</s> comic books...</code>，前後主詞不同只省「連接詞＋be」，完全正確！"]
+    ], "D") +
+    supp("📌 單字補充", "<code>flea</code> 跳蚤（<code>flea market</code> 跳蚤市場）｜<code>aisle</code> 走道｜<code>odds and ends</code> 各種零碎小東西。")
+  ),
+
+  card(41, ["進階題 10", "考點：介系詞＋複合關代（in what today is America）", "詞性需求：複合關係代名詞"], "A",
+    st("Before the United States became a country, there were 13 colonies in [[41|what]] today is America, all of them belonging to Great Britain.", "在美國成為一個國家之前，在今天是美國的這片土地上有 13 個殖民地，它們全數隸屬於大英帝國。") +
+    clue("全班 70% 掉進 <code>in which</code> 陷阱的超經典題！<br>• 先看空格後方 <code>today (adv.) is (V3) America</code>：注意 <code>today</code> 在這裡是<b>時間副詞</b>（今天），所以 <code>is America</code> <b>缺少主詞</b>（是不完整子句！）<br>• 再看空格前是介系詞 <code>in</code>（沒有先行詞名詞）→ 同時當 <code>in</code> 的受詞＋連接詞＋<code>is</code> 的主詞，只能選 <code>what (= the land / country that/which)</code>！") +
+    ops([
+      ["what", "複合關代（＝the country/land that）", "<code>in what today is America = in the country that is America today</code>，同時補足先行詞、連接詞與主詞，完全正確。"],
+      ["which", "關係代名詞", "<b>為何錯：</b>全班 70% 踩雷！若填 <code>which</code> 會變成 <code>in which (= 關係副詞)</code>，後面必須接<b>完整子句</b>，且 <code>which</code> 前面也找不到適當先行詞（總不能說「在殖民地裡今天是美國」）。<br><b>如何才對：</b>須補上先行詞並讓後方完整才用 <code>in which</code>，或直接改用 <code>what</code>。"],
+      ["whose", "所有格關代", "<b>為何錯：</b><code>whose</code> 後面必須緊接被修飾的名詞（如 <code>whose name is...</code>），不能接時間副詞 <code>today</code> 與動詞 <code>is</code>。<br><b>如何才對：</b>改用複合關代 <code>what</code>。"],
+      ["that", "關係代名詞", "<b>為何錯：</b>關係代名詞 <code>that</code> 前面<b>絕對不可有介系詞或逗號</b>（不可寫 <s>in that</s> 引導名詞／形容詞子句）。<br><b>如何才對：</b>補上先行詞並改寫為 <code>in <b>the land that</b> today is America</code>。"]
+    ], "A")
+  ),
+
+  card(42, ["進階題 11", "考點：平行名詞子句（and that 不可省略！）", "詞性需求：名詞子句連接詞"], "D",
+    st("Some (people) say (that) aliens have kept an eye on what happens on Earth, and are responsible for quite a few legends, and [[42|that]] the ancient Greek and Roman gods were in fact \"space people\" living here.", "有些人說外星人一直在關注地球上發生的事情，而且是不少傳說的源頭，並且（說）古希臘和羅馬神話中的諸神其實就是住在這裡的「太空人」。") +
+    clue("拆解長句結構：動詞 <code>say</code> 後面有<b>兩個平行的受詞名詞子句</b>：<br>• O1（<code>that</code> 子句 1，<code>that</code> 可省略）：<code>(that) aliens have kept an eye on what happens on Earth, and are responsible for quite a few legends</code><br>• O2（<code>that</code> 子句 2，<b><code>that</code> 絕對不可省略！</b>）：<code>and <b>that</b> the ancient Greek and Roman gods were in fact \"space people\" living here.</code><br>• 空格後方為<b>完整子句</b>，故選連接詞 <code>that</code>！") +
+    ops([
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 後面必須接<b>不完整子句</b>，但空格後 <code>the ancient Greek and Roman gods (S) were (V) \"space people\" (SC)</code> 結構完全不缺名詞。<br><b>如何才對：</b>改用連接詞 <code>that</code> 引導完整名詞子句。"],
+      ["some of which", "數量詞＋of＋關代", "<b>為何錯：</b>全班 21% 誤選！<code>some of which</code> 後方須接不完整子句（缺主詞或受詞），但後方已有主詞 <code>the ancient Greek and Roman gods</code>。<br><b>如何才對：</b>改用 <code>that</code> 連接第二個受詞子句。"],
+      ["so", "對等連接詞（所以）", "<b>為何錯：</b>前面已經有對等連接詞 <code>and</code>，且「外星人製造傳說」與「希臘羅馬諸神是太空人」兩者都是「有些人說的內容（並列受詞）」，並非因果關係。<br><b>如何才對：</b>改用 <code>that</code>。"],
+      ["that", "名詞子句連接詞（第二個 that 不可省）", "引導 <code>say</code> 的第二個受詞名詞子句（後接完整子句），完全正確。"]
+    ], "D") +
+    supp("📌 必背經典例句（麥克阿瑟祈禱文）：第二個受詞 that 絕對不可省！",
+      "<i>General MacArthur wished <u>(that) his son would not seek the path of ease</u><sup>O1 (that可省)</sup> and <u><b>that</b> his dear son could be brave when he felt afraid</u><sup>O2 (that不可省)</sup>.</i>"
+    )
+  ),
+
+  card(43, ["進階題 12", "考點：長難句去蕪存菁（when 子句的平行過去式動詞）", "詞性需求：過去式動詞"], "C",
+    st("Though it took millions of years for the Colorado River to create the Grand Canyon, which runs almost 350 kilometers in length, 8 to 25 kilometers in width, and \"from top to bottom\" \"at its highest point\" 1900 meters deep, it was not on any map until 1869, when John Wesley Powell, a geologist, [[43|led]] a team down the treacherous Colorado River and discovered its secrets.", "雖然科羅拉多河花了數百萬年才造就了長近 350 公里、寬 8 到 25 公里、最高點從頂到底深達 1,900 公尺的大峽谷，但直到 1869 年它才出現在任何地圖上；就在那一年，地質學家約翰・韋斯利・鮑威爾帶領一支團隊沿著險惡的科羅拉多河而下，並揭開了它的秘密。") +
+    clue("把干擾的修飾語全部括號起來，句構立刻清清楚楚：<br>• <code>Though</code>(連1) <code>took</code>(V1)，<code>which</code>(連2) <code>runs</code>(V2)...（介片與長度寬度描述），<code>it (= the Grand Canyon，非強調句) was</code>(V3) not on any map until 1869，<code>when (= and in 1869)</code>(連3) <code>John Wesley Powell (, a geologist,) <b>____</b> a team... and <b>discovered</b> (V4) its secrets.</code><br>• 在 <code>when</code> 子句裡，主詞是 <code>John Wesley Powell</code>，空格必須填與後方 <code>and discovered</code> 平行對稱的<b>主動過去式動詞 <code>led</code></b>！") +
+    ops([
+      ["who was led", "關代＋被動動詞", "<b>為何錯：</b>全班 17% 誤選！(1) 多了一個關代 <code>who</code>；(2) 語意變成地質學家「被帶領」，而非他「帶領一支隊伍」。<br><b>如何才對：</b>去掉 <code>who was</code>，直接用主動過去式 <code><b>led</b></code>。"],
+      ["leading", "現在分詞", "<b>為何錯：</b>全班 15% 誤選！若填分詞 <code>leading</code>，會破壞與後方 <code>and discovered</code> 的平行結構（<code>and</code> 前面必須是過去式動詞才能與 <code>discovered</code> 並列）。<br><b>如何才對：</b>將分詞改為過去式動詞 <code><b>led</b></code>。"],
+      ["led", "v. 帶領（lead 過去式）", "與 <code>and discovered</code> 完美平行對稱，作主詞 <code>John Wesley Powell</code> 的過去式動詞，完全正確。"],
+      ["with whom", "介系詞＋關代", "<b>為何錯：</b>多了連接詞又缺動詞，放入句中完全無法解釋。<br><b>如何才對：</b>直接填入動詞 <code>led</code>。"]
+    ], "C") +
+    supp("📌 單字與句構補充", "<code>the Grand Canyon</code> 大峽谷｜<code>geologist</code> 地質學家｜<code>treacherous</code> 不可靠的／險惡危險的｜注意句中的 <code>it was not on any map until 1869</code> 裡的 <code>it = the Grand Canyon</code>（不是 <code>It was ... that ...</code> 強調句型！）。")
+  )
+].join('') + groupGradeBox('p4', 'Part 4：綜合文法進階題（A1–A12）', 32, 43, 1);
+
+/* === 全卷選擇題總批改面板 === */
+const allBoxHtml = '<div class="grade-box all-box" id="gbox-all">' +
+  '<div class="grade-title">🏆 全卷單選題總批改（Q1–Q43，共 43 題）</div>' +
+  '<div class="grade-btns">' +
+    '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+    '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+  '</div>' +
+  '<div class="grade-res" id="gres-all"></div>' +
+'</div>';
+
+/* === Part 5: 句型手冊（句型 1 對話填空 1–4 ＋ 翻譯 5–9；句型 2 翻譯 1–3） === */
+function transItem(num, zhPrompt, enAns, noteHtml) {
+  return '<div class="s">' +
+    '<div class="prompt-text"><b>' + num + '.</b> ' + zhPrompt + '</div>' +
+    '<input type="text" class="trans-input" placeholder="請在練習模式輸入您的英文翻譯...">' +
+    '<div class="en trans-ans" style="margin-top:6px;"><b>參考譯文：</b>' + fx('[[|' + enAns + ']]') + '</div>' +
+    (noteHtml ? '<div class="note">' + noteHtml + '</div>' : '') +
+  '</div>';
+}
+
+const h5 = '<h2 id="p5">Part 5：句型手冊（句型 1 ＆ 句型 2 完整翻譯與訂正）</h2>' +
+  '<section class="pas pas-trans-block" id="pas-trans1">' +
+    '<h3>【補齊】句型 1（對話填空 1–4）：數量詞 ＋ of which / whom</h3>' +
+    '<div class="prompt-text" style="margin-bottom:10px;">' +
+      '<b>情境對話背景：</b><br>' +
+      '<b>H:</b> Norman, have you heard the latest gossip about James?<br>' +
+      '<b>N:</b> James? I’ve heard he was fired for two reasons, _____ (第 1 題).<br>' +
+      '<b>H:</b> <b>It served him right.</b>（他活該。）You know, he’s got at least four girlfriends, _____ (第 2 題).<br>' +
+      '<b>N:</b> It seems that he falls in love easily and doesn’t know how to say no to girls.<br>' +
+      '<b>H:</b> I know he is popular. He’s got lots of friends, _____ (第 3 題).<br>' +
+      '<b>N:</b> You know, it is said that his father left him three houses, _____ (第 4 題). It’s a pity he sold them one after another.<br>' +
+      '<b>H:</b> If his father were alive, James would surely drive him crazy.' +
+    '</div>' +
+    '<div class="para">' +
+      transItem("1", "其中一個原因是他和老闆的女兒交往。",
+        "one of which is that he was dating the boss’s daughter.",
+        "<b>老師訂正：</b>(1) <code>date</code>（交往）是<b>及物動詞</b>，不可寫 <s>dating with</s> the boss's daughter！(2) <code>is</code> 後面用 <code>that</code> 引導名詞子句當主詞補語。") +
+      transItem("2", "其中兩個甚至在同一家公司工作。",
+        "two of whom even work in the same company.",
+        "<b>老師補充：</b>(1) <code>It served him right.</code>（他活該）；(2) 先行詞是 <code>four girlfriends</code>（人），故用受格關代 <code>whom</code>；時態亦見過去式 <code>worked</code>。") +
+      transItem("3", "大部分都是酒肉朋友。",
+        "most of whom are fair-weather friends.",
+        "<b>單字重點：</b><code>fair-weather friends</code>＝只能共富貴、不能共患難的「酒肉朋友」。") +
+      transItem("4", "每一棟都值好幾百萬。",
+        "each of which is worth millions of dollars.",
+        "<b>老師訂正：</b>看到後方動詞是單數 <b><code>is</code></b>，前面必須用單數 <b><code>each</code></b> of which，不可寫 <s>all</s> of which！") +
+    '</div>' +
+  '</section>' +
+
+  '<section class="pas pas-trans-block" id="pas-trans2">' +
+    '<h3>句型 1（中譯英 5–9）：數量詞 ＋ of which / whom</h3>' +
+    '<div class="para">' +
+      transItem("5", "敵人轟炸 (bomb) 了這個城市，城市的一部分已被全毀。",
+        "The enemy bombed the city, part of which had been totally destroyed.",
+        "<b>老師訂正：</b>「敵軍／敵人（集合概念）」慣用 <code><b>The enemy</b></code>，不寫 <s>Enemies</s>；亦可用 <code>part of which was totally ruined</code>。") +
+      transItem("6", "Andy 申請了六間大學，只有一間錄取 (accept) 他。",
+        "Andy applied to six universities, only one of which accepted him.",
+        "<b>老師訂正與片語整理：</b><br>" +
+        "• 大學是機構／事物，故用 <code>only one of <b>which</b></code>（不可寫 <s>whom</s>！）；前半句亦可用 <code>(had) applied to</code>。<br>" +
+        "• <b><code>apply (to A) (for B)</code></b>（向 A 申請／應徵 B）：<br>" +
+        "　例 1：<i>I <b>applied to</b> four universities and was accepted by all of them.</i><br>" +
+        "　例 2：<i>I have <b>applied</b> (to the school) <b>for</b> a scholarship.</i>") +
+      transItem("7", "台灣有很多便利商店，絕大部分 (majority) 都設有自動提款機 (ATM)。(be equipped with)",
+        "There are many convenience stores in Taiwan, the majority of which are equipped with an ATM.",
+        "<b>老師訂正三大雷區：</b><br>" +
+        "• 「某地有…」英文用 <code><b>There are</b> ... in Taiwan</code>，勿直譯成中式英文 <s>Taiwan has...</s>！<br>" +
+        "• 「便利商店」是名詞修飾名詞 <code><b>convenience</b> stores</code>，絕對不可寫形容詞 <s>convenient</s> stores！<br>" +
+        "• <code>an ATM</code> 注意發音為母音開頭，冠詞用 <code><b>an</b></code>。") +
+      transItem("8", "每年有數百起的交通事故，其中許多是酒駕引起的。",
+        "There are hundreds of traffic accidents every year, many of which are caused by drunk driving.",
+        "<b>老師訂正：</b>(1) <code>traffic accident<b>s</b></code> 記得加複數 <code>s</code>；(2) 若改用不及物片語 <code>result from</code>（起因於），<b>絕不可寫被動 <s>are result from</s></b>，須寫主動 <code>many of which <b>result from</b> drunk driving</code>（＝<code>are caused by</code>）。") +
+      transItem("9", "這間飯店有 60 間房間，其中 10 間已經為殘障人士改建 (adapt)。",
+        "The hotel has sixty rooms, ten of which have been adapted for the disabled (visitors).",
+        "<b>老師訂正：</b>亦可用 <code>There are sixty rooms in this hotel, ten of which <b>have been adapted</b> for <b>the disabled / handicapped</b>.</code>（<code>the + adj.</code> 表某一類群體的人，別漏掉 <code>the</code>！）。") +
+    '</div>' +
+  '</section>' +
+
+  '<section class="pas pas-trans-block" id="pas-trans3">' +
+    '<h3>句型 2（中譯英 1–3）：It is (high / about) time that + S + V-ed（與現在事實相反）</h3>' +
+    '<div class="prompt-text" style="margin-bottom:10px;">' +
+      '<b>句型公式：</b><code>It is (high / about) time that + S + 過去式動詞...</code> ＝ <code>It is time (+ for sb.) + to + VR</code>（該是某人…的時候了）' +
+    '</div>' +
+    '<div class="para">' +
+      transItem("1", "該是 Tina 學習餐桌禮儀的時候了。",
+        "It is about/high time that Tina learned table manners.",
+        "<b>老師訂正：</b>(1) 動詞用過去式 <code><b>learned</b></code>；(2) 「禮儀」固定用複數 <code>table manner<b>s</b></code>！") +
+      transItem("2", "早該是你踏出舒適圈、嘗試新事物的時候了。",
+        "It is high time that you stepped out of your comfort zone and tried new things.",
+        "<b>老師訂正：</b><code>and</code> 前後兩個動詞都要用過去式假設語氣：<code><b>stepped</b> [out of / outside] your comfort zone <b>and tried</b> new things</code>！") +
+      transItem("3", "政府早該採取措施／做點事來解決市區的交通問題。",
+        "It is high time that the government did something to solve the downtown traffic problems.",
+        "<b>老師訂正與替換：</b>(1) 練習 <code>that</code> 子句時，要寫 <code>It is (high) time <b>that</b> the government <b>did</b> something...</code>（不要混寫成 <s>for the government did</s> 或 <s>that ... to do</s>）；(2) 「採取措施」亦可寫：<code><b>took action / took steps / took measures</b> to solve the downtown traffic problems</code>。") +
+    '</div>' +
+  '</section>' +
+
+  '<div class="grade-box" id="gbox-trans">' +
+    '<div class="grade-title">✍️ 句型手冊中譯英練習（句型 1 共 9 題 ＋ 句型 2 共 3 題，共 12 題）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeTrans()">✅ 展開中譯英正解與老師訂正</button>' +
+      '<button class="btn-reset" onclick="resetTrans()">🔄 清空翻譯重練</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-trans"></div>' +
+  '</div>';
+
+/* === 渲染主畫面與導覽列 === */
+document.getElementById('app').innerHTML = h1 + h2 + h3 + h4 + allBoxHtml + h5;
+
+const secs = [
+  ['p1', 'Part 1 (L1~L46 & 混合題)'],
+  ['p2', 'Part 2 (講義 11 大關鍵)'],
+  ['p3', 'Part 3 (基本題 B1–B10)'],
+  ['p4', 'Part 4 (進階題 A1–A12)'],
+  ['gbox-all', '🏆 全卷批改'],
+  ['p5', 'Part 5 (句型1&2 翻譯)']
+];
+const navEl = document.getElementById('nav');
+secs.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#' + s[0];
+  a.textContent = s[1];
+  navEl.appendChild(a);
+});
+const tgBtn = document.createElement('button');
+tgBtn.id = 'tg';
+tgBtn.textContent = '全部收合';
+let allOpen = true;
+tgBtn.onclick = function() {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.q').forEach(d => d.open = allOpen);
+  this.textContent = allOpen ? '全部收合' : '全部展開';
+};
+navEl.appendChild(tgBtn);
 </script>
 <script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
 </body>
 </html>
