@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>307 Blackboard</title>
+<title>307 Blackboard 完整互動詳解</title>
 <style>
 :root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
 @media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
@@ -12,9 +12,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC",
 .top{max-width:900px;margin:auto;padding:28px 18px 10px}
 .top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
 .top p{margin:2px 0;color:var(--mut);font-size:.92rem}
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
 nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
 main{max-width:900px;margin:auto;padding:0 16px 70px}
 h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
@@ -23,27 +26,150 @@ h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
 .en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+.prompt-text{color:var(--fg);font-size:.96rem;line-height:1.8}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;line-height:1.7}
 .bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
 .bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.02rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
+.tag.src{border-color:var(--mut);color:var(--mut)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
 .stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.qb h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--bg);border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.75}
+.supp h4{margin:0 0 4px;font-size:.94rem;color:var(--ok)}
+table.gtbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+table.gtbl th,table.gtbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.gtbl th{background:var(--hl);color:var(--fg)}
 ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:6px;border:1px solid var(--line);font-size:.94rem;transition:background 0.2s;cursor:pointer}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
 ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
 ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
 li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px;line-height:1.7}
 small{color:var(--mut)}
+code{background:color-mix(in srgb,var(--acc) 10%,transparent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode details.q:not(.graded) .ans { visibility: hidden; }
+body.practice-mode details.q:not(.graded) .clue { display: none; }
+body.practice-mode details.q:not(.graded) .supp { display: none; }
+body.practice-mode details.q:not(.graded) .tag:not(.src) { display: none; }
+body.practice-mode details.q:not(.graded) .stem .zh { display: none; }
+body.practice-mode .pas:not(.graded) .zh { display: none; }
+body.practice-mode .pas:not(.graded) .trans-ans { display: none; }
+body.practice-mode .pas:not(.graded) .note { display: none; }
+.trans-input {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode .trans-input { display: block; }
+body.practice-mode .bl:not(.revealed) {
+  color: transparent;
+  background: var(--bg);
+  border-bottom: 2px solid var(--acc);
+  padding: 0 18px;
+  user-select: none;
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+}
+body.practice-mode .bl:not(.revealed) sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+body.practice-mode .bank:not(.graded) small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line); background: transparent; }
+body.practice-mode details.q:not(.graded) ul.op li i { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li .exp { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl); }
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+
+/* 已批改題目的作答回饋樣式 */
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+.user-status { font-weight: 700; font-size: .88rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box {
+  background: var(--card);
+  border: 2px dashed var(--acc);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  padding: 20px 22px;
+  margin: 30px 0 40px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.02rem; }
+.all-box .grade-title { font-size: 1.2rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.all-box .btn-grade, .all-box .btn-reset { padding: 8px 22px; font-size: 1rem; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
+
 footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
 footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
 footer a:hover{text-decoration:underline;}
@@ -51,11 +177,22 @@ footer a:hover{text-decoration:underline;}
 </head>
 <body>
 <div class="top">
-  <h1>307 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <h1><span id="exam-title">307 Blackboard 完整互動詳解</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>對照 307 blackboard.doc 補齊全部缺漏內容，每題含：考點與詞性標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部錯誤選項「為何錯＋如何才對」剖析</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動挖空題幹答案並隱藏中譯與解析（含中譯英答案與詳解）；直接點選各題選項作答後，可點擊各題組下方的「<b>✅ 批改本題組</b>」或單選題最後的「<b>🏆 一次批改全卷</b>」查看得分並自動展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！若對詳解仍有疑問，可點擊每題右上角的「<b>🤖 複製問 AI</b>」一鍵複製題目與文章上下文，貼給 AI 追問；點擊「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span> <span class="tag src">出處／行數</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
 </div>
-<nav id="nav"></nav>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
 <main id="app"></main>
 <footer>
   限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
@@ -64,215 +201,1068 @@ footer a:hover{text-decoration:underline;}
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+const fx=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl"'+(n?' data-q="'+n+'"':'')+'>'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
 const SENT={};
-function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+const Q_ANS={};
+
+function passage(title,paras,note,gid,extraCls){
+  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[(\d+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
+  return '<section class="pas'+(extraCls?' '+extraCls:'')+'"'+(gid?' id="pas-'+gid+'"':'')+'><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<div class="note">'+note+'</div>':'')+'</section>';
 }
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+function st(en,zh){return '<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';}
 const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
+const supp=(title,t)=>'<div class="supp"><h4>'+title+'</h4>'+t+'</div>';
+function ops(list,ans,lab){
+  lab=lab||'ABCDEF';
+  return '<ul class="op">'+list.map((o,i)=>{
+    const optCode = (lab==='ABCDEF'&&list.length<=4) ? L[i] : lab[i];
+    const k=ans.indexOf(optCode)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+optCode+'" onclick="selectOpt(this)"><b>('+optCode+') '+fx(o[0])+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
 function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+  Q_ANS[n] = ans;
+  return '<details class="q" id="q'+n+'" open><summary><span class="n">Q'+n+'</span>'+tags.map(t=>{
+    let cls='tag';
+    if(t.indexOf('詞性')===0) cls+=' pos';
+    else if(t.indexOf('考點')!==0) cls+=' src';
+    return '<span class="'+cls+'">'+t+'</span>';
+  }).join('')+'<span class="user-status" id="st'+n+'" style="display:none"></span><span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
 }
 
-const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ) {
+  ptsPerQ = ptsPerQ || 1;
+  const totalPts = (endQ - startQ + 1) * ptsPerQ;
+  return '<div class="grade-box" id="gbox-'+gid+'">' +
+    '<div class="grade-title">📝 '+title+'（第 '+startQ+'–'+endQ+' 題，共 '+totalPts+' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-'+gid+'"></div>' +
+  '</div>';
+}
 
-/* === Part 1: L1 ~ L18 課文講解與情境閱讀 === */
-const h1 = '<h2 id="p1">L1 ~ L18 課文講解</h2>' + [
-  card("L1", ["文法", "名詞子句同位語 that"], "C",
-    st("The theory [[L1|that]] spoken words account for only about seven percent of communication involving emotions may surprise many people.", "口語只佔涉及情感溝通約百分之七的理論，可能會讓許多人感到驚訝。") +
-    clue("<code>that + 完整子句</code> 為名詞子句，在此當 <code>The theory</code> 的同位語（說明該理論的內容）。") +
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest('details.q');
+  if (qEl && qEl.classList.contains('graded')) {
+    qEl.classList.remove('graded');
+    const qNum = qEl.id.replace('q', '');
+    const stEl = document.getElementById('st' + qNum);
+    if (stEl) stEl.style.display = 'none';
+  }
+  li.parentNode.querySelectorAll('li').forEach(el => el.classList.remove('selected'));
+  li.classList.add('selected');
+};
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.add('revealed'));
+
+  const sel = qEl.querySelector('ul.op li.selected');
+  const stEl = document.getElementById('st' + n);
+  const ans = Q_ANS[n];
+
+  if (!sel) {
+    if (stEl) {
+      stEl.className = 'user-status st-blank';
+      stEl.textContent = '⚠️ 未作答';
+      stEl.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+
+  const userOpt = sel.getAttribute('data-opt');
+  if (ans.indexOf(userOpt) >= 0) {
+    if (stEl) {
+      stEl.className = 'user-status st-ok';
+      stEl.textContent = '✔ 答對 (' + userOpt + ')';
+      stEl.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (stEl) {
+      stEl.className = 'user-status st-no';
+      stEl.textContent = '✘ 答錯 (選 ' + userOpt + ')';
+      stEl.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) {
+      qEl.classList.remove('graded');
+      qEl.querySelectorAll('ul.op li').forEach(li => li.classList.remove('selected'));
+    }
+    const stEl = document.getElementById('st' + n);
+    if (stEl) stEl.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+window.gradeTrans = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  document.querySelectorAll('.pas-trans-block').forEach(el => el.classList.add('graded'));
+  const resEl = document.getElementById('gres-trans');
+  if (resEl) {
+    resEl.innerHTML = '<div>✅ 已展開全部中譯英參考正解、老師訂正重點與補充筆記，請自行核對作答內容！</div>';
+    resEl.classList.add('show');
+  }
+};
+
+window.resetTrans = function() {
+  enablePracticeMode();
+  document.querySelectorAll('.pas-trans-block').forEach(el => {
+    el.classList.remove('graded');
+    el.querySelectorAll('.trans-input').forEach(inp => inp.value = '');
+  });
+  const resEl = document.getElementById('gres-trans');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+
+if(comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+  if(comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+const ALL_GROUPS = [
+  { gid: 'p1', title: 'L1~L19 課文隨堂測驗', startQ: 1, endQ: 5, ptsPerQ: 1 },
+  { gid: 'p2', title: '講義重點 1（介系詞片語）', startQ: 6, endQ: 10, ptsPerQ: 1 },
+  { gid: 'p3', title: 'L24 & 講義重點 2（轉折語辨析）', startQ: 11, endQ: 20, ptsPerQ: 1 },
+  { gid: 'p4', title: 'L28~L30 & 講義重點 4（介系詞＋關代）', startQ: 21, endQ: 35, ptsPerQ: 1 },
+  { gid: 'p5', title: 'L32~L47 課文與介系詞小練習', startQ: 36, endQ: 39, ptsPerQ: 1 }
+];
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, totalEarned = 0, totalMax = 0;
+  let allWrong = [], allBlank = [];
+
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.startQ, g.endQ, g.ptsPerQ);
+    for (let n = g.startQ; n <= g.endQ; n++) {
+      totalQ++;
+      totalMax += g.ptsPerQ;
+      const qEl = document.getElementById('q' + n);
+      const sel = qEl ? qEl.querySelector('ul.op li.selected') : null;
+      const ans = Q_ANS[n];
+      if (!sel) allBlank.push(n);
+      else if (ans.indexOf(sel.getAttribute('data-opt')) >= 0) {
+        totalOk++;
+        totalEarned += g.ptsPerQ;
+      } else {
+        allWrong.push(n);
+      }
+    }
+  });
+
+  const resEl = document.getElementById('gres-all');
+  let html = '<div style="font-size:1.05rem;"><b>🏆 全卷選擇題總成績：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題，總分 <b style="color:var(--acc);font-size:1.25rem;">' + totalEarned + ' / ' + totalMax + '</b> 分' + (totalOk === totalQ ? ' 🎉 滿分太強了！' : '') + '</div>';
+  if (allWrong.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>全卷答錯題號（點擊跳轉）：</b>' + allWrong.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  if (allBlank.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>全卷未作答題號（點擊跳轉）：</b>' + allBlank.map(n => '<a href="#q'+n+'" class="q-Jump">Q'+n+'</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.startQ, g.endQ));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+/* === Part 1: L1 ~ L19 課文講解與隨堂測驗 (Q1–Q5) === */
+const h1 = '<h2 id="p1">Part 1：L1 ~ L19 課文講解與隨堂測驗</h2>' + [
+  card(1, ["L1・挑戰題1", "考點：名詞子句同位語 that", "詞性需求：從屬連接詞"], "C",
+    st("The theory [[1|that]] spoken words account for only about seven percent of communication involving emotions may surprise many people.", "口語只佔涉及情感溝通約百分之七的理論，可能會讓許多人感到驚訝。") +
+    clue("先抓主幹結構：<code>The theory (S) [that spoken words (S) account for (V) only about seven percent of communication involving emotions (O)] may surprise (V) many people (O).</code><br>• 空格後方子句 <code>spoken words account for only about seven percent...</code> 具備完整主詞、動詞與受詞，屬於<b>完整子句</b>（不缺名詞）。<br>• 此子句用來具體說明前面抽象名詞 <code>The theory</code> 的內容，因此必須用從屬連接詞 <code>that</code> 引導<b>同位語名詞子句</b>。") +
     ops([
-      ["which", "", "which + 不完整子句。"],
-      ["in which", "", "in which + 完整子句 = and in this theory，但此處是說明理論本身是什麼，故用同位語 that。"],
-      ["that", "引導名詞子句", "作同位語，後接完整子句。"],
-      ["what", "", "what + 不完整子句且前無先行詞。"]
-    ], "C")
+      ["which", "關係代名詞", "<b>為何錯：</b><code>which</code> 當關代引導形容詞子句時，後面必須接<b>不完整子句</b>（缺主詞或受詞）；但本句空格後主詞 <code>spoken words</code> 與受詞 <code>only about seven percent...</code> 俱全。<br><b>如何才對：</b>只有當後方缺名詞時才用 <code>which</code>，例如：<i>The theory <b>which</b> Dr. Mehrabian proposed (缺受詞) may surprise many people.</i>"],
+      ["in which", "介系詞＋關代", "<b>為何錯：</b><code>in which + 完整子句</code> 相當於 <code>and in this theory</code>（在這個理論裡），語意會變成「在這個理論裡，口語只佔 7%」，邏輯上不如同位語直接點出「這個理論的內容就是口語只佔 7%」自然精準。<br><b>如何才對：</b>當後方子句描述的是「在該理論架構中所發生的事／所提到的項目」時才用 <code>in which</code>，例如：<i>The theory <b>in which</b> body language plays a central role is widely cited.</i>"],
+      ["that", "從屬連接詞（同位語）", "<code>that + 完整子句</code> 引導名詞子句，作為抽象名詞 <code>theory</code> 的同位語，完整交代該理論的內容，結構與語意皆正確。（例：<i>The fact <b>that</b> the earth is round is known to everybody.</i>）"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what = the thing(s) which</code>，本身已包含先行詞，前面<b>不可再有名詞</b>（本句前已有 <code>The theory</code>），且後方必須接<b>不完整子句</b>。<br><b>如何才對：</b>須刪去先行詞並讓後方缺名詞才對，例如：<i><b>What</b> spoken words account for (缺受詞) is only about seven percent.</i>"]
+    ], "C") +
+    supp("📌 必考文法整理：that 的三大用法（幾乎年年考！）",
+      "<b>1. 當關係代名詞</b>（前有名詞，後接<b>不完整子句</b>：少主詞、受詞或補語），引導<b>形容詞子句</b>修飾前面名詞：<br>" +
+      "　例：<i>This is the book <b>(that)</b> he bought.</i>（Vt. <code>bought</code> 少受詞 → 不完整子句）<br>" +
+      "<b>2. 引導名詞子句</b>（整個子句當名詞用，後接<b>完整子句</b>：不缺主詞、受詞或補語）：<br>" +
+      "　• 當真主詞：<i>It was surprising <b>that</b> no one had warned them.</i><br>" +
+      "　• 當受詞：<i>I know <b>that</b> he didn't come home last night.</i>（S + Vi + adv. + adv.）<br>" +
+      "　• 當同位語：<i>He has never hidden the fact <b>that</b> he's gay.</i><br>" +
+      "<b>3. 結果副詞子句</b>：<code>so / such ... that + 完整子句</code>（如此…以至於…）<br>" +
+      "　例：<i>I was so tired <b>that</b> I fell asleep.</i><br>" +
+      "<b>💡 L1 單字對比：</b><code>spoken language</code> 口語（口說語言） vs. <code>written language</code> 文字（書寫語言）。"
+    )
   ),
 
-  card("L3", ["字彙", "字根 -pos / -pon = put"], "B",
-    st("This was first [[L3|proposed]] by Dr. Albert Mehrabian, a famous psychology professor.", "這首先是由著名的心理學教授 Albert Mehrabian 博士所提出的。") +
-    clue("字根 <code>-pos / -pon / -posit = put</code>；字首 <code>pro- = forward</code>（向前放 → 提出／提議）。") +
+  card(2, ["L3", "考點：字根 -pos / -pon / -posit = put", "詞性需求：過去分詞（被動）"], "B",
+    st("This was first [[2|proposed]] by Dr. Albert Mehrabian, a famous psychology professor.", "這首先是由著名的心理學教授 Albert Mehrabian 博士所提出的。") +
+    clue("主詞 <code>This</code> 指前句的理論（theory），與教授搭配的動詞應為「提出（理論）」。拆解共同字根 <code>-pos / -pon / -posit = put（放）</code>，搭配不同字首即可精準區分四字語意。") +
     ops([
-      ["composed", "作曲；組成", "= put together（把人事物放一起）。"],
-      ["proposed", "提出；提議", "= put … forward（把理論或計畫放到前面提出）。"],
-      ["imposed", "強加於", "= put … on …（將不好的事物或稅金強加在…上）。"],
-      ["disposed", "處理掉", "= put … away（賣掉、送人、丟掉，常搭配 of）。"]
+      ["composed", "v. 作曲；組成", "<b>為何錯：</b><code>com- / con- = together</code>（放到一起），指「譜曲（把音符放一起）」或「組成（把人事物放一起）」，不能說理論被教授「組成」。<br><b>如何才對：</b>用於音樂創作或成分組成，例如：<i>The symphony was <b>composed</b> by Beethoven.</i> 或 <i>Water is <b>composed</b> of hydrogen and oxygen.</i>"],
+      ["proposed", "v. 提出；提議；求婚", "<code>pro- = forward</code>（放到前面 → 提出理論、計畫或建議）。句意為「此理論最早由知名心理學教授提出」，完全符合語境。"],
+      ["imposed", "v. 強加於；徵收", "<b>為何錯：</b><code>im- / in- = in / into / on</code>（放到…之上），專指將<b>不好的事物</b>（如稅金、懲罰、限制）強加在他人身上，與提出學術理論無關。<br><b>如何才對：</b>須搭配介系詞 <code>on</code> 表強加限制或稅賦，例如：<i>New taxes were <b>imposed</b> on imported goods.</i>"],
+      ["disposed", "v. 處理掉；丟棄", "<b>為何錯：</b><code>dis- = away</code>（放走／移開），意為「處理掉（賣掉、送人、丟掉）」，且表「處理掉某物」時為不及物用法須搭配 <code>of</code>（<code>dispose of</code>）。<br><b>如何才對：</b>表丟棄廢棄物或處理掉物品時須加 <code>of</code>，例如：<i>The toxic waste must be properly <b>disposed of</b>.</i>"]
     ], "B")
   ),
 
-  card("L5", ["代名詞", "they 代替 our bodies"], "A",
-    st("According to his studies, we achieve about 55% of our emotional communication with our bodies, for [[L5|they]] typically demonstrate our true feelings and what we’re actually thinking.", "根據他的研究，我們約有 55% 的情感溝通是透過身體達成的，因為它們通常展現出我們真實的感受和我們實際在想什麼。") +
-    clue("<code>for</code> 在此為對等連接詞表「因為」（前面須加逗號）。後面子句已有連接詞 <code>for</code>，只需填入一般代名詞主詞 <code>they</code> 代替前面的複數名詞 <code>our bodies</code>。") +
+  card(3, ["L5", "考點：對等連接詞 for 與代名詞", "詞性需求：複數主格代名詞"], "A",
+    st("According to his studies, we achieve about 55% of our emotional communication with our bodies, for [[3|they]] typically demonstrate our true feelings and what we’re actually thinking.", "根據他的研究，我們約有 55% 的情感溝通是透過身體達成的，因為它們通常展現出我們真實的感受和我們實際在想什麼。") +
+    clue("本題最大陷阱是把 <code>, for</code> 誤看成「介系詞 for」而選 <code>which</code>！<br>• 其實 <code>, for</code> 在此是<b>對等連接詞（＝因為）</b>，用來連接兩個完整子句。<br>• 既然連接詞 <code>for</code> 已經出現，空格處只需一個<b>複數主詞代名詞</b>來指代前面的 <code>our bodies</code>，搭配原形複數動詞 <code>demonstrate</code>，故選 <code>they</code>。") +
     ops([
-      ["they", "它們", "= our bodies。"],
-      ["which", "", "前面已經有連接詞 for，不可再用關係代名詞 which。"],
-      ["those", "", "those 作代名詞時後面需加介片或關係子句修飾。"],
-      ["what", "", "what 當主詞時視為單數（動詞應為 demonstrates），且語意不合。"]
+      ["they", "主格代名詞（複數）", "<code>they</code> 代替前文的複數名詞 <code>our bodies</code>，作 <code>for</code> 引導之原因子句的主詞，與複數動詞 <code>demonstrate</code> 一致，文法與語意皆正確。"],
+      ["which", "關係代名詞", "<b>為何錯：</b>若把 <code>for which</code> 看作「介系詞＋關代」，後面必須接<b>完整子句</b>（不缺主詞）；但本句空格後緊接動詞 <code>typically demonstrate</code>（缺主詞），且把 <code>for our bodies</code> 還原回子句完全不通。<br><b>如何才對：</b><code>介系詞＋關代</code> 後須接完整子句，例如：<i>He built a house <b>for which</b> he designed every detail. (= He built a house and he designed every detail for the house.)</i>（關代＝連接詞＋名詞）。"],
+      ["those", "指示代名詞（複數）", "<b>為何錯：</b><code>those</code> 用來代替前面提過的複數名詞時，後面<b>必須加上介系詞片語或關係子句</b>來限定範圍，不可單獨用來指代前面同一個主體 <code>our bodies</code>。<br><b>如何才對：</b>用於「不同範圍的同類比較」並加修飾語，例如：<i>Salaries are higher here than <b>those</b> in my country.</i>"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>(1) <code>what</code> 當主詞時通常視為<b>第三人稱單數</b>，動詞應改為 <code>demonstrates</code>；(2) 語意上「…的東西通常展現我們真實感受」缺乏明確主體，與前句「透過身體達成 55% 溝通」無法呼應。<br><b>如何才對：</b>若要表達「我們所做的事展現了感受」，應改為：<i><b>What</b> we do typically <b>demonstrates</b> our true feelings.</i>"]
     ], "A") +
-    passage("L7 ~ L8 課文段落", [[
+    supp("📌 L4 連接詞補充：for vs. because 標點與名言",
+      "• <b><code>for</code> 表「因為」時，前面必須加逗號</b>（對等連接詞，不可放句首）：<br>" +
+      "　例：<i>You <u>cannot</u> do a kindness* <u>too soon</u><b>, for</b> you never know how soon it will be too late.</i>（行善越快越好，因為你永遠不知道何時會太遲。*<code>a kindness = a kind action</code>；<code>cannot ... too ...</code> 再怎麼…也不為過）<br>" +
+      "• <b><code>because</code> 前面的逗號可有可無</b>：<br>" +
+      "　例 1：<i>Don't cry <b>because</b> it's over. Smile <b>because</b> it happen<b>ed</b>.</i>（別因為結束而哭泣，要因為曾經發生過而微笑。）<br>" +
+      "　例 2：<i>Be who you are and say what you feel<b>, because</b> those who mind don't matter and those who matter don't mind.</i>（做你自己並說出內心感受，因為介意的人不重要，重要的人不會介意。）"
+    ) +
+    passage("L8 課文段落", [[
       ["Therefore, understanding people’s body language is an important ability to help us better interpret others’ messages.", "因此，了解人們的肢體語言是幫助我們更好解讀他人訊息的重要能力。"]
-    ]])
+    ]], "", "", "graded")
   ),
 
-  card("L9", ["介系詞片語", "helpful in + V-ing"], "B",
-    st("Being able to read body language well is helpful [[L9|in determining]] whether or not someone is telling the truth.", "能夠讀懂肢體語言，在判斷某人是否說實話時很有幫助。") +
-    clue("<code>in + V-ing = when (we are) + V-ing</code>（在做…方面／在做…的時候）：<code>be helpful in determining...</code>。") +
+  card(4, ["L11・挑戰題2", "考點：in + V-ing（在做…時／方面）", "詞性需求：介系詞＋動名詞"], "B",
+    st("Being able to read body language well is helpful [[4|in determining]] whether or not someone is telling the truth.", "能夠讀懂肢體語言，在判斷某人是否說實話時很有幫助。") +
+    clue("固定句型：<code>be helpful in + V-ing</code>（在進行某動作時／方面很有幫助）。其中 <code>in + V-ing = when (we are) + V-ing</code>，而後方的 <code>whether or not someone is telling the truth</code> 為名詞子句，作 <code>determining</code> 的受詞。") +
     ops([
-      ["that it determines", "", "語意與結構皆不合邏輯。"],
-      ["in determining", "在判斷...時", "= when (we are) determining。"],
-      ["to determine", "", "helpful 後表「在某方面有幫助」慣用 in + V-ing。"],
-      ["which determines", "", "which 指代不明。"]
+      ["that it determines", "名詞子句", "<b>為何錯：</b><code>helpful</code> 後面不能直接接 <code>that</code> 子句，且 <code>it</code> 指代不明，翻譯成「它決定是否有人說實話」語意荒謬。<br><b>如何才對：</b>只有表示「很有幫助的是…」的虛主詞句型 <code>It is helpful that...</code> 才接 <code>that</code> 子句，例如：<i>It is helpful <b>that</b> he knows how to read body language.</i>"],
+      ["in determining", "介系詞＋動名詞", "<code>in + V-ing = when (we are) + V-ing</code>，意為「在判斷（某人是否說實話）的時候／方面」，搭配 <code>be helpful</code> 最地道自然。"],
+      ["to determine", "不定詞", "<b>為何錯：</b>(1) <code>be helpful in + V-ing</code> 才是表達「在某方面有幫助」的標準搭配（若接 <code>to</code> 通常是 <code>be helpful to + 人</code>，如 <i>helpful to us</i>）；(2) 若原題選項為 <code>and determining</code>，因對等連接詞 <code>and</code> 前後詞性須一致，前為形容詞 <code>helpful</code>，但 <code>determining</code> 在此非形容詞，結構不對等。<br><b>如何才對：</b>用 <code>to VR</code> 時應改為虛主詞句型 <i>It is helpful <b>to determine</b> whether...</i>，或搭配動名詞寫 <i>helpful <b>in determining</b></i>。"],
+      ["which determines", "關係子句", "<b>為何錯：</b><code>which</code> 是關係代名詞，前面必須有<b>名詞先行詞</b>，但空格前是形容詞 <code>helpful</code>，導致 <code>which</code> 找不到指代對象。<br><b>如何才對：</b>前面必須出現名詞先行詞才能接 <code>which</code>，例如：<i>It is a useful <b>skill which determines</b> whether someone is lying.</i>"]
     ], "B") +
-    passage("L11 ~ L16 課文段落", [[
-      ["【L11】When people are lying, there are usually three telltale signs: making stiff body movements, touching or scratching themselves, and making eye movements.", "當人們說謊時，通常有三個明顯的跡象（telltale signs = obvious signs）：僵硬的身體動作、觸摸或抓撓自己，以及眼球的轉動。"],
-      ["【L13】Typically, liars exhibit fewer arm and hand gestures. When they do make such gestures, their movements are usually stiff, and their hands tend to stay close to the body rather than move in an outward direction.", "通常，說謊者表現出較少的手臂和手部動作。當他們確實做出這類手勢時，動作通常是僵硬的，而且他們的手傾向於貼近身體，而不是向外移動。"]
-    ]])
+    supp("📌 L11 必背時間介系詞片語：in + V-ing vs. upon / on + V-ing",
+      "• <b><code>in + V-ing</code> = <code>when + V-ing</code>（在做…時）</b>：<br>" +
+      "　例：<i><b>In trying</b> / <b>When (he was) trying</b> to save the kid from drowning, the man nearly lost his own life.</i>（在試圖救起溺水小孩時，那名男子差點喪命。）<br>" +
+      "• <b><code>upon / on + V-ing</code> = <code>as soon as + 完整子句</code>（一…就…）</b>：<br>" +
+      "　例：<i><b>Upon entering</b> the classroom, she started yelling at me.</i>（一進教室，她就開始對我大吼大叫。）"
+    ) +
+    passage("L13 ~ L19 課文段落與重點整理", [[
+      ["【L13】When people are lying, there are usually three telltale signs: making stiff body movements, touching or scratching themselves, and making eye movements.", "當人們說謊時，通常有三個明顯的跡象（telltale signs = obvious signs）：僵硬的身體動作、觸摸或抓撓自己，以及眼球的轉動。"],
+      ["【L16】Typically, liars exhibit fewer arm and hand gestures. When they do make such gestures, their movements are usually stiff, and their hands tend to stay close to the body rather than move in an outward direction.", "通常，說謊者表現出較少的手臂和手部動作。當他們確實做出這類手勢時，動作通常是僵硬的，而且他們的手傾向於貼近身體，而不是向外移動。"]
+    ]],
+    "<b>① L13 單字：</b><code>telltale signs/marks = obvious signs/marks</code>（明顯／洩漏真相的跡象）。<br>" +
+    "<b>② L13 複合名詞單數規則：</b><code>eye movements</code>（不可寫 <s>eyes</s> movements）！當 <code>N1 + N2</code> 且 N1 修飾 N2 時，N1 如同形容詞，<b>不可使用複數</b>；複合字中的名詞也一律用單數（如 <code>a 12-year-old</code>，不可寫 <s>12-years-old</s>）。<br>" +
+    "<b>③ L17 助動詞強調語氣：</b><code>do / does / did + VR</code> 表「真的／確實做了……」。例：<i>I <b>did go</b> to see the movie, but I didn't stay till the end.</i><br>" +
+    "<b>④ L19 方向介系詞：</b><code>in ... direction</code>（朝…的方向）。例：<i>The train is heading <b>in the north direction</b>.</i>",
+    "", "graded")
   ),
 
-  card("L17", ["慣用語", "can't help but + VR 忍不住"], "B",
-    st("Moreover, liars often [[L17|can’t help but]] touch or scratch their faces, their necks, or behind their ears.", "此外，說謊者往往會忍不住觸摸或抓撓他們的臉、脖子或耳後。") +
-    clue("觀察空格後是原形動詞 <code>touch or scratch</code>！<br>• <code>can't (help) but + VR</code><br>• <code>can't help + V-ing</code><br>• <code>have no choice but + to VR</code>") +
+  card(5, ["L19", "考點：本課句型2「忍不住／不得不」", "詞性需求：助動詞慣用語（後接原形動詞）"], "B",
+    st("Moreover, liars often [[5|can’t help but]] touch or scratch their faces, their necks, or behind their ears.", "此外，說謊者往往會忍不住觸摸或抓撓他們的臉、脖子或耳後。") +
+    clue("解題關鍵在於觀察<b>空格後方的動詞形式</b>：<code>touch or scratch</code> 是<b>原形動詞（VR）</b>！<br>四大「忍不住／不得不」句型後接動詞形式各不相同，只要對應後方為 <code>VR</code>，就能立刻鎖定 <code>can't (help) but</code>。") +
     ops([
-      ["can’t help", "", "後面應接動名詞 V-ing（touching or scratching）。"],
-      ["can’t help but", "忍不住", "後接原形動詞 touch or scratch。"],
-      ["have no choice but", "", "後面應接帶 to 不定詞（have no choice but to touch）。"],
-      ["can’t resist", "", "後面應接動名詞 V-ing。"]
-    ], "B")
+      ["can’t help", "忍不住（＋V-ing）", "<b>為何錯：</b><code>help</code> 在此作及物動詞「克制」，後面必須直接接<b>動名詞（V-ing）</b>當受詞，不能直接接原形動詞 <code>touch or scratch</code>。<br><b>如何才對：</b>改為 <code>can't help <b>touching or scratching</b></code>，或在後方補上 <code>but</code>（即 <code>can't help but touch or scratch</code>）。"],
+      ["can’t help but", "忍不住（＋VR）", "<code>can't (help) but + VR</code> 中，<code>but = except</code>，因前面有助動詞 <code>can't</code>，後面必須接<b>原形動詞</b> <code>touch or scratch</code>，完全符合本句結構。"],
+      ["have no choice but", "別無選擇只能…（＋to VR）", "<b>為何錯：</b><code>have no choice / option / alternative but</code> 前方為一般動詞 <code>have</code>（無助動詞 <code>can't/couldn't</code>），因此 <code>but</code> 後方必須接<b>帶 to 不定詞（to VR）</b>，不能直接接原形動詞。<br><b>如何才對：</b>補上 <code>to</code>，改為 <code>have no choice but <b>to</b> touch or scratch</code>。"],
+      ["can’t resist", "忍不住（＋V-ing）", "<b>為何錯：</b><code>resist</code>（抗拒）為及物動詞，後面必須接<b>動名詞（V-ing）</b>或名詞當受詞，不可接原形動詞。<br><b>如何才對：</b>改為 <code>can't resist <b>touching or scratching</b></code>。"]
+    ], "B") +
+    supp("📌 本課句型 2：「忍不住；不得不」完整對照整理",
+      "• <code>I couldn't help (myself) <b>but laugh</b>.</code>（<code>help</code> vt. 克制；<code>but</code> conj. = except）<br>" +
+      "• <code>= I couldn't (help) <b>but laugh</b>.</code>（<code>but</code> conj./adv. = except，後接 VR）<br>" +
+      "• <code>= I couldn't help <b>laughing</b>.</code>（<code>help</code> Vt. + <code>laughing</code> O.）<br>" +
+      "• <code>= I had no choice / option / alternative <b>but to laugh</b>.</code>（前無助動詞 <code>can't/couldn't</code>，故用 <code>to VR</code>）<br>" +
+      "• <code>= I couldn't resist <b>laughing</b>.</code>（<code>resist</code> Vt. + <code>laughing</code> O.）"
+    )
   )
-].join('');
+].join('') + groupGradeBox('p1', 'L1~L19 課文隨堂測驗', 1, 5, 1);
 
-/* === Part 2: 講義重點 1 (介系詞片語) === */
-const h2 = '<h2 id="p2">講義重點 1 (L19~L20 介系詞片語與延伸練習)</h2>' +
-  passage("L19 ~ L20 課文句型提示", [[
+/* === Part 2: L23 & 講義重點 1 (介系詞片語 Q6–Q10) === */
+const h2 = '<h2 id="p2">Part 2：L23 與講義重點 1（介系詞片語與延伸練習）</h2>' +
+  passage("L23 課文句型提示：without vs. instead of", [[
     ["They sometimes rub their eyes without being conscious of it as well.", "他們有時也會揉眼睛而不自覺／而沒有察覺。"],
     ["They sometimes rub their eyes instead of looking into yours.", "他們有時會揉眼睛而不是直視你的眼睛。"]
-  ]]) + [
-  card("重點1-1", ["介系詞", "Due to 由於"], "C", st("1. [[重點1-1|Due to]] bad management, the company sustained great losses in business.", "由於管理不善，該公司在業務上蒙受了巨大損失。") + ops([["Instead of","不是...而是...",""],["Without","沒有",""],["Due to","由於","引導原因名詞片語。"],["In regard to","關於","= regarding = about。"]], "C")),
-  card("重點1-2", ["介系詞", "without 在不…的情況下"], "D", st("2. One cannot be creative [[重點1-2|without]] being out there and alone...", "一個人在不跳脫常規且獨處的情況下是無法發揮創造力的…") + ops([["instead of","不是...而是",""],["apart from","除...外",""],["besides","除...外 (包含)",""],["without","在不...的情況下","cannot ... without ...（沒有…就無法…）。"]], "D")),
-  card("重點1-3", ["介系詞", "instead of 而非"], "D", st("3. Our habit of relying on intuition [[重點1-3|instead of]] instructions may cause catastrophic consequences.", "我們依賴直覺而非指示的習慣可能會導致災難性的後果。") + ops([["but rather","","需搭配 not... but rather...。"],["other than","","除了。"],["without","","沒有。"],["instead of","而非","取代。"]], "D")),
-  card("重點1-4", ["介系詞", "without 而不…"], "A", st("4. Experts predict that more people will live in rural settings, with technology enabling them to do almost anything they like [[重點1-4|without]] leaving their homes.", "專家預測將有更多人居住在鄉村環境中，科技使他們能夠在「不」離開家的情況下做幾乎任何他們想做的事。") + ops([["without","在不...的情況下","不必離開家。"],["by","","藉由。"],["while","","當…時。"],["instead of","","而不是。"]], "A")),
-  card("重點1-5", ["連接詞", "rather than + (to) VR"], "D", st("5. Some schools encourage students to keep their books in school lockers [[重點1-5|rather than]] (to) carry them around.", "有些學校鼓勵學生把書留在學校的置物櫃，而不是帶著它們到處走。") + ops([["instead","adv.","副詞不能連接兩個動詞結構。"],["instead of","","介系詞後應接 N / V-ing（carrying）。"],["without","","介系詞後應接 V-ing。"],["rather than","而不是","準對等連接詞，後可接與前面對稱的原形動詞或不定詞 (to) carry。"]], "D"))
-].join('');
-
-/* === Part 3: L22~L26 課文與講義重點 2 (轉折語) === */
-const h3 = '<h2 id="p3">L22 ~ L26 課文與講義重點 2 (轉折語辨析)</h2>' +
-  passage("L22 課文段落", [[
-    ["Whether people are telling falsehoods (or not) can also be detected by observing how their eyes move as they speak.", "人們是否在說謊（falsehoods = lies）也可以透過觀察他們說話時眼睛如何移動來偵測。"]
-  ]]) + [
-  card("L24", ["轉折語", "In contrast 相比之下"], "A",
-    st("When right-handed people say true things, their eyes move to their left. [[L24|In contrast]], when they are lying or being “creative” with the truth, their eyes tend to drift toward their right.", "當右撇子說實話時，他們的眼睛會向左移。相比之下，當他們在說謊或對真相「發揮創意」時，他們的眼睛往往會向右飄。") +
-    clue("<code>in / by contrast</code> 用在不同的人事物或兩種不同情況之間的對比（說實話眼睛往左 vs. 說謊眼睛往右）；<code>on the contrary</code> 則用於反駁／更正前一句對同一件事的否定說法。") +
+  ]],
+  "• <b><code>without</code></b>：如果沒有／而沒有／雖然沒有（表伴隨否定狀態）。<br>" +
+  "• <b><code>instead of</code></b>：而非／而不是（表「取 A 捨 B」的替代關係）。",
+  "p2", "graded") + [
+  card(6, ["講義重點1-①", "考點：因果介系詞片語", "詞性需求：介系詞片語（後接名詞片語）"], "C",
+    st("[[6|Due to]] bad management, the company sustained great losses in business.", "由於管理不善，該公司在業務上蒙受了巨大損失。") +
+    clue("前半句 <code>bad management</code>（管理不善）是「原因」，後半句 <code>sustained great losses</code>（蒙受巨大損失）是「結果」。兩者為明確的<b>因果關係</b>，故選表原因的介系詞片語 <code>Due to</code>。") +
     ops([
-      ["In contrast", "相比之下", "用於不同情況或事物的對比。"],
-      ["On the contrary", "恰恰相反", "用於反駁前句的否定說法。"],
-      ["Rather", "更確切地說；相反地", "= Instead (adv.)，常接在否定句後。"],
-      ["To be sure", "誠然；的確", "後常接 but 作讓步。"]
+      ["Instead of", "而非；而不是", "<b>為何錯：</b>表示「替代關係」（沒有發生 A，而是發生 B），若填入會變成「公司不是管理不善，而是蒙受損失」，違背因果邏輯。<br><b>如何才對：</b>用於取代關係，例如：<i><b>Instead of</b> cutting costs, the company expanded too fast.</i>"],
+      ["Without", "如果沒有；沒有", "<b>為何錯：</b>表示「缺少某條件」，填入會變成「沒有管理不善，公司就蒙受損失」，意思完全相反。<br><b>如何才對：</b>須搭配正面名詞才合邏輯，例如：<i><b>Without</b> proper management, the company sustained great losses.</i>"],
+      ["Due to", "由於；因為", "表原因的介系詞片語（＝because of / owing to），後接名詞片語 <code>bad management</code>，精準說明虧損原因。"],
+      ["In regard to", "關於", "<b>為何錯：</b><code>with/in regard to = regarding = about</code>，僅用於引出討論主題，無法表達「因為管理不善導致虧損」的因果關係。<br><b>如何才對：</b>用於引出話題，例如：<i><b>In regard to</b> bad management, the board plans to replace the CEO.</i>"]
+    ], "C") +
+    supp("📌 單字補充", "<code>sustain</code> vt. 遭受／承受（損失、傷害）；<code>with / in regard to = regarding = about</code> 關於。")
+  ),
+
+  card(7, ["講義重點1-②", "考點：雙重否定 cannot ... without ...", "詞性需求：介系詞（後接動名詞）"], "D",
+    st("One cannot be creative [[7|without]] being out there and alone; the extent of the aloneness depends on the extent of the creativity. The more creative the act, the more completely alone one is.", "一個人在不跳脫常規且獨處的情況下是無法發揮創造力的；獨處的程度取決於創造力的程度。行為越具創造性，人就越徹底地孤獨。") +
+    clue("從分號後的解釋「獨處程度取決於創造力程度、越有創意就越孤獨」可知，<b>跳脫常規與獨處是創造力的必要條件</b>。搭配前面的否定 <code>cannot</code>，構成經典雙重否定 <code>cannot ... without + V-ing</code>（沒有…就無法…／在不…的情況下不可能…）。") +
+    ops([
+      ["instead of", "不是…（而是…）", "<b>為何錯：</b>表「取代」，填入會變成「無法發揮創意，而不是獨處」，與後句「創造力仰賴獨處」的語意衝突。<br><b>如何才對：</b>表「不但不 A，反而 B」或「以 B 取代 A」，例：<i><b>Instead of</b> being annoyed, he seemed quite pleased.</i>（他不但不生氣，反而相當愉快。）"],
+      ["apart from", "除…外（包含或不包含）", "<b>為何錯：</b><code>apart from</code> 可表 <code>except for</code>（扣掉某項）或 <code>besides</code>（除了某項之外還有），放進 <code>cannot be creative ____ being alone</code> 無法構成「缺此不可」的必要條件語意。<br><b>如何才對：</b>例 1（表扣除）：<i><b>Apart from</b> (= Except for) the rain, it was a perfect day for hiking.</i><br>例 2（表包含）：<i><b>Apart from</b> (= Besides) English, she is also fluent in Spanish.</i>"],
+      ["besides", "除…外（包含）", "<b>為何錯：</b><code>besides</code> 表「除了…之外（還有）」，只用於累加補充，與本句「沒有獨處就不能有創意」的條件邏輯不符。<br><b>如何才對：</b>用於累加概念，例如：<i><b>Besides</b> English, she also speaks French.</i>"],
+      ["without", "在不…的情況下；而不…", "與前方的 <code>cannot</code> 形成雙重否定（沒有跳脫常規與獨處，就無法有創意），完全呼應後文論點。（例：<i>You shouldn't drive for more than three hours <b>without</b> taking a break.</i>）"]
+    ], "D") +
+    supp("📌 單字補充", "<code>out there</code> (adj.) 不尋常的／古怪的／不依慣例的；<code>extent</code> (n.) 程度。")
+  ),
+
+  card(8, ["講義重點1-③", "考點：instead of（而非）與其他片語辨析", "詞性需求：介系詞片語（連接對比名詞）"], "D",
+    st("Our habit of relying on intuition [[8|instead of]] instructions may cause catastrophic consequences.", "我們依賴直覺而非指示的習慣，可能會導致災難性的後果。") +
+    clue("句中對比兩個名詞：<code>intuition</code>（直覺）與 <code>instructions</code>（指示／說明）。「依賴直覺<b>而不是</b>照著指示做」屬於「取 A 捨 B」的替代關係，故選 <code>instead of</code>。") +
+    ops([
+      ["but rather", "而是（對等連接片語）", "<b>為何錯：</b><code>but rather</code> 必須搭配前面的否定字 <code>not</code> 使用（<code>not A but (rather) B</code>，不是 A 而是 B），本句前方沒有否定詞。<br><b>如何才對：</b>須加上 <code>not</code> 形成對稱，例如：<i>We should rely <b>not</b> on intuition <b>but rather</b> on instructions.</i>"],
+      ["other than", "除了…之外", "<b>為何錯：</b><code>other than</code>（＝except / apart from）多用於否定句或疑問句表「除了…之外沒有別的」，無法表達「選擇依賴直覺而非指示」。<br><b>如何才對：</b>用於否定句表排除，例如：<i>He had no choice <b>other than</b> to follow the instructions.</i>"],
+      ["without", "沒有", "<b>為何錯：</b><code>without instructions</code> 會變成「在沒有指示的情況下依賴直覺」（暗示根本沒有提供指示），不如 <code>instead of</code> 精準表達「明明有指示卻偏偏只靠直覺」的習慣問題。<br><b>如何才對：</b>當語境確實是「缺乏指示」時才用 <code>without</code>，例如：<i>Attempting to assemble the machine <b>without</b> instructions is risky.</i>"],
+      ["instead of", "而非；而不是", "精準表達「依賴直覺『而非』指示」，呈現兩種做法的取捨對比，最符合語意與文法。"]
+    ], "D") +
+    supp("📌 單字與易混淆字補充",
+      "• <code>intuition</code> 直覺 vs. <code>tuition</code> 學費；<code>the sixth sense</code> 第六感；<code>instinct</code> 本能。<br>" +
+      "• <code>catastrophe = disaster = calamity</code> (n.) 災難／極失敗的事物 → <code>catastrophic = disastrous = calamitous</code> (adj.) 災難性的。<br>" +
+      "• <code>consequence<b>s</b></code>（常用複數）不好的後果；<code>not A but (rather) B</code> 不是 A 而是 B。"
+    )
+  ),
+
+  card(9, ["講義重點1-④", "考點：without + V-ing（而不必…）", "詞性需求：介系詞（後接動名詞）"], "A",
+    st("Experts predict that more people will live in rural settings, with technology enabling them to do almost anything they like [[9|without]] leaving their homes.", "專家預測將有更多人居住在鄉村環境中，科技使他們能夠在「不必」離開家的情況下做幾乎任何他們想做的事。") +
+    clue("科技讓人們住在鄉村也能做幾乎任何事，顯然是指「<b>不用</b>離開家門」就能辦到（如網購、遠距辦公），空格後接動名詞 <code>leaving</code>，選表伴隨否定的介系詞 <code>without</code>。") +
+    ops([
+      ["without", "在不…的情況下；而不必…", "<code>without leaving their homes</code>（不必離開家門），完美說明科技帶來的便利性。"],
+      ["by", "藉由；透過", "<b>為何錯：</b>填入會變成「藉由離開家門來做任何事」，與科技讓人足不出戶的文意完全相反。<br><b>如何才對：</b>表「透過某種方式」才用 <code>by</code>，例如：<i>Technology enables them to work <b>by</b> using high-speed internet.</i>"],
+      ["while", "當…的時候（連接詞）", "<b>為何錯：</b>填入會變成「在離開家門的時候做任何事」，語意不合邏輯（且科技讓人們不用出門）。<br><b>如何才對：</b>表兩個同時進行的動作才用 <code>while + V-ing</code>，例如：<i>They can listen to podcasts <b>while</b> commuting to work.</i>"],
+      ["instead of", "而非；而不是", "<b>為何錯：</b><code>instead of</code> 強調「放棄離家，改做其他事來取代離家」，但「做任何想做的事」與「離開家」並非互斥的二選一選項，而是「在不離家的前提下完成各種事」。<br><b>如何才對：</b>用於二選一的替代行為，例如：<i>They chose to stay home <b>instead of</b> going out in the rain.</i>"]
+    ], "A") +
+    supp("📌 單字補充", "<code>rural</code> (adj.) 鄉村的；<code>setting<b>s</b></code> (n.) 環境、背景。")
+  ),
+
+  card(10, ["講義重點1-⑤", "考點：rather than + (to) VR 對稱結構", "詞性需求：準對等連接詞"], "D",
+    st("Some schools encourage students to keep their books in school lockers [[10|rather than]] (to) carry them around.", "有些學校鼓勵學生把書留在學校的置物櫃裡，而不是帶著它們到處走。") +
+    clue("看空格後方為<b>原形動詞（或不定詞）</b><code>(to) carry</code>，與前面的 <code>to keep</code> 形成平行對比！<br>• 介系詞（<code>instead of</code>、<code>without</code>）後面只能接名詞或 V-ing，不能接 <code>(to) VR</code>。<br>• 只有準對等連接詞 <code>rather than</code> 可以連接兩個對稱的 <code>(to) VR</code> 結構！") +
+    ops([
+      ["instead", "adv. 反而；取而代之", "<b>為何錯：</b><code>instead</code> 是<b>副詞</b>，沒有連接詞或介系詞功能，不能直接放進句中連接 <code>(to) carry</code>。<br><b>如何才對：</b>須獨立成句或放句尾，例如：<i>Don't carry your books around; keep them in your locker <b>instead</b>.</i>"],
+      ["instead of", "prep. 而不是（＋N / V-ing）", "<b>為何錯：</b><code>instead of</code> 是<b>介系詞片語</b>，後方必須接名詞或動名詞（V-ing），不可接原形動詞 <code>carry</code> 或不定詞 <code>to carry</code>。<br><b>如何才對：</b>必須將後方動詞改為動名詞，即 <code>instead of <b>carrying</b> them around</code>。"],
+      ["without", "prep. 沒有（＋N / V-ing）", "<b>為何錯：</b>同樣為介系詞，不可接 <code>(to) carry</code>，且語意「鼓勵把書放櫃子而不帶著走」不如「而非帶著走」自然。<br><b>如何才對：</b>須接動名詞 <code>without carrying</code>，例如：<i>Students can walk home lightly <b>without carrying</b> heavy books.</i>"],
+      ["rather than", "conj. 而不是（連接對等結構）", "準對等連接詞，前後連接對稱的動作 <code>to keep ... rather than (to) carry ...</code>（第二個 <code>to</code> 可省略），文法與語意皆完美。"]
+    ], "D") +
+    supp("📌 單字補充", "<code>locker</code> (n.) 可上鎖的置物櫃。")
+  )
+].join('') + groupGradeBox('p2', '講義重點 1（介系詞片語）', 6, 10, 1);
+
+/* === Part 3: L22~L28 課文、講義重點 2 (轉折語 Q11–Q20) & 講義重點 3 === */
+const h3 = '<h2 id="p3">Part 3：L22 ~ L28 課文、講義重點 2（轉折語辨析）與講義重點 3</h2>' +
+  passage("L22 課文段落與名詞子句分析", [[
+    ["Whether people are telling falsehoods (= lies) (or not) can also be detected by observing how their eyes move as (= when) they speak.", "人們是否在說謊（falsehoods = lies）也可以透過觀察他們說話時眼睛如何移動來偵測。"]
+  ]],
+  "<b>句構拆解：</b><br>1) <code>Whether people are telling falsehoods (or not)</code> 為<b>名詞子句</b>，作本句的<b>主詞</b>。<br>2) <code>how their eyes move as they speak</code> 為<b>名詞子句</b>，作介系詞後方 <code>observing</code> 的<b>受詞</b>（<code>as = when</code>）。",
+  "p3", "graded") + [
+  card(11, ["L24", "考點：In contrast vs. On the contrary", "詞性需求：轉折副詞片語"], "A",
+    st("When right-handed people say true things, their eyes move to their left. [[11|In contrast]], when they are lying or being “creative” with the truth, their eyes tend to drift toward their right.", "當右撇子說實話時，他們的眼睛會向左移。相比之下，當他們在說謊或對真相「發揮創意」時，他們的眼睛往往會向右飄。") +
+    clue("大考最愛考的對比轉折語區分：<br>• <b><code>In / By contrast</code>（相比之下）</b>：用在<b>不同的人、事、物或兩種不同情境</b>之間的對比 → 本句對比「(前)右撇子<b>說實話</b> vs. (後)右撇子<b>說謊</b>」兩種不同情境，故選 <code>In contrast</code>。<br>• <b><code>On the contrary</code>（恰恰相反）</b>：用在<b>前後相同的人事物</b>，直接反駁或更正前句的否定說法。") +
+    ops([
+      ["In contrast", "相比之下", "<code>in / by contrast</code> 用於對比兩種不同情境（說實話眼睛往左 vs. 說謊眼睛往右），完全精準。"],
+      ["On the contrary", "恰恰相反", "<b>為何錯：</b><code>on the contrary</code> 用於針對「同一件事」反駁前句的否定說法（不是 A，恰恰相反是 B），本句前句為肯定事實陳述，後句換成另一種情況（說謊）來對比，並非反駁前句。<br><b>如何才對：</b>前句須為否定或錯誤假設，後句直接推翻，例如：<i>He isn't shy; <b>on the contrary</b>, he loves public speaking.</i>"],
+      ["Rather", "反而；更確切地說", "<b>為何錯：</b><code>Rather = Instead (adv.)</code>，常用於修正或取代前句的否定敘述（「不是 A，而是 B」），無法用來並列對比兩種不同情況。<br><b>如何才對：</b>接在否定句後表修正，例如：<i>He didn't apologize. <b>Rather</b>, he blamed me for the mistake.</i>"],
+      ["To be sure", "的確；誠然", "<b>為何錯：</b><code>To be sure = Indeed</code>，用於表達讓步（「誠然…，但是…」），與本句前後明顯對比的邏輯不符。<br><b>如何才對：</b>用於讓步句，後方常接 <code>but / however</code>，例如：<i><b>To be sure</b>, the task is difficult, but we will finish it on time.</i>"]
+    ], "A") +
+    supp("📌 L26 進階文法：be + adj. vs. be being + adj.",
+      "課文原句：<i>...when they are lying or <b>being “creative”</b> with the truth...</i><br>" +
+      "• <b><code>be + adj.</code> 表「穩定的特質」</b>：<i>Ellen <b>is polite</b>.</i> → Ellen 本質上是個有禮貌的人。<br>" +
+      "• <b><code>be being + adj.</code> 表「一時的行為」</b>：<i>Ian did say he likes her singing, but I think he <b>was just being polite</b>.</i> → 他那時的行為只是想客套、表示禮貌而已。<br>" +
+      "<b>💡 講義重點 2 例題前補充單字：</b><code>in terms of</code> 就…而言｜<code>in case of</code> 在發生…時／以免｜<code>but for</code> 要不是｜<code>conference</code> 研討會｜<code>assembly</code> 集會。"
+    )
+  ),
+
+  card(12, ["講義重點2-①", "88學測", "考點：In fact（加強語氣）", "詞性需求：轉折副詞片語"], "C",
+    st("Good listeners are inclined to accept or tolerate rather than to judge and criticize. Therefore, they have fewer enemies than other people. [[12|In fact]], they are probably the most loved of people.", "好的傾聽者傾向於接受或包容，而不是評判和批評。因此，他們的敵人比其他人少。事實上，他們可能是最受喜愛的人。") +
+    clue("前句說「敵人比別人少」，後句程度進一步拉高到「可能是最受喜愛的人」，屬於<b>語意遞進／加強</b>！<br>記住口訣：<b>「事實有兩種：加強 ＆ 更正」</b>，此處正是 <code>In fact</code> 的加強遞進用法。") +
+    ops([
+      ["In contrast", "相比之下", "<b>為何錯：</b>用於對比兩個相反的事物或情境，但本句前後主詞都是「好的傾聽者」，且語氣方向一致（都是正面評價）。<br><b>如何才對：</b>用於不同對象的對比，例如：<i>Good listeners have few enemies. <b>In contrast</b>, harsh critics are rarely liked.</i>"],
+      ["In particular", "特別是；尤其是", "<b>為何錯：</b>用於從大範圍中舉出「特定例子或細節」，但「最受喜愛的人」不是「敵人少」的其中一個特例，而是程度上的進一步加強。<br><b>如何才對：</b>用於特指某個項目，例如：<i>I love fruit, <b>in particular</b> mangoes.</i>"],
+      ["In fact", "事實上（加強遞進）", "承接「敵人較少」，進一步加強語氣說明「甚至是最受大家喜愛的人」，完全契合語意。"],
+      ["In other words", "換句話說", "<b>為何錯：</b>用於「用不同字眼重述完全相同的意思」（等價換算），但「敵人少」並不等同於「最受喜愛」，後句語意明顯更強烈。<br><b>如何才對：</b>前後語意須完全對等，例如：<i>He was asked to leave; <b>in other words</b>, he was fired.</i>"]
+    ], "C") +
+    supp("📌 in fact 的兩種用法與單字補充",
+      "• <b>加強遞進：</b><i>I know the mayor really well. <b>In fact</b>, I had dinner with her last week.</i><br>" +
+      "• <b>更正事實：</b><i>She told me it'd be cheap, but <b>in fact</b> it cost me nearly $500.</i><br>" +
+      "• <b>單字：</b><code>be inclined to = tend to</code>（傾向於）；<code>tolerate</code> 包容；<code>judge</code> 批評／評判。"
+    )
+  ),
+
+  card(13, ["講義重點2-②", "110高三月考", "考點：By contrast（不同主體對比）", "詞性需求：轉折副詞片語"], "B",
+    st("The petrol scooter, as its name suggests, uses gas as fuel. [[13|By contrast]], the electric scooter runs on electric energy stored in the battery, thus producing less air pollution.", "正如其名，汽油機車使用汽油作為燃料。相比之下，電動機車依賴儲存在電池中的電能運行，從而產生較少的空氣污染。") +
+    clue("前句主詞為 <code>The petrol scooter</code>（汽油機車），後句主詞換成 <code>the electric scooter</code>（電動機車）。<b>兩個不同事物之間的差異對比</b>，必須選 <code>By contrast</code>（＝In contrast）。") +
+    ops([
+      ["On the contrary", "恰恰相反", "<b>為何錯：</b>用於針對「同一主體」推翻前句的否定說法，本句前後是兩種不同的機車（汽油 vs. 電動）作對比，且前句並非否定句。<br><b>如何才對：</b>前句須否定同一對象，例如：<i>Electric scooters are not slow; <b>on the contrary</b>, they accelerate very quickly.</i>"],
+      ["By contrast", "相比之下", "精準對比「汽油機車」與「電動機車」兩種不同交通工具的動力來源與環保表現。"],
+      ["In addition", "此外", "<b>為何錯：</b>表「同方向的額外補充」，但本句重點在於凸顯兩者的燃料與空污差異，而非單純累加資訊。<br><b>如何才對：</b>用於補充同一主體的另一個優點，例如：<i>Electric scooters produce less pollution. <b>In addition</b>, they are much quieter.</i>"],
+      ["Likewise", "同樣地", "<b>為何錯：</b><code>Likewise = in the same way</code>，表前後兩者具有「相同」特徵，與本句「燒汽油 vs. 用電能」的對比相反。<br><b>如何才對：</b>用於指出兩者的共通點，例如：<i>Gas cars require regular maintenance. <b>Likewise</b>, petrol scooters need periodic oil changes.</i>"]
+    ], "B") +
+    supp("📌 單字補充", "<code>petrol</code> 汽油（＝gas）；<code>scooter</code> 速克達機車；<code>suggest</code> 暗示；<code>fuel</code> 燃料；<code>store</code> vt. 儲存；<code>Likewise = in the same way</code> 同樣地。")
+  ),
+
+  card(14, ["講義重點2-③", "考點：On the contrary（直接反駁提問）", "詞性需求：轉折副詞片語"], "C",
+    st("Carla: Have you two been fighting?<br>Frasier: [[14|On the contrary]]. Cam and I are here to announce the cessation of all hostilities between us. We are officially friends.", "Carla：你們兩個在打架嗎？<br>Frasier：恰恰相反。Cam 和我是來宣布停止我們之間的所有敵意的。我們正式成為朋友了。") +
+    clue("Carla 猜測兩人「在吵架／打架」，Frasier 針對<b>同一件事</b>直接反駁「不只沒打架，還正式和好成為朋友了」，必須使用表直接推翻的 <code>On the contrary</code>！") +
+    ops([
+      ["In contrast", "相比之下", "<b>為何錯：</b>用於比較兩件不同的事物，不能用來直接否決並反駁對方的提問或猜測。<br><b>如何才對：</b>用於比較兩方差異，例如：<i>Cam used to be my rival. <b>In contrast</b>, Niles has always been my ally.</i>"],
+      ["In other words", "換句話說", "<b>為何錯：</b>表示同意對方的說法並換句話重述，會變成「換句話說我們確實一直在打架」，與後文「正式成為朋友」完全矛盾。<br><b>如何才對：</b>用於重申或簡化前文，例如：<i>We ended all hostilities; <b>in other words</b>, we made peace.</i>"],
+      ["On the contrary", "恰恰相反", "直接反駁對方的猜測（沒在吵架，反而和好了），可獨立作回應句，完全正確。"],
+      ["To the contrary", "相反地（多作形容詞／副詞後位修飾）", "<b>為何錯：</b><code>to the contrary</code> 通常放在名詞或動詞後方作修飾語（如 <i>evidence to the contrary</i> 相反的證據、<i>believe to the contrary</i> 持相反看法），或寫 <code>to the contrary of + N</code>（與…相反的是），不單獨放句首作獨立回應。<br><b>如何才對：</b>作後位修飾，例如：<i>There is no evidence <b>to the contrary</b>.</i>（沒有相反的證據。）"]
+    ], "C") +
+    supp("📌 單字補充", "<code>cessation</code> (n.) 停止；<code>hostility</code> (n.) 敵意／衝突。")
+  ),
+
+  card(15, ["講義重點2-④", "106學測", "考點：Accordingly（因此）", "詞性需求：因果轉折副詞"], "D",
+    st("Research has proven that weather plays a part in our moods: Warmer temperatures and exposure to sunshine increase positive thinking, whereas (= and in contrast) cold, rainy days bring anxiety and fatigue. [[15|Accordingly]], many people believe that bad weather can reduce productivity and efficiency.", "研究證明天氣會影響我們的情緒：溫暖的氣溫與接觸陽光能增加正面思考，而寒冷多雨的日子則帶來焦慮與疲勞。因此，許多人認為惡劣的天氣會降低生產力與效率。") +
+    clue("前句提出研究結論：「寒冷雨天會帶來焦慮與疲勞（原因）」，後句接著推論：「許多人相信壞天氣會降低生產力與效率（結果）」。前後為順承的<b>因果推論</b>，選 <code>Accordingly</code>（＝therefore / thus）。") +
+    ops([
+      ["At most", "最多；至多", "<b>為何錯：</b>用於限制數量或程度的上限（如「最多 50 人」），無法連接「天氣影響情緒」與「降低效率」的因果句。<br><b>如何才對：</b>修飾數量或程度，例如：<i>The repair will take three days <b>at most</b>.</i>"],
+      ["In contrast", "相比之下", "<b>為何錯：</b>前句的 <code>whereas</code> 已經完成了「晴天 vs. 雨天」的對比；空格後並未對比另一種天氣，而是順著「壞天氣帶來焦慮疲勞」往下推論結果。<br><b>如何才對：</b>若後句改講「好天氣能提升效率」才用對比，例如：<i>Cold days bring fatigue. <b>In contrast</b>, sunny days boost productivity.</i>"],
+      ["Literally", "照字面意義地；真的（非誇飾）", "<b>為何錯：</b>用於強調某句話是字面上的真實情況（例：<i>He is <b>literally</b> crazy.</i> 他是病理上真的瘋了），不能作因果轉折詞。<br><b>如何才對：</b>修飾動詞或形容詞表非比喻用法，例如：<i>The town was <b>literally</b> wiped off the map by the storm.</i>"],
+      ["Accordingly", "因此；相應地", "<code>accordingly = therefore = thus</code> (adv.)，順理成章地由「壞天氣導致焦慮疲勞」推論出「壞天氣降低生產力與效率」。"]
+    ], "D") +
+    supp("📌 單字補充", "<code>temperature</code> 溫度｜<code>exposure to sunshine</code> 接觸陽光（＝曬太陽）｜<code>positive thinking</code> 正面思考｜<code>whereas</code> (conj.) 而｜<code>anxiety</code> (n.) 焦慮｜<code>fatigue</code> (n.) 疲勞｜<code>productivity</code> 生產力／創造力｜<code>efficiency</code> 效率。")
+  ),
+
+  card(16, ["講義重點2-⑤", "考點：As such（正因如此／作為這樣的存在）", "詞性需求：轉折片語"], "D",
+    st("The eastern dragon, for example, is a benevolent creature that controls bodies of water and represents good fortune. [[16|As such]], people born in the Year of the Dragon are said to be healthy, wealthy, and wise.", "例如，東方龍是一種掌管水域並代表好運的仁慈生物。正因如此（作為這樣代表好運的生物），據說在龍年出生的人健康、富有且聰明。") +
+    clue("前句定義東方龍的身分與象徵（<code>a benevolent creature that ... represents good fortune</code>），後句順著這個特質引出結果（龍年出生的人被認為健康、富有且聰明）。<br><code>as such = as such a creature</code>（<code>such</code> 作代名詞「這樣的人事物」），引申為「正因如此」。") +
+    ops([
+      ["On the other hand", "另一方面（≒ however）", "<b>為何錯：</b>用於引出與前文相對或相反的觀點，但本句前後皆在讚美東方龍帶來的吉祥特質，並無轉折。<br><b>如何才對：</b>對比不同立場或面向，例如：<i>Eastern dragons represent good luck. <b>On the other hand</b>, Western dragons are often seen as evil.</i>"],
+      ["(Ever) since", "從那時起（adv.）", "<b>為何錯：</b>用於搭配<b>完成式</b>表達從過去某時間點持續至今（例：<i>I've never seen her <b>(ever) since</b>.</i>），本句前句未提及過去時間點，後句也不是完成式。<br><b>如何才對：</b>搭配過去時間點與現在完成式，例如：<i>She moved away in 2020 and I haven't heard from her <b>ever since</b>.</i>"],
+      ["In contrast", "相比之下", "<b>為何錯：</b>前後並無對比關係，而是「因為龍象徵好運 → 所以龍年寶寶被認為好命」的順承關係。<br><b>如何才對：</b>對比兩種不同文化或對象，例如：<i>The eastern dragon brings rain. <b>In contrast</b>, the western dragon breathes fire.</i>"],
+      ["As such", "作為這樣的存在；正因如此", "<code>as such = as a creature that represents good fortune</code>，完美承接前句對東方龍的定位並導出後句結果。"]
+    ], "D") +
+    supp("📌 單字補充", "<code>dragon</code> 龍｜<code>benevolent</code> 善意的／仁慈的｜<code>body of water</code> 水域（湖水、海水等）｜<code>represent</code> 代表｜<code>such</code> (pron.) 這樣的人事物。")
+  ),
+
+  card(17, ["講義重點2-⑥", "考點：on the contrary（前否定、後反駁）", "詞性需求：轉折副詞片語"], "A",
+    st("Good writers do not always write explicitly; [[17|on the contrary]], they often express what they really mean in an indirect way.", "優秀的作家並不總是寫得很直白；相反地，他們經常以間接的方式表達他們真正的意思。") +
+    clue("前半句先<b>否定</b>同一群主體（<code>Good writers</code>）的某種做法（<code>do not always write explicitly</code> 不總是直白地寫），後半句立刻提出<b>相反的實際做法</b>（<code>in an indirect way</code> 用間接的方式表達）。前後為「同一主體＋前否定、後更正」，是 <code>on the contrary</code> 的最經典考題！") +
+    ops([
+      ["on the contrary", "相反地；恰恰相反", "針對同一主詞 <code>Good writers</code>，反駁前句的否定敘述並給出相反事實，完全符合文法與語意。"],
+      ["namely", "也就是說（＝in other words）", "<b>為何錯：</b><code>namely</code> 用來具體列舉或同義解釋前文提到的項目，但「以間接方式表達」是對「不直白寫作」的反向對照，而非列舉明細。<br><b>如何才對：</b>用於明確列出前文提到的對象，例如：<i>Only two writers won the prize, <b>namely</b> John and Mary.</i>"],
+      ["in a way", "某種程度上", "<b>為何錯：</b>用於緩和語氣、表示部分認同，無法傳達 <code>explicitly</code>（明確直白）與 <code>indirect</code>（間接）之間鮮明的反義轉折。<br><b>如何才對：</b>表某種觀點或程度上成立，例如：<i><b>In a way</b>, I agree with your criticism.</i>"],
+      ["in contrast", "相比之下", "<b>為何錯：</b><code>in contrast</code> 用於「不同人事物」之間的對比；本句前後主詞都是同一群 <code>Good writers</code>，且前句有明確否定詞 <code>do not</code>，應用 <code>on the contrary</code>。<br><b>如何才對：</b>當主詞換成另一類作家時才用 <code>in contrast</code>，例如：<i>Journalists write explicitly; <b>in contrast</b>, poets often use indirect metaphors.</i>"]
+    ], "A") +
+    supp("📌 單字補充", "<code>explicit</code> (adj.) 明示的／表達清楚的；<code>indirect</code> (adj.) 間接的。")
+  ),
+
+  card(18, ["講義重點2-⑦", "110高三月考", "考點：before long（不久之後）", "詞性需求：時間副詞片語"], "C",
+    st("Once on a trip, Gordon Hempton, an acoustic ecologist, came across what he thought was the quietest place in the US, where no man-made noises whatsoever could be heard. He vowed to protect this place from noise pollution. However, [[18|before long]], navy airplanes started practicing in the skies above and the quietest spot was quiet no more.", "有一次在旅途中，聲音生態學家 Gordon Hempton 偶然發現了一個他認為是全美最安靜的地方，在那裡聽不到任何一點人為噪音。他發誓要保護這個地方免受噪音污染。然而，不久之後，海軍飛機開始在上方天空演習，這個最安靜的地方就不再安靜了。") +
+    clue("注意空格前已經有了轉折詞 <code>However</code>（然而）！前面說他發誓要保護這片淨土，接著 <code>However</code> 轉折後敘述後續發生的事（海軍飛機開始演習），因此空格處需要一個<b>時間副詞片語</b>來銜接事件發展，選 <code>before long</code>（不久之後）。") +
+    ops([
+      ["on the contrary", "恰恰相反", "<b>為何錯：</b>(1) 前面已有轉折詞 <code>However</code>，語意重複；(2) 前句是他「發誓保護」，後句是「海軍飛機來演習」，兩者主詞與事件不同，並非對前句的否定反駁。<br><b>如何才對：</b>刪除 <code>However</code> 且前句須為否定句，例如：<i>The place did not stay quiet; <b>on the contrary</b>, it became deafeningly loud.</i>"],
+      ["to achieve this goal", "為了達成這個目標", "<b>為何錯：</b>海軍飛機來天空演習會「破壞」他保護安靜淨土的目標，完全不是為了達成目標。<br><b>如何才對：</b>後句須描述他採取的保護行動，例如：<i><b>To achieve this goal</b>, he launched a national campaign against noise pollution.</i>"],
+      ["before long", "不久之後（＝soon）", "與前面的 <code>However</code> 搭配自然（然而，不久之後…），流暢銜接他許下承諾後很快發生變故的時間脈絡。"],
+      ["to be exact", "更精確地說", "<b>為何錯：</b>用於修正或提供更精準的數字、名稱或細節，但「海軍飛機演習」是一個新發生的轉折事件，不是對「發誓保護」的精確補充。<br><b>如何才對：</b>用於精確修正數據或事實，例如：<i>It took over a month—35 days, <b>to be exact</b>.</i>"]
+    ], "C") +
+    supp("📌 單字與句型補充",
+      "• <code>acoustic</code> 音響學的／空間傳聲的（<code>acoustic guitar</code> 木吉他）｜<code>ecologist</code> 生態學家｜<code>come across</code> 偶然發現｜<code>navy</code> 海軍。<br>" +
+      "• <code>no + N + whatsoever</code>：沒有任何（加強否定）。<br>" +
+      "• <code>vow</code> vt. 對自己或別人鄭重地許下承諾：<br>" +
+      "　例 1：<i>I <b>vowed that</b> I would never drink again.</i><br>" +
+      "　例 2：<i>The president has <b>vowed to</b> help the earthquake victims.</i>"
+    )
+  ),
+
+  card(19, ["講義重點2-⑧", "北聯", "考點：In contrast（不同文化對比）", "詞性需求：轉折副詞片語"], "A",
+    st("The individualistic orientation of the US culture stresses personal choice in matters of the heart. [[19|In contrast]], many traditional societies throughout the world reject individual choice and romance as a basis for marriage.", "美國文化的個人主義傾向強調在感情事務上的個人選擇。相比之下，世界上許多傳統社會拒絕將個人選擇和浪漫作為婚姻的基礎。") +
+    clue("前句談 <code>the US culture</code>（強調個人選擇），後句換成 <code>many traditional societies</code>（拒絕以個人選擇和浪漫為婚姻基礎）。<b>兩個不同文化主體的鮮明對比</b>，選 <code>In contrast</code>。") +
+    ops([
+      ["In contrast", "相比之下", "精準對比「美國個人主義文化」與「世界許多傳統社會」截然不同的婚姻觀。"],
+      ["In other words", "換句話說", "<b>為何錯：</b>表示前後意思相同，但「強調個人選擇」與「拒絕個人選擇」正好相反。<br><b>如何才對：</b>前後語意須一致，例如：<i>US culture stresses personal choice; <b>in other words</b>, individuals decide whom to marry.</i>"],
+      ["In consequence", "因此（＝as a consequence）", "<b>為何錯：</b>表示因果關係，但美國文化重視個人選擇並不是導致其他傳統社會拒絕浪漫婚姻的原因。<br><b>如何才對：</b>用於結果句，例如：<i>They value personal freedom; <b>in consequence</b>, arranged marriages are rare there.</i>"],
+      ["In conclusion", "總之（＝in sum / to sum up）", "<b>為何錯：</b>用於文章結尾總結全文重點，但本句是提出另一個相反的社會現象來作對比，並非總結。<br><b>如何才對：</b>用於歸納前文所有論點，例如：<i><b>In conclusion</b>, marriage customs vary greatly across cultures.</i>"]
+    ], "A") +
+    supp("📌 單字補充", "<code>individualistic</code> 個人主義的｜<code>orientation</code> 傾向｜<code>stress</code> 強調｜<code>reject</code> 拒絕。")
+  ),
+
+  card(20, ["講義重點2-⑨", "102學測月考題", "考點：aside from（除了…之外）", "詞性需求：介系詞片語"], "A",
+    st("Space is where our future is—trips to the Moon, Mars and beyond. Most people would think that [[20|aside from]] comets and stars there is little else out there.", "太空是我們的未來所在——前往月球、火星以及更遠之處的旅程。大多數人會認為，除了彗星和星星之外，那裡幾乎沒有其他東西存在。") +
+    clue("抓出後方關鍵字 <code>there is <b>little else</b> out there</code>（幾乎沒有「其他」東西）。搭配 <code>else</code> 表「除了彗星和星星之外，幾乎沒有別的」，必須用 <code>aside from</code>（＝apart from / other than）。") +
+    ops([
+      ["aside from", "除…之外（＝apart from / other than）", "與後文的 <code>little else</code> 呼應，表達「除了彗星與恆星之外，太空裡幾乎沒有其他東西」，語意完全通順。"],
+      ["rather than", "而不是", "<b>為何錯：</b>表「取捨替代」（要 A 不要 B），放入 <code>____ comets and stars there is little else</code> 句型完全不通。<br><b>如何才對：</b>連接兩個對稱選項，例如：<i>Humans will explore Mars <b>rather than</b> stay on Earth forever.</i>"],
+      ["regardless of", "不論；儘管", "<b>為何錯：</b>表示「不受某條件影響」，填入會變成「不管彗星和星星，那裡幾乎沒有別的東西」，邏輯不合。<br><b>如何才對：</b>用於讓步條件，例如：<i>Space exploration continues <b>regardless of</b> the high cost.</i>"],
+      ["in contrast to", "與…相比", "<b>為何錯：</b>表「與某物對比」，後句主詞應為另一個與彗星、星星形成對比的事物，而非 <code>there is little else</code>。<br><b>如何才對：</b>後句須出現對比對象，例如：<i><b>In contrast to</b> Earth, the Moon has no breathable atmosphere.</i>"]
+    ], "A") +
+    supp("📌 單字補充", "<code>and beyond</code> = <code>and beyond (the Moon and Mars)</code> 以及（比月亮與火星）更遠的地方｜<code>comet</code> 彗星｜<code>out there</code> 存在（於外面／太空中）。")
+  )
+].join('') + groupGradeBox('p3', 'L24 & 講義重點 2（轉折語辨析）', 11, 20, 1) +
+  passage("【補齊】L28 課文與講義重點 3：the reverse is true", [[
+    ["The reverse is true for left-handed people.", "對於左撇子而言，情況正好相反。（the reverse is true＝剛好相反／相反的陳述才是對的）"],
+    ["【講義重點 3 翻譯例句】I thought (that) I would hate living in the country(side), but in fact the reverse is true.", "我以為我會討厭住在鄉下，但其實剛好相反。（注意：「我以為…」表過去錯誤想法，用過去式 <code>I thought ... would ...</code>！）"]
+  ]], "", "", "graded");
+
+/* === Part 4: L28 ~ L30 & 講義重點 4 (介系詞＋關代 Q21–Q35) === */
+const h4 = '<h2 id="p4">Part 4：L28 ~ L30 與講義重點 4（介系詞＋關代）</h2>' + [
+  card(21, ["L28・挑戰題3", "考點：telling (adj.) 顯露真相的", "詞性需求：形容詞"], "A",
+    st("Another significant type of [[21|telling]] body language is connected to love.", "另一種重要的、能顯露內心活動的肢體語言與愛有關。") +
+    clue("空格修飾名詞 <code>body language</code>，需要一個表達「能顯露真相／洩漏內心想法的」的形容詞。<code>telling</code> 是由動詞 <code>tell</code> 衍生出的常見形容詞，專指「很有說服力的、能揭示真相或內心活動的」。") +
+    ops([
+      ["telling", "adj. 顯露內心活動的；顯示真相的", "（課本）顯露內心活動的；（字典）顯示真相的。例：<i>This incident was a small yet <b>telling</b> example of the state of British society.</i>"],
+      ["speaking", "adj. 說話的；演講的", "<b>為何錯：</b><code>speaking</code> 指「會說話的、用於口說的」（如 <i>English-speaking countries</i> 英語系國家、<i>speaking skills</i> 口說技巧），但肢體語言本身並不會發出聲音「說話」。<br><b>如何才對：</b>用於描述口語能力或使用某語言的群體，例如：<i>She is fluent in <b>speaking</b> French.</i>"],
+      ["saying", "n. 諺語；格言 / V-ing 說", "<b>為何錯：</b><code>saying</code> 當名詞指「諺語／格言」，沒有「顯露真相的」形容詞用法。<br><b>如何才對：</b>當名詞「諺語」使用，例如：<i>As the old <b>saying</b> goes, actions speak louder than words.</i>"],
+      ["talking", "adj. 會說話的（如玩具／動物）", "<b>為何錯：</b><code>talking</code> 當形容詞多指「能發出人聲說話的」（如 <i>a talking parrot</i> 會說話的鸚鵡、<i>a talking doll</i> 會說話的洋娃娃），無法修飾 <code>body language</code>。<br><b>如何才對：</b>用於形容能說話的物體或「談話重點」，例如：<i>The economy was the main <b>talking</b> point of the debate.</i>"]
+    ], "A") +
+    supp("📌 必背易混淆動詞整理：say / tell / talk / speak（尤其注意 say 與 tell 的差別！）",
+      "• <b><code>say</code></b>：指「說了（某句／段話）」。<b>注意：沒有引號時，時態隨主要子句改變！</b><br>" +
+      "　例：<i>He said, “I can’t come.” = He said (that) he <b>couldn’t</b> come.</i><br>" +
+      "• <b><code>tell</code></b>：指「告訴（某人）（某件事）」或「說（故事／謊言）」。<br>" +
+      "　例 1：<i>She <b>told me</b> about the accident.</i><br>" +
+      "　例 2：<i>Tom <b>told me</b> a funny story.</i><br>" +
+      "• <b><code>talk with sb about sth</code></b>：指「講話／聊天」。<br>" +
+      "　例：<i>I like <b>talking with</b> him <b>about</b> sports.</i><br>" +
+      "• <b><code>speak</code></b>：指「說（某語言）」或「和…講話」。<br>" +
+      "　例 1：<i>He can <b>speak</b> 4 languages.</i><br>" +
+      "　例 2：<i>Can I <b>speak to</b> Mr. Li?</i>"
+    )
+  ),
+
+  card(22, ["L30", "考點：介系詞＋關代（be attracted to）", "詞性需求：介系詞＋受格關係代名詞"], "A",
+    st("In the case of romantic feelings, people’s bodies subconsciously provide an indication for someone [[22|to whom]] they are attracted.", "在浪漫感情的情況下，人們的身體會下意識地為他們受到吸引的對象提供暗示。") +
+    clue("抓出關係子句裡的關鍵字 <code>attracted</code>！<br>固定片語為 <code>be attracted <b>to</b> someone</code>（受到某人的吸引）。把原本在句尾的介系詞 <code>to</code> 提前到關係代名詞 <code>whom</code> 前面，即成 <code>to whom</code>。") +
+    ops([
+      ["to whom", "be attracted to sb", "還原關係子句為 <code>they are attracted <b>to</b> someone</code>，故介系詞必須用 <code>to</code>，搭配受格關代 <code>whom</code>。"],
+      ["between whom", "在兩者之間", "<b>為何錯：</b><code>between</code> 表「兩者之間」，不能與 <code>be attracted</code> 搭配，且先行詞 <code>someone</code> 僅指單一個人。<br><b>如何才對：</b>先行詞須為兩個人且子句搭配 <code>between</code>，例如：<i>The two friends <b>between whom</b> there are no secrets grew up together.</i>"],
+      ["on whom", "在…之上（如 depend / rely on）", "<b>為何錯：</b><code>be attracted</code> 不搭配介系詞 <code>on</code>。<br><b>如何才對：</b>當後方動詞搭配 <code>on</code> 時才用 <code>on whom</code>，例如：<i>She is the only person <b>on whom</b> I can rely.</i>"],
+      ["with whom", "與…一起", "<b>為何錯：</b><code>be attracted</code> 不搭配 <code>with</code>。<br><b>如何才對：</b>當後方動詞搭配 <code>with</code> 時才用 <code>with whom</code>，例如：<i>He is the partner <b>with whom</b> I work closely.</i>"]
+    ], "A") +
+    supp("📌 L30 必考辨析：in case of vs. in the case of ＆ romantic 補充",
+      "• <b><code>in case of</code></b> (prep.) 在發生…時／以免：<br>" +
+      "　例：<i><b>In case of</b> bad weather, the wedding will be held indoors.</i><br>" +
+      "• <b><code>in the case of</code></b> (prep.) 關於；在…的情況中（≒ <code>in the example of</code> 在…的例子中）：<br>" +
+      "　例：<i>I have always been supportive of my son, but <b>in the case of</b> my husband, the reverse is true.</i><br>" +
+      "• <b><code>romantic</code></b> (adj.) 與愛情有關的；浪漫的：<br>" +
+      "　例 1：<i>I'm not ready for a <b>romantic</b> relationship. (= I'm not ready to get a boyfriend/girlfriend.)</i><br>" +
+      "　例 2：<i>In real love you want the other person's good. In <b>romantic</b> love you want the other person.</i>（<code>love</code> 指任何形式的愛：親情、友情、愛情；<code>romantic love</code> 專指愛情。）"
+    ) +
+    passage("講義重點 4：介系詞＋關代兩大解題技巧", [[
+      ["1) 檢視先行詞（即關代前的名詞）需搭配的介系詞：Her cat lay under the chair on which she sat.", "先行詞 chair 需搭配 on（sit on the chair），which = chair，故選 on which。"],
+      ["2) 檢視關係子句本身是否欠缺某個介系詞：The project for which she was responsible was an important one.", "固定片語 be responsible for（＝be in charge of 負責某工作），故選 for which。"]
+    ]], "", "p4", "graded")
+  ),
+
+  card(23, ["講義重點4・例題", "考點：介系詞＋關代（rely on）", "詞性需求：介系詞＋關係代名詞"], "D",
+    st("Understanding people’s body language is an important ability [[23|on which]] we all rely to interact with one another.", "了解人們的肢體語言是我們互相交流所依賴的一項重要能力。") +
+    clue("抓出關係子句中的動詞 <code>rely</code>！不及物動詞 <code>rely</code> 必須搭配介系詞 <code>on</code>（<code>rely <b>on</b> an ability</code> 依賴某種能力），把 <code>on</code> 移到關代前即為 <code>on which</code>。") +
+    ops([
+      ["to which", "搭配 to 的動詞", "<b>為何錯：</b><code>rely</code> 不與 <code>to</code> 連用。<br><b>如何才對：</b>動詞搭配 <code>to</code> 才用，例如：<i>The goal <b>to which</b> we are committed is clear.</i>（be committed to）"],
+      ["in which", "搭配 in 的動詞或名詞", "<b>為何錯：</b><code>rely</code> 不與 <code>in</code> 連用。<br><b>如何才對：</b>動詞搭配 <code>in</code> 才用，例如：<i>The field <b>in which</b> she specializes is psychology.</i>（specialize in）"],
+      ["with which", "搭配 with 的動詞或工具", "<b>為何錯：</b><code>rely</code> 不與 <code>with</code> 連用。<br><b>如何才對：</b>動詞搭配 <code>with</code> 才用，例如：<i>The tool <b>with which</b> he fixed the chair was simple.</i>（fix ... with）"],
+      ["on which", "rely on sth", "還原為 <code>we all rely <b>on</b> an important ability</code>，介系詞 <code>on</code> 與關代 <code>which</code> 搭配完全正確。"]
+    ], "D")
+  ),
+
+  card(24, ["講義重點4・牛刀小試①", "考點：同位語 one + 關代主格 that", "詞性需求：代名詞＋關係代名詞主格"], "A",
+    st("The clay pot is a cultural treasure, [[24|one that]] symbolizes the origins of the tribes' ancestors.", "這個陶罐是一件文化珍寶，一件象徵著部落祖先起源的珍寶。") +
+    clue("本題有兩個超關鍵線索：<br>1. 空格前面有<b>逗號</b>（逗號後不能直接接 <code>that</code>）。<br>2. 空格後方緊接動詞 <code>symbolizes</code>，明顯<b>缺主詞</b>！<br>• <code>one</code> 可用來取代前面出現過的可數單數名詞（在此取代 <code>a cultural treasure</code>）作同位語，後方再接關代主格 <code>that</code> 當 <code>symbolizes</code> 的主詞！") +
+    ops([
+      ["one that", "同位語代名詞＋關代主格", "<code>one = a cultural treasure</code>，<code>that</code> 作關係子句主詞（<code>that symbolizes...</code>），既避開逗號後禁用 <code>that</code> 的規則，又補齊主詞。（例：<i>I lost my favorite <b>pen</b>, but luckily I found another <b>one</b> in my bag.</i>）"],
+      ["that", "關係代名詞", "<b>為何錯：</b>關係代名詞 <code>that</code> 前面<b>不可有逗點或介系詞</b>（非限定用法不可用 <code>that</code>）。<br><b>如何才對：</b>(1) 若要直接接在逗號後，須改用 <code>which</code>（<code>..., which symbolizes...</code>）；或 (2) 拿掉逗號改為限定用法（<code>a cultural treasure that symbolizes...</code>）。"],
+      ["on which", "介系詞＋關代（＝關係副詞）", "<b>為何錯：</b>因為 <code>介系詞＋名詞</code> 可當副詞用，所以 <code>介系詞＋關代＝關係副詞</code>，後方必須接<b>完整子句</b>；但本句 <code>symbolizes</code> 明顯缺主詞。<br><b>如何才對：</b>後方須有完整主詞與受詞且搭配 <code>on</code>，例如：<i>It is a cultural treasure <b>on which</b> ancient patterns are carved.</i>"],
+      ["through which", "介系詞＋關代（＝關係副詞）", "<b>為何錯：</b>同 (C)，<code>through which</code> 後須接完整子句，無法當動詞 <code>symbolizes</code> 的主詞。<br><b>如何才對：</b>後方須為完整子句，例如：<i>It is a treasure <b>through which</b> we learn about ancient tribes.</i>"]
+    ], "A") +
+    supp("📌 單字補充", "<code>clay</code> 陶土｜<code>symbolize</code> 象徵｜<code>origin</code> 起源｜<code>tribe</code> 部落｜<code>ancestor</code> 祖先。")
+  ),
+
+  card(25, ["講義重點4・牛刀小試②", "考點：介系詞＋關代（set one's heart on）", "詞性需求：介系詞＋關係代名詞"], "C",
+    st("There in the window at White's Toy Store was the shiny new bike [[25|on which]] Matthew had set his heart.", "懷特玩具店的櫥窗裡放著那輛閃亮的新自行車，那是馬修一心想得到的。") +
+    clue("注意前半句是三個地方副詞（<code>There</code> / <code>in the window</code> / <code>at White's Toy Store</code>）放句首的倒裝句，真正主詞是 <code>the shiny new bike</code>。<br>後方關係子句 <code>Matthew had set his heart</code> 看似主詞、動詞、受詞都有，但片語 <code>set one's heart <b>on</b> sth</code>（希望得到／追求某物）少了一個介系詞 <code>on</code>！") +
+    ops([
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 前面不能有先行詞（本句已有 <code>the shiny new bike</code>），且後面須接不完整子句（缺名詞）。<br><b>如何才對：</b>刪去先行詞並補齊介系詞，例如：<i>That bike was <b>what</b> Matthew had set his heart <b>on</b>.</i>"],
+      ["which", "關係代名詞", "<b>為何錯：</b><code>which</code> 後接不完整子句（缺名詞），但 <code>Matthew had set his heart</code> 缺的是介系詞 <code>on</code>（若只填 <code>which</code>，句尾會少 <code>on</code>）。<br><b>如何才對：</b>在句尾補上介系詞 <code>on</code>，即 <code>the shiny new bike <b>which</b> Matthew had set his heart <b>on</b></code>。"],
+      ["on which", "set one's heart on sth", "將 <code>set his heart <b>on</b> the bike</code> 的 <code>on</code> 提前至關代 <code>which</code> 前，結構與片語搭配完全正確。"],
+      ["that", "關係代名詞／名詞子句連接詞", "<b>為何錯：</b>(1) <code>that + 完整子句</code> 為名詞子句，但 <code>bike</code> 不是抽象名詞不能接同位語；(2) <code>that + 不完整子句</code> 為關係子句，但句尾缺少介系詞 <code>on</code>。<br><b>如何才對：</b>須在句尾補上 <code>on</code>，即 <code>the shiny new bike <b>(that)</b> Matthew had set his heart <b>on</b></code>。"]
+    ], "C") +
+    supp("📌 片語補充", "<code>set one's heart on sth</code>：一心希望得到／追求某事物。")
+  ),
+
+  card(26, ["講義重點4・牛刀小試③", "考點：日子搭配介系詞 on / upon + which", "詞性需求：介系詞＋關係代名詞"], "C",
+    st("April 1 is the day [[26|upon which]] we are reminded of what we are on the other three hundred and sixty-four (days).", "四月一日（愚人節）就是提醒我們，在其他三百六十四天裡我們是什麼樣子的那一天。") +
+    clue("先行詞是時間名詞 <code>the day</code>（那一天）。後方 <code>we are reminded of [what we are on the other 364 days]</code>（其中 <code>what...</code> 為名詞子句當 <code>of</code> 的受詞）是一個<b>完整被動子句</b>。<br>• 與「日子」有關的名詞搭配介系詞 <code>on / upon</code>（<code>on = upon</code>），故選 <code>upon which</code>（＝on which = when）。") +
+    ops([
+      ["that", "關係代名詞", "<b>為何錯：</b><code>that</code> 當關代須接不完整子句（缺名詞），但本句後方 <code>we are reminded of...</code> 主詞與受詞皆完整（雖口語偶見 <code>the day that</code>，但在標準文法選擇題有 <code>upon which</code> 時，應選嚴謹的介系詞＋關代）。<br><b>如何才對：</b>當後方缺受詞時才用 <code>that</code>，例如：<i>April 1 is the day <b>that</b> pranksters love most.</i>"],
+      ["which", "關係代名詞", "<b>為何錯：</b><code>which</code> 後須接不完整子句，但後方子句不缺主詞也不缺受詞，缺少的是表示「在那一天」的時間介系詞 <code>on / upon</code>。<br><b>如何才對：</b>須補上介系詞 <code>on / upon</code>（<code>on which</code> 或 <code>which ... on</code>）。"],
+      ["upon which", "＝on which（＝when）", "與特定日子搭配的介系詞為 <code>on / upon</code>（如 <i>on my birthday</i>、<i>on Monday</i>、<i>on the morning of June 23</i>），後接完整子句，完全正確。"],
+      ["for which", "為了…", "<b>為何錯：</b>先行詞 <code>the day</code> 表時間點「在某一天」，不搭配介系詞 <code>for</code>（<code>for + 一段時間</code> 才表持續多久，或用於 <code>the reason for which</code>）。<br><b>如何才對：</b>當先行詞是 <code>reason</code> 或動詞搭配 <code>for</code> 時才用 <code>for which</code>，例如：<i>The reason <b>for which</b> he was late is unknown.</i>"]
+    ], "C") +
+    supp("📌 時間介系詞複習：與「日子」有關的名詞一律用 on / upon",
+      "• <code>on my birthday</code>（在我生日那天）<br>• <code>on Monday</code>（在星期一）<br>• <code>on (the morning / afternoon / evening / night of) June 23</code>（在 6 月 23 日的早上／下午／傍晚／晚上）"
+    )
+  ),
+
+  card(27, ["講義重點4・牛刀小試④", "考點：date 為及物動詞（不加 with！）", "詞性需求：受格關係代名詞"], "B",
+    st("Tom was down (= depressed) because he broke up with his girlfriend, [[27|whom]] he had been dating for one year.", "湯姆很沮喪，因為他和他交往了一年的女友分手了。") +
+    clue("全班 78% 踩雷的超級陷阱題！<br>• 看到「和某人約會」千萬別直覺選 <code>with whom</code>！<br>• 動詞 <code>date</code>（與…約會／交往）是<b>及物動詞（Vt.）</b>，直接接人當受詞（<code>date sb</code>，不可寫 <s>date with sb</s>）！<br>• 空格後方 <code>he had been dating [缺受詞] for one year (時副)</code> 缺受詞，且前方有<b>逗號</b>，因此必須選受格關係代名詞 <code>whom</code>！") +
+    ops([
+      ["that", "關係代名詞", "<b>為何錯：</b>前面有<b>逗號</b>（非限定用法），關係代名詞不可使用 <code>that</code>。<br><b>如何才對：</b>拿掉逗號改為限定用法才可用 <code>that</code>（但 <code>his girlfriend</code> 為特定對象，通常用逗號＋<code>whom</code>）。"],
+      ["whom", "受格關係代名詞（指人）", "<code>date</code> 為及物動詞，<code>whom</code> 直接作 <code>dating</code> 的受詞，且可放在逗號之後，完全正確。"],
+      ["with whom", "介系詞＋關代", "<b>為何錯：</b>中式英文陷阱！動詞 <code>date</code> 是及物動詞，直接說 <code>date sb</code>，不能加 <code>with</code>。<br><b>如何才對：</b>只有當 <code>date</code> 作<b>名詞</b>（<code>go on a date with sb</code>）或換成 <code>go out with sb</code> 時，才能用 <code>with whom</code>，例如：<i>his girlfriend, <b>with whom</b> he had been going out for one year.</i>"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b><code>what</code> 不可指人，且前方不能有先行詞（本句已有 <code>his girlfriend</code>）。<br><b>如何才對：</b>指事物且無先行詞時才用 <code>what</code>，例如：<i><b>What</b> made Tom down was the breakup.</i>"]
+    ], "B") +
+    supp("📌 必考比較：date (Vt.) vs. date (n.)",
+      "• <code>date <s>with</s> sb</code> (Vt.) 與…約會／交往（直接接受詞！）<br>• <code>go on a <b>date with</b> sb</code> (n.) 去和…約會（名詞才搭 with！）<br>• 單字：<code>down = depressed</code> 沮喪的。"
+    )
+  ),
+
+  card(28, ["講義重點4・牛刀小試⑤", "考點：介系詞＋關代（succeed at a task）", "詞性需求：介系詞＋關係代名詞"], "D",
+    st("We try not to help a child with a task [[28|at which]] he feels (that) he can succeed.", "我們盡量不幫孩子做一項他覺得自己能夠成功的任務。") +
+    clue("拆解關係子句：<code>he feels (that) [he can succeed]</code>。這裡的 <code>he feels (that)</code> 是插入的思考動詞，真正子句 <code>he can succeed</code> 為不及物動詞構成的完整子句。<br>• 先行詞 <code>a task</code> 與動詞 <code>succeed</code> 搭配的介系詞為 <code>at</code>（<code>at a task</code> 在任務上、<code>at work</code> 在工作上 → <code>succeed at a task</code>），故選 <code>at which</code>！") +
+    ops([
+      ["unless", "conj. 除非", "<b>為何錯：</b>填入會變成「我們盡量不幫孩子做任務，『除非』他覺得自己能成功」，邏輯完全顛倒（自己能成功反而不用幫，不能成功才需要幫）。<br><b>如何才對：</b>改為「除非他做不到」才合理，例如：<i>We try not to help a child with a task <b>unless</b> he truly cannot handle it.</i>"],
+      ["until", "conj. 直到…才", "<b>為何錯：</b>填入變成「我們盡量不幫孩子，直到他覺得自己能成功（才幫他）」，同樣違背教育常理。<br><b>如何才對：</b>改為「直到他求助才幫」，例如：<i>We wait to help the child <b>until</b> he asks for assistance.</i>"],
+      ["which", "關係代名詞", "<b>為何錯：</b><code>which</code> 後須接不完整子句（缺名詞），但 <code>succeed</code> 是不及物動詞，不能直接接 <code>a task</code> 當受詞（不可說 <s>succeed a task</s>）。<br><b>如何才對：</b>須在句尾補上介系詞 <code>at</code> 或 <code>in</code>，即 <code>a task <b>which</b> he feels he can succeed <b>at</b></code>。"],
+      ["at which", "介系詞＋關代（＋完整子句）", "<code>at a task</code>（在任務上，類比 <code>at work</code> 在工作上），後接完整子句 <code>he feels (that) he can succeed</code>，文法與語意皆正確。"]
+    ], "D")
+  ),
+
+  card(29, ["講義重點4・牛刀小試⑥", "113學測", "考點：介系詞＋關代（be assigned to）", "詞性需求：介系詞＋關係代名詞"], "D",
+    st("Mystery shoppers are paid consumers who are hired to shop in stores and collect data... They grade and report on the quality of products, customer service, and environment of the stores [[29|to which]] they are assigned.", "神秘客是受雇去商店購物並收集資料的付費消費者……他們針對自己被指派前往的店家的產品品質、客戶服務和環境進行評分並回報。") +
+    clue("抓出關係子句中的動詞片語：<code>be assigned <b>to</b> + 地方／群組</code>（被指派到…，例：<i>We were assigned <b>to</b> different groups for the class project.</i>）。<br>將介系詞 <code>to</code> 移至關代 <code>which</code> 前即為 <code>to which</code>！") +
+    ops([
+      ["in that", "conj. 因為", "<b>為何錯：</b>(1) <code>that</code> 當關代前不可有介系詞；(2) <code>in that</code> 整體是連接詞「因為」，代入變成「店家的環境『因為』他們被指派」，語意不通。<br><b>如何才對：</b>作連接詞「因為」連接兩個完整子句，例如：<i>The job is unique <b>in that</b> shoppers must hide their identity.</i>"],
+      ["with which", "介系詞＋關代", "<b>為何錯：</b><code>be assigned to + 地方/任務</code> 不搭配介系詞 <code>with</code>。<br><b>如何才對：</b>若動詞搭配 <code>with</code> 才用，例如：<i>The tasks <b>with which</b> they were charged were demanding.</i>（be charged with）"],
+      ["for that", "錯誤結構", "<b>為何錯：</b>關係代名詞 <code>that</code> 前面<b>絕對不可加介系詞</b>（<code>for that</code> 無法引導關係子句）。<br><b>如何才對：</b>若動詞搭配 <code>for</code>，須改用 <code>for which</code>（如 <i>the reason <b>for which</b>...</i>）。"],
+      ["to which", "be assigned to the stores", "還原為 <code>they are assigned <b>to</b> the stores</code>，介系詞 <code>to</code> 與 <code>which</code> 搭配完全正確。"]
+    ], "D")
+  ),
+
+  card(30, ["講義重點4・牛刀小試⑦", "考點：介系詞＋疑問詞間接問句（by whom）", "詞性需求：介系詞＋受格疑問代名詞"], "D",
+    st("The value of a violin depends on a number of factors. Some of these elements include when and [[30|by whom]] the violin was made.", "一把小提琴的價值取決於許多因素。其中一些要素包括這把小提琴是何時製造的，以及由誰製造的。") +
+    clue("空格後方 <code>the violin was made</code> 為<b>完整被動子句</b>，且與前面的疑問副詞 <code>when</code> 用 <code>and</code> 並列，共同構成名詞子句（間接問句）作 <code>include</code> 的受詞。<br>被動語態表達「由誰製造」用 <code>be made <b>by</b> someone</code>，故問「由誰製造」為 <code>by whom the violin was made</code>（＝whom the violin was made by）。") +
+    ops([
+      ["what", "疑問代名詞（什麼）", "<b>為何錯：</b><code>the violin was made</code> 已是完整子句，直接放 <code>what</code> 缺少介系詞（無法表達「用什麼材料製造」）。<br><b>如何才對：</b>表「用什麼材質製成」須用 <code>be made <b>of</b></code>（例：<i>The dress is made <b>of</b> silk.</i> / <i>What is the violin made <b>of</b>?</i>），因此須改為 <code><b>of what</b> the violin was made</code>。"],
+      ["of which", "介系詞＋關代", "<b>為何錯：</b>(1) <code>which</code> 當關代前面需要有<b>先行詞</b>（<code>what = the thing which</code> 才不用先行詞）；(2) 若當疑問詞「哪一個」，本句並未提供特定選項範圍。<br><b>如何才對：</b>前面無先行詞表「用什麼做的」應改為 <code><b>of what</b></code>；對照：<i><b>The book which</b> I borrowed is fascinating. = <b>What</b> I borrowed is fascinating.</i>"],
+      ["of whom", "介系詞＋疑問詞", "<b>為何錯：</b><code>be made of</code> 後面接的是「材料（物）」，不是「人（whom）」，不能說小提琴是「用某人做成」的。<br><b>如何才對：</b>問「由誰製造」須改用表動作執行者的介系詞 <code>by</code>，即 <code><b>by whom</b></code>。"],
+      ["by whom", "由誰（被動執行者）", "<code>by whom the violin was made</code>（間接問句，主詞在動詞前）完美呼應「由誰製造（製琴師）」決定小提琴價值的語意。"]
+    ], "D") +
+    supp("📌 間接問句 vs. 直接疑問句語序比較＆單字補充",
+      "• <b>間接問句（直述語序 S + V）：</b><code>by whom the violin <b>was</b> made</code> = <code>whom the violin <b>was</b> made by</code><br>" +
+      "• <b>直接疑問句（倒裝語序 V + S）：</b><code>By whom <b>was</b> the violin made?</code> = <code>Whom <b>was</b> the violin made by?</code><br>" +
+      "• 單字：<code>factors</code> 因素｜<code>elements</code> 元素｜<code>be made of</code> 用某種材料製成。"
+    )
+  ),
+
+  card(31, ["講義重點4・牛刀小試⑧", "考點：強調分裂句 It was + adv. + that + 完整子句", "詞性需求：分裂句連接詞"], "C",
+    st("It was also during this year [[31|that]] Gorbachev and Bush held the first summit to mark the end of the Cold War.", "戈巴契夫和布希也是在這一年舉行了首屆高峰會，標誌著冷戰的結束。") +
+    clue("這是一題超常騙到學生的<b>強調句型（分裂句）</b>！<br>• 檢驗方法：把 <code>It was</code> 和 <code>that</code> 拿掉，剩下的 <code>also during this year Gorbachev and Bush held the first summit...</code> 剛好還原成一個完整的原句！<br>• 因為被強調的部分 <code>during this year</code> 本身已經是<b>時間副詞片語</b>，後面必須用 <code>that</code> 連接完整子句，絕對不可再加介系詞 <code>in which</code>！") +
+    ops([
+      ["which", "關係代名詞", "<b>為何錯：</b>分裂句中不可用 <code>which</code> 替代 <code>that</code> 來強調時間副詞片語 <code>during this year</code>，且 <code>which</code> 後須接不完整子句。<br><b>如何才對：</b>強調時間副詞片語須用 <code>that</code>；若改寫成一般關係子句才用 <code>which</code>，例如：<i>This was the year <b>which</b> marked the end of the Cold War.</i>"],
+      ["in which", "介系詞＋關代", "<b>為何錯：</b>前面已經有介系詞 <code>during</code>（<code>during this year</code>），若再填 <code>in which</code> 會造成介系詞重複（變成「在這一年期間之中」）。<br><b>如何才對：</b>拿掉 <code>during</code> 且把主詞改為 <code>This</code> 才用 <code>in which</code>，例如：<i>This was the year <b>in which</b> Gorbachev and Bush held the first summit.</i>"],
+      ["that", "強調分裂句（It is/was ... that ...）", "標準強調句型 <code>It was + 時間副詞 (during this year) + <b>that</b> + 完整子句</code>，完全正確。"],
+      ["in that", "conj. 因為", "<b>為何錯：</b><code>in that</code> 是連接詞「因為」（例：<i>He thought the party was a failure <b>in that</b> the girl he adored didn't show up.</i>），無法構成強調句型。<br><b>如何才對：</b>用於說明理由，例如：<i>The summit was historic <b>in that</b> it marked the end of the Cold War.</i>"]
+    ], "C") +
+    supp("📌 強調句型（分裂句）兩大公式比較＆單字補充",
+      "• <b><code>It is/was + N + that + 不完整子句</code></b>：<i>It is <b>her smile</b> (N.) that <u>brightens my day</u> (缺主詞).</i><br>" +
+      "• <b><code>It is/was + adv. + that + 完整子句</code></b>：<i>It was <b>on that day</b> (adv.) that <u>everything changed forever</u> (完整子句).</i><br>" +
+      "• 單字：<code>summit</code> 高峰會。"
+    )
+  ),
+
+  card(32, ["講義重點4・牛刀小試⑨", "考點：介系詞＋關代（be qualified for）", "詞性需求：介系詞＋關係代名詞"], "A",
+    st("The only job [[32|for which]] no woman is qualified or can be qualified is sperm donor (精子捐贈者).", "唯一沒有女性具備資格或可能具備資格的工作是精子捐贈者。") +
+    clue("抓出關係子句中的關鍵片語：<code>be qualified <b>for</b> + 工作／職位</code>（符合…的資格）。將介系詞 <code>for</code> 提前到關代 <code>which</code> 前，即為 <code>for which</code>。") +
+    ops([
+      ["for which", "be qualified for a job", "還原為 <code>no woman is qualified <b>for</b> the job</code>，介系詞與關代搭配完全正確。"],
+      ["that", "關係代名詞", "<b>為何錯：</b>關係子句句尾沒有留下介系詞 <code>for</code>，若單填 <code>that</code> 會缺少 <code>qualified</code> 必搭的介系詞。<br><b>如何才對：</b>在句尾補上 <code>for</code>，即 <code>The only job <b>(that)</b> no woman is qualified <b>for</b>...</code>"],
+      ["what", "複合關係代名詞", "<b>為何錯：</b>前面已有先行詞 <code>The only job</code>，不能再用 <code>what</code>。<br><b>如何才對：</b>刪去先行詞並補上 <code>for</code>，例如：<i>Sperm donor is <b>what</b> no woman can be qualified <b>for</b>.</i>"],
+      ["on which", "介系詞＋關代", "<b>為何錯：</b><code>be qualified</code> 搭配的是 <code>for</code>，不是 <code>on</code>。<br><b>如何才對：</b>換成搭配 <code>on</code> 的動詞才用，例如：<i>The job <b>on which</b> he spends ten hours a day is demanding.</i>"]
     ], "A")
   ),
-  card("重點2-1", ["轉折語", "In fact 事實上（加強語氣）"], "C", st("1. Good listeners are inclined to accept or tolerate rather than to judge and criticize. Therefore, they have fewer enemies than other people. [[重點2-1|In fact]], they are probably the most loved of people.", "好的傾聽者傾向於接受或包容，而不是評判和批評。因此，他們的敵人比其他人少。事實上，他們可能是最受喜愛的人。") + clue("<code>in fact</code> 的兩個功能：加強遞進語氣 ＆ 更正事實。此處由「敵人較少」進一步加強為「其實是最受喜愛的人」。") + ops([["In contrast","",""],["In particular","",""],["In fact","事實上","加強語氣。"],["In other words","",""]], "C")),
-  card("重點2-2", ["轉折語", "By contrast 相比之下"], "B", st("2. The petrol scooter, as its name suggests, uses gas as fuel. [[重點2-2|By contrast]], the electric scooter runs on electric energy stored in the battery, thus producing less air pollution.", "正如其名，汽油機車使用汽油作為燃料。相比之下，電動機車依賴儲存在電池中的電能運行，從而產生較少的空氣污染。") + clue("兩種不同事物（<code>petrol scooter</code> 與 <code>electric scooter</code>）的對比，使用 <code>By contrast</code>。") + ops([["On the contrary","",""],["By contrast","相比之下","對比兩不同主體。"],["In addition","",""],["Likewise","同樣地","= in the same way。"]], "B")),
-  card("重點2-3", ["轉折語", "On the contrary 恰恰相反"], "C", st("3. Carla: Have you two been fighting? Frasier: [[重點2-3|On the contrary]]. Cam and I are here to announce the cessation of all hostilities between us.", "Carla：你們兩個在打架嗎？ Frasier：恰恰相反。Cam 和我是來宣布停止我們之間的所有敵意的。") + clue("對先前提問「在打架嗎？」的直接反駁與更正，使用 <code>On the contrary</code>。") + ops([["In contrast","",""],["In other words","",""],["On the contrary","恰恰相反","直接反駁對方猜測。"],["To the contrary","","常作後位修飾（evidence to the contrary）。"]], "C")),
-  card("重點2-4", ["轉折語", "Accordingly 因此"], "D", st("4. Research has proven that weather plays a part in our moods... [[重點2-4|Accordingly]], many people believe that bad weather can reduce productivity and efficiency.", "研究證明天氣會影響我們的情緒… 因此，許多人認為惡劣的天氣會降低生產力和效率。") + clue("<code>accordingly = therefore = thus</code> (adv.) 因此。") + ops([["At most","最多",""],["In contrast","對比",""],["Literally","照字面地",""],["Accordingly","因此","表因果推論。"]], "D")),
-  card("重點2-5", ["轉折語", "As such 正因如此"], "D", st("5. The eastern dragon, for example, is a benevolent creature that controls bodies of water and represents good fortune. [[重點2-5|As such]], people born in the Year of the Dragon are said to be healthy, wealthy, and wise.", "例如，東方龍是一種控制水域並代表好運的仁慈生物。正因如此（作為這樣代表好運的生物），據說在龍年出生的人健康、富有且聰明。") + clue("<code>as such = as such a creature</code>（作為這樣的人事物；正因如此）。") + ops([["On the other hand","另一方面","≒ however。"],["(Ever) since","從那時起",""],["In contrast","對比",""],["As such","正因如此","承接前句身分或特質。"]], "D")),
-  card("重點2-6", ["轉折語", "on the contrary 相反地"], "A", st("6. Good writers do not always write explicitly; [[重點2-6|on the contrary]], they often express what they really mean in an indirect way.", "優秀的作家並不總是寫得很直白；相反地，他們經常以間接的方式表達他們真正的意思。") + clue("用來更正／反駁前半句的否定說法（<code>do not always write explicitly</code>），故用 <code>on the contrary</code>。") + ops([["on the contrary","相反地","前否定、後更正。"],["namely","也就是說","= in other words。"],["in a way","某種程度上",""],["in contrast","相比之下",""]], "A")),
-  card("重點2-7", ["時間片語", "before long 不久之後"], "C", st("7. He vowed to protect this place from noise pollution. However, [[重點2-7|before long]], navy airplanes started practicing in the skies above and the quietest spot was quiet no more.", "他誓言保護這個地方免受噪音污染。然而，不久之後，海軍飛機開始在上方天空演習，這個最安靜的地方就不再安靜了。") + ops([["on the contrary","相反地",""],["to achieve this goal","為了達成這目標",""],["before long","不久之後","= soon。"],["to be exact","更精確地說",""]], "C")),
-  card("重點2-8", ["轉折語", "In contrast 相比之下"], "A", st("8. The individualistic orientation of the US culture stresses personal choice in matters of the heart. [[重點2-8|In contrast]], many traditional societies throughout the world reject individual choice and romance as a basis for marriage.", "美國文化的個人主義傾向強調在感情事務上的個人選擇。相比之下，世界上許多傳統社會拒絕將個人選擇和浪漫作為婚姻的基礎。") + clue("美國文化與傳統社會的兩方對比，使用 <code>In contrast</code>。") + ops([["In contrast","相比之下",""],["In other words","換句話說",""],["In consequence","因此","= as a consequence。"],["In conclusion","總之","= in sum。"]], "A")),
-  card("重點2-9", ["介系詞片語", "aside from 除了…之外"], "A", st("9. Space is where our future is... Most people would think that [[重點2-9|aside from]] comets and stars there is little else out there.", "太空是我們的未來所在… 大多數人會認為，除了彗星和星星之外，那裡幾乎沒有其他東西存在。") + ops([["aside from","除了...之外","= apart from = other than。"],["rather than","而不是",""],["regardless of","不論/儘管",""],["in contrast to","與...相比",""]], "A"))
-].join('');
 
-/* === Part 4: L26~L49 課文與講義重點 4 (介系詞 + 關代) === */
-const h4 = '<h2 id="p4">L26 ~ L49 課文與講義重點 4 (介系詞 + 關代)</h2>' +
-  passage("L26 課文段落", [[
-    ["The reverse is true for left-handed people.", "對於左撇子而言，情況正好相反。"]
-  ]]) + [
-  card("L27", ["字彙", "telling 顯露真相的/洩漏內心的"], "A",
-    st("Another significant type of [[L27|telling]] body language is connected to love.", "另一種重要的、能顯露內心活動的肢體語言與愛有關。") +
-    clue("<code>telling</code> (adj.) 顯露內心活動的；顯示真相的；說明問題的（如 <i>a telling detail / sign</i>）。") +
-    ops([["telling","顯露真相的","adj."],["speaking","",""],["saying","",""],["talking","",""]], "A")
-  ),
-  card("L28", ["介系詞 + 關代", "to whom (be attracted to)"], "A",
-    st("In the case of romantic feelings, people’s bodies subconsciously provide an indication for someone [[L28|to whom]] they are attracted.", "在浪漫感情的情況下，人們的身體會下意識地為他們受到吸引的對象提供暗示。") +
-    clue("關鍵字為 <code>attracted</code> → <code>be attracted <b>to</b> someone</code>（受到某人的吸引），將介系詞移至關代前即為 <code>to whom</code>。") +
-    ops([["to whom","","be attracted to someone。"],["between whom","",""],["on whom","",""],["with whom","",""]], "A")
-  ),
-  card("重點4-1", ["介系詞 + 關代", "on which (rely on)"], "D", st("1. Understanding people’s body language is an important ability [[重點4-1|on which]] we all rely to interact with one another.", "了解人們的肢體語言是我們互相交流所依賴的一項重要能力。") + clue("關鍵字：<code>rely</code> → <code>rely <b>on</b> an ability</code>。") + ops([["to which","",""],["in which","",""],["with which","",""],["on which","","rely on。"]], "D")),
-  card("重點4-2", ["同位語代名詞 + 關代", "one that"], "A", st("2. The clay pot is a cultural treasure, [[重點4-2|one that]] symbolizes the origins of the tribes' ancestors.", "這個陶罐是一件文化珍寶，象徵著部落祖先的起源。") + clue("<code>one</code> 用來取代前面出現過的可數單數名詞（<code>a cultural treasure</code>）作同位語，後接關係代名詞主詞 <code>that</code> 修飾 <code>one</code>。") + ops([["one that","","one 代替 a cultural treasure，that 作 symbolizes 的主詞。"],["that","","that 前不可有逗點。"],["on which","","介+關代後須接完整子句，但此處 symbolizes 缺主詞。"],["through which","","同上，缺主詞。"]], "A")),
-  card("重點4-3", ["介系詞 + 關代", "on which (set one's heart on)"], "C", st("3. There in the window at White's Toy Store was the shiny new bike [[重點4-3|on which]] Matthew had set his heart.", "懷特玩具店的櫥窗裡放著那輛閃亮的新自行車，那是馬修一心想得到的。") + clue("片語：<code>set one’s heart <b>on</b> sth</code>（一心渴望得到／追求某物）。") + ops([["what","","前已有先行詞 bike。"],["which","","後方的 Matthew had set his heart 結構完整，缺介系詞 on。"],["on which","","set his heart on the bike。"],["that","","缺介系詞 on。"]], "C")),
-  card("重點4-4", ["介系詞 + 關代", "upon which (= on which)"], "C", st("4. April 1 is the day [[重點4-4|upon which]] we are reminded of what we are on the other three hundred and sixty-four (days).", "四月一日這天提醒了我們，在其他三百六十四天裡我們是什麼樣子。") + clue("與「日子（the day）」搭配的介系詞為 <code>on / upon</code>（<code>upon which = on which = when</code>）。") + ops([["that","",""],["which","","後接完整子句缺介系詞。"],["upon which","","on = upon，後接完整子句。"],["for which","",""]], "C")),
-  card("重點4-5", ["關係代名詞受格", "whom (date 為及物動詞)"], "B", st("5. Tom was down because he broke up with his girlfriend, [[重點4-5|whom]] he had been dating for one year.", "湯姆很沮喪，因為他和他交往了一年的女友分手了。") + clue("注意：<code>date sb</code>（與某人約會／交往）中的 <code>date</code> 是<b>及物動詞（Vt.）</b>，直接接人當受詞（不加 with！），且前面有逗號，故用受格關代 <code>whom</code>！") + ops([["that","","逗號後不可用 that。"],["whom","","date 為及物動詞，whom 直接作 dating 的受詞。"],["with whom","","陷阱！date sb 不加 with（若說 go on a date with sb 才有 with）。"],["what","",""]], "B")),
-  card("重點4-6", ["介系詞 + 關代", "at which (succeed at a task)"], "D", st("6. We try not to help a child with a task [[重點4-6|at which]] he feels (that) he can succeed.", "我們盡量不幫助孩子完成他覺得自己能成功的任務。") + clue("<code>succeed <b>at</b> a task</code>（在某項任務上成功）。") + ops([["unless","","不合理。"],["until","","不合理。"],["which","","後為完整子句，缺介系詞。"],["at which","","succeed at the task。"]], "D")),
-  card("重點4-7", ["介系詞 + 關代", "to which (be assigned to)"], "D", st("7. They grade and report on the quality of products, customer service, and environment of the stores [[重點4-7|to which]] they are assigned.", "他們針對被指派前往的店家的產品品質、客戶服務和環境進行評分和報告。") + clue("<code>be assigned <b>to</b> the stores</code>（被指派到那些店家）。") + ops([["in that","","因為。"],["with which","",""],["for that","",""],["to which","","be assigned to。"]], "D")),
-  card("重點4-8", ["介系詞 + 疑問詞", "by whom (被誰製造)"], "D", st("8. The value of a violin depends on a number of factors. Some of these elements include when and [[重點4-8|by whom]] the violin was made.", "小提琴的價值取決於許多因素。其中一些要素包括小提琴是何時製造的，以及由誰製造的。") + clue("<code>when and by whom the violin was made</code>（間接問句：何時以及由誰所製造的）。") + ops([["what","",""],["of which","",""],["of whom","",""],["by whom","","被動語態的製造者用 by whom。"]], "D")),
-  card("重點4-9", ["強調分裂句", "It was ... that ..."], "C", st("9. It was also during this year [[重點4-9|that]] Gorbachev and Bush held the first summit to mark the end of the Cold War.", "戈巴契夫和布希也是在這一年舉行了首屆高峰會，標誌著冷戰的結束。") + clue("強調句型／分裂句：<code>It was + 時間副詞片語 (during this year) + <b>that</b> + 完整子句</code>。") + ops([["which","",""],["in which","","前面已是介系詞片語 during this year，不可再用 in which。"],["that","分裂句","It was ... that ...。"],["in that","","因為。"]], "C")),
-  card("重點4-10", ["介系詞 + 關代", "for which (be qualified for)"], "A", st("10. The only job [[重點4-10|for which]] no woman is qualified or can be qualified is sperm donor.", "唯一沒有女性具備資格或可能具備資格的工作是精子捐贈者。") + clue("<code>be qualified <b>for</b> a job</code>（符合某工作的資格）。") + ops([["for which","","qualified for the job。"],["that","","缺介系詞 for。"],["what","",""],["on which","",""]], "A")),
-  card("重點4-11", ["關代受詞 vs. 關係副詞", "that (受詞) / when (關副)"], "B, A", st("11. September 21, 1999 is a day [[重點4-11-1|that]] the people of Taiwan will never forget. It is the day [[重點4-11-2|when]] the island was struck by its worst earthquake in 100 years.", "1999 年 9 月 21 日是台灣人民永遠不會忘記的一天。這是該島遭受百年來最嚴重地震襲擊的一天。") + clue("• 第 1 空：及物動詞 <code>forget</code> 缺受詞，故用關係代名詞 <code>that / which</code>。<br>• 第 2 空：後方 <code>the island was struck...</code> 為完整被動子句，故用關係副詞 <code>when</code>（= on which）。") + ops([["(1) when / (2) that","","兩格順序顛倒。"],["(1) that / (2) when","","(1) forget 缺受詞用關代 that；(2) 子句完整用關副 when。"],["(1) where / (2) at which","",""],["(1) at which / (2) where","",""]], "B")),
-
-  card("L30", ["介系詞平行結構", "from a distance and for..."], "C",
-    st("Under the circumstances, their eyes do most of the “talking.” Initially, they may glance at a person from a distance and [[L30|for]] just slightly longer than normal.", "在這些情況下，他們的眼睛負責大部分的「交談」。最初，他們可能會從遠處瞥一個人，且停留時間比平常稍久一點。") +
-    clue("對等連接詞 <code>and</code> 的前後結構要對稱：<code><b>from</b> a distance</code>（介系詞片語表空間距離）和 <code><b>for</b> just slightly longer than normal</code>（介系詞 <code>for</code> + 時間長度，表持續一段時間）。") +
+  card(33, ["講義重點4・牛刀小試⑩-1", "考點：及物動詞缺受詞 → 關代受格 that", "詞性需求：受格關係代名詞"], "B",
+    st("September 21, 1999 is a day [[33|that]] the people of Taiwan will never forget.", "1999 年 9 月 21 日是台灣人民永遠不會忘記的一天。") +
+    clue("不要看到先行詞是時間名詞 <code>a day</code> 就無腦選 <code>when</code>！<br>檢查後方子句：<code>the people of Taiwan (S) will never forget (Vt.) [缺受詞！]</code>。<br>因為及物動詞 <code>forget</code> 缺少受詞（「忘記這一天」），所以必須用<b>關係代名詞</b> <code>that / which</code>（而非關係副詞 <code>when</code>）！") +
     ops([
-      ["continuously", "", "副詞無法直接與名詞／比較級時長 just slightly longer 組合。"],
-      ["lasting", "", "無可修飾的名詞。"],
-      ["for", "持續（時間）", "介系詞片語與前面的 from a distance 對稱。"],
-      ["until", "", "直到（語意不合）。"]
-    ], "C") +
-    passage("L32 ~ L44 課文段落與片語", [[
-      ["【L32】Afterward, they may look away and finally rest their eyes on him or her again for an even longer period.", "之後，他們可能會移開視線，最後再次將目光停留在對方身上更長的時間。（rest one's eyes on 把視線停留在…）"],
-      ["【L34】Furthermore, they automatically track or repeat his or her actions without knowing it. If he or she sits back, they will follow suit. If that person takes a sip of water, they will probably do the same.", "此外，他們會不自覺地自動追蹤或重複對方的動作。如果對方往後靠坐，他們也會照做（follow suit）。如果那個人喝了一口水，他們可能也會跟著做。"],
-      ["【L38】Aside from copying behavior, they often can’t help pointing their feet and shoulders toward the one they adore or standing closer to the object of their affection than to others.", "除了模仿行為之外，他們往往會忍不住將腳和肩膀朝向他們愛慕的人，或者站得離他們愛慕的對象（the object of their affection）比離其他人更近。"],
-      ["【L42】All of the previously mentioned points reveal the idea that one of the best methods for interpreting people’s thoughts and emotions is to pay attention to their body language.", "所有前面提到的觀點揭示了一個想法：解讀人們想法和情感最好的方法之一，就是注意他們的肢體語言。"]
-    ]])
+      ["when", "關係副詞（＋完整子句）", "<b>為何錯：</b><code>when = on which</code>，當副詞用，不能充當及物動詞 <code>forget</code> 的受詞，填入會導致子句缺受詞。<br><b>如何才對：</b>後方子句須完整（不缺名詞）才用 <code>when</code>，見下一題 Q34！"],
+      ["that", "關係代名詞受格（＋不完整子句）", "<code>that</code> 代替先行詞 <code>a day</code>，作及物動詞 <code>forget</code> 的受詞（<code>never forget the day</code>），完全正確。"],
+      ["where", "關係副詞（指地方）", "<b>為何錯：</b>(1) <code>where</code> 指「地點」，不能修飾時間名詞 <code>a day</code>；(2) 關係副詞無法作受詞。<br><b>如何才對：</b>先行詞須為地點且後方子句完整，例如：<i>Taiwan is the island <b>where</b> the earthquake struck.</i>"],
+      ["at which", "介系詞＋關代（＋完整子句）", "<b>為何錯：</b>(1) <code>介＋關代</code> 後須接完整子句，不能當 <code>forget</code> 的受詞；(2) <code>day</code> 搭配的介系詞是 <code>on</code>，不是 <code>at</code>。<br><b>如何才對：</b>須用於搭配 <code>at</code> 的時刻且後方完整，例如：<i>1:47 a.m. was the exact time <b>at which</b> the quake hit.</i>"]
+    ], "B")
   ),
 
-  card("L45", ["介系詞搭配", "with / by their body language"], "B, C",
-    st("By understanding the signals that people send out [[L45|with / by]] their body language, we may interact in a more meaningful way with our fellow human beings. Best of all, we can do it without even saying a single word!", "藉由了解人們透過肢體語言發出的訊號，我們可以更有意義地與我們的人類同胞互動。最棒的是，我們甚至不用說一個字就能做到！") +
-    clue("課文原句為 <code>send out <b>with</b> their body language</code>（使用肢體語言發出訊號，<code>with + 工具</code> ≒ using）；考題亦可能考 <code>by</code>（藉由）。") +
+  card(34, ["講義重點4・牛刀小試⑩-2", "考點：關係副詞 when（＋完整子句）", "詞性需求：時間關係副詞"], "A",
+    st("It is the day [[34|when]] the island was struck by its worst earthquake in 100 years.", "這就是這座島嶼遭受百年來最嚴重地震襲擊的那一天。") +
+    clue("跟上一題 Q33 對照看！<br>本題後方 <code>the island (S) was struck (被動V) by its worst earthquake in 100 years (介片)</code> 是<b>完整子句</b>（不缺主詞也不缺受詞），因此需要<b>關係副詞</b> <code>when</code>（＝on which）表「在那一天」。") +
     ops([
-      ["in", "", "用於語言（in English）。"],
-      ["with", "使用", "課文原字，with + 工具（≒ using their body language）。"],
-      ["by", "藉由", "表方式。"],
-      ["from", "", "從…。"]
-    ], "BC")
+      ["when", "關係副詞（＝on which）", "修飾時間先行詞 <code>the day</code>，後方接完整被動子句，結構與語意完全正確。"],
+      ["in which", "介系詞＋關代", "<b>為何錯：</b>與「特定日子（<code>the day</code>）」搭配的介系詞是 <code>on</code>（<code>on that day</code>），不是 <code>in</code>。<br><b>如何才對：</b>(1) 改為 <code><b>on</b> which</code>；或 (2) 先行詞換成月份／年份才用 <code>in which</code>（如 <i>the year <b>in which</b> the quake struck</i>）。"],
+      ["where", "關係副詞（指地點）", "<b>為何錯：</b>先行詞 <code>the day</code> 是「時間」，不是「地點」，不可用 <code>where</code>。<br><b>如何才對：</b>先行詞須改為地點，例如：<i>This is the town <b>where</b> the earthquake caused severe damage.</i>"],
+      ["at which", "介系詞＋關代", "<b>為何錯：</b>與「日子」搭配的介系詞是 <code>on</code>，不是 <code>at</code>（<code>at</code> 用於幾點幾分或瞬間時刻）。<br><b>如何才對：</b>改為 <code><b>on</b> which</code>，或將先行詞改為時刻（如 <i>the moment <b>at which</b> the ground began to shake</i>）。"]
+    ], "A")
+  ),
+
+  card(35, ["【補齊】重點4・小練習", "考點：關係副詞 when vs. on which", "詞性需求：時間關係副詞"], "D",
+    st("A day [[35|when]] the skies were clear and the sun shone brightly was perfect for a picnic.", "天空晴朗、陽光明媚的日子最適合野餐。") +
+    clue("檢查底線子句 <code>the skies were clear and the sun shone brightly</code>：兩個分句都完全不缺主詞、受詞或補語，是<b>完整子句</b>！<br>修飾時間先行詞 <code>A day</code> 須用關係副詞 <code>when</code>（或 <code>on which</code>）。") +
+    ops([
+      ["that", "關係代名詞", "<b>為何錯：</b>關係代名詞 <code>that</code> 後面應接不完整子句（缺名詞），但後方子句已完整。<br><b>如何才對：</b>後方子句缺名詞才用 <code>that</code>，例如：<i>A day <b>that</b> brings sunshine is perfect for a picnic.</i>"],
+      ["at which", "介系詞＋關代", "<b>為何錯：</b>與「日子（day）」有關的時間介系詞必須用 <code>on</code>，不可用 <code>at</code>。<br><b>如何才對：</b>將 <code>at which</code> 改為 <code><b>on which</b></code> 即為正確答案。"],
+      ["in which", "介系詞＋關代", "<b>為何錯：</b>同 (B)，「在某一天」應用 <code>on a day</code>，不可用 <code>in</code>。<br><b>如何才對：</b>改為 <code><b>on which</b></code>，或將先行詞改為季節／月份（如 <i>a season <b>in which</b> the sun shines brightly</i>）。"],
+      ["when", "關係副詞（＝on which）", "修飾 <code>A day</code> 並引導完整子句，完全正確。"]
+    ], "D")
   )
-].join('');
+].join('') + groupGradeBox('p4', 'L28~L30 & 講義重點 4（介系詞＋關代）', 21, 35, 1);
 
-/* === Part 5: 課本句型 1 & 句型 2 === */
-const h5 = '<h2 id="p5">課本句型 1 ＆ 句型 2</h2>' +
-  passage("課本句型 1 觀念提示 (同位語名詞子句 the belief/news/fact/idea... that)", [[
-    ["抽象名詞（the belief / news / fact / idea / theory / thought / hope / proposal）+ that + 完整子句（同位語名詞子句，說明該名詞的具體內容）。", "比較：若 that 為關係代名詞引導形容詞子句，後面則是接「不完整子句（缺主詞或受詞）」。"]
-  ]]) + [
-  card("句1-1", ["句型1：同位語 that", "the idea that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 我們支持兩性應享有平等權利的想法。(the idea)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|We support the idea that the two sexes should share equal rights.]]")+'</div></div>'),
-  card("句1-2", ["句型1：同位語 that", "The fact that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. Alice 瘦了 30 公斤的事實讓大家都很驚訝。(the fact)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The fact that Alice has lost 30 kilograms surprised everybody.]]")+'</div></div>'),
-  card("句1-3", ["句型1：同位語 that", "the theory that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 很少有人會質疑抽菸會導致肺癌的理論。(the theory)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Very few people would question the theory that smoking causes lung cancer.]]")+'</div></div>'),
-  card("句1-4", ["句型1：同位語 that", "The fact that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">4. 溫室效應加劇的事實難以被忽略。(the fact)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The fact that the greenhouse effect has worsened is hard to ignore.]]")+'</div></div>'),
-  card("句1-5", ["句型1：同位語 that", "The thought that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">5. 可能獨自死在雪地裡的想法讓她恐懼。(the thought)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The thought that she might die alone in the snow terrified her.]]")+'</div></div>'),
-  card("句1-6", ["句型1：同位語 that", "the hope that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">6. 村民們漸漸失去救難隊會來幫他們的希望。(the hope)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The villagers gradually lost (the) hope that a rescue team would come to their aid.]]")+'</div></div>'),
-  card("句1-7", ["句型1：同位語 that", "the proposal that..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">7. 我們班上每個人都同意舉辦耶誕派對的提案。(the proposal)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Everyone in our class agreed to the proposal that we (should) hold a Christmas party.]]")+'</div></div>')
-].join('') +
-  passage("課本句型 2 觀念提示 (忍不住；不得不)", [[
-    ["I couldn't help but + VR（原形動詞） = I couldn't but + VR", "= I couldn't help + V-ing（動名詞） = I had no choice but + to VR（不定詞）。"]
-  ]]) + [
-  card("句2-1", ["句型2", "couldn't help V-ing / couldn't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 因為昨夜熬夜，Jill 忍不住在公車上打瞌睡。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Jill couldn’t help dozing off / couldn’t (help) but doze off on the bus because she stayed up late last night.]]")+'</div></div>'),
-  card("句2-2", ["句型2", "couldn't help V-ing / couldn't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. 一看到那隻大老鼠，Lydia 忍不住大聲尖叫。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Upon seeing the huge rat, Lydia couldn’t help screaming / couldn’t (help) but scream out loud.]]")+'</div></div>'),
-  card("句2-3", ["句型2", "couldn't help V-ing / couldn't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 聽著老師單調的聲音，Ray 忍不住在課堂上睡著了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Listening to the teacher’s monotonous voice, Ray couldn’t help falling asleep / couldn’t (help) but fall asleep in class.]]")+'</div></div>'),
-  card("句2-4", ["句型2", "can't help V-ing / can't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">4. 雖然他們現在生活很幸福，Fiona 總忍不住想像沒 Shrek 的生活。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Though they live a happy life now, Fiona can’t help imagining / can’t (help) but imagine life without Shrek.]]")+'</div></div>'),
-  card("句2-5", ["句型2", "couldn't help V-ing / couldn't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">5. 當那位運動員終於抵達終點時，觀眾忍不住歡呼起來。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|When the athlete finally reached the finish line, the spectators couldn’t help cheering / couldn’t (help) but cheer.]]")+'</div></div>'),
-  card("句2-6", ["句型2", "couldn't help V-ing / couldn't help but VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">6. 被學生霸凌了一整年，那位老師不得不辭去教職。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Having been bullied by students for one year, the teacher couldn’t help resigning / couldn’t (help) but resign from the teaching post.]]")+'</div></div>')
-].join('');
+/* === Part 5: L32 ~ L49 課文講解、講義重點 5 與介系詞小練習 (Q36–Q39) === */
+const h5 = '<h2 id="p5">Part 5：L32 ~ L49 課文講解、講義重點 5 與介系詞小練習</h2>' + [
+  card(36, ["L32", "考點：and 前後平行對稱（介片＋and＋介片）", "詞性需求：表持續時間的介系詞"], "C",
+    st("Under the circumstances, their eyes do most of the “talking.” Initially, they may glance at a person from a distance and [[36|for]] just slightly longer than normal.", "在這些情況下，他們的眼睛負責大部分的「交談」。最初，他們可能會從遠處瞥一個人，且停留時間比平常稍久一點。") +
+    clue("超好用的解題關鍵：<b>對等連接詞 <code>and</code> 的前後詞性與結構要對等！</b><br>• 此句中 <code>and</code> 連接兩個修飾動詞 <code>glance</code> 的<b>介系詞片語</b>：<br>　介片 1：<code><b>from</b> a distance</code>（從遠處）<br>　介片 2：<code><b>for</b> just slightly longer than normal</code>（持續比正常稍久一點）<br>• <code>for + 時間長度</code> 表「持續一段時間」（例：<i>I haven't played tennis <b>for years</b>.</i>）。") +
+    ops([
+      ["continuously", "adv. 持續地", "<b>為何錯：</b>副詞 <code>continuously</code> 無法直接與後方的時間長度比較級 <code>just slightly longer than normal</code> 組合解釋，也無法與前面的介系詞片語 <code>from a distance</code> 對稱。<br><b>如何才對：</b>副詞應直接修飾動詞，例如：<i>They looked at each other <b>continuously</b>.</i>"],
+      ["lasting", "現在分詞（持續的）", "<b>為何錯：</b>全班 57% 踩雷選項！句中的 <code>glance</code> 是<b>動詞</b>（<code>may glance</code>），空格前沒有 <code>lasting</code> 可以修飾的名詞（也沒有平行對稱的 V-ing）。<br><b>如何才對：</b>若把 <code>glance</code> 改成名詞當主詞，才能用動詞 <code>last</code>，例如：<i>their glance (N) may <b>last</b> a little longer.</i>"],
+      ["for", "prep. 持續（一段時間）", "構成介系詞片語 <code>for just slightly longer than normal</code>，與前面的 <code>from a distance</code> 完美平行對稱，皆修飾 <code>glance</code>。"],
+      ["until", "conj./prep. 直到…為止", "<b>為何錯：</b><code>until</code> 後方須接「時間終點（如 until 5 p.m.）」或子句，不能接「時間長度（比正常稍久一點）」，語意不合理。<br><b>如何才對：</b>後接明確時間點或事件，例如：<i>They stared at each other <b>until</b> the bell rang.</i>"]
+    ], "C") +
+    passage("L35 ~ L44 課文段落與【補齊】講義重點 5（object 家族完整整理）", [[
+      ["【L35】Afterward, they may look away and finally rest their eyes on him or her again for an even longer period.", "之後，他們可能會移開視線，最後再次將目光停留在對方身上更長的時間。"],
+      ["【L37】Furthermore, they automatically track or repeat his or her actions without (even) knowing it. If he or she sits back, they will follow suit. If that person takes a sip of water, they will probably do the same.", "此外，他們會不自覺地自動追蹤或重複對方的動作。如果對方往後靠坐，他們也會照做（follow suit）。如果那個人喝了一口水，他們可能也會跟著做。"],
+      ["【L40】Aside from copying behavior, they often can’t help pointing their feet and shoulders toward the one they adore or standing closer to the object of their affection than to others.", "除了模仿行為之外，他們往往會忍不住將腳和肩膀朝向他們愛慕的人，或者站得離他們愛慕的對象比離其他人更近。"],
+      ["【L44】All of the previously mentioned (= above-mentioned) points reveal the idea that one of the best methods for interpreting people’s thoughts and emotions is to pay attention to their body language.", "所有前面提到的觀點揭示了一個想法：解讀人們想法和情感最好的方法之一，就是注意他們的肢體語言。"]
+    ]],
+    "<b>① L35 片語 <code>rest</code> 兩大用法：</b><br>" +
+    "　• <code>rest one's eyes on ... = one's eyes rest on ...</code>（把視線停留在…）：<i>He <b>rested his eyes on</b> a small figure in the distance. = His eyes <b>rested on</b> a small figure in the distance.</i><br>" +
+    "　• <code>rest sth on / against / in sth</code>（將…靠在…上）：<i>Beth folded her hands and <b>rested her chin on</b> them.</i>（《后翼棄兵》Beth 雙手交疊托住下巴的經典姿勢！）<br>" +
+    "<b>② 【補齊】L43 講義重點 5：<code>the object of ...</code> 與相關字家族</b><br>" +
+    "　• <code>the object of one's affection</code>（某人愛慕的對象）；<code>the object of attention / pity / interest / admiration / ridicule</code>（關注／同情／興趣／欽佩／嘲笑的對象）。<br>" +
+    "　　例：<i>His behavior had made him <b>an object of ridicule</b>.</i>（<code>ridiculous</code> adj. 可笑的｜<code>ridicule</code> n./vt. 嘲笑）<br>" +
+    "　• <b>翻譯練習 ①：</b>他最感興趣的是這座老教堂。（*名詞的最高級可用 <code>main, major, primary</code> 表達）<br>" +
+    "　　→ <i>This old church is the <b>main object of his interest</b>. = This old church is <b>what he is most interested in</b>.</i><br>" +
+    "　• <b>翻譯練習 ②：</b>她現在是媒體關注的對象。<br>" +
+    "　　→ <i>She is now <b>the object of media attention</b>.</i>（<code>medium</code> n. sg. 媒介 → <code>media</code> pl. 媒體）<br>" +
+    "　• <b>相關字補充：</b><br>" +
+    "　　1) <code>object</code> (n.) 物體；目標：<i>There are thousands of <b>objects</b> in the museum's collection.</i> / <i>The <b>object</b> of the game is to improve children's math skills.</i><br>" +
+    "　　2) <code>objective</code> (n.) 目標 / (adj.) 客觀的：<i>We have not yet achieved our <b>objective</b>.</i> / <i>I'm not sure I understand the <b>objective</b> of this exercise.</i><br>" +
+    "　　3) <code>object (Vi.) to sth</code> 反對：<i>China and India <b>objected to</b> the peace plan.</i><br>" +
+    "　　4) <code>objection</code> (n.) 反對：<i>Her <b>objection to/against</b> the plan is based on incorrect facts.</i>",
+    "p5", "graded")
+  ),
 
-document.getElementById('app').innerHTML = h1 + h2 + h3 + h4 + h5;
-const secs=[['p1','L1~L18 課文講解'],['p2','重點1 (介片)'],['p3','L22~L26 & 重點2 (轉折語)'],['p4','L26~L49 & 重點4 (介+關代)'],['p5','句型1 & 句型2']];
-document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
-document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+  card(37, ["L47", "考點：工具介系詞 with vs. by", "詞性需求：介系詞"], "B",
+    st("By understanding the signals that people send out [[37|with]] their body language, we may interact in a more meaningful way with our fellow human beings. Best of all, we can do it without even saying a single word!", "藉由了解人們使用肢體語言發出的訊號，我們可以更有意義地與我們的人類同胞互動。最棒的是，我們甚至不用說一個字就能做到！") +
+    clue("精準區分 <code>with</code> 與 <code>by</code> 表工具／方式的三條黃金法則：<br>• <b><code>with + N</code></b>：表「一般具體或抽象工具」（≒ <code>using</code>）→ 此處 <code>their body language</code> 是用來傳遞訊號的工具（且前面有所有格 <code>their</code>），故課文正解為 <code>with</code>！<br>• <b><code>by + V-ing</code></b>：表「方法或做法」（例：<i>She makes her living <b>by singing</b>.</i>）。<br>• <b><code>by + N</code></b>：限「通訊／交通工具」，且此用法的 N <b>視為不可數（不加冠詞、所有格或複數）</b>（例：<i>They went to Taipei <b>by train</b>.</i>）。") +
+    ops([
+      ["in", "prep. 以（某種語言／材質）", "<b>為何錯：</b><code>in + 語言</code> 專指使用特定語文系統表達（如 <i>in English</i>、<i>in Chinese</i>），且不加所有格 <code>their</code>；此處強調「運用肢體語言作為工具發出訊號」，慣用 <code>send out ... with</code>。<br><b>如何才對：</b>用於語言或書寫媒介，例如：<i>Please write your answer <b>in</b> English / <b>in</b> ink.</i>"],
+      ["with", "prep. 使用（工具 ≒ using）", "<code>with + 工具名詞</code>（可加所有格 <code>their</code>），相當於 <code>using their body language</code>（例：<i>I amused myself <b>with/using</b> crossword puzzles.</i>），為課文原字正解。"],
+      ["by", "prep. 藉由（＋V-ing 或無冠詞之交通／通訊工具）", "<b>為何錯：</b><code>by + 名詞</code> 表工具時主要用於交通或通訊工具，且名詞前不可加 <code>a / the / their</code>（如 <code>by email</code>、<code>by train</code>）；本句空格後有所有格 <code>their</code> 且為一般工具，應選 <code>with</code>。<br><b>如何才對：</b>改接動名詞 <code><b>by using</b> their body language</code>，或用於無冠詞交通／通訊工具（如 <code>by phone</code>）。"],
+      ["from", "prep. 從…（來源）", "<b>為何錯：</b><code>send out signals from</code> 會變成訊號是「從某個地點／發射源發出來」，而非「使用肢體語言來傳達」。<br><b>如何才對：</b>表訊號發出的物理來源地，例如：<i>The satellite sends out signals <b>from</b> space.</i>"]
+    ], "B")
+  ),
+
+  card(38, ["【補齊】L47・小練習1", "考點：具體工具用 with", "詞性需求：介系詞"], "D",
+    st("Remove the meat [[38|with]] a fork and divide it among four plates.", "用叉子把肉取出來，並分裝到四個盤子裡。") +
+    clue("空格後 <code>a fork</code>（一把叉子）是帶有冠詞的<b>具體實體工具</b>，表示「使用某工具（≒ using a fork）」，必須選 <code>with</code>！") +
+    ops([
+      ["on", "prep. 在…上面", "<b>為何錯：</b>表「放在叉子上」而非「用叉子取出」，與動作 <code>Remove</code>（取出／移開）的工具需求不符。<br><b>如何才對：</b>表物體靜止於表面，例如：<i>Put the meat <b>on</b> the plate.</i>"],
+      ["by", "prep. 藉由（＋V-ing／交通通訊）", "<b>為何錯：</b><code>by</code> 不能接帶有冠詞的具體實體工具（不可寫 <s>by a fork</s>）。<br><b>如何才對：</b>改接動名詞 <code><b>by using</b> a fork</code>，或換成 <code>with a fork</code>。"],
+      ["through", "prep. 透過（抽象管道／過程）", "<b>為何錯：</b><code>through</code> 多用於抽象的媒介、過程或管道（如 <i>through hard work</i>），不用於拿在手上的餐具工具。<br><b>如何才對：</b>表抽象途徑，例如：<i>He improved his cooking skills <b>through</b> daily practice.</i>"],
+      ["with", "prep. 使用（具體工具）", "<code>with a fork (= using a fork)</code>，表示使用叉子作為工具，完全正確。"]
+    ], "D")
+  ),
+
+  card(39, ["【補齊】L47・小練習2", "考點：方法／做法用 by + V-ing", "詞性需求：介系詞"], "B",
+    st("Make the sauce [[39|by]] boiling the cream and stock together in a pan.", "把鮮奶油和高湯一起放進鍋裡煮沸來製作醬汁。") +
+    clue("空格後方是<b>動名詞片語</b> <code>boiling the cream and stock together</code>，說明製作醬汁的<b>方法或步驟</b>，依規則 <code>by + V-ing</code>（藉由做…），秒選 <code>by</code>！") +
+    ops([
+      ["in", "prep. 在做…的過程中（＝when + V-ing）", "<b>為何錯：</b><code>in + V-ing</code> 表「在做某事的時候」（時間背景），無法表達「透過煮沸這個方法來做出醬汁」。<br><b>如何才對：</b>表做某事的當下發生另一件事，例如：<i><b>In</b> boiling the sauce, be careful not to burn the bottom.</i>"],
+      ["by", "prep. 藉由（＋V-ing 表方法）", "<code>by + V-ing</code> 標準表達「透過某種做法／步驟達成目的」，完全正確。"],
+      ["through", "prep. 透過（多接名詞）", "<b>為何錯：</b>表達「藉由執行某個動作（V-ing）」的方法時，標準介系詞為 <code>by + V-ing</code>，而非 <code>through + V-ing</code>。<br><b>如何才對：</b><code>through</code> 後通常接抽象名詞，例如：<i>The flavor develops <b>through</b> slow simmering.</i>"],
+      ["with", "prep. 使用（接工具名詞）", "<b>為何錯：</b><code>with</code> 後接的是「工具或材料名詞」（如 <i>with cream and stock</i>），不接動名詞 <code>boiling</code> 表達做法。<br><b>如何才對：</b>後接材料或廚具名詞，例如：<i>Make the sauce <b>with</b> fresh cream and chicken stock.</i>"]
+    ], "B") +
+    supp("📌 【補齊】L49 單字用法：one's fellow + N（和…同樣是某身分的）",
+      "• <code>one's fellow workers</code>（同事）／<code>students</code>（同學）／<code>countrymen</code>（同胞）／<code>citizens</code>（同國公民）／<code>Taiwanese</code>（台灣同胞）。<br>" +
+      "• 例句：<i>Our <b>fellow travelers</b> were mostly Spanish-speaking tourists.</i>（我們的同團旅伴大多是說西班牙語的遊客。）"
+    )
+  )
+].join('') + groupGradeBox('p5', 'L32~L47 課文與介系詞小練習', 36, 39, 1);
+
+/* === 全卷選擇題總批改面板 === */
+const allBoxHtml = '<div class="grade-box all-box" id="gbox-all">' +
+  '<div class="grade-title">🏆 全卷單選題總批改（Q1–Q39，共 39 題）</div>' +
+  '<div class="grade-btns">' +
+    '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+    '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+  '</div>' +
+  '<div class="grade-res" id="gres-all"></div>' +
+'</div>';
+
+/* === Part 6: 句型講義（句型 1 辨析 ＋ 句型 1 & 2 中譯英練習） === */
+function transItem(num, zhPrompt, enAns, noteHtml) {
+  return '<div class="s">' +
+    '<div class="prompt-text"><b>' + num + '.</b> ' + zhPrompt + '</div>' +
+    '<input type="text" class="trans-input" placeholder="請在練習模式輸入您的英文翻譯...">' +
+    '<div class="en trans-ans" style="margin-top:6px;"><b>參考譯文：</b>' + fx('[[|' + enAns + ']]') + '</div>' +
+    (noteHtml ? '<div class="note">' + noteHtml + '</div>' : '') +
+  '</div>';
+}
+
+const h6 = '<h2 id="p6">Part 6：句型講義（句型 1 辨析 ＆ 句型 1、2 中譯英練習）</h2>' +
+  '<section class="pas graded">' +
+    '<h3>句型 1 觀念與【補齊】「同位語子句 vs. 形容詞子句」6 題辨析練習</h3>' +
+    '<div class="prompt-text">' +
+      '<b>核心公式：</b><code>the belief / news / fact / idea / theory / thought / hope / proposal ... + that + 完整子句 (S + V)</code><br>' +
+      '<b>分辨口訣：</b><br>' +
+      '• <i>The theory that <u>the earth was round</u> (完整子句) was proven correct.</i> → <code>that</code> 作<b>連接詞</b>，引導<b>名詞子句（同位語子句）</b>。<br>' +
+      '• <i>The theory (that/which) <u>the scientist proposed</u> (不完整子句，缺受詞) was proven correct.</i> → <code>that</code> 作<b>關代</b>，引導<b>關係子句（形容詞子句）</b>。' +
+    '</div>' +
+    '<table class="gtbl">' +
+      '<thead><tr><th>題號</th><th>例句（底線為 that 後方子句）</th><th>結構判斷</th><th>子句類型</th></tr></thead>' +
+      '<tbody>' +
+        '<tr><td>1</td><td class="en">No evidence that <u>supported the man’s innocence</u> has been found yet.</td><td>缺主詞（supported 缺 S）</td><td><b>形容詞子句</b>（關代）</td></tr>' +
+        '<tr><td>②</td><td class="en">The news that <u>a terrorist had hijacked a plane</u> terrified everyone.</td><td>完整子句（S + V + O 俱全）</td><td><b style="color:var(--acc)">同位語名詞子句</b>（連接詞）</td></tr>' +
+        '<tr><td>3</td><td class="en">We are curious about the story that <u>Frank wrote</u>.</td><td>缺受詞（wrote 缺 O）</td><td><b>形容詞子句</b>（關代）</td></tr>' +
+        '<tr><td>④</td><td class="en">The idea that <u>her son might die in the war</u> worries Selena very much.</td><td>完整子句（S + Vi + 介片）</td><td><b style="color:var(--acc)">同位語名詞子句</b>（連接詞）</td></tr>' +
+        '<tr><td>5</td><td class="en">Andy raised his hand to answer the question that <u>the teacher asked</u>.</td><td>缺受詞（asked 缺 O）</td><td><b>形容詞子句</b>（關代）</td></tr>' +
+        '<tr><td>⑥</td><td class="en">Sharron burst out crying the moment she got the news that <u>her grandma had passed away</u>.</td><td>完整子句（S + Vi）</td><td><b style="color:var(--acc)">同位語名詞子句</b>（連接詞）</td></tr>' +
+      '</tbody>' +
+    '</table>' +
+  '</section>' +
+
+  '<section class="pas pas-trans-block" id="pas-trans1">' +
+    '<h3>句型 1：同位語名詞子句中譯英（7 題）</h3>' +
+    '<div class="para">' +
+      transItem("1", "我們支持<u>兩性應享有平等權利</u>的想法。(the idea)",
+        "We support the idea that the two sexes should share equal rights.",
+        "<b>老師訂正與替換：</b>也可寫 <i>We support the idea that <b>males and females / both genders</b> should <b>have / enjoy</b> <s>the</s> equal rights.</i>（注意：泛指「平等權利」<code>equal rights</code> 前不加 <code>the</code>！）") +
+      transItem("2", "<u>Alice 瘦了 30 公斤</u>的事實讓大家都很驚訝。(the fact)",
+        "The fact that Alice has lost 30 kilograms surprised everybody.",
+        "<b>老師訂正與替換：</b>也可寫 <i>The fact that Alice <b>(had) lost</b> 30 kilograms surprised everyone.</i>（強調過去減重已發生在驚訝之前可用過去完成式 <code>had lost</code>，或用 <code>lost / has lost</code>）。") +
+      transItem("3", "很少有人會質疑<u>抽菸會導致肺癌</u>的理論。(the theory)",
+        "Very few people would question the theory that smoking causes lung cancer.",
+        "<b>老師訂正與【補齊】few / little 完整辨析：</b><br>" +
+        "• 不可寫 <s>Few people</s>（<code>few / little</code> 表「幾乎沒有」，是否定字）；表達「很少（但還是有）」應用 <code><b>Very few</b> people <b>doubt / question</b> ...</code>。<br>" +
+        "• <code>few + 可數 / little + 不可數</code>（表「幾乎沒有」，否定字）：<i>He is so selfish that he has <b>few</b> friends.</i> / <i>There is <b>little</b> time left.</i><br>" +
+        "• <code>very few / very little</code>（表「很少，但還是有」）：<i>They have <b>very little</b>, but what they have, they share.</i><br>" +
+        "• <code>a few + 可數 / a little + 不可數</code>（表「一些、幾個、一點點」，肯定）：<i>It will take just <b>a few</b> minutes.</i> / <i>With <b>a little</b> luck, you might write the next best-seller!</i>") +
+      transItem("4", "<u>溫室效應加劇</u>的事實難以<b>被</b>忽略。(the fact)",
+        "The fact that the greenhouse effect has worsened is hard to ignore.",
+        "<b>老師訂正與【補齊】hard 用法佐證：</b><br>" +
+        "• 也可寫 <i>The fact that the greenhouse effect is getting worse is hard <b>to ignore / neglect / overlook</b>.</i>（＝<i>It is hard to ignore the fact that global warming is getting worse.</i>）<br>" +
+        "• <b>超級陷阱：</b>中文雖有「被」字，但英文 <code>be hard / easy / difficult + to VR</code> <b>一律用主動不定詞，絕對不可寫成被動</b>！<br>" +
+        "• <b>BBC.com 語料庫實測：</b><code>(X) \"hard to be ignored\" site:bbc.com</code> → <b>0 項結果</b>；<code>(O) \"hard to ignore\" site:bbc.com</code> → <b>790 項結果</b>！") +
+      transItem("5", "<u>可能獨自死在雪地裡</u>的想法讓她恐懼。(the thought)",
+        "The thought that she might die alone in the snow terrified her.",
+        "<b>老師訂正與替換：</b>動詞「使恐懼」可用 <code>terrified / frightened / scared her</code>。") +
+      transItem("6", "村民們漸漸失去<u>救難隊會來幫他們</u>的希望。(the hope)",
+        "The villagers gradually lost (the) hope that a rescue team would come to their aid.",
+        "<b>老師訂正與時態陷阱：</b>主要子句動詞 <code>lost</code> 為<b>過去式</b>，因此同位語子句中的「會來幫忙」必須時態一致改用 <code><b>would</b> come and help them</code>（或 <code>would come to their aid</code>），不可寫 <s>will</s>！") +
+      transItem("7", "我們班上每個人都同意<u>舉辦耶誕派對</u>的提案。(the proposal)",
+        "Everyone in our class agreed to the proposal that we (should) hold a Christmas party.",
+        "<b>老師訂正與替換：</b>同意某計畫／提案用 <code>agreed <b>to</b> the proposal</code>（黑板亦附 <code>agreed with/to</code> 參考，正式寫作同意計畫/提案以 <code>agree to</code> 最精準）；<code>proposal</code> 後的同位語子句表建議，常用假設語氣 <code>(should) hold</code>，亦見 <code>that we would hold a Christmas party</code>。") +
+    '</div>' +
+  '</section>' +
+
+  '<section class="pas graded">' +
+    '<h3>句型 2 觀念整理：忍不住 vs. 不得不（細微語意差別！）</h3>' +
+    '<table class="gtbl">' +
+      '<thead><tr><th>句型結構</th><th>文法解析</th><th>語意適用範圍</th></tr></thead>' +
+      '<tbody>' +
+        '<tr><td class="en">I <b>couldn’t help but</b> laugh.</td><td><code>help</code> (vt. 忍住／克制)；<code>but = except</code> (conj.)，後接 <b>VR</b></td><td>✔ 不得不… ／ ✔ 忍不住…</td></tr>' +
+        '<tr><td class="en">I <b>couldn’t but</b> laugh.</td><td><code>but = except</code> (adv.)，後接 <b>VR</b></td><td>✔ 不得不… ／ ✔ 忍不住…</td></tr>' +
+        '<tr><td class="en">I <b>couldn’t help</b> laughing.</td><td><code>help</code> (vt. 忍住) + <b>V-ing</b> 當受詞</td><td>✔ 忍不住 ／ <span style="color:var(--no)">✘ <s>不得不</s></span></td></tr>' +
+        '<tr><td class="en">I <b>had no choice but to</b> leave.</td><td><code>had</code> 為一般動詞（大多動詞無特殊規定時後接 <b>to VR</b>）</td><td>✔ 不得不 ／ <span style="color:var(--no)">✘ <s>忍不住</s></span></td></tr>' +
+      '</tbody>' +
+    '</table>' +
+  '</section>' +
+
+  '<section class="pas pas-trans-block" id="pas-trans2">' +
+    '<h3>句型 2：忍不住／不得不中譯英（6 題）</h3>' +
+    '<div class="para">' +
+      transItem("1", "因為昨夜熬夜，Jill 忍不住在公車上打瞌睡。",
+        "Jill couldn’t help dozing off on the bus because she stayed up late last night. / Jill couldn’t (help) but doze off on the bus because she stayed up late last night.",
+        "<b>老師訂正與分詞構句陷阱：</b><br>" +
+        "• 不可寫 <s>Because staying up last night, ...</s>！應還原主詞動詞寫 <code>Because <b>she stayed</b> up last night, ...</code>，或直接寫分詞構句 <code>Staying up late last night, ...</code>。<br>" +
+        "• 原則：主詞相同時可省略「連接詞＋主詞＋be」；連接詞在語意有需要時可選擇保留（多用於閱讀解題），但<b>翻譯、作文時盡量不要只省 S + be</b>。") +
+      transItem("2", "一看到那隻大老鼠，Lydia 忍不住大聲尖叫。",
+        "Upon seeing the huge rat, Lydia couldn’t help screaming out loud. / Upon seeing the huge rat, Lydia couldn’t (help) but scream out loud.",
+        "<b>老師訂正與陷阱：</b><br>" +
+        "• 「一…就…」不可只用 <s>when</s>，須用 <code><b>the moment</b> she saw the big rat</code>、<code><b>As soon as she saw</b> the big rat</code>（不可寫 <s>As soon as seeing</s>！）或 <code><b>Upon / On seeing</b> the huge rat</code>。<br>" +
+        "• 也可寫 <i>Lydia couldn't help but scream (out) loud <b>the moment</b> she saw the big rat.</i>") +
+      transItem("3", "聽著老師單調的 (monotonous) 聲音，Ray 忍不住在課堂上睡著了。",
+        "Listening to the teacher’s monotonous voice, Ray couldn’t help falling asleep in class. / Listening to the teacher’s monotonous voice, Ray couldn’t (help) but fall asleep in class.",
+        "<b>老師訂正：</b>(1) <code>listen <b>to</b></code> 不可漏掉介系詞 <code>to</code>；(2) 「睡著（動作）」用 <code><b>fall asleep</b></code>，不可寫 <s>sleep</s>；(3) 「在課堂上」為固定片語 <code>in <s>the</s> class</code>，不加 <code>the</code>。<br>" +
+        "<b>【補齊】各種睡眠相關英文用法總整理（13 組必背）：</b><br>" +
+        "<table class='gtbl'>" +
+        "<tr><th>中文</th><th>英文用法</th><th>中文</th><th>英文用法</th></tr>" +
+        "<tr><td>睡得很好</td><td><code>sleep well = have a good night's sleep</code></td><td>睡著（動作）</td><td><code>fall asleep</code></td></tr>" +
+        "<tr><td>晚睡／熬夜</td><td><code>go to bed late / stay up late</code></td><td>已睡著（狀態）</td><td><code>be asleep</code></td></tr>" +
+        "<tr><td>晚起</td><td><code>sleep late</code></td><td>失眠症</td><td><code>insomnia</code></td></tr>" +
+        "<tr><td>睡過頭</td><td><code>oversleep</code></td><td>睡眠不足</td><td><code>sleep (n.) loss</code> (n.) / <code>sleep-deprived</code> (adj.) / <code>not get enough sleep</code> (v.)</td></tr>" +
+        "<tr><td>睡不著</td><td><code>can't sleep</code></td><td>去睡</td><td><code>go to [bed / sleep]</code></td></tr>" +
+        "<tr><td>想睡</td><td><code>[feel / be] sleepy</code></td><td>睡飽</td><td><code>get enough sleep</code></td></tr>" +
+        "<tr><td>沉睡</td><td colspan='3'><code>be deep / sound asleep = be sleeping deeply</code></td></tr>" +
+        "</table>") +
+      transItem("4", "雖然他們現在生活很幸福，Fiona 總忍不住想像沒 Shrek 的生活。",
+        "Though they live a happy life now, Fiona can’t help imagining life without Shrek. / Though they live a happy life now, Fiona can’t (help) but imagine life without Shrek.",
+        "<b>老師補充：</b>若要表達「偶爾／不時」可在句尾加上 <code>(every now and then)</code>。") +
+      transItem("5", "當那位運動員終於抵達終點時，觀眾忍不住歡呼起來。",
+        "When the athlete finally reached the finish line, the spectators couldn’t help cheering. / When the athlete finally reached the finish line, the spectators couldn’t (help) but cheer.",
+        "<b>老師訂正三大雷區：</b><br>" +
+        "• <code>reach</code>（抵達）為<b>及物動詞</b>，直接接地方，不可寫 <s>reached to</s> the finish line！<br>" +
+        "• 「歡呼」用 <code>cheer</code>（不可寫 <s>cheer up</s>，<code>cheer up</code> 是「振作起來」！）。<br>" +
+        "• <b>觀眾區分：</b><code>spectator</code>（可數名詞，<b>賽事觀眾</b>） vs. <code>audience</code>（集合名詞，<b>表演類／演講觀眾</b>）。") +
+      transItem("6", "被學生霸凌了一整年，那位老師不得不辭去 (resign) 教職。",
+        "Having been bullied by students for one year, the teacher couldn’t help resigning from the teaching post. / Having been bullied by students for one year, the teacher couldn’t help (but) resign from the teaching post.",
+        "<b>老師訂正兩大重點：</b><br>" +
+        "• 因為「被霸凌一整年（<code>for a whole year</code>）」發生並持續在「辭職」之前，分詞構句須用<b>完成式被動分詞</b> <code><b>Having been</b> bullied...</code>（或完整副詞子句 <code><b>As he/she had been</b> bullied...</code>），不可只寫 <s>Being bullied</s>！<br>" +
+        "• <code>resign</code>（辭職）作不及物動詞（Vi.），不可直接接 <s>the job</s>，須加介系詞 <code>from</code> → <code>resign <b>from the teaching post</b></code>（亦可接 <code>had no choice but to resign from...</code>）。") +
+    '</div>' +
+  '</section>' +
+
+  '<div class="grade-box" id="gbox-trans">' +
+    '<div class="grade-title">✍️ 中譯英練習（句型 1 ＆ 句型 2，共 13 題）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeTrans()">✅ 展開中譯英正解與老師訂正</button>' +
+      '<button class="btn-reset" onclick="resetTrans()">🔄 清空翻譯重練</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-trans"></div>' +
+  '</div>';
+
+/* === 渲染主畫面與導覽列 === */
+document.getElementById('app').innerHTML = h1 + h2 + h3 + h4 + h5 + allBoxHtml + h6;
+
+const secs = [
+  ['p1', 'Part 1 (L1~L19)'],
+  ['p2', 'Part 2 (重點1 介片)'],
+  ['p3', 'Part 3 (轉折語 & 重點3)'],
+  ['p4', 'Part 4 (重點4 介+關代)'],
+  ['p5', 'Part 5 (重點5 & L47)'],
+  ['gbox-all', '🏆 全卷批改'],
+  ['p6', 'Part 6 (句型1&2 翻譯)']
+];
+const navEl = document.getElementById('nav');
+secs.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#' + s[0];
+  a.textContent = s[1];
+  navEl.appendChild(a);
+});
+const tgBtn = document.createElement('button');
+tgBtn.id = 'tg';
+tgBtn.textContent = '全部收合';
+let allOpen = true;
+tgBtn.onclick = function() {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.q').forEach(d => d.open = allOpen);
+  this.textContent = allOpen ? '全部收合' : '全部展開';
 };
+navEl.appendChild(tgBtn);
 </script>
 <script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
 </body>
 </html>
