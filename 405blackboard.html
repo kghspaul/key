@@ -3,427 +3,558 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>405 Blackboard</title>
+<title>405 Blackboard 完整互動詳解 (v2)</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--warn:#b26a00;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--warn:#f0b865;--supp-bg:#272520}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:26px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.9rem;line-height:1.7}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.ctrl-btn:hover,.ctrl-btn.active{background:var(--acc);color:#fff}
+.ctrl-btn.done{border-color:var(--ok);color:var(--ok)}
+.ctrl-btn.done.active,.ctrl-btn.done:hover{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
-nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.86rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
-.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.pas,.q,.tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:12px}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
-.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.03rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--warn)}
+.note s,.supp s{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:700}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.91rem}
+.supp ul{margin:4px 0 0;padding-left:18px}
+.supp li{margin:4px 0}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:7px;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
-ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 40%,transparent)}
+ul.op i.badge{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.badge{color:var(--ok)}
+li.no i.badge{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+code{background:var(--supp-bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.grade-box{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grade-box .gtitle{font-weight:700;color:var(--acc);margin-right:auto}
+.gbtn{padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.gbtn.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+.gbtn:hover{opacity:.88}
+.gscore{width:100%;font-weight:700;font-size:.95rem;color:var(--ok);display:none}
+.trans-input{width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+.trans-ans{margin-top:6px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:3px solid var(--ok);border-radius:4px;font-size:.95rem}
+.q-fb{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:700;display:none}
+.q-fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.q-fb.no{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.badge,
+body.practice-mode ul.op small{display:none}
+body.practice-mode ul.op li{border-color:var(--line);background:var(--card);cursor:pointer}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body.practice-mode ul.op li.graded-ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+body.practice-mode ul.op li.graded-no{border:2px solid var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+body.practice-mode .bl:not(.revealed){background:var(--line);color:transparent;border-bottom:2px solid var(--mut);user-select:none}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.badge,
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .zh{display:block}
+body.practice-mode .q.graded .ans{display:inline}
+body.practice-mode .q.graded ul.op i.badge{display:inline}
+body.practice-mode .tcard.graded .trans-ans,
+body.practice-mode .tcard.graded .note{display:block}
+
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-trigger{cursor:default;user-select:none}
+#busuanzi_box{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>405 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>405 Blackboard 完整互動詳解</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>對照 405 Blackboard 原講義逐頁校對補齊｜每題含考點標籤、完整中英對照、解題線索、正解與全部誤答「為何錯／如何才對」詳解</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「<b>開啟練習模式</b>」可挖空答案、隱藏解析與中文翻譯，直接點選選項或輸入翻譯作答，再點擊各區「<b>批改</b>」或「<b>全卷批改</b>」查看成績與詳解。右側書籤功能支援單題收藏與單字筆記（可至 <code>review.html</code> 複習）。
+  </div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="pm-toggle">📝 開啟練習模式</button>
+    <button class="ctrl-btn done" id="complete-btn">⬜ 標記為已完成</button>
+    <a class="ctrl-btn" href="review.html">🔖 前往複習清單 (review.html)</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger">限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。</span><br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="busuanzi_box">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
+const Q_ANS={};
+const USER_SEL={};
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl" data-q="'+n+'">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+
 function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
-}
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
-const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div>'+(s[1]?'<div class="zh">'+s[1]+'</div>':'')+'</div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 }
 const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
-
-let h = '';
-
-h += '<h2 id="p1">Thinking Ahead ＆ L1 ~ L56 課文講解</h2>';
-
-h += passage("Thinking Ahead 課前字彙與暖身練習", [
-  [["字彙表：1. concentration camp (n. 集中營) ｜ 2. survive (v. 倖存) ｜ 3. document (v. 記錄) ｜ 4. break out (phr. 爆發) ｜ 5. bunker (n. 地堡；掩蔽處) ｜ 6. translate (v. 翻譯) ｜ 7. original (n. 原版) ｜ 8. majority (n. 多數)", ""]],
-  [["1. In the book Clara’s War, Clara [[|documented]] what happened to her during World War II.", "在《克拉拉的戰爭》一書中，克拉拉記錄了二戰期間發生在她身上的事。"]],
-  [["2. The [[|majority]] of students and teachers are against attending school during the summer vacation.", "大多數的師生都反對在暑假期間上學。"]],
-  [["3. Mandy used the app to help her [[|translate]] Chinese into English.", "曼蒂使用這個應用程式幫她把中文翻譯成英文。"]],
-  [["4. During World War II, the Nazis set up [[|concentration camps]], where many Jews were sent.", "在二戰期間，納粹設立了集中營，許多猶太人被送往那裡。"]],
-  [["5. Medical masks were in great demand globally after COVID-19 [[|broke out]].", "在新冠肺炎爆發後，全球對醫療口罩的需求大增。"]],
-  [["暖身中翻英：在多年努力後，我終於擁有了我夢想的房子。 → [[|After years of hard work, I finally have my dream home.]]", "☹ After working hard for years, …"]]
-]);
-
-h += card("挑戰題1", ["受詞補語移位", "tear open + 長受詞"], "A",
-  st("It was the early morning of October 20, 1943, and eleven German Gestapo agents had just burst through the front door of a Polish woman’s apartment. They searched her home from top to bottom, tearing [[挑戰題1|open]] every pillow and mattress.", "那是 1943 年 10 月 20 日的清晨，十一名德國蓋世太保特務剛剛衝破一位波蘭女子公寓的前門。他們徹頭徹尾地搜查她的家，撕開每一個枕頭和床墊。") +
-  clue("原句型為 rip/pull/tear + sth(O) + open(OC, adj. 打開的) (將…撕開)。因為受詞 every pillow and mattress 較長，依「短前長後」原則將形容詞補語 open 移至受詞前面：tearing open(OC) every pillow and mattress(O) (類似 She flipped open Chris's diary.)") +
-  ops([
-    ["open", "36%", "adj. 打開的"],
-    ["to open", "39%", "為了打開"],
-    ["opened", "15%", "被打開的"],
-    ["openly", "9%", "adv. 率直地/開誠佈公地/公然地 (Sarah talked openly about her problems. / He was openly critical of his colleagues.)"]
-  ], "A")
-);
-
-h += passage("L1-補充", [
-  [["20th = twentieth", ""]]
-]);
-
-h += passage("L3-補充", [
-  [["search N (for N) = 搜查/搜索…(以尋找…)", "例 They searched the whole area (for the suspect)."]],
-  [["search for N = (仔細而費力地)尋找(失蹤人口、罪犯、線索等)", "例 They are searching (the forest) for the missing child."]],
-  [["look for 指任何情況的尋找，一般情況用 look for 就好", "補充 可搭配 “high and low” 表「到處」尋找 例 We looked/searched high and low for Sandy but couldn't find her."]]
-]);
-
-h += card("L5", ["與過去事實相反的假設", "If + S + had p.p., S + would have p.p."], "A",
-  st("If they had entered just seconds earlier, they [[L5|would have found]] the precious list before the woman slipped it to her friend.", "如果他們早幾秒鐘進入，就會在這名女子把珍貴的名單塞給朋友之前發現它了。") +
-  clue("had entered … would have found … 假設語氣與過去事實相反。") +
-  ops([
-    ["would have found", "73%", ""],
-    ["could find", "15%", "與現在事實相反"],
-    ["must have found", "6%", "一定…吧 (推測句型)"],
-    ["might find", "6%", "與現在事實相反"]
-  ], "A")
-);
-
-h += card("L7", ["對等連接與邏輯", "gave up (searching) and arrested"], "D",
-  st("After three hours of searching, they gave up [[L7|and arrested]] the woman. Knowing the list was safe, she breathed a sigh of relief.", "經過三個小時的搜索後，他們放棄了（搜索）並逮捕了這名女子。知道名單安全無虞，她鬆了一口氣。") +
-  clue("they gave up (searching) and (they) arrested the woman.") +
-  ops([
-    ["to arrest", "38%", "為了逮捕女人而放棄？"],
-    ["when arresting", "6%", "在逮捕女人時放棄？"],
-    ["by arresting", "6%", "藉著逮捕女人而放棄？"],
-    ["and arrested", "50%", "放棄(尋找清單)並逮捕女人"]
-  ], "D")
-);
-
-
-h += card("L12", ["慣用搭配", "seize / take control of"], "C",
-  st("The young lady was Irena Sendler, a compassionate social worker who lived in Warsaw, Poland. During World War II, the Nazis [[L12|seized]] control of this city and announced the establishment of the Warsaw Ghetto.", "這位年輕女子是伊蕾娜・森德勒（Irena Sendler），一位住在波蘭華沙、富有同情心的社工。在第二次世界大戰期間，納粹奪取了這座城市的控制權，並宣布建立華沙猶太區。") +
-  clue("take/seize control of 得到/搶到…的支配權 【反】lose control of<br>Students are encouraged to take control of their own learning, rather than just depending on the teacher.") +
-  ops([
-    ["lost", "27%", ""],
-    ["made", "15%", ""],
-    ["seized", "50%", ""],
-    ["remained", "9%", ""]
-  ], "C")
-);
-
-
-h += passage("L11-補充", [
-  [["英文地名寫法：由小到大，中間以逗點隔開", "Kaohsiung, Taiwan / Qianjin, Kaohsiung(, Taiwan) 高雄市前金區"]]
-]);
-
-h += card("L14", ["動詞字彙與語態", "be herded into 被驅趕進"], "B",
-  st("Over 400,000 Jews were [[L14|herded]] into this area, and thousands of them were dying from starvation and disease every month.", "超過四十萬名猶太人被像牲畜般驅趕進這個區域，每個月都有數千人死於飢餓和疾病。") +
-  clue("herd n. 一群相同的動物 (herds of elephants) / herd vt. 驅趕(牛羊、人群等) I started backpacking after I grew tired of being herded around with a lot of tourists.<br>flood / swarm / flock Vi. = move in large numbers 成群往某方向移動 ( + in / into / to / across / through / around, etc.)<br>swarm n. 一大群蜜蜂或昆蟲 / flock n. 一群鳥類. Refugees are still flooding across the border. Tourists flock to the town to see its medieval buildings.") +
-  ops([
-    ["flooded", "17%", ""],
-    ["herded", "40%", ""],
-    ["swarmed", "3%", ""],
-    ["flocked", "40%", ""]
-  ], "B")
-);
-
-h += passage("L15", [
-  [["die of / die from 死於(現代用法基本上of / from可通用)", "My grandfather died from/of cancer. / The woman finally died from/of old age."]]
-]);
-
-h += passage("L17", [
-  [["Horrified by these shocking conditions, Irena decided to join an underground resistance group and began helping to bring in food and medicine to the Jews secretly.", "對這些令人震驚的處境感到恐懼，伊蕾娜決定加入地下反抗組織，並開始秘密協助將食物和藥品帶進來給猶太人。"]]
-]);
-
-h += passage("L18", [
-  [["bring in food and medicine to the Jews = bring food and medicine in to the Jews", "in = adv. / bring sth in (to …) 將…帶進來(給…)"]],
-  [["However, she soon realized this would not be enough, as the ghetto was sealed and the Nazis had already started sending Jews to death camps.", "然而，她很快就意識到這樣還不夠，因為猶太區遭到封鎖，而且納粹已經開始將猶太人送往死亡集中營。"]]
-]);
-
-h += passage("L19", [
-  [["as (conj.) 因為", ""]]
-]);
-
-h += passage("L22", [
-  [["Determined to help, Irena recruited her friends and colleagues for a risky mission: sneaking Jewish children out of the ghetto.", "伊蕾娜決心提供幫助，她招募了朋友和同事執行一項冒險的任務：將猶太兒童偷偷帶出猶太區。"]],
-  [["determine vt. 判定；A決定B (B直接受A的影響)", "Investigators are still trying to determine the cause of the fire. Our prices are determined by the market. *determine較少用在「決定去做」→ He decided to give up."]],
-  [["determined adj. 有決心的", "She was determined to win."]],
-  [["determining adj. 決定性的", "Cost was the determining factor."]]
-]);
-
-h += passage("L23", [
-  [["sneak/smuggle … out of … 將…偷偷帶出", "The secret agent managed to sneak a few confidential documents out of the country."]],
-  [["fid- = trust", "confident adj. 有信心的 / fidelity n. 忠貞 / infidel adj. (感情中)不忠的 / infidelity n. (感情中) 的不忠"]]
-]);
-
-h += card("L24", ["動詞片語辨析", "manage to VR 設法成功做到"], "C",
-  st("To enter the isolated area, they [[L24|managed]] to obtain official passes.", "為了進入這個被封鎖隔離的區域，他們設法取得了官方通行證。") +
-  clue("manage to VR (努力之後)成功地做到<br>try to VR 試著去做 (有沒有、會不會成功都不知道)<br>strive 努力(試著做) = try very hard (三態：strive, strove, striven)<br>attempt 試著去做 = try") +
-  ops([
-    ["tried", "39%", ""],
-    ["attempted", "30%", ""],
-    ["managed", "27%", ""],
-    ["strove", "3%", ""]
-  ], "C")
-);
-
-h += passage("L24-補充", [
-  [["*牛刀小試(答案不重覆)*", "How do you manage to stay so slim? (*stay + SC = remain + SC 維持)<br>Few people knew that she had once attempted suicide. (*attempt sth 試著做 / * try sth/Ving 試試看效果如何/是否喜歡… The cake tastes great--you have to try it. Try rebooting your phone.)<br>I tried everything to lose weight with no success. (*try everything to = try very hard to)<br>The teacher constantly strives for excellence in his teaching. (*strive for 試著得到 / *strive to VR 努力去做… He strove/tried hard to express himself in English.)"]],
-  [["isolated p.p. / adj. 被隔絕的；被孤立的；被封鎖的", "That tribe lives in an isolated region and seldom comes into contact with people outside."]]
-]);
-
-h += passage("L25", [
-  [["pass n. 通行許可", "a backstage pass / a boarding pass / a 3-day pass"]],
-  [["Once inside, they faced an even bigger challenge: convincing Jewish parents to hand their children over to strangers.", "一旦進入內部，他們面臨更大的挑戰：說服猶太父母將孩子交給陌生人。"]],
-  [["once conj. 一旦", "Once (they were) inside… *once 引導的子句用現在式代替未來式 / Once you start to smoke, it will gradually do damage to your body."]],
-  [["sb faces a problem = a problem faces sb = sb is faced with a problem 某人面臨某問題", "They are facing a difficult choice. = A difficult choice is facing them. = They are faced with a difficult choice."]]
-]);
-
-h += passage("L27", [
-  [["hand A (over) to B 把A交給B", "The robbers finally gave up resistance and handed their weapons over to the police."]]
-]);
-
-h += passage("L28", [
-  [["In the end, many parents made the heart-wrenching decision in hopes that their children could survive even if they themselves couldn’t.", "最後，許多父母做出了令人心碎的決定，希望即使自己無法活下來，孩子們也能倖存。"]],
-  [["in hopes that (較古老，現代英文少見)(字典查無) = in the hope that (較常用)", "He asked her again in the hope that he could persuade her to come."]]
-]);
-
-h += passage("L31", [
-  [["Hidden in everything from suitcases to flour sacks, the children were smuggled out in various ways. One ambulance driver even hid babies under stretchers and trained his dog to bark in order to drown out their cries. Irena and the other courageous people were risking their own lives.", "孩子們被藏在從行李箱到麵粉袋等各種物品中，以不同方式偷運出去。一名救護車司機甚至將嬰兒藏在擔架下，並訓練他的狗吠叫以蓋過嬰兒的哭聲。伊蕾娜和其他勇敢的人們正冒著生命危險。"]]
-]);
-
-h += card("L36", ["萬一假設倒裝", "Should + S + VR"], "A",
-  st("[[L36|Should]] they be caught, these compassionate smugglers and their families would certainly face execution.", "萬一他們被捕，這些富有同情心的偷運者及其家人肯定會面臨處決。") +
-  clue("Once/If (they were) caught, these compassionate smugglers and their families would certainly face execution. once = if 連接詞若省略，則意思不清楚。Once / If caught = If they should be caught,(萬一) = Should they be caught, = Upon/On arrest/capture, = In the event of their capture/arrest,") +
-  ops([
-    ["Should", "6%", ""],
-    ["Once", "70%", ""],
-    ["In the event of", "9%", ""],
-    ["In case", "15%", ""]
-  ], "A")
-);
-
-h += card("L38", ["形容詞片語", "complete with 附有/齊備"], "C",
-  st("After successfully escaping, the children were given new identities, [[L38|complete]] with fake birth documents and family records.", "成功逃脫後，孩子們獲得了新的身分，還附有偽造的出生證明和家庭紀錄。") +
-  clue("complete adj. 可用來表示強調 He's a complete idiot. She's the complete opposite of me. <br>complete adj. with 有(包含)… ≒ including ≒ inclusive of. The book, (which is) complete with 3 DVD’s, costs $35. <br>come complete with ≒ include. All our machines come complete with our three-year service guarantee. The report comes complete with (= includes) diagrams and color photographs.") +
-  ops([
-    ["filled", "43%", "充滿？ The island was packed/filled with tourists in summer."],
-    ["packed", "15%", "充滿？"],
-    ["complete", "17%", "(which were) complete"],
-    ["inclusive", "25%", "→ inclusive with(X) inclusive of(O)"]
-  ], "C")
-);
-
-h += passage("L40", [
-  [["Some were taken in by kind and brave Polish families, while others were sent to orphanages or convents.", "有些孩子被善良勇敢的波蘭家庭收留，而其他人則被送到孤兒院或修道院。"]],
-  [["while 用來表示兩者之間的對比(而…)，或雖然", "例 Schools in the north tend to be better equipped, while those in the south are relatively poor. 例 While there was no conclusive evidence, most people thought he was guilty."]]
-]);
-
-h += card("L42", ["句子主要動詞", "included vs. including"], "D",
-  st("Irena hoped that after the war the children could be reunited with their parents, so she kept detailed records. Her list [[L42|included]] each child’s real name, his or her new identity, location, and parents’ names.", "伊蕾娜希望戰後孩子們能與父母團聚，因此她保留了詳細的紀錄。她的名單包含了每個孩子的真實姓名、新身分、所在地以及父母的姓名。") +
-  clue("Her list(S) included(Vt.) each child’s real name(O1), his or her new identity(O2), location(O3), and parents’ names(O4).") +
-  ops([
-    ["inclusive of", "0%", ""],
-    ["includes", "27%", ""],
-    ["including", "12%", ""],
-    ["included", "62%", ""]
-  ], "D")
-);
-
-h += passage("L42-補充", [
-  [["include用法整理：The price is $25.50, and it includes postage and packing. = The price is $25.50, (and it is) including (=which includes) postage and packing. = The price is $25.50, (which is) inclusive of postage and packing. = The price is $25.50, postage and packing included.", "★ and和are最好都省略，此處只是解釋此句型如何得來。注意 including / inclusive of / … included 的部分皆不可獨立為一句。(X) The price is $25.50. Including postage and packing."]]
-]);
-
-h += card("L46", ["介系詞片語辨析", "at the height of 在…高峰期"], "D",
-  st("Unfortunately, [[L46|at the height of]] this rescue operation, Irena was arrested for her underground work.", "不幸的是，在這場救援行動的最高峰期，伊蕾娜因從事地下工作而被捕。") +
-  clue("at the height of 在…高峰期、在…的頂點(抽象頂點，非實際高點) Many employees are surprised that the CEO has decided to retire at the height of his career. 許多員工對CEO決定在其職業生涯的巔峰時期退休感到驚訝 / At the height of the concert, the lead singer brought the audience to their feet. 在音樂會的高潮時，主唱使觀眾站了起來。") +
-  ops([
-    ["in light of", "19%", "考慮到特定的事實或情況 In light of the recent increase in crime, the city is implementing new safety measures."],
-    ["by means of", "26%", "通過使用特定的方法或系統 The company was able to expand its business by means of a successful marketing campaign."],
-    ["from the beginning of", "22%", "自某件事情開始 From the beginning of her career, she has been passionate about helping others."],
-    ["at the height of", "33%", ""]
-  ], "D")
-);
-
-h += passage("L47", [
-  [["Despite being brutally tortured, she refused to reveal any information. She chose to sacrifice her own life instead of putting the lives of others at risk.", "儘管遭受殘酷折磨，她仍拒絕透露任何資訊。她選擇犧牲自己的生命，也不願讓其他人的生命陷入危險。"]],
-  [["despite prep. 雖然；儘管 = in spite of", "despite是介系詞，後面要接名詞或動名詞片語，而非完整的子句. Despite the heavy rain, Edward went out to search for his dog. （接名詞片語） = Although it was raining heavily, Edward went out to search for his dog. （接子句）"]],
-  [["試用although改寫：", "Despite being brutally tortured… = Although (she was) (being) brutally tortured… = Although she was brutally tortured…"]]
-]);
-
-h += passage("L49", [
-  [["put … at risk = put … in danger = endanger 使…陷入危險", "If you insist on driving on the icy road at night, you’re putting your own life at risk."]]
-]);
-
-h += passage("L50", [
-  [["Eventually, Irena was rescued by her friends and continued to work to save Jewish children while living in hiding.", "最終，伊蕾娜被朋友救出，並在躲藏度日的同時繼續致力於拯救猶太兒童。"]]
-]);
-
-h += passage("L51", [
-  [["work to = strive to = try very hard to", ""]]
-]);
-
-h += passage("L52", [
-  [["be in hiding 處於躲起來的狀態", "go into hiding 開始躲藏 / come out of hiding 結束躲藏. He went into hiding in 1973."]],
-  [["If Irena and her friends had not helped, over 2,000 children would have ended up in the death camps.", "如果當時伊蕾娜和她的朋友沒有伸出援手，超過兩千名兒童最終就會被送進死亡集中營。"]]
-]);
-
-h += passage("L53", [
-  [["end up + V-ing / p.p. / adj. / (as) N / prep.... 結果成為⋯；最後變得⋯ 表示令人意外的結果或下場", "If you don’t quit gambling, you will end up losing all your money. Most of the plastic waste that people have thrown away ends up in the ocean."]]
-]);
-
-h += passage("L54", [
-  [["To this day, Irena Sendler is still remembered for her selfless acts during the Holocaust.", "直到今天，伊蕾娜・森德勒仍因她在大屠殺期間的無私行為而為人銘記。"]],
-  [["act (某次)行為 可數名詞", "Saving the boys from the river was an act of great courage."]],
-  [["action 行動[U]；某人所做的事pl. 可數或不可數名詞", "We must take responsibility for our own actions. / The government should take action to solve the problem."]],
-  [["conduct (道德/法律/規則方面的)行為 不可數名詞", "The president’s conduct is being investigated."]],
-  [["behavior (整體的、習慣性的)行為 不可數名詞", "His behavior in school is beginning to improve."]],
-  [["demeanor n. 舉止；儀態 不可數名詞", "There was nothing in his demeanor that suggested he was anxious."]],
-  [["deed n. 非常好或非常壞的行為", "He was rewarded for his good deeds."]]
-]);
-
-h += passage("L55", [
-  [["While she never admitted it, she was a true hero who risked her life to save others, and her story of bravery and compassion continues to inspire people all over the world.", "雖然她從未承認過，但她是一位冒著生命危險拯救他人的真正英雄，她勇敢與慈悲的故事持續激勵著全世界的人們。"]]
-]);
-
-h += passage("L56", [
-  [["inspire vt. to make someone feel that they want to do something and can do it 激勵，鼓舞(使人有雄心壯志)", "His confident leadership inspired his followers. After her trip to Venezuela, she felt inspired to learn Spanish."]]
-]);
-
-// --- 課本句型實例 1 ---
-h += '<h2 id="p2">句型1 If + S + had p.p., S + would/could/might/should + have p.p.</h2>';
-
-h += card("句1-1", ["句型1"], "If I had had enough time, I would have finished the project.",
-  '<div class="stem"><div class="zh" style="color:inherit">1. I didn’t finish the project because I didn’t have enough time.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If I had had enough time, I would have finished the project.]]")+'</div></div>'
-);
-
-h += card("句1-2", ["句型1"], "If Dad had remembered to bring the key, we wouldn't have gotten locked out.",
-  '<div class="stem"><div class="zh" style="color:inherit">2. As Dad forgot to bring the key, we got locked out.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Dad hadn’t forgotten (had remembered) to bring the key, we wouldn’t have gotten locked out.]]")+'</div></div>'
-);
-
-h += card("句1-3", ["句型1"], "If Janet had cited the source of information, she wouldn’t have been accused of plagiarism.",
-  '<div class="stem"><div class="zh" style="color:inherit">3. Janet didn’t cite the source of information and was thus accused of plagiarism(剽竊).</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Janet had cited the source of information, she wouldn’t have been accused of plagiarism.]]")+'</div></div>'
-);
-
-h += card("句1-4", ["句型1"], "If we hadn’t taken a taxi, we couldn’t have gotten to the airport on time.",
-  '<div class="stem"><div class="zh" style="color:inherit">4. We took a taxi. Therefore, we could get to the airport on time.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If we hadn’t taken a taxi, we couldn’t have got(gotten) to the airport on time.]]")+'</div></div>'
-);
-
-h += card("句1-5", ["句型1"], "If John hadn't fallen in love with another woman at that time, Linda might not have broken up with him.",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 如果當時John沒有愛上另一個女人，Linda可能就不會和他分手了</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If John hadn't fallen in love with another woman at that time, Linda might not have broken up with him.]]")+'</div></div>'
-);
-
-h += card("句1-6", ["句型1"], "If Patrick had remembered their wedding anniversary then, Anne wouldn’t have flown into a rage.",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 如果當時Patrick記得他們的結婚紀念日，Anne就不會大發雷霆(rage)了</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Patrick had remembered their wedding anniversary then, Anne wouldn’t have flown into a rage.]]")+'</div></div>' + clue('fly, flew, flown')
-);
-
-h += card("句1-7", ["句型1"], "If Barry Allen hadn't been hit by lightning, he wouldn't have become the Flash.",
-  '<div class="stem"><div class="zh" style="color:inherit">7. 如果Barry Allen沒被閃電擊中，他就不會變成閃電俠(the Flash)了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Barry Allen hadn't been hit (struck) by lightning, he wouldn't have become the Flash.]]")+'</div></div>' + clue('If Barry Allen hadn\'t been hit by light(X)e(X)ning, he wouldn\'t have become the Flash.')
-);
-
-h += card("句1-8", ["句型1"], "If Hayley hadn't cheated in/on the exam, she wouldn't have been grounded.",
-  '<div class="stem"><div class="zh" style="color:inherit">8. 如果Hayley考試沒有作弊，她就不會被禁足(ground)了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Hayley hadn't cheated in/on the exam, she wouldn't have been grounded.]]")+'</div></div>'
-);
-
-h += card("句1-9", ["句型1"], "If Carrie had entered medical school then, she might be a doctor now.",
-  '<div class="stem"><div class="zh" style="color:inherit">9. 如果Carrie當時進了醫學院，她現在可能是個醫生了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If Carrie had entered medical school then, she might be a doctor now.]]")+'</div></div>' + clue('※ 注意此句的時態變化！')
-);
-
-// --- 課本句型實例 2 ---
-h += '<h2 id="p3">句型2 分詞構句</h2>';
-
-h += card("句2-1", ["句型2"], "Built in 1936, Hsinchu Zoo is Taiwan’s oldest zoo.",
-  '<div class="stem"><div class="zh" style="color:inherit">1. Hsinchu Zoo was built in 1936. Hsinchu Zoo is Taiwan’s oldest zoo.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Built in 1936, Hsinchu Zoo is Taiwan’s oldest zoo.]]")+'</div></div>'
-);
-
-h += card("句2-2", ["句型2"], "Janet didn’t look up from her book, completely immersed in her reading.",
-  '<div class="stem"><div class="zh" style="color:inherit">2. Janet didn’t look up from her book. She was completely immersed in her reading.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Janet didn’t look up from her book, completely immersed in her reading.]]")+'</div></div>' + clue('Janet didn’t look up from her book, because(X) she(X) was(X) completely immersed in her reading. *be immersed in 沉浸於…')
-);
-
-h += card("句2-3", ["句型2"], "(Being) hungry and exhausted, the traveler was desperate to find a place to stay for the night.",
-  '<div class="stem"><div class="zh" style="color:inherit">3. The traveler was hungry and exhausted. He was desperate to find a place to stay for the night.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(Being) hungry and exhausted, the traveler was desperate to find a place to stay for the night.]]")+'</div></div>'
-);
-
-h += card("句2-4", ["句型2"], "Having prepared well before the final exam, Bryan was confident that he could ace it.",
-  '<div class="stem"><div class="zh" style="color:inherit">4. Bryan had prepared well before the final exam. Bryan was confident that he could ace it.</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Having prepared well before the final exam, Bryan was confident that he could ace it.]]")+'</div></div>'
-);
-
-h += card("句2-5", ["句型2"], "Clara took a deep breath on the stage, thinking about how to start her speech.",
-  '<div class="stem"><div class="zh" style="color:inherit">5. Clara在台上深呼吸，思考著該如何開始她的演講。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Clara took a deep breath on the stage, thinking about how to begin her speech.]]")+'</div></div>' + clue('= Taking a deep breath on the stage, Clara thought about … how to start her speech.')
-);
-
-h += card("句2-6", ["句型2"], "A powerful earthquake hit Indonesia last week, destroying many buildings and leaving hundreds of people dead.",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 強震上週侵襲印尼(Indonesia)，毀了許多建築物並導致數百人死亡</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|A powerful earthquake hit Indonesia last week, destroying many buildings and leaving hundreds of people dead.]]")+'</div></div>' + clue('killing hundreds of people.')
-);
-
-h += card("句2-7", ["句型2"], "(Being) Wise and humorous, that teacher is very popular with students.",
-  '<div class="stem"><div class="zh" style="color:inherit">7. 睿智又幽默，那位老師很受學生喜愛。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(Being) Wise and humorous, that/the teacher is very popular with students.]]")+'</div></div>'
-);
-
-h += card("句2-8", ["句型2"], "Having lived in France for ten years, Andrew can speak French fluently.",
-  '<div class="stem"><div class="zh" style="color:inherit">8. 因為Andrew已經在法國住了十年，所以他會講流利的法語。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Having lived in France for ten years, Andrew can speak French fluently (fluent French).]]")+'</div></div>'
-);
-
-h += card("句2-9", ["句型2"], "Persuaded by the salesman, Nicole bought a lot of cosmetics that she didn’t need.",
-  '<div class="stem"><div class="zh" style="color:inherit">9. Nicole被推銷員說服，買了一堆她不需要的化妝品(cosmetics)。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Persuaded by the salesman (salesperson), Nicole bought a lot of (lots of) cosmetics that she didn’t need.]]")+'</div></div>'
-);
-
-h += card("句2-10", ["句型2"], "Not satisfied with my composition, the teacher asked me to write again.",
-  '<div class="stem"><div class="zh" style="color:inherit">10. 老師對我的作文不滿意，要我重寫一次。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not satisfied with my composition, the teacher asked me to write again (rewrite it).]]")+'</div></div>'
-);
-
-
-document.getElementById('app').innerHTML = h;
-
-const secs=[
-  ['p1','課文與重點解析'],
-  ['p2','句型 1'],
-  ['p3','句型 2']
-];
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+
+function ops(qn,list,ans){
+  Q_ANS[qn]=ans;
+  return '<ul class="op" data-q="'+qn+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=(ch===ans);
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+ch+'" onclick="selectOpt('+qn+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（作答率 '+o[1]+'）</small>':'')+' <i class="badge">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+
+function card(n,srcTag,testTag,posTag,ans,body){
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+srcTag+'</span><span class="tag">考點：'+testTag+'</span><span class="tag pos">詞性需求：'+posTag+'</span><span class="ans">答案：('+ans+')</span></summary><div class="qb">'+body+'<div class="q-fb" id="fb-'+n+'"></div></div></details>';
+}
+
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="grade-box" id="gbox-'+gid+'"><span class="gtitle">🎯 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span><button class="gbtn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button><button class="gbtn sec" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button><div class="gscore" id="gscore-'+gid+'"></div></div>';
+}
+
+function tcard(id,label,promptZh,refEn,noteHtml){
+  return '<div class="tcard" id="t-'+id+'"><div class="prompt-text">'+label+'：'+promptZh+'</div><input type="text" class="trans-input" placeholder="在此輸入你的英文翻譯或改寫句子…" autocomplete="off"><div class="trans-ans"><b>參考解答：</b><span class="en">'+refEn+'</span></div>'+(noteHtml?'<div class="note">'+noteHtml+'</div>':'')+'</div>';
+}
+
+/* ==================== Part 1: Thinking Ahead & L1 ~ L56 課文講解 (Q1 ~ Q10) ==================== */
+const h1 = '<h2 id="p1">Part 1：Thinking Ahead ＆ L1–L56 課文講解與隨堂選擇題（Q1–Q10）</h2>' +
+  passage("Thinking Ahead 課前字彙與暖身填空", [[
+    ["字彙表：1. concentration camp (n. 集中營) ｜ 2. survive (v. 倖存) ｜ 3. document (v. 記錄) ｜ 4. break out (phr. 爆發) ｜ 5. bunker (n. 地堡；掩蔽處) ｜ 6. translate (v. 翻譯) ｜ 7. original (n. 原版) ｜ 8. majority (n. 多數)", "課前核心字彙整理。"],
+    ["1. In the book Clara’s War, Clara [[|documented]] what happened to her during World War II.", "在《克拉拉的戰爭》一書中，克拉拉記錄了二戰期間發生在她身上的事。"],
+    ["2. The [[|majority]] of students and teachers are against attending school during the summer vacation.", "大多數的師生都反對在暑假期間上學。"],
+    ["3. Mandy used the app to help her [[|translate]] Chinese into English.", "曼蒂使用這個應用程式幫她把中文翻譯成英文。"],
+    ["4. During World War II, the Nazis set up [[|concentration camps]], where many Jews were sent.", "在二戰期間，納粹設立了集中營，許多猶太人被送往那裡。"],
+    ["5. Medical masks were in great demand globally after COVID-19 [[|broke out]].", "在新冠肺炎爆發後，全球對醫療口罩的需求大增。"]
+  ]]) + [
+  card(1, "L1–L3 挑戰題 1", "受詞補語移位 (tear open + 長受詞)", "形容詞（受詞補語）", "A",
+    st("It was the early morning of October 20, 1943, and eleven German Gestapo agents had just burst through the front door of a Polish woman’s apartment. They searched her home from top to bottom, tearing [[1|open]] every pillow and mattress.", "那是 1943 年 10 月 20 日的清晨，十一名德國蓋世太保特務剛剛衝破一位波蘭女子公寓的前門。他們徹頭徹尾地搜查她的家，撕開每一個枕頭和床墊。") +
+    clue("原句型為 <code>rip / pull / tear + sth (O) + open (OC, adj. 打開的)</code>。因受詞 <code>every pillow and mattress</code> 較長，依「<b>短前長後</b>」原則，將形容詞補語 <code>open</code> 移至受詞前面：<code>tearing open (OC) every pillow and mattress (O)</code>（例：<i>She flipped open Chris's diary.</i> 她猛然掀開克里斯的日記）。") +
+    ops(1, [
+      ["open", "36%", "形容詞（打開的）作受詞補語，因受詞較長而前置於受詞之前。"],
+      ["to open", "39%", "<b>為何錯：</b>最多人誤選！<code>to open</code> 表目的「為了打開」，但 <code>tear ... open</code> 表撕裂的結果狀態，不搭配不定詞。<br><b>如何才對：</b>直接用形容詞補語 <code>open</code>。"],
+      ["opened", "15%", "<b>為何錯：</b><code>opened</code> 表「被打開的」動作完成，但英文表達「撕開／拉開」的結果狀態習慣用形容詞 <code>open</code>。<br><b>如何才對：</b>改用形容詞 <code>open</code>（如 <i>pull the door open</i>）。"],
+      ["openly", "9%", "<b>為何錯：</b>副詞，意為「率直地、開誠佈公地、公然地」，修飾說話或批評態度，而非撕開枕頭的物理狀態。<br><b>如何才對：</b>用於表達坦率或公然行為（例：<i>Sarah talked openly about her problems.</i> ／ <i>He was openly critical of his colleagues.</i> 他公然批評同事。）。"]
+    ], "A") +
+    supp("L1 & L3 黑板補充（序數拼字 & search / look for 辨析）", [
+      "<b>L1 拼字提醒：</b><code>20th = twentieth</code>（注意 <code>ie</code>）。",
+      "<b>L3</b> <code>search N (for N)</code> = 搜查／搜索某處（以尋找…）：<i>They searched the whole area (for the suspect).</i>",
+      "<code>search for N</code> =（仔細而費力地）尋找（失蹤人口、罪犯、線索等）：<i>They are searching (the forest) for the missing child.</i>",
+      "<code>look for</code> 指任何情況的尋找，一般情況用 <code>look for</code> 就好；可搭配 <code>high and low</code> 表「到處」尋找：<i>We looked/searched high and low for Sandy but couldn't find her.</i>"
+    ])
+  ),
+
+  card(2, "L5", "與過去事實相反的假設語氣", "would have + p.p.", "A",
+    st("If they had entered just seconds earlier, they [[2|would have found]] the precious list before the woman slipped it to her friend.", "如果他們早幾秒鐘進入，就會在這名女子把珍貴的名單塞給朋友之前發現它了。") +
+    clue("觀察條件子句動詞為過去完成式 <code>If they <b>had entered</b> just seconds earlier</code>，表示「與過去事實相反的假設」，主要子句必須搭配 <code>would / could / might + have + p.p.</code>。") +
+    ops(2, [
+      ["would have found", "73%", "與過去事實相反的標準主要子句結構 <code>would have + p.p.</code>，正確搭配 <code>had entered</code>。"],
+      ["could find", "15%", "<b>為何錯：</b><code>could + VR</code> 用於「與現在事實相反」的假設，與前方過去完成式 <code>had entered</code> 時態不符。<br><b>如何才對：</b>改為過去完成推測 <code>could/would have found</code>。"],
+      ["must have found", "6%", "<b>為何錯：</b><code>must have + p.p.</code> 表對過去事實的強烈肯定推測「一定已經發現了」，但事實上特務並沒有發現名單。<br><b>如何才對：</b>假設語氣不可用 <code>must</code>，須改用 <code>would have found</code>。"],
+      ["might find", "6%", "<b>為何錯：</b><code>might + VR</code> 用於與現在事實相反。<br><b>如何才對：</b>改為 <code>might/would have found</code>。"]
+    ], "A")
+  ),
+
+  card(3, "L7", "對等連接詞與句意邏輯 (gave up and arrested)", "對等連接詞 + 過去式動詞", "D",
+    st("After three hours of searching, they gave up [[3|and arrested]] the woman. Knowing the list was safe, she breathed a sigh of relief.", "經過三個小時的搜索後，他們放棄了（尋找清單）並逮捕了這名女子。知道名單安全無虞，她鬆了一口氣。") +
+    clue("還原省略部分：<code>they gave up (searching) <b>and</b> (they) <b>arrested</b> the woman</code>。搜查三小時無果後，他們放棄搜索「並且」逮捕這名女子。") +
+    ops(3, [
+      ["to arrest", "38%", "<b>為何錯：</b>高誤答率！變成「為了逮捕女人而放棄」，語意荒謬（放棄搜索並不是為了逮捕她）。<br><b>如何才對：</b>用對等連接詞 <code>and</code> 連接兩個先後動作 <code>gave up ... and arrested</code>。"],
+      ["when arresting", "6%", "<b>為何錯：</b>變成「在逮捕女人時放棄」，邏輯不通。<br><b>如何才對：</b>改為 <code>and arrested</code>。"],
+      ["by arresting", "6%", "<b>為何錯：</b>變成「藉著逮捕女人而放棄」，邏輯不通。<br><b>如何才對：</b>改為 <code>and arrested</code>。"],
+      ["and arrested", "50%", "對等連接兩個過去式動詞 <code>gave up (searching) and arrested the woman</code>。"]
+    ], "D")
+  ),
+
+  card(4, "L12", "慣用搭配 (take/seize control of)", "過去式及物動詞", "C",
+    st("The young lady was Irena Sendler, a compassionate social worker who lived in Warsaw, Poland. During World War II, the Nazis [[4|seized]] control of this city and announced the establishment of the Warsaw Ghetto.", "這位年輕女子是伊蕾娜・森德勒，一位住在波蘭華沙、富有同情心的社工。在第二次世界大戰期間，納粹奪取了這座城市的控制權，並宣布建立華沙猶太區。") +
+    clue("納粹在二戰期間「得到／搶到」華沙的支配權，才能宣布建立華沙猶太區。<br>• <code>take / seize control of</code> 得到／搶到…的支配權<br>• 【反】<code>lose control of</code> 失去控制權") +
+    ops(4, [
+      ["lost", "27%", "<b>為何錯：</b><code>lose control of</code> 意為「失去控制權」，與後文納粹宣布建立華沙猶太區完全相反。<br><b>如何才對：</b>改為 <code>seized</code> 或 <code>took</code>。"],
+      ["made", "15%", "<b>為何錯：</b><code>make</code> 不與 <code>control of</code> 構成固定搭配。<br><b>如何才對：</b>改用 <code>seized control of</code> 或 <code>took control of</code>。"],
+      ["seized", "50%", "<code>seized control of</code>（奪取了…的控制權）。例：<i>Students are encouraged to take control of their own learning, rather than just depending on the teacher.</i>"],
+      ["remained", "9%", "<b>為何錯：</b><code>remain</code> 為連綴動詞（維持某狀態），後面不可接 <code>control of</code>。<br><b>如何才對：</b>改用 <code>seized</code>；若要表「持續保有控制權」可用 <code>remained in control of</code>。"]
+    ], "C") +
+    supp("L11 黑板補充：英文地名寫法", [
+      "由小到大，中間以逗號隔開：<code>Warsaw, Poland</code> ／ <code>Kaohsiung, Taiwan</code> ／ <code>Qianjin, Kaohsiung(, Taiwan)</code>（高雄市前金區）。"
+    ])
+  ),
+
+  card(5, "L14", "及物 vs. 不及物群聚動詞 (be herded into)", "過去分詞（被動語態）", "B",
+    st("Over 400,000 Jews were [[5|herded]] into this area, and thousands of them were dying from starvation and disease every month.", "超過四十萬名猶太人被驅趕進這個區域，每個月都有數千人死於飢餓和疾病。") +
+    clue("關鍵在空格前的 <code>were ___ into</code>（被動語態）！<br>• <code>herd vt.</code> 驅趕（牛羊、人群等），是及物動詞，可用被動 <code>be herded into</code>。<br>• <code>flood / swarm / flock Vi.</code> = move in large numbers（成群往某方向移動），皆為<b>不及物動詞</b>，沒有被動語態！") +
+    ops(5, [
+      ["flooded", "17%", "<b>為何錯：</b><code>flood</code> 表人群大批湧入時為不及物動詞，不可用被動 <code>were flooded into</code>。<br><b>如何才對：</b>主動用法例：<i>Refugees are still flooding across the border.</i>"],
+      ["herded", "40%", "及物動詞被動 <code>were herded into</code>（被像牲畜般驅趕進…）。例：<i>I started backpacking after I grew tired of being herded around with a lot of tourists.</i>"],
+      ["swarmed", "3%", "<b>為何錯：</b><code>swarm</code>（一大群昆蟲或人湧動，<code>swarm n.</code> 一大群蜜蜂或昆蟲）為不及物動詞，不可用被動。<br><b>如何才對：</b>改為主動（如 <i>People swarmed into the square.</i>）。"],
+      ["flocked", "40%", "<b>為何錯：</b>與正解同為 40% 的最大陷阱！<code>flock</code>（<code>flock n.</code> 一群鳥類；動詞指成群自願前往）為不及物動詞，不可用被動，且猶太人是被強迫而非自願聚集。<br><b>如何才對：</b>主動用法例：<i>Tourists flock to the town to see its medieval buildings.</i>"]
+    ], "B") +
+    supp("L15–L23 課文段落與黑板補充", [
+      "<b>L15</b> <code>die of / die from</code> 死於（現代用法基本上 of / from 可通用）：<i>My grandfather died from/of cancer.</i> ／ <i>The woman finally died from/of old age.</i>",
+      "<b>L17–L18 課文：</b><i>Horrified by these shocking conditions, Irena decided to join an underground resistance group and began helping to <b>bring in</b> food and medicine to the Jews secretly.</i>（<code>bring in food and medicine to the Jews = bring food and medicine in to the Jews</code>，<code>in = adv.</code> 將…帶進來給…）",
+      "<b>L18–L19 課文：</b><i>However, she soon realized this would not be enough, <b>as</b> the ghetto was sealed and the Nazis had already started sending Jews to death camps.</i>（<code>as conj.</code> 因為）",
+      "<b>L22 課文：</b><i><b>Determined</b> to help, Irena recruited her friends and colleagues for a risky mission: <b>sneaking</b> Jewish children <b>out of</b> the ghetto.</i>",
+      "<code>determine vt.</code> 判定；A 決定 B（B 直接受 A 影響）：<i>Investigators are still trying to determine the cause of the fire.</i> ／ <i>Our prices are determined by the market.</i>（*較少用在「決定去做」→ <i>He decided to give up.</i>）。<code>determined adj.</code> 有決心的（<i>She was determined to win.</i>）；<code>determining adj.</code> 決定性的（<i>Cost was the determining factor.</i>）。",
+      "<b>L23</b> <code>sneak/smuggle ... out of ...</code> 將…偷偷帶出：<i>The secret agent managed to sneak a few con<b>fid</b>ential documents out of the country.</i>（<code>fid- = trust</code> 字根家族：<code>confident</code> 有信心的、<code>fidelity</code> 忠貞、<code>infidel</code> 感情中不忠的、<code>infidelity</code> 不忠）。"
+    ])
+  ),
+
+  card(6, "L24–L25", "動詞語意辨析 (managed to vs. tried/attempted/strove)", "過去式動詞（表成功做到）", "C",
+    st("To enter the isolated area, they [[6|managed]] to obtain official passes.", "為了進入這個被封鎖隔離的區域，他們設法成功取得了官方通行證。") +
+    clue("由後文 <code>Once inside, they faced an even bigger challenge...</code>（一旦進入內部…）可知他們確實「<b>成功</b>」拿到通行證並進去了！<br>• <code>manage to VR</code>：（努力之後）<b>成功地</b>做到<br>• <code>try / attempt / strive to VR</code>：試著／努力去做（有沒有、會不會成功都不知道）") +
+    ops(6, [
+      ["tried", "39%", "<b>為何錯：</b>最多人誤選！<code>try to VR</code> 只表「試著去做」，未表達結果是否成功。<br><b>如何才對：</b>依後文已成功進入的語境，須用 <code>managed</code>。"],
+      ["attempted", "30%", "<b>為何錯：</b><code>attempt = try</code>，只表「企圖去做」，不強調已成功取得。<br><b>如何才對：</b>改用 <code>managed</code>。"],
+      ["managed", "27%", "<code>managed to obtain</code>（設法成功取得了官方通行證），呼應後文順利進入猶太區。"],
+      ["strove", "3%", "<b>為何錯：</b><code>strive - strove - striven = try very hard</code>，強調努力奮鬥的過程，不表示已成功拿到。<br><b>如何才對：</b>改用 <code>managed</code>。"]
+    ], "C") +
+    supp("L24–L31 課文段落與黑板補充", [
+      "<b>L24</b> <code>isolated p.p./adj.</code> 被隔絕的；被孤立的；被封鎖的：<i>That tribe lives in an isolated region and seldom comes into contact with people outside.</i>",
+      "<b>L25</b> <code>pass n.</code> 通行許可：<code>a backstage pass</code>（後台通行證）、<code>a boarding pass</code>（登機證）、<code>a 3-day pass</code>（三日通行證）。",
+      "<b>L25 課文：</b><i><b>Once</b> (they were) inside, they <b>faced</b> an even bigger challenge: convincing Jewish parents to <b>hand</b> their children <b>over to</b> strangers.</i>（<code>once conj.</code> 一旦，引導的子句用現在式代替未來式：<i>Once you <b>start</b> to smoke, it will gradually do damage to your body.</i>；面臨問題三寫法：<i>They are facing a difficult choice. = A difficult choice is facing them. = They are faced with a difficult choice.</i>）",
+      "<b>L27</b> <code>hand A (over) to B</code> 把 A 交給 B：<i>The robbers finally gave up resistance and handed their weapons over to the police.</i>",
+      "<b>L28 課文：</b><i>In the end, many parents made the heart-wrenching decision <b>in hopes that</b> their children could survive even if they themselves couldn’t.</i>（<code>in hopes that</code> 較古老少見 ＝ <code>in the hope that</code> 較常用：<i>He asked her again in the hope that he could persuade her to come.</i>）",
+      "<b>L31 課文：</b><i>Hidden in <b>everything from</b> suitcases <b>to</b> flour sacks, the children were smuggled out in various ways. One ambulance driver even hid babies under stretchers and trained his dog to bark in order to drown out their cries. Irena and the other courageous people were risking their own lives.</i>"
+    ])
+  ),
+
+  card(7, "L36", "萬一假設倒裝句 (Should + S + VR)", "助動詞倒裝 (Should)", "A",
+    st("[[7|Should]] they be caught, these compassionate smugglers and their families would certainly face execution.", "萬一他們被捕，這些富有同情心的偷運者及其家人肯定會面臨處決。") +
+    clue("看動詞形式就能秒殺：空格後是 <code>they <b>be</b> caught</code>（原形 <code>be</code>）！唯有把表「萬一」的助動詞 <code>Should</code> 移到句首倒裝（<code>If they should be caught</code> → <code>Should they be caught</code>），後面才會出現原形 <code>be caught</code>。") +
+    ops(7, [
+      ["Should", "6%", "<code>If they should be caught</code> 省略 If 並將 <code>Should</code> 提前倒裝，後接原形 <code>be caught</code>。"],
+      ["Once", "70%", "<b>為何錯：</b>高達 70% 誤選！若用連接詞 <code>Once</code>，後方須為過去式 <code>Once they were caught</code> 或簡化為 <code>Once caught</code>，絕不可能接原形 <code>they be caught</code>。<br><b>如何才對：</b>若要用 <code>Once</code>，須改為 <code>Once (they were) caught</code>（注意：連接詞若省略則意思不清楚）。"],
+      ["In the event of", "9%", "<b>為何錯：</b>為介系詞片語，後面只能接名詞，不可接子句 <code>they be caught</code>。<br><b>如何才對：</b>改接名詞寫成 <code>In the event of their capture/arrest</code>（= <code>Upon/On arrest/capture</code>）。"],
+      ["In case", "15%", "<b>為何錯：</b><code>In case</code> 為連接詞，後方須接完整時態子句（如 <code>In case they were caught</code>），不會直接接原形 <code>be caught</code>。<br><b>如何才對：</b>改用倒裝 <code>Should they be caught</code>。"]
+    ], "A")
+  ),
+
+  card(8, "L38", "形容詞片語搭配 (complete with)", "形容詞（後接 with）", "C",
+    st("After successfully escaping, the children were given new identities, [[8|complete]] with fake birth documents and family records.", "成功逃脫後，孩子們獲得了新的身分，還附有偽造的出生證明和家庭紀錄。") +
+    clue("原結構為 <code>new identities, (which were) <b>complete with</b> fake birth documents...</code>。<code>complete (adj.) with</code> ≒ <code>including / inclusive of</code>，意為「附有、包含…在內」。") +
+    ops(8, [
+      ["filled", "43%", "<b>為何錯：</b><code>filled with</code> 表「裝滿、塞滿」，抽象的「新身分（identities）」不能說被文件塞滿。<br><b>如何才對：</b>用於空間或容器（例：<i>The island was packed/filled with tourists in summer.</i>）。"],
+      ["packed", "15%", "<b>為何錯：</b><code>packed with</code> 同樣表空間「擠滿、塞滿」。<br><b>如何才對：</b>改用 <code>complete with</code> 表「附有、配備齊全」。"],
+      ["complete", "17%", "<code>(which were) complete with</code>（附有…、包含…）。例：<i>The book, (which is) complete with 3 DVD's, costs $35.</i>"],
+      ["inclusive", "25%", "<b>為何錯：</b>介系詞搭配錯誤！<code>inclusive</code> 必須搭配 <code>of</code>（<code>inclusive <s>with</s> <b>of</b></code>），不可搭配 <code>with</code>。<br><b>如何才對：</b>將後方 <code>with</code> 改為 <code>of</code>（<code>inclusive of fake birth documents</code>）。"]
+    ], "C") +
+    supp("L38 & L40 黑板補充（complete 用法 & while 對比/雖然）", [
+      "<code>complete adj.</code> 可用來表示強調：<i>He's a <b>complete</b> idiot.</i> ／ <i>She's the <b>complete</b> opposite of me.</i>",
+      "<code>come complete with ≒ include</code>：<i>All our machines <b>come complete with</b> our three-year service guarantee.</i> ／ <i>The report <b>comes complete with</b> (= includes) diagrams and color photographs.</i>",
+      "<b>L40 課文：</b><i>Some were taken in by kind and brave Polish families, <b>while</b> others were sent to orphanages or convents.</i>（<code>while</code> 表對比「而…」：<i>Schools in the north tend to be better equipped, <b>while</b> those in the south are relatively poor.</i>；表「雖然」：<i><b>While</b> there was no conclusive evidence, most people thought he was guilty.</i>）"
+    ])
+  ),
+
+  card(9, "L42", "句子結構與時態 (included vs. including)", "過去式及物動詞", "D",
+    st("Irena hoped that after the war the children could be reunited with their parents, so she kept detailed records. Her list [[9|included]] each child’s real name, his or her new identity, location, and parents’ names.", "伊蕾娜希望戰後孩子們能與父母團聚，因此她保留了詳細的紀錄。她的名單包含了每個孩子的真實姓名、新身分、所在地以及父母的姓名。") +
+    clue("分析句子成分：<code>Her list (S) + ___ (Vt.) + each child's real name (O1), his or her new identity (O2), location (O3), and parents' names (O4).</code> 整句話缺少主要動詞，且前後文皆為過去式（<code>hoped, kept</code>），故選過去式動詞 <code>included</code>。") +
+    ops(9, [
+      ["inclusive of", "0%", "<b>為何錯：</b>形容詞片語，缺少 be 動詞，無法單獨作主要動詞。<br><b>如何才對：</b>補上過去式 be 動詞寫成 <code>was inclusive of</code>。"],
+      ["includes", "27%", "<b>為何錯：</b>現在式動詞，與全文敘述二戰過去事件的時態（<code>hoped, kept</code>）不一致。<br><b>如何才對：</b>改為過去式 <code>included</code>。"],
+      ["including", "12%", "<b>為何錯：</b>介系詞／現在分詞不能單獨當句子的主要動詞。<br><b>如何才對：</b>改為主要動詞 <code>included</code>（注意：<code>including</code> 不可獨立成句，如 <code>(X) The price is $25.50. Including postage and packing.</code>）。"],
+      ["included", "62%", "過去式及物動詞，與前後文時態一致並完整連接四個受詞。"]
+    ], "D") +
+    supp("L42 黑板補充：include 四種句型轉換", [
+      "<code>The price is $25.50, and it includes postage and packing.</code>（郵資與包裝）",
+      "= <code>The price is $25.50, (and it is) <b>including</b> (= which includes) postage and packing.</code>",
+      "= <code>The price is $25.50, (which is) <b>inclusive of</b> postage and packing.</code>",
+      "= <code>The price is $25.50, <s>and</s> postage and packing <s>are</s> <b>included</b>.</code>（★ <code>and</code> 和 <code>are</code> 最好都省略；注意 <code>including / inclusive of / ... included</code> 皆不可獨立為一句！）"
+    ])
+  ),
+
+  card(10, "L46", "介系詞片語辨析 (at the height of)", "介系詞片語（時間點）", "D",
+    st("Unfortunately, [[10|at the height of]] this rescue operation, Irena was arrested for her underground work.", "不幸的是，在這場救援行動的最高峰期，伊蕾娜因從事地下工作而被捕。") +
+    clue("<code>at the height of</code> 意為「在…高峰期、在…的頂點（<b>抽象頂點，非實際高點</b>）」。正當救援行動進行到最高峰時，伊蕾娜不幸被捕。") +
+    ops(10, [
+      ["in light of", "19%", "<b>為何錯：</b>意為「考慮到特定的事實或情況、鑑於」，代入後變成「考慮到這場救援行動，伊蕾娜被捕」，語意不自然。<br><b>如何才對：</b>用於依據某事實採取措施（例：<i>In light of the recent increase in crime, the city is implementing new safety measures.</i> 考慮到最近犯罪率的上升，該城市正在實施新的安全措施。）。"],
+      ["by means of", "26%", "<b>為何錯：</b>意為「通過使用特定的方法或系統、藉由」，伊蕾娜並非「藉由救援行動」而被捕。<br><b>如何才對：</b>用於表達達成目標的手段（例：<i>The company was able to expand its business by means of a successful marketing campaign.</i>）。"],
+      ["from the beginning of", "22%", "<b>為何錯：</b>意為「自某件事情開始」，若一開始就被捕，就不可能救出超過兩千名兒童。<br><b>如何才對：</b>用於從頭持續至今的情況（例：<i>From the beginning of her career, she has been passionate about helping others.</i>）。"],
+      ["at the height of", "33%", "在…的高峰期／巔峰。例：<i>Many employees are surprised that the CEO has decided to retire at the height of his career.</i> ／ <i>At the height of the concert, the lead singer brought the audience to their feet.</i>"]
+    ], "D") +
+    supp("L47–L56 課文段落與黑板補充（despite、hiding、end up、行為字彙辨析、inspire）", [
+      "<b>L47 課文：</b><i><b>Despite being</b> brutally tortured, she refused to reveal any information. She chose to sacrifice her own life instead of <b>putting</b> the lives of others <b>at risk</b>.</i>（<code>despite prep. = in spite of</code> 後接名詞／動名詞：<i>Despite the heavy rain... = Although it was raining heavily...</i>；本句改寫：<code>Although (she was) (being) brutally tortured... = Although she was brutally tortured...</code>）。",
+      "<b>L49</b> <code>put ... at risk = put ... in danger = endanger</code> 使…陷入危險：<i>If you insist on driving on the icy road at night, you’re putting your own life at risk.</i>",
+      "<b>L50–L52 課文：</b><i>Eventually, Irena was rescued by her friends and continued to <b>work to</b> save Jewish children while <b>living in hiding</b>.</i>（<code>work to = strive to = try very hard to</code>；<code>be in hiding</code> 處於躲藏狀態 ／ <code>go into hiding</code> 開始躲起來 ／ <code>come out of hiding</code> 結束躲藏狀態，例：<i>He went into hiding in 1973.</i>）。",
+      "<b>L52–L53 課文：</b><i>If Irena and her friends had not helped, over 2,000 children would have <b>ended up in</b> the death camps.</i>（<code>end up + V-ing / p.p. / adj. / (as) N / prep.</code> 結果成為、最後落得…下場：<i>If you don’t quit gambling, you will end up losing all your money.</i> ／ <i>Most of the plastic waste that people have thrown away ends up in the ocean.</i>）。",
+      "<b>L54 課文：</b><i>To this day, Irena Sendler is still remembered for her selfless <b>acts</b> during the Holocaust.</i><br>• <code>act [C]</code>（某次）行為：<i>Saving the boys from the river was an act of great courage.</i><br>• <code>action [U/C]</code> 行動／所做的事 (pl.)：<i>We must take responsibility for our own actions.</i> ／ <i>The government should take action to solve the problem.</i><br>• <code>conduct [U]</code>（道德／法律／規則方面的）行為：<i>The president’s conduct is being investigated.</i><br>• <code>behavior [U]</code>（整體的、習慣性的）行為：<i>His behavior in school is beginning to improve.</i><br>• <code>demeanor [U]</code> 舉止；儀態：<i>There was nothing in his demeanor that suggested he was anxious.</i><br>• <code>deed [C]</code> 非常好或非常壞的行為：<i>He was rewarded for his good deeds.</i>",
+      "<b>L55–L56 課文：</b><i>While she never admitted it, she was a true hero who risked her life to save others, and her story of bravery and compassion continues to <b>inspire</b> people all over the world.</i>（<code>inspire vt.</code> 激勵、鼓舞：<i>His confident leadership inspired his followers.</i> ／ <i>After her trip to Venezuela, she felt inspired to learn Spanish.</i>）。"
+    ])
+  )
+].join('') + groupGradeBox("p1", "Part 1 課文選擇題", 1, 10, 5);
+
+/* ==================== Part 2: L25 牛刀小試 (Q11 ~ Q14) ==================== */
+const h2 = '<h2 id="p2">Part 2：L25 牛刀小試 — manage / attempt / try / strive 辨析（Q11–Q14）</h2>' + [
+  card(11, "L25 牛刀小試 1", "manage to VR (成功做到)", "原形動詞", "A",
+    st("How do you [[11|manage]] to stay so slim?", "你是如何（成功）保持這麼苗條的？") +
+    clue("對方「確實保持得很苗條」，詢問對方如何成功辦到，故用 <code>manage to VR</code>（補充：<code>stay + SC = remain + SC</code> 維持）。") +
+    ops(11, [
+      ["manage", "—", "<code>manage to VR</code> 表「設法成功做到」，符合對方已維持苗條的現況。"],
+      ["attempt", "—", "<b>為何錯：</b><code>attempt</code> 表「企圖、試著做」，未含成功之意。<br><b>如何才對：</b>改用 <code>manage</code>。"],
+      ["try", "—", "<b>為何錯：</b>問「你怎麼試著保持苗條」語氣較弱，不及 <code>manage to</code> 精準表達「怎麼辦到的」。<br><b>如何才對：</b>改用 <code>manage</code>。"],
+      ["strive", "—", "<b>為何錯：</b><code>strive</code> 語氣過於莊重（努力奮鬥），且不強調已經成功。<br><b>如何才對：</b>改用 <code>manage</code>。"]
+    ], "A")
+  ),
+  card(12, "L25 牛刀小試 2", "attempt sth (企圖做某事)", "過去分詞", "B",
+    st("Few people knew that she had once [[12|attempted]] suicide.", "很少人知道她曾經企圖自殺（未遂）。") +
+    clue("「企圖自殺（未遂）」固定搭配為 <code>attempt suicide</code>（因為人還活著，所以不能用 <code>managed</code>！）。") +
+    ops(12, [
+      ["managed", "—", "<b>為何錯：</b><code>manage</code> 不直接接名詞 <code>suicide</code>，且表「成功做到」與語境不合。<br><b>如何才對：</b>改用 <code>attempted</code>。"],
+      ["attempted", "—", "<code>attempt sth</code>（試著做、企圖…），<code>attempt suicide</code> 為標準搭配。"],
+      ["tried", "—", "<b>為何錯：</b><code>try sth/Ving</code> 意為「試試看（效果如何／是否喜歡）」，如 <i>The cake tastes great--you have to try it.</i> ／ <i>Try rebooting your phone.</i>（試試看重開機），絕不用於自殺。<br><b>如何才對：</b>改用 <code>attempted</code>。"],
+      ["striven", "—", "<b>為何錯：</b><code>strive</code> 為不及物動詞（<code>strive for / strive to VR</code>），不可直接接 <code>suicide</code>。<br><b>如何才對：</b>改用 <code>attempted</code>。"]
+    ], "B")
+  ),
+  card(13, "L25 牛刀小試 3", "try everything to VR (= try very hard to)", "過去式動詞", "C",
+    st("I [[13|tried]] everything to lose weight with no success.", "我試過各種方法減肥，但都沒有成功。") +
+    clue("句尾有 <code>with no success</code>（沒有成功），且搭配 <code>everything to VR</code>，即 <code>try everything to = try very hard to</code>。") +
+    ops(13, [
+      ["managed", "—", "<b>為何錯：</b><code>manage</code> 表成功做到，與 <code>with no success</code> 矛盾。<br><b>如何才對：</b>改用 <code>tried</code>。"],
+      ["attempted", "—", "<b>為何錯：</b>英文慣用語為 <code>try everything to VR</code>，不說 <code>attempt everything</code>。<br><b>如何才對：</b>改用 <code>tried</code>。"],
+      ["tried", "—", "<code>try everything to VR</code>（試盡各種方法去做…），與 <code>with no success</code> 完美呼應。"],
+      ["strove", "—", "<b>為何錯：</b><code>strive</code> 為不及物動詞，不可直接接受詞 <code>everything</code>。<br><b>如何才對：</b>改用 <code>tried</code>。"]
+    ], "C")
+  ),
+  card(14, "L25 牛刀小試 4", "strive for (試著得到／力求)", "第三人稱單數動詞", "D",
+    st("The teacher constantly [[14|strives]] for excellence in his teaching.", "這位老師在教學上不斷力求卓越。") +
+    clue("空格後接介系詞 <code>for</code>（<code>strive for</code> 試著得到、力求），主詞為第三人稱單數 <code>The teacher</code>，故用 <code>strives</code>（補充：<code>strive to VR</code> 努力去做，例：<i>He strove/tried hard to express himself in English.</i>）。") +
+    ops(14, [
+      ["manages", "—", "<b>為何錯：</b><code>manage</code> 不搭配 <code>for</code> 表「力求」。<br><b>如何才對：</b>改用 <code>strives</code>。"],
+      ["attempts", "—", "<b>為何錯：</b><code>attempt</code> 為及物動詞，不接 <code>for</code>。<br><b>如何才對：</b>改用 <code>strives</code>。"],
+      ["tries", "—", "<b>為何錯：</b><code>try for</code> 多指爭取職位或獎項，表達「力求卓越」的正式搭配為 <code>strive for excellence</code>。<br><b>如何才對：</b>改用 <code>strives</code>。"],
+      ["strives", "—", "<code>strive for excellence</code>（力求卓越）為標準搭配。"]
+    ], "D")
+  )
+].join('') +
+groupGradeBox("p2", "Part 2 牛刀小試", 11, 14, 5) +
+'<div class="grade-box" id="gbox-all"><span class="gtitle">🏆 全卷單選題總批改（Q1–Q14，共 14 題）</span><button class="gbtn" onclick="gradeAllSingleChoice()">全卷批改</button><button class="gbtn sec" onclick="resetAllSingleChoice()">全卷重練</button><div class="gscore" id="gscore-all"></div></div>';
+
+/* ==================== Part 3: 暖身中翻英 & 句型 1 / 句型 2 練習 ==================== */
+const h3 = '<h2 id="p3">Part 3：暖身中翻英、句型 1（與過去相反假設）＆ 句型 2（分詞構句）</h2>' +
+  tcard("warm-1", "課前挑戰題（中翻英）", "在多年努力後，我終於擁有了我夢想的房子。", "After years of hard work, I finally have my dream home.", "<b>黑板重點提醒（Ngram 比較）：</b>用介系詞片語 <code>After years of hard work</code> 遠比 <s>After working hard for years</s> 自然道地。") +
+
+  passage("句型 1：與過去事實相反的假設語氣（時態軸線）", [[
+    ["過去完成式 (與過去相反) ← 過去式 (與現在相反) ← 現在式 (未來可能發生) ← 未來", "核心公式：If + S + had (not) + p.p., S + would / could / might + (not) + have + p.p." ]
+  ]]) +
+  tcard("s1-1", "句型 1 改寫 1", "I didn’t finish the project because I didn’t have enough time.", "If I had had enough time, I would have finished the project.", "考點：過去否定事實改為過去肯定假設，<code>had + had</code>（助動詞 had + 實義動詞 had）。") +
+  tcard("s1-2", "句型 1 改寫 2", "As Dad forgot to bring the key, we got locked out.", "If Dad hadn’t forgotten to bring the key, we wouldn’t have gotten locked out. / If Dad had remembered to bring the key, we wouldn’t have gotten locked out.", "考點：<code>forget - forgot - forgotten</code>；<code>get - got - gotten/got</code>。") +
+  tcard("s1-3", "句型 1 改寫 3", "Janet didn’t cite the source of information and was thus accused of plagiarism (剽竊).", "If Janet had cited the source of information, she wouldn’t have been accused of plagiarism.", "考點：被動完成式 <code>wouldn’t have been accused of</code>。") +
+  tcard("s1-4", "句型 1 改寫 4", "We took a taxi. Therefore, we could get to the airport on time.", "If we hadn’t taken a taxi, we couldn’t have gotten/got to the airport on time.", "考點：肯定事實改為否定假設。") +
+  tcard("s1-5", "句型 1 翻譯 5", "如果當時 John 沒有愛上另一個女人，Linda 可能就不會和他分手了。", "If John hadn’t fallen in love with another woman (at that time), Linda might not have broken up with him.", "考點：<code>fall - fell - fallen in love with</code>；<code>break - broke - broken up with</code>；注意 <code><b>an</b>other</code>。") +
+  tcard("s1-6", "句型 1 翻譯 6", "如果當時 Patrick 記得他們的結婚紀念日，Anne 就不會大發雷霆 (rage) 了。", "If Patrick had remembered their (wedding) anniversary (then), Anne wouldn’t have flown into a rage.", "考點：<code>fly into a rage</code>（三態：<code>fly - flew - flown</code>）。") +
+  tcard("s1-7", "句型 1 翻譯 7", "如果 Barry Allen 沒被閃電擊中，他就不會變成閃電俠 (the Flash) 了。", "If Barry Allen hadn’t been struck/hit by lightning, he wouldn’t have become the Flash.", "<b>黑板拼字訂正：</b>閃電是 <code>light<s>e</s>ning</code> → <b><code>lightning</code></b>（中間沒有 e！）。") +
+  tcard("s1-8", "句型 1 翻譯 8", "如果 Hayley 考試沒有作弊，她就不會被禁足 (ground) 了。", "If Hayley hadn’t cheated in/on the exam, she wouldn’t have been grounded.", "考點：被動「被禁足」為 <code>wouldn’t have been grounded</code>。") +
+  tcard("s1-9", "句型 1 翻譯 9", "如果 Carrie 當時進了醫學院，她現在可能是個醫生了。※ 注意此句的時態變化！", "If Carrie had entered medical school then, she might be a doctor now.", "<b>重要考點（混合假設語氣）：</b>「當時（<code>then</code>）」與過去相反用 <code>had entered</code>；「現在（<code>now</code>）」與現在相反用 <code>might be</code>。") +
+
+  passage("句型 2：分詞構句（合併與翻譯）", [[
+    ["主動 → V-ing ｜ 被動 → (Being) p.p. ｜ 形容詞 → (Being) Adj. ｜ 先發生 → Having p.p. ｜ 否定 → Not + 分詞/Adj.", "省略連接詞與相同主詞，依主被動與時間先後轉換動詞形態。"]
+  ]]) +
+  tcard("s2-1", "句型 2 合併 1", "Hsinchu Zoo was built in 1936. Hsinchu Zoo is Taiwan’s oldest zoo.", "Built in 1936, Hsinchu Zoo is Taiwan’s oldest zoo.", "考點：被動分詞構句省略 <code>Being</code>，保留過去分詞 <code>Built</code>。") +
+  tcard("s2-2", "句型 2 合併 2", "Janet didn’t look up from her book. She was completely immersed in her reading.", "Janet didn’t look up from her book, completely immersed in her reading.", "<b>黑板訂正：</b><code>Janet didn’t look up from her book, <s>because she was</s> completely immersed in her reading.</code>（<code>be immersed in</code> 沉浸於…）。") +
+  tcard("s2-3", "句型 2 合併 3", "The traveler was hungry and exhausted. He was desperate to find a place to stay for the night.", "(Being) Hungry and exhausted, the traveler was desperate to find a place to stay for the night.", "考點：形容詞分詞構句，句首 <code>Being</code> 通常省略。") +
+  tcard("s2-4", "句型 2 合併 4", "Bryan had prepared well before the final exam. Bryan was confident that he could ace it.", "Having prepared well before the final exam, Bryan was confident that he could ace it.", "考點：過去完成式（先發生）改為完成分詞構句 <code>Having + p.p.</code>。") +
+  tcard("s2-5", "句型 2 翻譯 5", "Clara 在台上深呼吸，思考著該如何開始她的演講。", "Clara took a deep breath on the stage, thinking about how to begin/start her speech.", "亦可改為：<code>Taking a deep breath on the stage, Clara thought about how to start her speech.</code>") +
+  tcard("s2-6", "句型 2 翻譯 6", "強震上週侵襲印尼 (Indonesia)，毀了許多建築物並導致數百人死亡。", "A powerful earthquake hit Indonesia last week, destroying many buildings and leaving hundreds of people dead.", "後半句亦可用 <code>and killing hundreds of people</code>。") +
+  tcard("s2-7", "句型 2 翻譯 7", "睿智又幽默，那位老師很受學生喜愛。", "(Being) Wise and humorous, the/that teacher is very popular with students.", "考點：<code>be popular with</code>（受…喜愛）。") +
+  tcard("s2-8", "句型 2 翻譯 8", "因為 Andrew 已經在法國住了十年，所以他會講流利的法語。", "Having lived in France for ten years, Andrew can speak fluent French (or: speak French fluently).", "<b>黑板拼字提醒：</b>Fr<b>a</b>nce（法國）vs. Fr<b>e</b>nch（法語）；持續完成的動作使用 <code>Having lived</code>。") +
+  tcard("s2-9", "句型 2 翻譯 9", "Nicole 被推銷員說服，買了一堆她不需要的化妝品 (cosmetics)。", "Persuaded by the salesperson/salesman, Nicole bought lots of / a lot of cosmetics that she didn’t need.", "考點：被動分詞構句 <code>Persuaded by...</code>。") +
+  tcard("s2-10", "句型 2 翻譯 10", "老師對我的作文不滿意，要我重寫一次。", "Not satisfied with my composition, the teacher asked me to rewrite it (or: write it again).", "考點：否定分詞構句將 <code>Not</code> 置於句首。") +
+  '<div class="grade-box" id="gbox-trans"><span class="gtitle">✍️ 翻譯與句型改寫練習（共 20 題）</span><button class="gbtn" onclick="gradeTrans()">顯示全部參考解答與訂正</button><button class="gbtn sec" onclick="resetTrans()">清空重練</button></div>';
+
+document.getElementById('app').innerHTML = h1 + h2 + h3;
+
+const secs=[['p1','Part 1 課文 (Q1–Q10)'],['p2','Part 2 牛刀小試 (Q11–Q14)'],['p3','Part 3 句型 1 & 2 練習']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
+
+let allOpen=true;
 document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
 };
+
+/* Practice Mode Toggle */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 關閉練習模式（看詳解）':'📝 開啟練習模式';
+};
+
+/* Completion Toggle */
+const PAGE_KEY='done_405blackboard_v2';
+const compBtn=document.getElementById('complete-btn');
+const compBadge=document.getElementById('completed-badge');
+function syncDone(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'✅ 已標記完成（點擊取消）':'⬜ 標記為已完成';
+  compBadge.style.display=done?'inline-block':'none';
+}
+compBtn.onclick=function(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  localStorage.setItem(PAGE_KEY,done?'0':'1');
+  syncDone();
+};
+syncDone();
+
+/* Interactive Selection & Grading */
+function selectOpt(qn,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  USER_SEL[qn]=ch;
+  el.parentElement.querySelectorAll('li').forEach(li=>li.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function evaluateSingleQ(qn){
+  const ans=Q_ANS[qn];
+  const sel=USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return false;
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.add('revealed'));
+  const ul=cardEl.querySelector('ul.op');
+  ul.querySelectorAll('li').forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const opt=li.getAttribute('data-opt');
+    if(opt===ans)li.classList.add('graded-ok');
+    else if(opt===sel&&sel!==ans)li.classList.add('graded-no');
+  });
+  const ok=(sel===ans);
+  fb.style.display='block';
+  fb.className='q-fb '+(ok?'ok':'no');
+  fb.textContent=ok?'✔ 答對！正確答案為 ('+ans+')':(sel?'✘ 答錯（你選了 '+sel+'，正確答案為 '+ans+'）':'✘ 未作答（正確答案為 '+ans+'）');
+  return ok;
+}
+
+function resetSingleQ(qn){
+  delete USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return;
+  cardEl.classList.remove('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.remove('revealed'));
+  cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('selected','graded-ok','graded-no'));
+  if(fb){fb.style.display='none';fb.textContent='';}
+}
+
+const ALL_GROUPS=[
+  {gid:'p1',startQ:1,endQ:10,pts:5},
+  {gid:'p2',startQ:11,endQ:14,pts:5}
+];
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,total=0;
+  for(let q=startQ;q<=endQ;q++){total++;if(evaluateSingleQ(q))correct++;}
+  const box=document.getElementById('gscore-'+gid);
+  if(box){
+    box.style.display='block';
+    box.textContent='本區成績：答對 '+correct+' / '+total+' 題（得分 '+(correct*ptsPerQ)+' / '+(total*ptsPerQ)+' 分）';
+  }
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++)resetSingleQ(q);
+  const box=document.getElementById('gscore-'+gid);
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeAllSingleChoice(){
+  let correct=0,total=0,score=0,maxScore=0;
+  ALL_GROUPS.forEach(g=>{
+    gradeGroup(g.gid,g.startQ,g.endQ,g.pts);
+    for(let q=g.startQ;q<=g.endQ;q++){
+      total++;maxScore+=g.pts;
+      if(USER_SEL[q]===Q_ANS[q]){correct++;score+=g.pts;}
+    }
+  });
+  const box=document.getElementById('gscore-all');
+  if(box){
+    box.style.display='block';
+    box.textContent='全卷總成績：答對 '+correct+' / '+total+' 題（總分 '+score+' / '+maxScore+' 分）';
+  }
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g.gid,g.startQ,g.endQ));
+  const box=document.getElementById('gscore-all');
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.add('graded'));
+}
+function resetTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.classList.remove('graded');
+    const inp=c.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+}
+
+/* Secret Triple-Click Page View Counter */
+let clickCount=0,clickTimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){
+    clickCount=0;
+    const box=document.getElementById('busuanzi_box');
+    box.style.display=(box.style.display==='block')?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>

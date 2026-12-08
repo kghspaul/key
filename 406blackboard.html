@@ -3,422 +3,658 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>406 Blackboard</title>
+<title>406 Blackboard 完整互動詳解 (v2)</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--warn:#b26a00;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--warn:#f0b865;--supp-bg:#272520}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:26px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.9rem;line-height:1.7}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.ctrl-btn:hover,.ctrl-btn.active{background:var(--acc);color:#fff}
+.ctrl-btn.done{border-color:var(--ok);color:var(--ok)}
+.ctrl-btn.done.active,.ctrl-btn.done:hover{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
-nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.86rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
-.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.pas,.q,.tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:12px}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
-.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.03rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--warn)}
+.note s,.supp s{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:700}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.91rem}
+.supp ul{margin:4px 0 0;padding-left:18px}
+.supp li{margin:4px 0}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:7px;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
-ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 40%,transparent)}
+ul.op i.badge{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.badge{color:var(--ok)}
+li.no i.badge{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+code{background:var(--supp-bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.grade-box{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grade-box .gtitle{font-weight:700;color:var(--acc);margin-right:auto}
+.gbtn{padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.gbtn.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+.gbtn:hover{opacity:.88}
+.gscore{width:100%;font-weight:700;font-size:.95rem;color:var(--ok);display:none}
+.trans-input{width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+.trans-ans{margin-top:6px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:3px solid var(--ok);border-radius:4px;font-size:.95rem}
+.q-fb{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:700;display:none}
+.q-fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.q-fb.no{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.badge,
+body.practice-mode ul.op small{display:none}
+body.practice-mode ul.op li{border-color:var(--line);background:var(--card);cursor:pointer}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body.practice-mode ul.op li.graded-ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+body.practice-mode ul.op li.graded-no{border:2px solid var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+body.practice-mode .bl:not(.revealed){background:var(--line);color:transparent;border-bottom:2px solid var(--mut);user-select:none}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.badge,
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .zh{display:block}
+body.practice-mode .q.graded .ans{display:inline}
+body.practice-mode .q.graded ul.op i.badge{display:inline}
+body.practice-mode .tcard.graded .trans-ans,
+body.practice-mode .tcard.graded .note{display:block}
+
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-trigger{cursor:default;user-select:none}
+#busuanzi_box{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>406 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>406 Blackboard 完整互動詳解</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>對照 406 Blackboard 原講義逐頁校對補齊｜每題含考點標籤、完整中英對照、解題線索、正解與全部誤答「為何錯／如何才對」詳解</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「<b>開啟練習模式</b>」可挖空答案、隱藏解析與中文翻譯，直接點選選項（Q7 為複選題可點選多個選項）或輸入翻譯作答，再點擊各區「<b>批改</b>」或「<b>全卷批改</b>」查看成績與詳解。右側書籤功能支援單題收藏與單字筆記（可至 <code>review.html</code> 複習）。
+  </div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="pm-toggle">📝 開啟練習模式</button>
+    <button class="ctrl-btn done" id="complete-btn">⬜ 標記為已完成</button>
+    <a class="ctrl-btn" href="review.html">🔖 前往複習清單 (review.html)</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger">限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。</span><br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="busuanzi_box">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
-const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
+const L="ABCDE";
+const Q_ANS={};
+const USER_SEL={};
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl" data-q="'+n+'">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+
 function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
-}
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
-const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div>'+(s[1]?'<div class="zh">'+s[1]+'</div>':'')+'</div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 }
 const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
 
-let h = '';
+function ops(qn,list,ans){
+  Q_ANS[qn]=ans;
+  return '<ul class="op" data-q="'+qn+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=(ans.indexOf(ch)>=0);
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+ch+'" onclick="selectOpt('+qn+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（作答率 '+o[1]+'）</small>':'')+' <i class="badge">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
 
-h += '<h2 id="p1">Thinking Ahead ＆ 課文講解</h2>';
+function card(n,srcTag,testTag,posTag,ans,body){
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+srcTag+'</span><span class="tag">考點：'+testTag+'</span><span class="tag pos">詞性需求：'+posTag+'</span><span class="ans">答案：('+ans+')</span></summary><div class="qb">'+body+'<div class="q-fb" id="fb-'+n+'"></div></div></details>';
+}
 
-h += passage("Thinking Ahead Vocabulary", [
-  [["字彙表：1. keep up with (phr. 趕上) ｜ 2. vehicle (n. 車輛) ｜ 3. manage (v. 設法做到) ｜ 4. rearrange (v. 重新安排) ｜ 5. illiterate (adj. 文盲的) ｜ 6. intricate (adj. 錯綜複雜的) ｜ 7. accuracy (n. 準確) ｜ 8. abandon (v. 放棄) ｜ 9. enthusiasm (n. 熱誠) ｜ 10. endurance (n. 耐力)", ""]],
-  [["1. The [[|intricate]] plot of the novel was so interesting that I forgot to cook dinner.", "這本小說錯綜複雜的情節太有趣了，以至於我忘了煮晚餐。"]],
-  [["2. Watch out for [[|vehicles]] while walking across the road.", "過馬路時要當心車輛。"]],
-  [["3. Due to the flight delay, we had to [[|rearrange]] our trip, and we also had to let the hotel know we would be late.", "由於班機延誤，我們必須重新安排行程，也必須通知飯店我們會晚到。"]],
-  [["4. In spite of a traffic jam, I [[|managed]] to get there on time. Luckily, I was even three minutes early.", "儘管塞車，我還是設法準時趕到那裡。幸運的是，我甚至還提早了三分鐘。"]],
-  [["5. Susan shows [[|enthusiasm]] for politics. Her ambition is to be a mayor.", "蘇珊對政治展現出熱忱。她的抱負是成為一名市長。"]]
-]);
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="grade-box" id="gbox-'+gid+'"><span class="gtitle">🎯 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span><button class="gbtn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button><button class="gbtn sec" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button><div class="gscore" id="gscore-'+gid+'"></div></div>';
+}
 
-h += card("L1", ["字彙選擇", "executes 執行"], "B",
-  st("Imagine a modern enterprise that [[L1|executes]] around 400,000 transactions daily with an error rate of merely one in sixteen million.", "想像一家現代企業，每天執行約四十萬筆交易，而失誤率僅為一千六百萬分之一。") +
-  clue("around = about = approximately 大約") +
-  ops([
-    ["operates", "36%", "經營; 運營；操作。The IT department operates several servers to maintain the company's network infrastructure."],
-    ["executes", "38%", "執行; 實行。The project manager executes the plan with precision to ensure its success."],
-    ["transfers", "7%", "轉移; 轉讓。The company transfers its employees to other branches to meet staffing needs."],
-    ["manufactures", "20%", "製造; 生產。The factory manufactures high-quality products that meet international standards."]
-  ], "B")
-);
+function tcard(id,label,promptZh,refEn,noteHtml){
+  return '<div class="tcard" id="t-'+id+'"><div class="prompt-text">'+label+'：'+promptZh+'</div><input type="text" class="trans-input" placeholder="在此輸入你的英文翻譯或改寫句子…" autocomplete="off"><div class="trans-ans"><b>參考解答：</b><span class="en">'+refEn+'</span></div>'+(noteHtml?'<div class="note">'+noteHtml+'</div>':'')+'</div>';
+}
 
-h += passage("L2", [
-  [["with 表「有」", ""]]
-]);
+/* ==================== Part 1: Thinking Ahead & L1 ~ L57 課文講解 (Q1 ~ Q15) ==================== */
+const h1 = '<h2 id="p1">Part 1：Thinking Ahead ＆ L1–L57 課文講解與隨堂選擇題（Q1–Q15）</h2>' +
+  passage("Thinking Ahead 課前字彙與填空練習", [[
+    ["字彙表：1. keep up with (phr. 趕上) ｜ 2. vehicle (n. 車輛) ｜ 3. manage (v. 設法做到) ｜ 4. rearrange (v. 重新安排) ｜ 5. illiterate (adj. 文盲的) ｜ 6. intricate (adj. 錯綜複雜的) ｜ 7. accuracy (n. 準確) ｜ 8. abandon (v. 放棄) ｜ 9. enthusiasm (n. 熱誠) ｜ 10. endurance (n. 耐力)", "課前核心字彙整理。"],
+    ["1. The [[|intricate]] plot of the novel was so interesting that I forgot to cook dinner.", "這部小說錯綜複雜的情節太有趣了，以至於我忘了煮晚餐。"],
+    ["2. Watch out for [[|vehicles]] while walking across the road.", "過馬路時要當心車輛。"],
+    ["3. Due to the flight delay, we had to [[|rearrange]] our trip, and we also had to let the hotel know we would be late.", "由於班機延誤，我們必須重新安排行程，也必須通知飯店我們會晚到。"],
+    ["4. In spite of a traffic jam, I [[|managed]] to get there on time. Luckily, I was even three minutes early.", "儘管塞車，我還是設法準時趕到那裡。幸運的是，我甚至還提早了三分鐘。"],
+    ["5. Susan shows [[|enthusiasm]] for politics. Her ambition is to be a mayor.", "蘇珊對政治展現出熱忱。她的抱負是成為一名市長。"]
+  ]]) + [
+  card(1, "L1 挑戰題 1", "動詞字彙搭配 (executes transactions)", "第三人稱單數及物動詞", "B",
+    st("Imagine a modern enterprise that [[1|executes]] around 400,000 transactions daily with an error rate of merely one in sixteen million.", "想像一家現代企業，每天執行約四十萬筆交易，而失誤率僅為一千六百萬分之一。") +
+    clue("空格後受詞為 <code>around 400,000 transactions</code>（約四十萬筆交易），表達「執行、實行（交易／計畫）」固定搭配 <code>execute</code>。") +
+    ops(1, [
+      ["operates", "36%", "<b>為何錯：</b>意為「經營；運營；操作」，受詞通常是公司、機器或伺服器，不搭配 <code>transactions</code>（交易）。<br><b>如何才對：</b>用於操作設備或系統（例：<i>The IT department operates several servers to maintain the company's network infrastructure.</i> IT 部門運營多個伺服器，以維持公司的網絡基礎設施。）。"],
+      ["executes", "38%", "意為「執行；實行」（例：<i>The project manager executes the plan with precision to ensure its success.</i> 專案經理精確地執行計劃，以確保其成功。）。"],
+      ["transfers", "7%", "<b>為何錯：</b>意為「轉移；轉讓；調動」，指把人或資產從一處轉移到另一處。<br><b>如何才對：</b>用於調職或轉讓（例：<i>The company transfers its employees to other branches to meet staffing needs.</i> 公司將員工轉移到其他分支機構以滿足人員需求。）。"],
+      ["manufactures", "20%", "<b>為何錯：</b>意為「製造；生產」，受詞為工廠實體產品，而非交易。<br><b>如何才對：</b>用於工廠生產（例：<i>The factory manufactures high-quality products that meet international standards.</i> 工廠生產符合國際標準的高品質產品。）。"]
+    ], "B") +
+    supp("L1–L4 課文段落與黑板補充", [
+      "<b>L1</b> <code>around = about = approximately</code> 大約；<b>L2</b> <code>with</code> 表「有」。",
+      "<b>L3 比例表達法：</b><code>X in Y = X out of Y</code>。<br>• <i>One <b>out of</b> five page views in the US occurs on Facebook.</i>（在美國，五分之一的頁面瀏覽量是發生在 Facebook 上。）<br>• <i>One <b>in</b> five women in Seoul have <b>gone under the knife</b> as South Korea tops global list of plastic surgery procedures.</i>（首爾每五個女生就有一個曾接受整形手術，因為南韓在全球整形手術數量排名第一。）",
+      "<b>L3–L4 課文：</b><i>You might expect only highly advanced computers to <b>be capable of</b> such levels of accuracy, but actually, only simple tools like bicycles and colored pens are used.</i>（<code>be capable of + N/V-ing = be able to + VR</code> 有做…的能力：<i>Ally is capable of handling such an important task.</i>）"
+    ])
+  ),
 
-h += passage("L3", [
-  [["… one in sixteen million …", "X in Y / X out of Y 皆可表示「比例」"]],
-  [["One out of five page views in the US occurs on Facebook.", "在美國，五分之一的頁面瀏覽量是發生在Facebook上。"]],
-  [["One in five women in Seoul have gone under the knife as South Korea tops global list of plastic surgery procedures.", "首爾每五個女生就有一個曾接受(整形)手術，因為南韓在全球整形手術(數量)排名第一。"]]
-]);
+  card(2, "L6", "部分與全體之介系詞前置 (Of ..., 85% are...)", "介系詞 of", "A",
+    st("Furthermore, [[2|of]] this enterprise’s 5,000 employees, 85% are illiterate! What company could this possibly be?", "此外，在這家企業的五千名員工中，有 85% 是文盲！這究竟會是什麼樣的公司呢？") +
+    clue("原句為 <code>85% <b>of</b> its 5,000 employees are illiterate!</code>，為了強調母體數量而將介系詞片語前置：<code><b>Of</b> its 5,000 employees, 85% are illiterate!</code>。") +
+    ops(2, [
+      ["of", "39%", "表「在…之中（從整體中取出部分比例）」。"],
+      ["despite", "13%", "<b>為何錯：</b>意為「儘管」，代入後變成「儘管這五千名員工，85%是文盲」，邏輯不通。<br><b>如何才對：</b>表整體中的比例須用 <code>of</code>。"],
+      ["beyond", "25%", "<b>為何錯：</b>意為「超越、在…之外」，無法表達 85% 包含於五千名員工之中。<br><b>如何才對：</b>改用 <code>of</code>。"],
+      ["with", "23%", "<b>為何錯：</b>意為「擁有、伴隨」，不能引出比例的母體範圍。<br><b>如何才對：</b>改用 <code>of</code>。"]
+    ], "A")
+  ),
 
-h += passage("L3", [
-  [["You might expect only highly advanced computers to be capable of such levels of accuracy, but actually, only simple tools like bicycles and colored pens are used.", "你可能會以為只有高度先進的電腦才有能力達到如此的準確度，但事實上，他們只使用了腳踏車和彩色筆等簡單工具。"]],
-  [["be capable of + N/V-ing = be able to + VR 有做⋯的能力", "Ally is capable of handling such an important task."]]
-]);
+  card(3, "L9", "過去分詞片語修飾地點 (situated in)", "過去分詞（省略 which is）", "D",
+    st("It’s the Nutan Mumbai Tiffin Box Suppliers Association, a home-cooked lunch delivery organization [[3|situated]] in Mumbai, India.", "它是「孟買努坦便當盒供應商協會」，一個位於印度孟買的家常午餐外送組織。") +
+    clue("固定句型：<code>S + be + situated / located + prep.</code>（座落於……）。本句由形容詞子句 <code>(which/that is) situated in Mumbai, India</code> 省略關代與 be 動詞而來。") +
+    ops(3, [
+      ["that situated", "16%", "<b>為何錯：</b><code>situate</code> 為及物動詞，表「座落於」必須用被動 <code>be situated</code>，不可用主動過去式。<br><b>如何才對：</b>補上 be 動詞寫成 <code>that is situated</code>，或直接省略成 <code>situated</code>。"],
+      ["which situates", "11%", "<b>為何錯：</b>主動語態錯誤，組織不會主動去「設置位置」。<br><b>如何才對：</b>改為 <code>which is situated</code> 或 <code>situated</code>。"],
+      ["situating", "5%", "<b>為何錯：</b>現在分詞表主動，語態錯誤。<br><b>如何才對：</b>改用過去分詞 <code>situated</code>。"],
+      ["situated", "68%", "省略 <code>which/that is</code> 的過去分詞片語（例：<i>The new restaurant is situated by the scenic river, so it is full almost every day.</i>）。"]
+    ], "D") +
+    supp("L9–L10 黑板補充（tiffin & N-p.p. 複合形容詞）", [
+      "<b>L9</b> <code>tiffin n. (UK) = lunch</code>（午餐／便當）。",
+      "<b>L10</b> <code>home-cooked lunches = lunches (which are) cooked at home</code>（<code>N-p.p. = p.p. + 介 + N</code>）。"
+    ])
+  ),
 
-h += card("L6", ["介系詞選擇", "of 在...之中"], "A",
-  st("Furthermore, [[L6|of]] this enterprise’s 5,000 employees, 85% are illiterate! What company could this possibly be?", "此外，在這家企業的五千名員工中，有 85% 是文盲！這究竟會是什麼樣的公司呢？") +
-  clue("Of its 5,000 employees, 85% are illiterate! = 85% of its 5,000 employees are illiterate!") +
-  ops([
-    ["of", "39%", ""],
-    ["despite", "13%", ""],
-    ["beyond", "25%", ""],
-    ["with", "23%", ""]
-  ], "A")
-);
+  card(4, "L13", "慣用搭配 (be due in large part to)", "形容詞 due（搭配 to）", "B",
+    st("This company delivers around 200,000 home-made lunches daily to office and factory workers. Its success is [[4|due]] in large part to its employees, known as dabbawalas.", "這家公司每天為辦公室職員和工廠工人遞送約二十萬份家常便當。它的成功在很大程度上歸功於其被稱為「達巴瓦拉」的員工。") +
+    clue("注意空格後方隔著副詞片語 <code>in large part</code>（很大程度上）有一個關鍵介系詞 <code>to</code>！原結構為 <code>Its success is <b>due</b> (in large part) <b>to</b> its employees</code>（歸功於…）。") +
+    ops(4, [
+      ["because", "2%", "<b>為何錯：</b><code>because</code> 為連接詞（後接子句），且 <code>because of</code> 亦不搭配 <code>to</code>。<br><b>如何才對：</b>改用 <code>due</code> 搭配後方的 <code>to</code>。"],
+      ["due", "13%", "構成 <code>be due (in large part) to + N</code>（例：<i>Success was due in large part to good teamwork.</i>）。"],
+      ["connected", "46%", "<b>為何錯：</b>最多人誤選！<code>be connected to</code> 意為「與…相連／有關聯」，無法表達「成功歸功於員工」的因果關係。<br><b>如何才對：</b>改用 <code>due</code>。"],
+      ["caused", "39%", "<b>為何錯：</b><code>be caused</code> 必須搭配介系詞 <code>by</code>（<code>be caused by...</code>），不可搭配 <code>to</code>。<br><b>如何才對：</b>改用 <code>due</code>，或將後方 <code>to</code> 改為 <code>by</code>。"]
+    ], "B") +
+    supp("L13 黑板補充：in part / in large part", [
+      "<code>in part = partly = to some degree</code> 某種程度上／部分（作副詞用）：<i>Your salary depends <b>in part</b> on your qualifications.</i>",
+      "<code>in large part = to a great/high degree</code> 很大程度上：<i>Success was due <b>in large part</b> to good teamwork.</i>"
+    ])
+  ),
 
-h += card("L9", ["分詞構句", "situated in 座落於"], "D",
-  st("It’s the Nutan Mumbai Tiffin Box Suppliers Association, a home-cooked lunch delivery organization [[L9|situated]] in Mumbai, India.", "它是「孟買努坦便當盒供應商協會」，一個位於印度孟買的家常午餐外送組織。") +
-  clue("S + be + situated/located + prep. 座落於⋯⋯ The new restaurant is situated by the scenic river, so it is full almost every day.") +
-  ops([
-    ["that situated", "16%", ""],
-    ["which situates", "11%", ""],
-    ["situating", "5%", ""],
-    ["situated", "68%", "(which/that is) situated"]
-  ], "D")
-);
+  card(5, "L14", "同位語解釋連接詞 (or 也就是)", "對等連接詞 or", "B",
+    st("A dabbawala, [[5|or]] “one who carries a box,” picks up lunches from customers’ homes and delivers these meals to their workplaces.", "「達巴瓦拉」，也就是「提便當盒的人」，負責從顧客家中收取午餐，並將這些餐點送到他們的工作場所。") +
+    clue("兩個逗號之間用來解釋外來語 <code>A dabbawala</code> 的字面意義，直接用 <code>or</code>（也就是、亦即）連接同位語即可。") +
+    ops(5, [
+      ["known for", "25%", "<b>為何錯：</b><code>be known for</code> 意為「因…而聞名」，不是「被稱為…」。<br><b>如何才對：</b>改成 <code>(which is) known as</code>（或直接用 <code>or</code>）。"],
+      ["or", "29%", "意為「也就是、亦即」，用來直接解釋前面專有名詞的意思。"],
+      ["meant", "28%", "<b>為何錯：</b>字詞「意指…」為主動概念，不可用過去分詞 <code>meant</code>（被意指）。<br><b>如何才對：</b>改為主動 <code>which means</code> 或現在分詞 <code>meaning</code>。"],
+      ["referring", "17%", "<b>為何錯：</b><code>refer</code> 為不及物動詞，缺少介系詞 <code>to</code>。<br><b>如何才對：</b>補上 <code>to</code> 寫成 <code>which refers to</code> 或 <code>referring to</code>。"]
+    ], "B") +
+    supp("L16–L19 課文段落與黑板補充", [
+      "<b>L16 課文：</b><i>Since most Mumbai residents live in the suburbs and have to <b>commute long distances</b> to work every day, it’s inconvenient for them to carry their lunches on cramped public <b>transportation</b>.</i>",
+      "<b>L17</b> <code>V. + long distances</code>（注意複數 <code>s</code>）移動長距離：<i>He's used to driving long distances.</i> ／ <i>Women in Third World countries often have to walk long distances to get water.</i>",
+      "<b>L19</b> <code>transport n. [U]</code> 運輸（方法或工具）（英） vs. <code>transportation [U]</code> 運輸（方法或工具）（美）。"
+    ])
+  ),
 
-h += passage("L9", [
-  [["tiffin n. (UK) = lunch", ""]],
-  [["L10 home-cooked lunches = lunches (which are) cooked at home (N-p.p. = p.p. + 介 + N)", ""]]
-]);
+  card(6, "L20–L21", "動詞片語辨析 (sit down to)", "動詞片語（後接餐點）", "C",
+    st("Therefore, dabbawalas provide a useful service by enabling workers to [[6|sit down to]] healthy, home-made midday meals in their offices.", "因此，達巴瓦拉提供了實用的服務，讓上班族能在辦公室裡坐下來享用健康、家常的午餐。") +
+    clue("空格後受詞為 <code>healthy, home-made midday meals</code>（健康家常午餐），表達「坐下來吃／喝／看（書等）」用 <code>sit down to + N</code>。") +
+    ops(6, [
+      ["attend to", "35%", "<b>為何錯：</b>最多人誤選！意為「處理、照顧（任務或客人）」，不能搭配「餐點」表享用。<br><b>如何才對：</b>用於處理事務（例：<i>The teacher asked the students to attend to their tasks.</i> 老師要求學生做好他們的任務。）。"],
+      ["respond to", "23%", "<b>為何錯：</b>意為「回答、回應」，與享用午餐無關。<br><b>如何才對：</b>用於回應指令或訊息（例：<i>The dog will respond to your commands if you train it well.</i> 如果你訓練得好，狗會對你的命令作出反應。）。"],
+      ["sit down to", "22%", "意為「坐下來吃／喝／看（書等）」（例：<i>After a long day at work, I like to sit down to a good book and a cup of tea to relax.</i> 工作了一整天之後，我喜歡坐下來看本好書，喝杯茶放鬆一下。）。"],
+      ["adapt to", "19%", "<b>為何錯：</b>意為「適應、調整」，無法與家常午餐搭配。<br><b>如何才對：</b>用於適應環境（例：<i>It takes time to adapt to a new school.</i> 適應新學校需要時間。）。"]
+    ], "C") +
+    supp("L21–L25 課文段落與黑板補充", [
+      "<b>L21</b> <code>a home-made meal = a meal (which is) made at home</code>（<code>N-p.p. = p.p. + 介 + N</code>）。",
+      "<b>L23–L25 課文：</b><i>The dabbawalas’ delivery network has fascinated many people because it achieves a high level of efficiency through <b>nothing but</b> smart scheduling and teamwork.</i>（<code>nothing but = only / just</code> 只不過是、僅僅）。"
+    ])
+  ),
 
-h += card("L13", ["慣用搭配", "due in large part to"], "B",
-  st("This company delivers around 200,000 home-made lunches daily to office and factory workers. Its success is [[L13|due]] in large part to its employees, known as dabbawalas.", "這家公司每天為辦公室職員和工廠工人遞送約二十萬份家常便當。它的成功在很大程度上歸功於其被稱為「達巴瓦拉（dabbawalas）」的員工。") +
-  clue("in part = partly = to some degree 某種程度上 / 部分(做副詞用) / in large part = to a great/high degree 很大程度上. Success was due in large part to good teamwork. Your salary depends in part on your qualifications.") +
-  ops([
-    ["because", "2%", ""],
-    ["due", "13%", ""],
-    ["connected", "46%", ""],
-    ["caused", "39%", "be caused by…"]
-  ], "B")
-);
+  card(7, "L25（複選題）", "非限定關係子句 vs. 對等子句與主詞單複數", "關代/連接詞 + 單數主詞", "BC",
+    st("This is how it works: Each geographical area employs around twenty-five dabbawalas, [[7|each of whom / and each of them]] collects roughly thirty tiffin boxes.", "它的運作方式如下：每個地理區域僱用約二十五名達巴瓦拉，其中每個人負責收集大約三十個便當盒。") +
+    clue("兩大檢查點：<br>1. <b>需要連接詞或關係代名詞</b>：逗號前已是完整子句，不可只放代名詞。<br>2. <b>主詞單複數一致</b>：空格後方動詞為<b>單數 <code>collects</code></b>！<code>each of whom / each of them</code> 主詞核心是單數 <code>each</code>，接 <code>collects</code>；但 <code>who each / they each</code> 主詞核心是複數 <code>who / they</code>，必須接複數 <code>collect</code>！") +
+    ops(7, [
+      ["each of them", "25%", "<b>為何錯：</b>少連接詞！逗號無法直接連接兩個獨立子句。<br><b>如何才對：</b>加上對等連接詞變成 <code>and each of them</code>，或將代名詞改成關代 <code>each of whom</code>。"],
+      ["each of whom", "69%", "關係代名詞 <code>whom</code> 兼具連接功能，且主詞為單數 <code>each</code>，正確搭配單數動詞 <code>collects</code>。"],
+      ["and each of them", "78%", "對等連接詞 <code>and</code> 連接第二個子句，主詞為單數 <code>each</code>，正確搭配單數動詞 <code>collects</code>。"],
+      ["who each", "22%", "<b>為何錯：</b>主詞 <code>who</code> 指複數的 <code>dabbawalas</code>，應搭配複數動詞 <code>collect</code>，與題幹的 <code>collects</code> 衝突。<br><b>如何才對：</b>須改為 <code>who each collect<s>s</s></code>。"],
+      ["and they each", "41%", "<b>為何錯：</b>主詞 <code>they</code> 為複數，應搭配複數動詞 <code>collect</code>。<br><b>如何才對：</b>須改為 <code>and they each collect<s>s</s></code>（例：<i>We each have our own skills. = Each of us has our own skills.</i>）。"]
+    ], "BC") +
+    supp("L25–L26 黑板補充（each 用法 & 冒號大寫規則）", [
+      "<code>We <b>each have</b> our own skills. = <b>Each of us has</b> our own skills.</code>",
+      "<code>The lollipops are ten cents <b>each</b>.</code>（<code>each = for each one</code> 每個十美分）。",
+      "<b>L26</b> <code>This is <b>how</b> it works (= operates): <b>E</b>ach ... = This is <b>the way</b> it works (= operates): <b>E</b>ach ...</code>（*冒號後若接完整句子，通常第一個字母大寫）。"
+    ])
+  ),
 
-h += card("L14", ["同位語解釋", "or 也就是"], "B",
-  st("A dabbawala, [[L14|or]] “one who carries a box,” picks up lunches from customers’ homes and delivers these meals to their workplaces.", "「達巴瓦拉」，亦即「提便當盒的人」，負責從顧客家中收取午餐，並將這些餐點送到他們的工作場所。") +
-  clue("自我挑戰：想想(A)(C)(D)如何改1-2字即可合理，或至少文法正確？") +
-  ops([
-    ["known for", "25%", "→ (which is) known as"],
-    ["or", "29%", "or 也就是"],
-    ["meant", "28%", "→ which means / meaning"],
-    ["referring", "17%", "→ which refers to / referring to"]
-  ], "B")
-);
+  card(8, "L28", "介系詞片語辨析 (according to)", "介系詞片語（表依據）", "D",
+    st("These boxes are then swiftly sorted [[8|according to]] their general destinations before being loaded onto trains for delivery. Then, the dabbawalas board their trains and travel with the lunchboxes.", "接著，這些便當盒在裝上火車運送之前，會先根據大致的目的地快速分類。然後，達巴瓦拉會搭上火車，隨同便當盒一起移動。") +
+    clue("便當盒依據它們大致的目的地來分類，表「根據、依照」用 <code>according to</code>。") +
+    ops(8, [
+      ["with regard to", "—", "<b>為何錯：</b><code>with/in regard to = regarding</code>（關於），用於開始討論或引起注意，不表分類依據。<br><b>如何才對：</b>用於引出話題（例：<i>With regard to your question, I think it's important to consider all perspectives.</i> 對於你的問題，我認為考慮所有的觀點是很重要的。）。"],
+      ["in line with", "—", "<b>為何錯：</b>意為「與…一致、符合（政策或標準）」，不表依目的地分類。<br><b>如何才對：</b>用於符合規範（例：<i>His actions were not in line with company policy.</i> 他的行為與公司政策不一致。）。"],
+      ["in light of", "—", "<b>為何錯：</b>意為「有鑑於、考慮到（某事件或情況）」，非分類依據。<br><b>如何才對：</b>用於考量背景事件（例：<i>In light of recent events, we've decided to increase security measures.</i> 鑑於最近的事件，我們決定加強安全措施。）。"],
+      ["according to", "—", "意為「根據、依照」（例：<i>According to the weather forecast, it will rain tomorrow.</i> 根據天氣預報，明天會下雨。）。"]
+    ], "D")
+  ),
 
-h += passage("L16", [
-  [["Since most Mumbai residents live in the suburbs and have to commute long distances to work every day, it’s inconvenient for them to carry their lunches on cramped public transportation.", "由於大多數孟買居民住在郊區，每天必須長途通勤上班，對他們來說，在擁擠的大眾運輸工具上提著便當非常不便。"]],
-  [["V. + long distances 移動長距離", "He's used to driving long distances. Women in Third World countries often have to walk long distances to get water."]],
-  [["transport n. [U] 運輸(方法或工具) (英) / transportation [U] 運輸(方法或工具) (美)", ""]]
-]);
+  card(9, "L31", "介系詞 + 關係代名詞 (to which)", "介系詞 + 關代 (= where)", "D",
+    st("At each destination train station, these boxes are sorted again. This time they are divided depending on the buildings or more specific locations [[9|to which]] the boxes must go.", "在每個目的地火車站，這些便當盒會再次被分類。這一次，它們會根據便當盒必須送往的建築物或更具體的位置來進行分配。") +
+    clue("還原關係子句的動詞搭配：<code>the boxes must <b>go to</b> the buildings or more specific locations</code>。將介系詞 <code>to</code> 提前至關代 <code>which</code> 之前即為 <code>to which</code>（= <code>where</code>）。") +
+    ops(9, [
+      ["which / by which", "7%", "<b>為何錯：</b><code>go</code> 為不及物動詞，不可直接接 <code>which</code>；若用 <code>by which</code> 則表「藉由某方式」，與前往地點不符。<br><b>如何才對：</b>依 <code>go to + 地點</code> 改用 <code>to which</code>（或關係副詞 <code>where</code>）。"],
+      ["in which", "10%", "<b>為何錯：</b><code>go in</code> 表「在裡面走」，非「送往該建築物」。<br><b>如何才對：</b>改用表方向目的地的 <code>to which</code>。"],
+      ["at which", "4%", "<b>為何錯：</b><code>go</code> 不搭配 <code>at</code> 表前往某地。<br><b>如何才對：</b>改用 <code>to which</code>。"],
+      ["to which", "79%", "<code>go to the locations</code> → <code>locations to which (= where) the boxes must go</code>。"]
+    ], "D") +
+    supp("L33 黑板補充：depending on", [
+      "<code>depending on</code> 在此相似 <code>according to</code>，意為「根據」：<i>The salary varies from NT$30,000 to 40,000, <b>depending on</b> your experience.</i>"
+    ])
+  ),
 
-h += card("L20", ["動詞片語辨析", "sit down to 坐下來享用"], "C",
-  st("Therefore, dabbawalas provide a useful service by enabling workers to [[L20|sit down to]] healthy, home-made midday meals in their offices.", "因此，達巴瓦拉提供了實用的服務，讓上班族能在辦公室裡坐下來享用健康、家常的午餐。") +
-  clue("sit down to + N 坐下來吃/喝…/看(書等…) After a long day at work, I like to sit down to a good book and a cup of tea to relax. 工作了一整天之後，我喜歡坐下來看本好書，喝杯茶放鬆一下。<br>attend to v. 處理,照顧 The teacher asked the students to attend to their tasks.<br>respond to v. 回答,回應 The dog will respond to your commands if you train it well.<br>adapt to v. 適應,調整 It takes time to adapt to a new school.") +
-  ops([
-    ["attend to", "35%", ""],
-    ["respond to", "23%", ""],
-    ["sit down to", "22%", ""],
-    ["adapt to", "19%", ""]
-  ], "C")
-);
+  card(10, "L28 挑戰題", "Not until 句首否定倒裝", "倒裝主要子句 (be + S + p.p.)", "D",
+    st("Not until the boxes have been sorted swiftly according to their general destinations [[10|are they loaded]] onto trains for delivery.", "直到這些便當盒根據大致的目的地快速分類完成後，它們才會被裝上火車運送。") +
+    clue("簡化看結構（刪除副詞與介片）：<code>Not until the boxes have been sorted <s>swiftly according to their general destinations</s> <b>are they loaded</b> onto trains for delivery.</code><br><b>規則：</b><code>Not until + 副詞/子句</code> 置於句首時，後方主要子句必須<b>倒裝（助動詞/be + S + V）</b>，絕不可加 <code>that</code>（只有 <code>It is not until...</code> 分裂句才加 <code>that</code>）。") +
+    ops(10, [
+      ["that they are loaded", "32%", "<b>為何錯：</b>最多人誤選！句首沒有 <code>It is</code>，不可用 <code>that</code> 引導主要子句。<br><b>如何才對：</b>刪掉 <code>that</code> 並將主要子句倒裝為 <code>are they loaded</code>（或句首補上 <code>It is</code> 變成 <code>It is not until ... that they are loaded</code>）。"],
+      ["that are loaded", "27%", "<b>為何錯：</b>多出 <code>that</code> 且缺少主詞 <code>they</code>。<br><b>如何才對：</b>改為倒裝 <code>are they loaded</code>。"],
+      ["that they loaded", "23%", "<b>為何錯：</b>多出 <code>that</code>，且便當盒是「被裝上火車」，應用被動而非主動過去式 <code>loaded</code>。<br><b>如何才對：</b>改為 <code>are they loaded</code>。"],
+      ["are they loaded", "18%", "正確符合 <code>Not until + 子句 + 倒裝句 (be + S + p.p.)</code> 結構。"]
+    ], "D")
+  ),
 
-h += passage("L21", [
-  [["a home-made meal = a meal (which is) made at home (N-p.p. = p.p. + 介 + N)", ""]]
-]);
+  card(11, "L34", "否定副詞倒裝判斷 (Not until)", "否定時間副詞片語", "B",
+    st("[[11|Not until]] this second round of sorting has been completed can each tiffin box be delivered to its rightful owner.", "直到這第二輪的分類完成後，每個便當盒才能被送到其真正的主人手中。") +
+    clue("一眼看出後半句主要子句倒裝了：<code><b>can</b> each tiffin box <b>be</b> delivered...</code>！四個選項中，只有帶否定意味的 <code>Not until</code> 置於句首時會引發主要子句倒裝。") +
+    ops(11, [
+      ["Ever since", "19%", "<b>為何錯：</b>意為「自從某個時間或事件以來不斷持續」，主要子句<b>不倒裝</b>且通常搭配完成式。<br><b>如何才對：</b>正常語序例：<i>(Ever) since she moved to New York, she has been missing her hometown.</i> 自從她搬到紐約，她一直在想念她的家鄉。"],
+      ["Not until", "39%", "意為「直到某件事發生才…」，置於句首時主要子句須倒裝（例：<i>Not until I moved to a new city did I realize how much I missed my old friends.</i> 直到我搬到新城市，我才意識到我有多麼想念我的老朋友。）。"],
+      ["By the time", "31%", "<b>為何錯：</b>意為「到…的時候」，主要子句<b>不倒裝</b>。<br><b>如何才對：</b>正常語序例：<i>By the time I arrived, the party had already started.</i> 當我到達的時候，派對已經開始了。"],
+      ["Now that", "11%", "<b>為何錯：</b>意為「既然」，主要子句<b>不倒裝</b>。<br><b>如何才對：</b>正常語序例：<i>Now that you have finished your project, you can take a break.</i> 既然你已經完成了你的項目，你可以休息一下。"]
+    ], "B") +
+    supp("L37–L42 課文段落與黑板補充（rightful & handle）", [
+      "<b>L37</b> <code>rightful = legally or morally right</code>（正當的、合法應得的，非「正確的」同義字）：<i>The hero eventually gains his <b>rightful</b> place in society.</i> ／ <i>Jealousy is the feeling that someone else has something that <b>rightfully</b> belongs to you.</i>",
+      "<b>L37 課文：</b><i>In the afternoon, the dabbawalas retrace their original routes in order to <b>bring</b> back each empty lunchbox <b>to</b> its owner’s home.</i>",
+      "<b>L41–L42 課文：</b><i>In a massive system resembling a relay race, each tiffin box is <b>handled</b> by at least three dabbawalas between its owner’s home and workplace.</i>（<code>handle vt.</code> 處理、搬運、應對：<i>Handle with care. / Fragile.</i> 小心搬運／易碎）。"
+    ])
+  ),
 
-h += passage("L23", [
-  [["The dabbawalas’ delivery network has fascinated many people because it achieves a high level of efficiency through nothing but smart scheduling and teamwork.", "達巴瓦拉的配送網路令許多人著迷，因為它僅憑聰明的排程與團隊合作，就達到了極高的效率。"]],
-  [["nothing but = only / just", ""]]
-]);
+  card(12, "L43", "名詞子句引導詞 (curious about how)", "疑問副詞 how", "B",
+    st("Many people are curious about [[12|how]] the Nutan team ensures lunches are always delivered on time and don’t accidentally get delivered to the wrong location.", "許多人很好奇努坦團隊是如何確保便當總能準時送達，而且不會意外送錯地方。") +
+    clue("結構：<code>about + <b>how</b> + S (the Nutan team) + V (ensures) + (that) lunches are always delivered...</code>。後文接著解釋編碼與配色的「方法」，可知人們好奇的是「<b>如何</b>（how）」做到準時且不送錯。") +
+    ops(12, [
+      ["that", "10%", "<b>為何錯：</b>介系詞 <code>about</code> 後面<b>不可</b>直接接連接詞 <code>that</code> 引導的名詞子句。<br><b>如何才對：</b>改用疑問詞 <code>how</code> 引導間接問句當 <code>about</code> 的受詞。"],
+      ["how", "57%", "疑問副詞引導名詞子句作介系詞 <code>about</code> 的受詞，表「如何確保…」。"],
+      ["what", "1%", "<b>為何錯：</b><code>what</code> 須在子句中擔任主詞或受詞，但後方 <code>the Nutan team ensures (that)...</code> 結構已完整。<br><b>如何才對：</b>改用副詞性質的 <code>how</code>。"],
+      ["why", "32%", "<b>為何錯：</b>表「為什麼」，但後文說明的是「編碼運作的方法（How）」，而非「為什麼要準時送達的原因」。<br><b>如何才對：</b>改用 <code>how</code>。"]
+    ], "B") +
+    supp("L45 黑板補充：get + p.p.", [
+      "<code>get + p.p. = become + p.p.</code>（被動語態）：<i>The team is determined not to <b>get beaten</b> again.</i> ／ <i>I'm sick of <b>getting yelled at</b> for things that aren't my fault.</i>"
+    ])
+  ),
 
-h += card("L25", ["非限定關係子句 vs. 對等子句", "each of whom / and each of them (複選)"], "B, C",
-  st("This is how it works: Each geographical area employs around twenty-five dabbawalas, [[L25|each of whom / and each of them]] collects roughly thirty tiffin boxes.", "它的運作方式如下：每個地理區域僱用約二十五名達巴瓦拉，其中每個人負責收集大約三十個便當盒。") +
-  clue("each 相關用法：We each have our own skills. = Each of us has our own skills.<br>The lollipops are ten cents each. = for each one<br>This is how it works (= operates): *Each … = This is the way it works (= operates): *Each … (*冒號後若接完整句子，通常第一個字母大寫)") +
-  ops([
-    ["each of them", "25%", "少連接詞"],
-    ["each of whom", "69%", "☺ each of whom collects = who each collects(X)"],
-    ["and each of them", "78%", "☺"],
-    ["who each", "22%", "who each collects(X) *who = dabbawalas(複數)，應搭配複數動詞"],
-    ["and they each", "41%", "and they each collects(X) *they = dabbawalas(複數)，應搭配複數動詞"]
-  ], "BC", "ABCDE")
-);
+  card(13, "L46", "與現在事實相反的假設語氣 (did not employ)", "過去簡單式動詞", "D",
+    st("If dabbawalas [[13|did not employ]] some clever coding tricks, the tiffin boxes would likely get lost quite often.", "如果達巴瓦拉沒有採用一些巧妙的編碼技巧，便當盒很可能會經常遺失。") +
+    clue("看主要子句動詞：<code>would likely get lost quite often</code>（<code>would + VR</code>），且達巴瓦拉「現在每天」都在使用這套系統，因此為<b>與現在事實相反的假設</b>，If 子句必須用過去簡單式 <code>did not employ</code>。") +
+    ops(13, [
+      ["had not employed", "56%", "<b>為何錯：</b>超過半數同學誤選！過去完成式用於「與過去事實相反」，但主要子句是 <code>would get lost</code>（而非 <code>would have gotten lost</code>），且講的是現在的事實。<br><b>如何才對：</b>改為過去簡單式 <code>did not employ</code>。"],
+      ["should not employ", "—", "<b>為何錯：</b><code>should + VR</code> 用於與未來事實相反（萬一），與「現在已在使用且經常運作」的語境不合。<br><b>如何才對：</b>改用 <code>did not employ</code>。"],
+      ["could employ", "—", "<b>為何錯：</b>肯定語意與「若沒採用就會遺失」相反。<br><b>如何才對：</b>改為否定過去式 <code>did not employ</code>。"],
+      ["did not employ", "44%", "與現在事實相反的標準 If 子句形式，正確呼應主要子句 <code>would likely get lost</code>。"]
+    ], "D")
+  ),
 
-h += card("L28", ["介系詞片語辨析", "according to 根據"], "D",
-  st("These boxes are then swiftly sorted [[L28|according to]] their general destinations before being loaded onto trains for delivery. Then, the dabbawalas board their trains and travel with the lunchboxes.", "接著，這些便當盒在裝上火車運送之前，會先根據大致的目的地快速分類。然後，達巴瓦拉會搭上火車，隨同便當盒一起移動。") +
-  clue("(A) with/in regard to = regarding 關於(用於開始討論或引起注意) With regard to your question, I think it's important to consider all perspectives. (B) in line with 與...一致 His actions were not in line with company policy. (C) in light of 有鑑於 In light of recent events, we've decided to increase security measures. (D) according to 根據 According to the weather forecast, it will rain tomorrow.") +
-  ops([
-    ["with regard to", "", ""],
-    ["in line with", "", ""],
-    ["in light of", "", ""],
-    ["according to", "", ""]
-  ], "D")
-);
+  card(14, "L48", "獨立不定詞片語辨析 (To be specific)", "獨立不定詞片語", "B",
+    st("[[14|To be specific]], dabbawalas avoid mix-ups by writing special numbers and characters on each container’s lid to indicate the particular neighborhood, building, floor, and other delivery details.", "具體來說，達巴瓦拉會在每個容器的蓋子上寫下特殊的數字和符號，以標示特定的社區、大樓、樓層和其他配送細節，藉此避免搞混。") +
+    clue("前句只說「巧妙的編碼技巧」，這一句舉出實際細節（寫下數字與符號標示社區、大樓、樓層），故用 <code>To be specific</code>（具體地說）。") +
+    ops(14, [
+      ["To be honest", "16%", "<b>為何錯：</b>意為「說實話」，用於坦承個人看法或感受，非用來舉出技術細節。<br><b>如何才對：</b>用於坦承感受（例：<i>To be honest, I didn't really enjoy the movie.</i> 說實話，我並沒有真正喜歡這部電影。）。"],
+      ["To be specific", "23%", "意為「具體地說」（例：<i>To be specific, we need 500 units of the red paint and 300 units of the blue paint.</i> 具體地說，我們需要 500 單位的紅色漆和 300 單位的藍色漆。）。"],
+      ["To be fair", "14%", "<b>為何錯：</b>意為「說句公道話」，用於客觀平衡評價雙方優缺點。<br><b>如何才對：</b>用於公允評論（例：<i>To be fair, both candidates have their strengths and weaknesses.</i> 說句公道話，兩位候選人都有優點和缺點。）。"],
+      ["To be sure", "46%", "<b>為何錯：</b>最大陷阱！意為「的確、誠然」，<b>專門搭配 <code>but</code> 用於讓步子句</b>，但本句沒有任何 <code>but</code> 轉折。<br><b>如何才對：</b>用於讓步轉折（例：<i>To be sure, the restaurant is a bit expensive, but the food is always excellent. = Although the restaurant is a bit expensive, <s>but</s> the food is always excellent.</i> 確實，這家餐廳有點貴，但食物總是很好。）。"]
+    ], "B") +
+    supp("L48 & L50 黑板補充（mix up & neighborhood）", [
+      "<b>L48</b> <code>mix up A with B</code> 把 A 當成 B；混淆；搞混：<i>I always <b>mix</b> him <b>up with</b> his brother. They look so much alike.</i> ／ <i>I must have <b>mixed up</b> the times.</i>",
+      "<code>mix-up n.</code> 因為混淆而造成的錯誤：<i>The mayor blamed a <b>mix-up</b> between departments.</i>",
+      "<b>L50</b> <code>neighborhood n.</code>（城鎮的某個）區域：<i>The hotel is situated in a peaceful <b>neighborhood</b>.</i>"
+    ])
+  ),
 
-h += card("L31", ["介系詞 + 關係代名詞", "to which (go to a location)"], "D",
-  st("At each destination train station, these boxes are sorted again. This time they are divided depending on the buildings or more specific locations [[L31|to which]] the boxes must go.", "在每個目的地火車站，這些便當盒會再次被分類。這一次，它們會根據便當盒必須送往的建築物或更具體的位置來進行分配。") +
-  clue("This time they are divided depending on the buildings or more specific locations to which the boxes must go. = This time they are divided depending on the buildings or more specific locations where the boxes must go. (*where = 介 + 關代 ( to + which ))") +
-  ops([
-    ["which", "7%", ""],
-    ["in which", "10%", ""],
-    ["at which", "4%", ""],
-    ["to which", "79%", ""]
-  ], "D")
-);
+  card(15, "L51", "介系詞片語搭配 (station of origin)", "of + 抽象名詞 (of origin)", "C",
+    st("In addition, color schemes are used to show the train station [[15|of origin]].", "此外，他們還使用配色方案來標示便當盒的起始火車站。") +
+    clue("配色方案用來顯示便當盒出發的「起始／來源」火車站，即 <code>the train station of origin</code>（類似 <code>country/place of origin</code> 來源國／地）。") +
+    ops(15, [
+      ["of importance", "36%", "<b>為何錯：</b><code>of importance = important</code>（重要的火車站），與編碼標示「出發站」的功能不符。<br><b>如何才對：</b>改用 <code>of origin</code>。"],
+      ["of necessity", "27%", "<b>為何錯：</b><code>of necessity = necessary</code>（必要的），語意不合。<br><b>如何才對：</b>改用 <code>of origin</code>。"],
+      ["of origin", "21%", "意為「來源的、起始的」（例：<i>All meat should be clearly labelled with its country of origin.</i>；補充：<code>color scheme</code> 配色：<i>The color scheme of this room is blue and white.</i>）。"],
+      ["of responsibility", "16%", "<b>為何錯：</b>意為「負責的」，無法修飾 <code>train station</code> 表起始站。<br><b>如何才對：</b>改用 <code>of origin</code>。"]
+    ], "C") +
+    supp("L51–L57 課文段落與黑板補充（to a degree、near- 複合字、be recognized as）", [
+      "<b>L51–L52 課文：</b><i>Together, these tactics ensure accurate delivery <b>to a high degree of success</b>.</i>（<code>to a (certain) degree / to some degree</code> 到某種程度上：<i>To a degree, it is possible to educate oneself.</i> ／ <i>We're all willing to support him to some degree.</i>；<code>to a high degree of success</code> 高度成功地）。",
+      "<b>L55 課文：</b><i>Because of the <b>nearly flawless</b> operating system of the dabbawalas, this food delivery service <b>is recognized as</b> a classic example of efficiency and teamwork.</i><br>• <code>near-</code> 用在複合字中 = almost / nearly 幾乎：<code>near-flawless</code>、<code>near-perfect</code>、<code>near-vertical</code>、<code>near-fatal</code>。<br>• <code>be recognized as</code> 被認為是…：<i>Cyberbullying <b>is recognized as</b> a serious problem now.</i>",
+      "<b>L57 課文：</b><i>It has been studied by Harvard Business School and is greatly admired by the courier company FedEx. Without a doubt, the service performed by dabbawalas is a true model of excellence.</i>"
+    ])
+  )
+].join('') + groupGradeBox("p1", "Part 1 課文選擇題", 1, 15, 5);
 
-h += card("挑戰題", ["否定副詞倒裝挑戰題", "Not until ... + 助/be + S + V"], "D",
-  st("Not until the boxes have been sorted swiftly according to their general destinations [[挑戰題|are they loaded]] onto trains for delivery.", "直到這些便當盒根據大致的目的地快速分類完成後，它們才會被裝上火車運送。") +
-  clue("L28 These boxes are then swiftly sorted according to their general destinations before(= and then) being loaded onto trains for delivery.<br>= Not until the boxes have been sorted swiftly according to their general destinations(否定副詞子句) are they loaded onto trains for delivery.(倒裝句(助/be + S …))<br>看不懂嗎？試試簡化版(刪除形容詞、副詞、介片等)：Not until the boxes have been sorted swiftly according to their general destinations(否定副詞子句) are they loaded onto trains for delivery.(倒裝句(助/be + S …))") +
-  ops([
-    ["that they are loaded", "32%", ""],
-    ["that are loaded", "27%", ""],
-    ["that they loaded", "23%", ""],
-    ["are they loaded", "18%", ""]
-  ], "D")
-);
+/* ==================== Part 2: 講義句型 2 Part A 選擇題 (Q16 ~ Q21) ==================== */
+const h2 = '<h2 id="p2">Part 2：講義句型 2（關係代名詞）Part A 選擇題（Q16–Q21）</h2>' + [
+  card(16, "句型 2 Part A-1", "數量詞 + of + 關係代名詞 (, some of which)", "非限定關代結構", "D",
+    st("Alex will take seven courses in college[[16|, some of which are]] on astrophysics.", "艾力克斯大學將修七門課，其中有幾門是關於天體物理學的。") +
+    clue("前面已是完整句子，沒有對等連接詞 <code>and</code>，因此必須使用具連接功能的關係代名詞 <code>which</code>（指代 <code>seven courses</code>）；補充：<code>astrophysics</code> 天體物理學。") +
+    ops(16, [
+      ["which is", "—", "<b>為何錯：</b><code>seven courses</code> 為複數，不可配單數動詞 <code>is</code>，且未表達「其中幾門」。<br><b>如何才對：</b>改為 <code>, some of which are</code>。"],
+      ["who are", "—", "<b>為何錯：</b>先行詞 <code>courses</code> 是事物不是人，不可用 <code>who</code>。<br><b>如何才對：</b>改用指物的 <code>, some of which are</code>。"],
+      ["some of them are", "—", "<b>為何錯：</b>缺少連接詞！不能直接接在完整句子後方。<br><b>如何才對：</b>加上 <code>, and</code> 變成 <code>, and some of them are</code>，或改用關代 <code>, some of which are</code>。"],
+      [", some of which are", "—", "非限定關係子句，<code>which</code> 兼具連接功能並指代複數 <code>seven courses</code>，配複數動詞 <code>are</code>。"]
+    ], "D")
+  ),
+  card(17, "句型 2 Part A-2", "限定關係子句 (who)", "主格關係代名詞（限定）", "A",
+    st("The boy [[17|who]] is wearing the Flash T-shirt is my brother.", "穿著閃電俠 T 恤的那個男孩是我弟弟。") +
+    clue("先行詞 <code>The boy</code> 範圍不明確，需要靠後方的形容詞子句「限定」是哪一個男孩，因此<b>不可加逗號</b>；子句缺主詞，且指人，故選 <code>who</code>。") +
+    ops(17, [
+      ["who", "—", "限定用法主格關代，修飾人 <code>The boy</code>。"],
+      [", who", "—", "<b>為何錯：</b>普通名詞 <code>The boy</code> 尚未特定，不能用逗號隔開變成非限定用法。<br><b>如何才對：</b>去掉逗號，用限定用法 <code>who</code>。"],
+      ["whom", "—", "<b>為何錯：</b><code>whom</code> 為受格，但後方 <code>is wearing...</code> 缺少主詞。<br><b>如何才對：</b>改為主格 <code>who</code>。"],
+      ["which", "—", "<b>為何錯：</b><code>which</code> 只能指物，不可指人 <code>The boy</code>。<br><b>如何才對：</b>改用指人的 <code>who</code>。"]
+    ], "A")
+  ),
+  card(18, "句型 2 Part A-3", "非限定 + 介系詞前置 (, to whom)", "介系詞 + 受格關代", "D",
+    st("Sheldon asks Howard to give his paper to Stephen Hawking[[18|, to whom]] he looks up.", "薛爾登請霍華德把他的論文交給他崇拜的史蒂芬・霍金。") +
+    clue("1. <code>Stephen Hawking</code> 為專有名詞，須加逗號構成非限定用法。<br>2. 動詞片語為 <code>look up <b>to</b> sb</code>（崇拜某人），將介系詞 <code>to</code> 移至關代前，介系詞後指人必用受格 <code>whom</code>。") +
+    ops(18, [
+      ["who", "—", "<b>為何錯：</b>專有名詞缺逗號，且句尾少了 <code>look up</code> 必備的介系詞 <code>to</code>。<br><b>如何才對：</b>改為 <code>, to whom</code>（或 <code>, whom he looks up to</code>）。"],
+      [", who", "—", "<b>為何錯：</b>缺少 <code>look up to</code> 的介系詞 <code>to</code>。<br><b>如何才對：</b>改為 <code>, to whom</code>。"],
+      ["to who", "—", "<b>為何錯：</b>專有名詞缺逗號，且介系詞 <code>to</code> 後面必須接<b>受格 <code>whom</code></b>，不可用主格 <code>who</code>。<br><b>如何才對：</b>改為 <code>, to whom</code>。"],
+      [", to whom", "—", "非限定用法 + 介系詞 <code>to</code> 前置 + 受格 <code>whom</code>。"]
+    ], "D")
+  ),
+  card(19, "句型 2 Part A-4", "所有格關係代名詞 (whose)", "所有格關代", "B",
+    st("The student [[19|whose]] locker had been broken into called the police.", "置物櫃被撬開的那名學生報了警。") +
+    clue("空格後緊接名詞 <code>locker</code>（置物櫃），語意為「<b>那名學生的</b>置物櫃（the student's locker）」，故選所有格關係代名詞 <code>whose</code>。") +
+    ops(19, [
+      ["who", "—", "<b>為何錯：</b>主格關代後不能直接接名詞 <code>locker</code>。<br><b>如何才對：</b>改用所有格 <code>whose</code>。"],
+      ["whose", "—", "所有格關代，構成 <code>whose locker</code>（他的置物櫃）。"],
+      ["which", "—", "<b>為何錯：</b>不能指人，也不能表所有格。<br><b>如何才對：</b>改用 <code>whose</code>。"],
+      ["that", "—", "<b>為何錯：</b><code>that</code> 沒有所有格功能。<br><b>如何才對：</b>改用 <code>whose</code>。"]
+    ], "B")
+  ),
+  card(20, "句型 2 Part A-5", "專有名詞非限定用法 (, which)", "非限定主格關代（指物）", "B",
+    st("<i>The Flash</i>[[20|, which]] is about a forensic scientist who gained super speed after being struck by lightning, is my new favorite TV show.", "《閃電俠》是一部關於一名法醫科學家被閃電擊中後獲得超高速能力的影集，這是我最喜歡的新電視劇。") +
+    clue("專有名詞劇名 <i>The Flash</i> 後面加上插入的補充說明子句，句尾已有逗號，前面必須成對加上逗號 <code>, which</code>（注意：<code>that</code> 絕對不可用於逗號後的非限定用法！）。") +
+    ops(20, [
+      ["which", "—", "<b>為何錯：</b>專有名詞劇名應採非限定用法，且後半句尾已有逗號，缺少成對的前逗號。<br><b>如何才對：</b>加上逗號寫成 <code>, which</code>。"],
+      [", which", "—", "專有名詞事物採非限定用法 <code>, which</code>。"],
+      ["who", "—", "<b>為何錯：</b><i>The Flash</i> 此處指「電視劇名」（物），而非角色本人，且缺逗號。<br><b>如何才對：</b>改用指物的 <code>, which</code>。"],
+      [", that", "—", "<b>為何錯：</b>關係代名詞 <code>that</code> <b>嚴禁</b>用於逗號後的非限定用法！<br><b>如何才對：</b>改用 <code>, which</code>。"]
+    ], "B")
+  ),
+  card(21, "句型 2 Part A-6", "修飾前面整件事的非限定用法 (, which)", "非限定關代（指代前句）", "D",
+    st("Doris just heard from the doctor that she has cancer[[21|, which]] shocked and saddened her.", "桃樂絲剛從醫生那裡得知她罹患癌症，這件事讓她既震驚又難過。") +
+    clue("讓她震驚又難過的是前面「得知罹患癌症」這整件事！修飾前面整個子句或事件時，必須使用「逗號 + <code>which</code>」。") +
+    ops(21, [
+      ["who", "—", "<b>為何錯：</b>先行詞不是人，而是前面整件事。<br><b>如何才對：</b>改用 <code>, which</code>。"],
+      [", who", "—", "<b>為何錯：</b><code>who</code> 只能指人，不能指代整件事情。<br><b>如何才對：</b>改用 <code>, which</code>。"],
+      ["which", "—", "<b>為何錯：</b>修飾前面整個子句時，<b>必須加上逗號</b>構成非限定用法。<br><b>如何才對：</b>加上逗號寫成 <code>, which</code>。"],
+      [", which", "—", "<code>, which</code> 指代前面「得知罹癌」整件事，當後方 <code>shocked and saddened</code> 的主詞。"]
+    ], "D")
+  )
+].join('') +
+groupGradeBox("p2", "Part 2 關係代名詞選擇題", 16, 21, 5) +
+'<div class="grade-box" id="gbox-all"><span class="gtitle">🏆 全卷選擇題總批改（Q1–Q21，共 21 題）</span><button class="gbtn" onclick="gradeAllSingleChoice()">全卷批改</button><button class="gbtn sec" onclick="resetAllSingleChoice()">全卷重練</button><div class="gscore" id="gscore-all"></div></div>';
 
-h += passage("L33", [
-  [["depending on在此相似according to，意為「根據」", "The salary varies from NT$30,000 to 40,000, depending on your experience."]]
-]);
+/* ==================== Part 3: 句型 1 翻譯、句型 2 Part B 填空 & 延伸改寫 ==================== */
+const h3 = '<h2 id="p3">Part 3：句型 1 翻譯、句型 2 Part B 填空 ＆ 課堂延伸改寫（含老師紅筆訂正）</h2>' +
+  passage("句型 1：Not until 倒裝 vs. 分裂強調句 (It is/was ... that ...)", [[
+    ["Not until 8 o’clock did Lydia wake up. = Lydia didn’t wake up until 8 o’clock. = It was not until 8 o’clock that Lydia woke up.", "Not until 置於句首 → 主要子句倒裝；It was not until ... that → 後接完整子句（不倒裝）。"],
+    ["Not until 1492 did Christopher Columbus discover America. = It was not until 1492 that Christopher Columbus discovered America.", "直到 1492 年哥倫布才發現美洲。"],
+    ["強調句型 (A) It is + N + that + 不完整子句：It was math that Tom failed in the senior year.", "Tom 高三那年被當的是數學（強調不是英文、物理等其它科目）。"],
+    ["強調句型 (B) It is + 地方adv./時間adv./介片 + where/when/that + 完整子句：(X) It was ill health that my father had to retire. → (O) It was because of ill health that my father had to retire.", "ill health 是名詞，但 that 後是完整子句，所以必須用介系詞片語 because of ill health 當副詞！"]
+  ]]) +
+  tcard("s1-1", "句型 1 翻譯 1", "直到我回到家雨才停。", "Not until I arrived home did the rain stop. (= It wasn’t until I arrived home that the rain stopped. = The rain didn’t stop until I arrived home.)", "<b>老師訂正：</b>「回<b>到</b>家」用 <code><s>went</s> <b>arrived</b> home</code>；主要子句 <code>did the rain stop</code> 須倒裝。") +
+  tcard("s1-2", "句型 1 翻譯 2", "直到 Lily 向我打招呼，我才認出她來。(Not until …)", "Not until Lily said hello to me / greeted me did I recognize her.", "<b>老師訂正：</b><code>greet</code> 為及物動詞，直接寫 <code>greeted <s>with</s> me</code>（不可加 <code>with</code>！）。") +
+  tcard("s1-3", "句型 1 翻譯 3", "直到 Phil 送她鑽戒，Claire 才答應他的求婚。(Not until …)", "Not until Phil gave her a diamond ring did Claire accept his proposal.", "考點：<code>did Claire accept</code> 過去式倒裝。") +
+  tcard("s1-4", "句型 1 翻譯 4", "直到上大學，Chris 才搬離父母的房子。(Not until …)", "Not until Chris went to college did he move out of his parents’ house.", "考點：「搬離」為 <code>move out of</code>。") +
+  tcard("s1-5", "句型 1 翻譯 5", "直到 1945 年，第二次世界大戰才結束。(Not until …)", "Not until 1945 did World War II (come to an) end.", "考點：<code>Not until + 時間名詞</code> + 倒裝。") +
+  tcard("s1-6", "句型 1 翻譯 6", "James 直到出國念書才了解英文的重要。(Not until …)", "Not until James studied abroad did he realize/understand the importance of (learning) English.", "考點：「出國念書」為 <code>study abroad</code>。") +
+  tcard("s1-7", "句型 1 翻譯 7", "Eric 直到寶貝女兒出生了才戒菸。(Not until …)", "Not until Eric’s baby girl/daughter was born did he quit smoking.", "考點：「戒菸」為 <code>quit smoking</code>。") +
+  tcard("s1-8", "句型 1 翻譯 8", "直到這對戀人接吻的照片被登出他們才透露戀情。(Not until …)", "Not until the photo/picture of the couple/lovers kissing was released/published did they reveal their relationship.", "亦可寫成：<code>Not until the picture showing the lovers kissing was released/published did they reveal their relationship.</code>") +
 
-h += card("L34", ["否定副詞句首倒裝", "Not until ... can each box be..."], "B",
-  st("[[L34|Not until]] this second round of sorting has been completed can each tiffin box be delivered to its rightful owner.", "直到這第二輪的分類完成後，每個便當盒才能被送到其真正的主人手中。") +
-  clue("Not until this second round of sorting has been completed (not + until引導的副詞子句) can each tiffin box be delivered to its (rightful) owner. (倒裝句)<br>(A) (Ever) since (自從某個時間或事件以來不斷持續) (Ever) since she moved to New York, she has been missing her hometown.<br>(B) Not until (直到某件事發生才...) Not until I moved to a new city did I realize how much I missed my old friends.<br>(C) By the time (到...的時候) By the time I arrived, the party had already started.<br>(D) Now that (既然) Now that you have finished your project, you can take a break.<br>L37 rightful & right 是「正確的」同義字嗎？ rightful = legally or morally right 正當的. The hero eventually gains his rightful place in society. Jealousy is the feeling that someone else has something that rightfully belongs to you.") +
-  ops([
-    ["Ever since", "19%", ""],
-    ["Not until", "39%", ""],
-    ["By the time", "31%", ""],
-    ["Now that", "11%", ""]
-  ], "B")
-);
+  passage("句型 2：Part B 關係代名詞填空（1–6）", [[
+    ["請填入適當的關係代名詞（含必要之逗號與介系詞），點擊下方按鈕核對答案。", "注意限定 vs. 非限定（專有名詞、修飾整件事須加逗號）。"]
+  ]]) +
+  tcard("s2b-1", "句型 2 Part B-1", "A-mei ____ is one of the best vocalists in Taiwan, is my idol.", ", who", "專有名詞 <code>A-mei</code> 採非限定用法，須加逗號 <code>, who</code>。") +
+  tcard("s2b-2", "句型 2 Part B-2", "They plan to launch the Grow a Dream Project ____ will donate money to environmental causes in Taiwan.", ", which", "專有名詞計畫名稱採非限定 <code>, which</code>；<b>黑板補充：</b><code>cause n.</code> 利他的理想／目標／事業等。") +
+  tcard("s2b-3", "句型 2 Part B-3", "On weekends, I like to go to the night market ____ is located right beside Feng Chia University.", "which (or: that)", "普通名詞 <code>the night market</code> 採限定用法，不加逗號。") +
+  tcard("s2b-4", "句型 2 Part B-4", "Steven is looking for a roommate ____ he can share his apartment.", "with whom", "搭配 <code>share sth with sb</code>，介系詞 <code>with</code> 前置後必接 <code>whom</code>。") +
+  tcard("s2b-5", "句型 2 Part B-5", "During summer vacation, Emerson read 10 novels, five ____ were in English.", "of which", "數量詞 + <code>of which</code>（指代 10 novels）。") +
+  tcard("s2b-6", "句型 2 Part B-6", "Because Phil forgot to make a reservation at the restaurant, they had to wait for an hour ____ made Claire very annoyed.", ", which", "修飾前面「被迫等一小時」整件事，必用 <code>, which</code>。") +
 
-h += passage("L37", [
-  [["In the afternoon, the dabbawalas retrace their original routes in order to bring back each empty lunchbox to its owner’s home.", "到了下午，達巴瓦拉會循著原路線折返，以便將每個空便當盒帶回主人的家。"]]
-]);
+  passage("課堂延伸練習：Not until 綜合改寫（含 201 / 208 班老師紅筆訂正）", [[
+    ["特別留意助動詞 did / will 提前倒裝後，主要動詞必須還原為原形，且 Not until 子句與主要子句之間不可加逗號！", "以下已將原講義劃掉的錯誤句以刪除線標示勘誤。"]
+  ]]) +
+  tcard("ext-a2", "延伸 A2", "直到媽媽到達銀行，她才發現銀行已經關門了。", "Not until Mom arrived at the bank did she realize that it was closed.", "<b>老師紅筆訂正：</b><code>Not until <s>Mon</s> <b>Mom</b> arrived at the bank <s>does</s> <b>did</b> she realize<s>d</s> that it was closed.</code>（助動詞 <code>did</code> 後接原形 <code>realize</code>，不可加 <code>-d</code>！）。") +
+  tcard("ext-a3", "延伸 A3", "直到 Jimmy 一口氣追完一整季《冰與火之歌》，他才去睡覺。", "Not until Jimmy had binge-watched the entire season of Game of Thrones did he go to bed.", "<b>老師紅筆訂正：</b><code>Not until Jimmy <s>has</s> <b>had</b> binge-watched ... did he <s>went</s> <b>go</b> to bed.</code>（過去完成式用 <code>had</code>；<code>did</code> 後接原形 <code>go</code>；注意拼字 <code>bed</code> 非 <code>bad</code>）。") +
+  tcard("ext-a4", "延伸 A4", "直到你完全康復，你才能出院。", "Not until you have made a full recovery will you be discharged from the hospital.", "<b>老師紅筆訂正：</b><code>Not until you have made a full recovery <b>will</b> <s>is</s> you <b>be</b> discharged from the hospital.</code>（未來被動倒裝為 <code>will you be discharged</code>）。") +
+  tcard("ext-a5", "延伸 A5", "直到 Maggie 氣沖沖地走出去，Jeff 才突然明白自己犯了大錯。", "Not until Maggie stormed out did it dawn on Jeff that he had made a huge mistake.", "<b>老師紅筆訂正：</b><code>... did it dawn<s>ed</s> on Jeff that he had made a huge mistake.</code>（<code>did</code> 後接原形 <code>dawn</code>）。") +
+  tcard("ext-a6", "延伸 A6", "直到交易被拒絕，Phoebe 才發現她刷爆了信用卡。", "Not until the transaction was declined did Phoebe find out that she had maxed out her credit card.", "<b>老師紅筆訂正：</b>交易是「被拒絕」，勿漏掉被動 be 動詞 <code><b>was</b> declined</code>。") +
+  tcard("ext-b2", "延伸 B2", "直到 James Harden 在 2012 年被交易到休士頓火箭隊，他才成為球隊的當家球星。", "Not until James Harden was traded to the Houston Rockets in 2012 did he become the team’s / Houston’s featured player.", "<b>老師紅筆訂正：</b>勿漏掉被動 <code><b>was</b> traded</code>，以及 <code>become <b>the team's / Houston's</b> <s>a</s> featured player</code>。") +
+  tcard("ext-b3", "延伸 B3（勘誤更新）", "直到李安執導第九部電影《斷背山》，他才終於贏得奧斯卡最佳導演獎（或：直到《推手》帶來成功，他才繼續執導《喜宴》等片）。", "Not until his ninth film, <i>Brokeback Mountain</i>, did Ang Lee finally win an Oscar for best director. / Not until his directorial debut <i>Pushing Hands</i> brought him success did he go on to direct other films like <i>The Wedding Banquet</i> and <i>Eat Drink Man Woman</i>.", "<b>老師紅筆訂正與勘誤：</b><br>1. 原講義 208 班曾劃掉錯誤史實／寫法：<code><s>Not until Ang Lee won Best Director for Brokeback Mountain did he become the first Asian director to win this Oscar.</s></code>（應改寫為上方 <i>his ninth film, Brokeback Mountain</i> 版本）。<br>2. 注意 <code>Not until ... brought him success<s>,</s> did he...</code>（<b>不可加逗號</b>！）；電影名大寫 <i>The <s>w</s><b>W</b>edding Banquet</i>。<br>3. 201 班誤句提醒：<code>(X) Not until Lee Ang received a Master's degree from NYU was he unemployed for six years.</code> → 應改為 <code>Not until Ang Lee directed Pushing Hands did he start his directorial career.</code>") +
+  '<div class="grade-box" id="gbox-trans"><span class="gtitle">✍️ 翻譯、填空與延伸改寫練習（共 21 題）</span><button class="gbtn" onclick="gradeTrans()">顯示全部參考解答與訂正</button><button class="gbtn sec" onclick="resetTrans()">清空重練</button></div>';
 
-h += passage("L41", [
-  [["In a massive system resembling a relay race, each tiffin box is handled by at least three dabbawalas between its owner’s home and workplace.", "在這個宛如接力賽的龐大系統中，每個便當盒在主人住家與工作場所之間至少會經手三名達巴瓦拉。"]],
-  [["handle vt. 處理、搬運、應對", "Handle with care. / Fragile. 小心搬運 / 易碎"]]
-]);
+document.getElementById('app').innerHTML = h1 + h2 + h3;
 
-h += card("L43", ["間接問句（名詞子句）", "how 如何"], "B",
-  st("Many people are curious about [[L43|how]] the Nutan team ensures lunches are always delivered on time and don’t accidentally get delivered to the wrong location.", "許多人很好奇努坦團隊是如何確保便當總能準時送達，而且不會意外送錯地方。") +
-  clue("Many people are curious about how(how + S V) the Nutan team ensures (that) lunches are always delivered on time and don’t accidentally get delivered to the wrong location. *此處的how名詞子句當know的受詞") +
-  ops([
-    ["that", "10%", ""],
-    ["how", "57%", ""],
-    ["what", "1%", ""],
-    ["why", "32%", ""]
-  ], "B")
-);
-
-h += passage("L45", [
-  [["get + p.p. = become + p.p.", "The team is determined not to get beaten again. I'm sick of getting yelled at for things that aren't my fault."]]
-]);
-
-h += card("L46", ["與現在事實相反的假設", "If dabbawalas did not employ"], "D",
-  st("If dabbawalas [[L46|did not employ]] some clever coding tricks, the tiffin boxes would likely get lost quite often.", "如果達巴瓦拉沒有使用一些聰明的編碼技巧，這些便當盒可能經常會遺失。") +
-  clue("從主要子句 the tiffin boxes would likely get lost quite often. 可知為與現在事實相反的假設語氣。") +
-  ops([
-    ["had not employed", "56%", ""],
-    ["should not employ", "", ""],
-    ["could employ", "", ""],
-    ["did not employ", "44%", ""]
-  ], "D")
-);
-
-h += card("L48", ["副詞片語", "To be specific 具體地說"], "B",
-  st("[[L48|To be specific]], dabbawalas avoid mix-ups by writing special numbers and characters on each container’s lid to indicate the particular neighborhood, building, floor, and other delivery details.", "具體來說，達巴瓦拉為了避免混淆，會在每個容器的蓋子上寫下特殊的數字和字元，以標示特定的街區、建築物、樓層和其他送貨細節。") +
-  clue("(B) To be specific (具體地說) To be specific, we need 500 units of the red paint and 300 units of the blue paint. (A) To be honest (說實話) To be honest, I didn't really enjoy the movie. (C) To be fair (說句公道話) To be fair, both candidates have their strengths and weaknesses. (D) To be sure (的確)(搭配 but 用於讓步子句) To be sure, the restaurant is a bit expensive, but the food is always excellent. = Although the restaurant is a bit expensive, but(X) the food is always excellent.") +
-  ops([
-    ["To be honest", "16%", ""],
-    ["To be specific", "23%", ""],
-    ["To be fair", "14%", ""],
-    ["To be sure", "46%", ""]
-  ], "B")
-);
-
-h += passage("L48", [
-  [["mix up A with B 把A當成B；混淆；搞混", "I always mix him up with his brother. They look so much alike. I must have mixed up the times."]],
-  [["mix-up n. 因為混淆而造成的錯誤", "The mayor blamed a mix-up between departments."]]
-]);
-
-h += passage("L50", [
-  [["neighborhood n. (城鎮的某個)區域", "The hotel is situated in a peaceful neighborhood."]]
-]);
-
-h += card("L51", ["介系詞片語辨析", "of origin 來源/起源的"], "C",
-  st("In addition, color schemes are used to show the train station [[L51|of origin]].", "此外，他們也會使用顏色編碼來標示出發的火車站。") +
-  clue("color scheme 配色 The color scheme of this room is blue and white.<br>country/place of origin 來源國/地 All meat should be clearly labelled with its country of origin.") +
-  ops([
-    ["of importance", "36%", ""],
-    ["of necessity", "27%", ""],
-    ["of origin", "21%", ""],
-    ["of responsibility", "16%", ""]
-  ], "C")
-);
-
-h += passage("L51", [
-  [["Together, these tactics ensure accurate delivery to a high degree of success.", "這些策略加起來確保了高度成功的準確配送。"]],
-  [["to a (certain) degree / to some degree 到某種程度上", "To a degree, it is possible to educate oneself. We're all willing to support him to some degree. to a high degree of success 高度成功地(成功機率高)"]]
-]);
-
-h += passage("L55", [
-  [["Because of the nearly flawless operating system of the dabbawalas, this food delivery service is recognized as a classic example of efficiency and teamwork.", "因為達巴瓦拉近乎完美無瑕的運作系統，這項送餐服務被公認為是效率與團隊合作的經典範例。"]],
-  [["nearly flawless = near-flawless", "near- 用在複合字中 = almost / nearly 幾乎. near-perfect / near-vertical / near-fatal"]],
-  [["be recognized as 被認為是⋯", "Cyberbullying is recognized as a serious problem now."]]
-]);
-
-h += passage("L57", [
-  [["It has been studied by Harvard Business School and is greatly admired by the courier company FedEx. Without a doubt, the service performed by dabbawalas is a true model of excellence.", "它曾被哈佛商學院研究，並受到快遞公司聯邦快遞的極大讚賞。毫無疑問地，達巴瓦拉所提供的服務是卓越的真實典範。"]]
-]);
-
-h += '<h2 id="p2">句型 1 倒裝句/分裂句</h2>';
-
-h += passage("講義句1 重點整理", [
-  [["● Not until 8 o’clock did Lydia wake up. (否定副詞 + 倒裝)", "= Lydia didn’t wake up until 8 o’clock. = It was not until 8 o’clock that Lydia woke up. (It is + 副詞 + that + 完整子句)"]],
-  [["強調句型(分裂句)：", "(A) It is + N + that + 不完整子句\nIt was math that Tom failed in the senior year. Tom高三那年被當的是數學 (強調不是英文、物理等其它科目)\n(B) It is + 地方adv. + where/that + 完整子句 / 時間adv. + when/that / 介片 + that\n(X) It was ill health that my father had to retire完整子句. 此句雖然讀起來似乎通順，但ill health是名詞，而that後卻是完整子句，所以不對\n(O) It was because of ill health that my father had to retire. 介系詞片語當副詞用 (我父親是因為健康不佳而退休)"]],
-  [["● Not until 1492 did Christopher Columbus discover America. (否定副詞 + 倒裝)", "= Christopher Columbus didn’t discover America until 1492.\n= It was not until 1492 that Christopher Columbus discovered America. (It is + 副詞 + that + 完整子句)"]]
-]);
-
-h += card("句1-1", ["句型1：倒裝句"], "Not until I arrived home did the rain stop.",
-  '<div class="stem"><div class="zh" style="color:inherit">1. 直到我回到家雨才停。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until I arrived home did the rain stop.]]")+'</div></div>' + clue('Not until I went(X) arrived home did the rain stop. = It wasn\'t until I went(X) arrived home that the rain stopped. = The rain didn’t stop until I arrived home.')
-);
-
-h += card("句1-2", ["句型1：倒裝句"], "Not until Lily greeted me did I recognize her.",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 直到Lily向我打招呼，我才認出她來。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until Lily greeted me did I recognize her.]]")+'</div></div>' + clue('Not until Lily greeted with(X) me did I recognize her.')
-);
-
-h += card("句1-3", ["句型1：倒裝句"], "Not until Phil gave her a diamond ring did Claire accept his proposal.",
-  '<div class="stem"><div class="zh" style="color:inherit">3. 直到 Phil 送她鑽戒，Claire 才答應他的求婚。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until Phil gave her a diamond ring did Claire accept his proposal.]]")+'</div></div>'
-);
-
-h += card("句1-4", ["句型1：倒裝句"], "Not until Chris went to college did he move out of his parents’ house.",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 直到上大學，Chris才搬離父母的房子。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until Chris went to college did he move out of his parents’ house.]]")+'</div></div>'
-);
-
-h += card("句1-5", ["句型1：倒裝句"], "Not until 1945 did World War II end.",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 直到1945年，第二次世界大戰才結束。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until 1945 did World War II (come to an) end.]]")+'</div></div>'
-);
-
-h += card("句1-6", ["句型1：倒裝句"], "Not until James studied abroad did he understand the importance of English.",
-  '<div class="stem"><div class="zh" style="color:inherit">6. James直到出國念書才了解英文的重要。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until James studied abroad did he understand the importance of English.]]")+'</div></div>'
-);
-
-h += card("句1-7", ["句型1：倒裝句"], "Not until Eric's baby daughter was born did he quit smoking.",
-  '<div class="stem"><div class="zh" style="color:inherit">7. Eric直到寶貝女兒出生了才戒菸。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until Eric's baby daughter was born did he quit smoking.]]")+'</div></div>'
-);
-
-h += card("句1-8", ["句型1：倒裝句"], "Not until the picture of the lovers kissing was released did they reveal their relationship.",
-  '<div class="stem"><div class="zh" style="color:inherit">8. 直到這對戀人接吻的照片被登出他們才透露戀情。(Not until …)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Not until the picture of the lovers kissing was released did they reveal their relationship.]]")+'<br><small>(Not until the picture of the couple kissing was published did they reveal their relationship.)</small><br><small>(Not until the picture showing the lovers kissing …)</small></div></div>'
-);
-
-h += passage("錯誤訂正", [
-  [["2. Not until Mon Mom arrived at the bank does did she realized realize that it was closed.", ""]],
-  [["3. Not until Jimmy has had binge-watched the entire season of Game of Thrones did he went go to bed. ☺", ""]],
-  [["4. Not until you have made a full recovery will is you be discharged from the hospital. ☺", ""]],
-  [["5. Not until Maggie stormed out did it dawned dawn on Jeff that he had made a huge mistake. ☺", ""]],
-  [["6. Not until the transaction was declined did Phoebe find out that she had maxed out her credit card. ☺", ""]],
-  [["B2 Not until James Houston Rockets Harden was traded to the Houston Rockets in 2012 did he become the team’s a featured player.", ""]],
-  [["B3. Not until his directorial debut Pushing Hands brought him success, did he go on to direct other films like The wWedding Banquet and Eat drink Man Woman.", ""]],
-  [["B3 (X) Not until Lee Ang received a Master’s degree from NYU was he unemployed for six years.", "Not until Ang Lee directed Pushing Hands did he start his directional career."]],
-  [["B3 Not until Ang Lee won Best Director for Brokeback Mountain did he become the first Asian director to win this Oscar.", "Not until his ninth film, Brokeback Mountain, did Ang Lee finally win an Oscar for best director."]]
-]);
-
-h += '<h2 id="p3">句型 2 關係代名詞</h2>';
-
-h += passage("講義句2 選擇題", [
-  [["A", ""]],
-  [["1. Alex will take seven courses in college (which is / who are / some of them are / [[| , some of which are ]] ) on astrophysics.", "astrophysics 天體物理學"]],
-  [["2. The boy ([[| who ]] / , who / whom / which) is wearing the Flash T-shirt is my brother.", ""]],
-  [["3. Sheldon asks Howard to give his paper to Stephen Hawking (who / , who / to who / [[| , to whom ]]) he looks up.", "look up to 崇拜"]],
-  [["4. The student (who / [[| whose ]] / which / that) locker had been broken into called the police.", ""]],
-  [["5. The Flash ( which / [[| , which ]] / who / , that) is about a forensic scientist who gained super speed after being struck by lightning, is my new favorite TV show.", ""]],
-  [["6. Doris just heard from the doctor that she has cancer (who / , who / which / [[| , which ]]) shocked and saddened her.", ""]],
-  [["B", ""]],
-  [["1. A-mei, [[| , who ]] is one of the best vocalists in Taiwan, is my idol.", ""]],
-  [["2. They plan to launch the Grow a Dream Project, [[| , which ]] will donate money to environmental causes in Taiwan.", "cause n. 利他的理想/目標/事業等"]],
-  [["3. On weekends, I like to go to the night market [[| which ]] is located right beside Feng Chia University.", ""]],
-  [["4. Steven is looking for a roommate [[| with whom ]] he can share his apartment.", ""]],
-  [["5. During summer vacation, Emerson read 10 novels, five [[| of which ]] were in English.", ""]],
-  [["6. Because Phil forgot to make a reservation at the restaurant, they had to wait for an hour, [[| , which ]] made Claire very annoyed.", ""]]
-]);
-
-document.getElementById('app').innerHTML = h;
-
-const secs=[
-  ['p1','Thinking Ahead & 課文講解'],
-  ['p2','句型 1 倒裝句/分裂句'],
-  ['p3','句型 2 關係代名詞']
-];
+const secs=[['p1','Part 1 課文 (Q1–Q15)'],['p2','Part 2 句型 2 選擇 (Q16–Q21)'],['p3','Part 3 翻譯與延伸改寫']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
+
+let allOpen=true;
 document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
 };
+
+/* Practice Mode Toggle */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 關閉練習模式（看詳解）':'📝 開啟練習模式';
+};
+
+/* Completion Toggle */
+const PAGE_KEY='done_406blackboard_v2';
+const compBtn=document.getElementById('complete-btn');
+const compBadge=document.getElementById('completed-badge');
+function syncDone(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'✅ 已標記完成（點擊取消）':'⬜ 標記為已完成';
+  compBadge.style.display=done?'inline-block':'none';
+}
+compBtn.onclick=function(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  localStorage.setItem(PAGE_KEY,done?'0':'1');
+  syncDone();
+};
+syncDone();
+
+/* Interactive Selection & Grading (supports both single-choice and multi-select like Q7) */
+function selectOpt(qn,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  const isMulti=(Q_ANS[qn]&&Q_ANS[qn].length>1);
+  if(isMulti){
+    let cur=USER_SEL[qn]||'';
+    if(cur.indexOf(ch)>=0){
+      cur=cur.replace(ch,'');
+      el.classList.remove('selected');
+    }else{
+      cur=(cur+ch).split('').sort().join('');
+      el.classList.add('selected');
+    }
+    USER_SEL[qn]=cur;
+  }else{
+    USER_SEL[qn]=ch;
+    el.parentElement.querySelectorAll('li').forEach(li=>li.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+}
+
+function evaluateSingleQ(qn){
+  const ans=Q_ANS[qn];
+  const sel=USER_SEL[qn]||'';
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return false;
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.add('revealed'));
+  const ul=cardEl.querySelector('ul.op');
+  ul.querySelectorAll('li').forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const opt=li.getAttribute('data-opt');
+    if(ans.indexOf(opt)>=0)li.classList.add('graded-ok');
+    else if(sel.indexOf(opt)>=0)li.classList.add('graded-no');
+  });
+  const ok=(sel===ans);
+  fb.style.display='block';
+  fb.className='q-fb '+(ok?'ok':'no');
+  fb.textContent=ok?'✔ 答對！正確答案為 ('+ans+')':(sel?'✘ 答錯（你選了 '+sel+'，正確答案為 '+ans+'）':'✘ 未作答（正確答案為 '+ans+'）');
+  return ok;
+}
+
+function resetSingleQ(qn){
+  delete USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return;
+  cardEl.classList.remove('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.remove('revealed'));
+  cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('selected','graded-ok','graded-no'));
+  if(fb){fb.style.display='none';fb.textContent='';}
+}
+
+const ALL_GROUPS=[
+  {gid:'p1',startQ:1,endQ:15,pts:5},
+  {gid:'p2',startQ:16,endQ:21,pts:5}
+];
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,total=0;
+  for(let q=startQ;q<=endQ;q++){total++;if(evaluateSingleQ(q))correct++;}
+  const box=document.getElementById('gscore-'+gid);
+  if(box){
+    box.style.display='block';
+    box.textContent='本區成績：答對 '+correct+' / '+total+' 題（得分 '+(correct*ptsPerQ)+' / '+(total*ptsPerQ)+' 分）';
+  }
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++)resetSingleQ(q);
+  const box=document.getElementById('gscore-'+gid);
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeAllSingleChoice(){
+  let correct=0,total=0,score=0,maxScore=0;
+  ALL_GROUPS.forEach(g=>{
+    gradeGroup(g.gid,g.startQ,g.endQ,g.pts);
+    for(let q=g.startQ;q<=g.endQ;q++){
+      total++;maxScore+=g.pts;
+      if((USER_SEL[q]||'')===Q_ANS[q]){correct++;score+=g.pts;}
+    }
+  });
+  const box=document.getElementById('gscore-all');
+  if(box){
+    box.style.display='block';
+    box.textContent='全卷總成績：答對 '+correct+' / '+total+' 題（總分 '+score+' / '+maxScore+' 分）';
+  }
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g.gid,g.startQ,g.endQ));
+  const box=document.getElementById('gscore-all');
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.add('graded'));
+}
+function resetTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.classList.remove('graded');
+    const inp=c.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+}
+
+/* Secret Triple-Click Page View Counter */
+let clickCount=0,clickTimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){
+    clickCount=0;
+    const box=document.getElementById('busuanzi_box');
+    box.style.display=(box.style.display==='block')?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>
