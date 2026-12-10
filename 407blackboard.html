@@ -3,473 +3,641 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>407 Blackboard</title>
+<title>407 Blackboard 完整互動詳解 (v2)</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--warn:#b26a00;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--warn:#f0b865;--supp-bg:#272520}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:26px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.9rem;line-height:1.7}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.ctrl-btn:hover,.ctrl-btn.active{background:var(--acc);color:#fff}
+.ctrl-btn.done{border-color:var(--ok);color:var(--ok)}
+.ctrl-btn.done.active,.ctrl-btn.done:hover{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
-nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.86rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
-.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.pas,.q,.tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:12px}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
-.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.03rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--warn)}
+.note s,.supp s{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:700}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.91rem}
+.supp ul{margin:4px 0 0;padding-left:18px}
+.supp li{margin:4px 0}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:7px;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
-ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 40%,transparent)}
+ul.op i.badge{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.badge{color:var(--ok)}
+li.no i.badge{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+code{background:var(--supp-bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.grade-box{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grade-box .gtitle{font-weight:700;color:var(--acc);margin-right:auto}
+.gbtn{padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.gbtn.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+.gbtn:hover{opacity:.88}
+.gscore{width:100%;font-weight:700;font-size:.95rem;color:var(--ok);display:none}
+.trans-input{width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+.trans-ans{margin-top:6px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:3px solid var(--ok);border-radius:4px;font-size:.95rem}
+.q-fb{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:700;display:none}
+.q-fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.q-fb.no{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.badge,
+body.practice-mode ul.op small{display:none}
+body.practice-mode ul.op li{border-color:var(--line);background:var(--card);cursor:pointer}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body.practice-mode ul.op li.graded-ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+body.practice-mode ul.op li.graded-no{border:2px solid var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+body.practice-mode .bl:not(.revealed){background:var(--line);color:transparent;border-bottom:2px solid var(--mut);user-select:none}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.badge,
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .zh{display:block}
+body.practice-mode .q.graded .ans{display:inline}
+body.practice-mode .q.graded ul.op i.badge{display:inline}
+body.practice-mode .tcard.graded .trans-ans,
+body.practice-mode .tcard.graded .note{display:block}
+
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-trigger{cursor:default;user-select:none}
+#busuanzi_box{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>407 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>407 Blackboard 完整互動詳解</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>對照 407 Blackboard 原講義（91 頁）逐頁校對補齊｜每題含考點標籤、完整中英對照、解題線索、正解與全部誤答「為何錯／如何才對」詳解</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「<b>開啟練習模式</b>」可挖空答案、隱藏解析與中文翻譯，直接點選選項或輸入翻譯作答，再點擊各區「<b>批改</b>」或「<b>全卷批改</b>」查看成績與詳解。右側書籤功能支援單題收藏與單字筆記（可至 <code>review.html</code> 複習）。
+  </div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="pm-toggle">📝 開啟練習模式</button>
+    <button class="ctrl-btn done" id="complete-btn">⬜ 標記為已完成</button>
+    <a class="ctrl-btn" href="review.html">🔖 前往複習清單 (review.html)</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger">限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。</span><br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="busuanzi_box">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
+const Q_ANS={};
+const USER_SEL={};
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl" data-q="'+n+'">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+
 function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div>'+(s[1]?'<div class="zh">'+s[1]+'</div>':'')+'</div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 }
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
 const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+
+function ops(qn,list,ans){
+  Q_ANS[qn]=ans;
+  return '<ul class="op" data-q="'+qn+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=(ch===ans);
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+ch+'" onclick="selectOpt('+qn+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（作答率 '+o[1]+'）</small>':'')+' <i class="badge">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
 }
-const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'&lt;/div&gt;&lt;div class=&quot;zh&quot;&gt;'+zh+'&lt;/div&gt;&lt;/div&gt;';
 
-let h = '';
+function card(n,srcTag,testTag,posTag,ans,body){
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+srcTag+'</span><span class="tag">考點：'+testTag+'</span><span class="tag pos">詞性需求：'+posTag+'</span><span class="ans">答案：('+ans+')</span></summary><div class="qb">'+body+'<div class="q-fb" id="fb-'+n+'"></div></div></details>';
+}
 
-h += '<h2 id="p1">課文與重點解析</h2>';
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="grade-box" id="gbox-'+gid+'"><span class="gtitle">🎯 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span><button class="gbtn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button><button class="gbtn sec" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button><div class="gscore" id="gscore-'+gid+'"></div></div>';
+}
 
-h += card("挑戰題1", ["複合形容詞", "N-adj. / N-p.p."], "B",
-  '<div class="stem"><div class="en">Iceland is a small island nation known for its breathtaking landscapes, boiling mud pools, and stunning views of the northern lights. But how many people know that this country, with fewer than 400,000 people, is also home to the world’s most '+fx("[[挑戰題1|gender-balanced]]")+' society?</div><div class="zh">冰島是一個以令人嘆為觀止的風景、沸騰的泥漿池和迷人的北極光景色而聞名的小島國。但是有多少人知道，這個人口不到四十萬的國家，也是世界上性別最平權（均衡）社會的所在地？</div></div>' +
-  clue('gender-balanced society = society (which is) balanced between genders<br>N-p.p. = p.p. + 介 + N / N-adj. = adj. + 介 + N<br>balanced adj. 均衡的；平衡的<br>be balanced between 在…之間是保持平衡的<br>① To achieve greatness, one must be balanced between ambition that drives us forward and contentment that allows us to appreciate the journey.<br>balance (Vi.) between 在…之間取得平衡 = strike a balance (N.) between<br>② Don’t let stress overwhelm you; strike a balance between studying hard and making time for things that light up your soul.<br>例句參考翻譯<br>①要達到卓越，我們必須在推動我們前進的雄心與讓我們欣賞旅程的滿足感之間取得平衡。<br>②別讓壓力擊垮你，在認真讀書與留時間給讓心靈發光的事物之間找到平衡吧！') +
-  ops([
-    ["gender-balancing", "34%", ""],
-    ["gender-balanced", "62%", ""],
-    ["balance-gendered", "2%", ""],
-    ["balancing-gender", "1%", ""]
-  ], "B")
-);
+function tcard(id,label,promptZh,refEn,noteHtml){
+  return '<div class="tcard" id="t-'+id+'"><div class="prompt-text">'+label+'：'+promptZh+'</div><input type="text" class="trans-input" placeholder="在此輸入你的英文翻譯或改寫句子…" autocomplete="off"><div class="trans-ans"><b>參考解答：</b><span class="en">'+refEn+'</span></div>'+(noteHtml?'<div class="note">'+noteHtml+'</div>':'')+'</div>';
+}
 
-h += passage("L1-補充", [
-  [["be known for 以⋯⋯聞名 = be famous/well-known/noted/celebrated/renowned for", "Germany is known for advanced technology.<br>*known for...lights為形容詞子句which is known for...lights簡化而來的過去分詞片語，修飾a small island nation。"]]
-]);
+/* ==================== Part 1: L1 ~ L58 課文講解與隨堂選擇題 (Q1 ~ Q20) ==================== */
+const h1 = '<h2 id="p1">Part 1：L1–L58 課文講解與隨堂選擇題（Q1–Q20）</h2>' + [
+  card(1, "L1–L4 挑戰題 1", "複合形容詞 (N-p.p. / N-adj.)", "複合形容詞（修飾 society）", "B",
+    st("Iceland is a small island nation known for its breathtaking landscapes, boiling mud pools, and stunning views of the northern lights. But how many people know that this country, with fewer than 400,000 people, is also home to the world’s most [[1|gender-balanced]] society?", "冰島是一個以令人屏息的風景、沸騰的泥漿池和迷人的極光景色而聞名的小島國。但有多少人知道，這個人口不到四十萬的國家，也是世界上性別最平權社會的所在地？") +
+    clue("複合形容詞結構：<code>N-p.p. = p.p. + 介 + N</code> ／ <code>N-adj. = adj. + 介 + N</code>。<br><code>gender-balanced society = society (which is) balanced between genders</code>（在性別之間保持平衡／均衡的社會）。") +
+    ops(1, [
+      ["gender-balancing", "34%", "<b>為何錯：</b><code>N-Ving</code> 表主動「正在平衡性別的」，但此處形容冰島社會本身已處於「均衡、平權的狀態」。<br><b>如何才對：</b>改用形容詞／過去分詞 <code>gender-balanced</code>。"],
+      ["gender-balanced", "62%", "意為「性別均衡的、性別平權的」，由 <code>balanced (adj.) between genders</code> 轉換而來。"],
+      ["balance-gendered", "2%", "<b>為何錯：</b>詞序顛倒，且 <code>gender</code> 無此過去分詞搭配。<br><b>如何才對：</b>改為 <code>gender-balanced</code>。"],
+      ["balancing-gender", "1%", "<b>為何錯：</b>詞序顛倒，英文複合形容詞不會寫成 <code>Ving-N</code> 表被修飾名詞之狀態。<br><b>如何才對：</b>改為 <code>gender-balanced</code>。"]
+    ], "B") +
+    supp("L1–L4 黑板補充（balance、be known for、be home to）", [
+      "<code>be balanced between</code> 在…之間保持平衡：<i>To achieve greatness, one must <b>be balanced between</b> ambition that drives us forward and contentment that allows us to appreciate the journey.</i>（要達到卓越，我們必須在推動我們前進的雄心與讓我們欣賞旅程的滿足感之間取得平衡。）",
+      "<code>balance (Vi.) between = strike a balance between</code> 在…之間取得平衡：<i>Don’t let stress overwhelm you; <b>strike a balance between</b> studying hard and making time for things that light up your soul.</i>（別讓壓力擊垮你，在認真讀書與留時間給讓心靈發光的事物之間找到平衡吧！）",
+      "<b>L1</b> <code>be known for = be famous / well-known / noted / celebrated / renowned for</code> 以…聞名：<i>Germany is known for advanced technology.</i>（課文 <code>known for...lights</code> 為 <code>which is known for...</code> 簡化而來的過去分詞片語，修飾 <code>a small island nation</code>）。",
+      "<b>L4</b> <code>be home to</code> 是…的所在地：<i>The village is home to a well-known World Heritage Site.</i>"
+    ])
+  ),
 
-h += passage("L4-補充", [
-  [["be home to 是…的所在地", "The village is home to a well-known World Heritage Site."]]
-]);
+  card(2, "L5", "現在完成式時間介系詞 (For the last decade)", "時間介系詞 For", "C",
+    st("[[2|For]] the last decade, Iceland has ranked number one on the World Economic Forum's Global Gender Gap Index.", "在過去十年來，冰島在世界經濟論壇的「全球性別差距指數」中一直排名第一。") +
+    clue("主要動詞為現在完成式 <code>has ranked number one</code>（十年來「一直持續的狀態」），搭配一段時間 <code>(the last/past) + 一段時間</code> 須用介系詞 <code>For</code>。") +
+    ops(2, [
+      ["Within", "24%", "<b>為何錯：</b>意為「在…之內」，強調時間期限內發生某事，不強調持續了整整十年。<br><b>如何才對：</b>表持續一段時間至今，須用 <code>For</code>。"],
+      ["By", "20%", "<b>為何錯：</b>意為「到了…的時候」，搭配完成式表截止時間點（如 <i>by 2020</i>），不接 <code>the last decade</code>。<br><b>如何才對：</b>改用 <code>For</code>。"],
+      ["For", "52%", "<code>for + (the last/past) + 一段時間</code> 常與現在完成式連用（例：<i>Smartphones have advanced at a stunning pace for the past few years.</i>）。"],
+      ["Upon", "4%", "<b>為何錯：</b>意為「一…就…」，後接動作名詞或 V-ing，不接一段時間。<br><b>如何才對：</b>改用 <code>For</code>。"]
+    ], "C") +
+    supp("L5 黑板補充：rank 用法 ＆ 數據素養（批判性思考）", [
+      "<code>be ranked / rank + number one, two, etc. / first, second, etc.</code> 排行第…（<code>rank</code> 可作 vi. / vt.）：<i>Taiwan <b>ranked 27th</b> in 2025 World Happiness Report.</i>",
+      "<b>數據素養與批判性思考：</b><i>Taiwan ranked 27th in 2025 World Happiness Report. This made it the third-happiest place in Asia, <b>following Israel at No. 8 and the United Arab Emirates at No. 21</b>, and <b>coming first in East Asia, surpassing Singapore, Japan, South Korea and China</b>.</i><br>→ 同樣的數據可以有多種解讀方式（「排名 27 根本鬼島」vs.「東亞第一，勝過新、日、韓、中，台灣人好幸福」），關鍵在於提供什麼樣的背景與比較基準，應學習質疑資料呈現方式並思考作者意圖！"
+    ])
+  ),
 
-h += card("L5", ["介系詞", "for + 一段時間"], "C",
-  '<div class="stem"><div class="en">'+fx("[[L5|For]]")+' the last decade, Iceland has ranked number one on the World Economic Forum\'s Global Gender Gap Index.</div><div class="zh">過去十年來，冰島在世界經濟論壇的「全球性別差距指數」中一直排名第一。</div></div>' +
-  clue('for + (the last/past) + 一段時間 (常與完成式連用)，表「過去一段時間以來」。此處用現在完成式表示冰島在全球性別差距指數上排名第一是10年來「一直持續的狀態」。<br>Smartphones have advanced at a stunning pace for the past few years.<br>be ranked/rank number one, two, etc. 排行第…<br>ranked vi. / vt. 排名') +
-  ops([
-    ["Within", "24%", ""],
-    ["By", "20%", ""],
-    ["For", "52%", ""],
-    ["Upon", "4%", ""]
-  ], "C")
-);
+  card(3, "L10 挑戰題", "非限定關係副詞 (, when)", "非限定關係副詞 (= on which)", "C",
+    st("The path to equality began on October 24, 1975, [[3|when]] 90% of the female population participated in the “Women’s Day Off” to protest against wage inequality and other gender-related social injustices.", "通往平權的道路始於 1975 年 10 月 24 日，而在這一天，90% 的女性人口參與了「女性休假日」，以抗議薪資不平等和其他與性別相關的社會不公。") +
+    clue("先行詞 <code>October 24, 1975</code> 是特定日期，故加逗號採<b>非限定用法</b>；後方子句結構完整，用關係副詞 <code>when</code>（= <code>on which</code> = <code>and/because on this day</code>，翻譯為「而在這一天」，非「當…」）。") +
+    ops(3, [
+      ["while", "10%", "<b>為何錯：</b>意為「而／雖然」，為一般連接詞，無法指代前面的特定日期。<br><b>如何才對：</b>改用關係副詞 <code>when</code>。"],
+      ["in which", "15%", "<b>為何錯：</b>特定某一天（<code>October 24, 1975</code>）的介系詞應為 <code>on</code>，不可用 <code>in</code>。<br><b>如何才對：</b>改為 <code>on which</code> 或直接用 <code>when</code>。"],
+      ["when", "62%", "非限定關係副詞，補充說明在 1975 年 10 月 24 日這一天發生的事。"],
+      ["as", "13%", "<b>為何錯：</b>意為「因為／當」，無指代前文日期的關係副詞功能。<br><b>如何才對：</b>改用 <code>when</code>。"]
+    ], "C") +
+    supp("L10–L11 黑板補充（protest against & gender-related）", [
+      "<b>L10</b> <code>protest against</code> 抗議：<i>The strikers are <b>protesting against</b> an unreasonable pay cut.</i>",
+      "<b>L11 改寫練習：</b><code>gender-related social injustices = social injustices which are <b>related to gender</b></code>（<code>N-p.p. = p.p. + 介 + N</code>）。"
+    ])
+  ),
 
-h += passage("數據素養與批判性思考", [
-  [["Taiwan ranked 27th in 2025 World Happiness Report.", "排名27，你覺得台灣人算是快樂的嗎？"]],
-  [["Taiwan ranked 27th in 2025 World Happiness Report. This made it the third-happiest place in Asia ...", "猜猜看亞洲最快樂的兩個國家是？"]],
-  [["Taiwan ranked 27th in 2025 World Happiness Report. This made it the third-happiest place in Asia, following Israel at No. 8 and the United Arab Emirates at No. 21.", "看到這個數據你想到的是……？"]],
-  [["Taiwan ranked 27th in 2025 World Happiness Report. This made it the third-happiest place in Asia, coming first in East Asia, surpassing Singapore, Japan, South Korea and China.", "再重想一次，你覺得台灣人算是快樂的嗎？"]],
-  [["數據素養：同樣的數據可以有多種解讀方式，關鍵在於提供什麼樣的背景和比較基準。", "批判性思考：學習質疑資料的呈現方式，思考「作者的意圖是中立，還是想帶風向？」<br>排名27，台灣根本是鬼島，活在這裡太痛苦了😫<br>東亞排名第一，勝過新、日、韓、中，台灣人真的好幸福😍"]]
-]);
+  card(4, "L11", "介系詞片語辨析 (instead of)", "介系詞片語（表替代）", "D",
+    st("That day, [[4|instead of]] going to work, cooking meals, looking after children, or doing domestic chores, Icelandic women hoping for change took to the streets in protest.", "那一天，渴望改變的冰島女性沒有去上班、煮飯、照顧孩子或做家事，而是走上街頭抗議。") +
+    clue("冰島女性當天罷工，「沒做…而做…」用 <code>instead of + V-ing</code>。") +
+    ops(4, [
+      ["other than", "5%", "<b>為何錯：</b>意為「除了…之外（= besides / except）」，無法表達「沒做前者、改做後者」的替代關係。<br><b>如何才對：</b>改用 <code>instead of</code>。"],
+      ["in addition to", "23%", "<b>為何錯：</b>意為「除了…之外還有（= besides，包含）」，若選此項變成「除了去上班煮飯之外還上街抗議」，與罷工史實相反。<br><b>如何才對：</b>改用 <code>instead of</code>。"],
+      ["except for", "7%", "<b>為何錯：</b>意為「除了…之外（不包含）」，用於從整體中排除局部例外，不表行為替代。<br><b>如何才對：</b>改用 <code>instead of</code>。"],
+      ["instead of", "65%", "意為「沒做…而做…、代替…」，後接動名詞片語 <code>going to work...</code>。"]
+    ], "D") +
+    supp("L13–L14 黑板補充（分詞修飾 & in + N 應對方式）", [
+      "<b>L13</b> <code>hoping for change = who hoped for change</code>，修飾 <code>Icelandic women</code>。",
+      "<b>L14</b> <code>in protest (at/against...)</code> 為了抗議…／以表達對…的抗議：<i>She resigned <b>in protest against</b> the company's unfair policies.</i>",
+      "<code>in + N</code> 常指「作為（某種應對方式）」：<code>in response (to...)</code>（作為回應）、<code>in reply (to...)</code>（作為回覆）、<code>in return (for...)</code>（作為回報）、<code>in exchange (for...)</code>（作為交換）。"
+    ])
+  ),
 
-h += card("挑戰題", ["關係副詞"], "C",
-  '<div class="stem"><div class="en">The path to equality began on October 24, 1975, '+fx("[[挑戰題|when]]")+' 90% of the female population participated in the “Women’s Day Off” to protest against wage inequality and other gender-related social injustices.</div><div class="zh">通往平權的道路始於 1975 年 10 月 24 日，在這一天，90% 的女性人口參與了「女性休假日」，以抗議薪資不平等和其他與性別相關的社會不公。</div></div>' +
-  clue('when (X) 當… (O) 而在這一天 = on which = and/because on this day<br>*關係副詞when引導形容詞子句<br>*補充說明在October 24, 1975這一天發生的事<br>*October 24, 1975是特定時間，故使用非限定用法(須加逗號)') +
-  ops([
-    ["while", "10%", "而/雖然"],
-    ["in which", "15%", "→ on which"],
-    ["when", "62%", ""],
-    ["as", "13%", "因為/當"]
-  ], "C")
-);
+  card(5, "L14", "附帶狀況與 go 片語辨析 (going on strike)", "現在分詞片語 (with + O + OC)", "B",
+    st("With the majority of women [[5|going on strike]], the country fell into complete chaos.", "隨著大多數女性罷工，整個國家陷入了完全的混亂。") +
+    clue("結構為 <code>With + O (the majority of women) + OC (V-ing)</code>。承接前句女性走上街頭抗議，可知大多數女性「罷工（going on strike）」。") +
+    ops(5, [
+      ["going out of business", "17%", "<b>為何錯：</b>意為「倒閉（= go under）」，主詞通常是商店或公司，而非罷工女性。<br><b>如何才對：</b>用於店家倒閉（例：<i>The small bookstore is going out of business due to the competition from online retailers.</i> 這家小書店因為網路零售商的競爭而快要倒閉了。）。"],
+      ["going on strike", "74%", "意為「罷工」（例：<i>The factory workers went on strike to protest against the company's decision to cut their wages.</i> 工廠工人罷工以抗議公司決定減薪。）。"],
+      ["going with the flow", "3%", "<b>為何錯：</b>意為「順其自然／順應時勢」，與女性積極上街抗議相反。<br><b>如何才對：</b>用於隨遇而安（例：<i>I don't like to make plans. I prefer to just go with the flow and see what happens.</i>）。"],
+      ["going beyond expectations", "6%", "<b>為何錯：</b>意為「超出預期」，與國家陷入混亂不符。<br><b>如何才對：</b>用於表現亮眼（例：<i>The new employee's performance has gone beyond expectations and he has already been promoted to a higher position.</i>）。"]
+    ], "B") +
+    supp("L14–L15 黑板補充（with + O + OC & be in / fall into 狀態比較）", [
+      "<b>L14</b> <code>with + O + OC (V-ing / p.p. / adj. / 介片)</code> 補充額外資訊，可放句首或句尾：<i>Please do not talk <b>with your mouth full of food</b>.</i>",
+      "<b>L15</b> <code>be in + N</code>（處於某狀態） vs. <code>fall into + N</code>（變成／陷入某狀態）：<br>• <i>The situation <b>was in chaos</b> after the earthquake struck the city.</i> ／ <i>The company <b>fell into chaos</b> after the CEO suddenly resigned.</i><br>• <i>After losing his job, he <b>fell into debt</b> and struggled to make ends meet.</i> ／ <i>He had <b>been in debt</b> for years and couldn't afford to pay off all his loans.</i><br>• <i>After failing the exam for the third time, she <b>fell into despair</b> and thought about giving up.</i> ／ <i>She <b>was in despair</b> after her husband passed away and didn't know how to go on with her life.</i>"
+    ])
+  ),
 
-h += passage("L10-補充", [
-  [["protest against 抗議", "The strikers are protesting against an unreasonable pay cut."]],
-  [["想想看 gender-related social injustices 可以怎麼改寫：", "gender-related injustices = injustices which are related to gender (N-p.p. = p.p. + 介 + N)"]]
-]);
+  card(6, "L16", "表原因條件之介系詞 (without)", "介系詞 without", "B",
+    st("Banks and factories came to a standstill as many of their employees were women, flights were grounded because there was no one to provide service, and [[6|without]] actresses, theaters had to cancel performances.", "銀行和工廠因為許多員工是女性而陷入停擺，航班因為沒有人提供服務而停飛，而且因為沒有女演員，劇院也不得不取消演出。") +
+    clue("劇院取消演出的原因是「<b>因為沒有</b>女演員（<code>without actresses</code>）」。<code>without = 連接詞 + 沒有</code>（→ 因為沒有／如果沒有…）。") +
+    ops(6, [
+      ["as a result of", "15%", "<b>為何錯：</b>意為「因為、由於（= because of）」，代入變成「因為女演員，劇院取消演出」，漏了「缺席／沒有」的否定意思。<br><b>如何才對：</b>改用含否定因果的 <code>without</code>。"],
+      ["without", "78%", "表「因為沒有／缺少（女演員）」，劇院被迫取消演出。"],
+      ["apart from", "6%", "<b>為何錯：</b>意為「除…之外」，無法表達劇院取消演出的原因。<br><b>如何才對：</b>改用 <code>without</code>。"],
+      ["in spite of", "2%", "<b>為何錯：</b>意為「儘管」，前後應為轉折而非因果。<br><b>如何才對：</b>改用 <code>without</code>。"]
+    ], "B") +
+    supp("L16–L17 黑板補充（come to vs. bring O to & ground）", [
+      "<b>L16</b> <code>stand (vi.) + still (adj. 靜止不動的)</code> 保持靜止。",
+      "<code>come to a standstill/stop (Vi.)</code> 停止運作（<i>The car suddenly <b>came to a stop</b> when the traffic light turned red.</i>） vs. <code>bring O to a standstill/stop (Vt.)</code> 使…停擺（<i>The heavy snow <b>brought the city to a standstill</b>, causing traffic chaos.</i>）。",
+      "同類對照：<code>come to an end / bring O to an end</code>（結束）；<code>come to light / bring ... to light</code>（為人所知／揭露：<i>New evidence <b>came to light</b> during the investigation.</i> ／ <i>The journalist <b>brought</b> the scandal <b>to light</b>.</i>）；<code>come to terms / bring ... to terms</code>（達成協議／使接受協議：<i>They finally <b>came to terms</b> after months of arguing.</i> ／ <i>After a long struggle, we <b>brought</b> them <b>to terms</b>.</i>）。",
+      "<b>L17</b> <code>ground vt.</code> 使…停飛；使…禁足：<i>All planes <b>were grounded</b> because of the fierce typhoon.</i> ／ <i>I got home at 2 am and Dad <b>grounded</b> me on the spot.</i>"
+    ])
+  ),
 
-h += card("L11", ["片語辨析", "instead of"], "D",
-  '<div class="stem"><div class="en">That day, '+fx("[[L11|instead of]]")+' going to work, cooking meals, looking after children, or doing domestic chores, Icelandic women hoping for change took to the streets in protest.</div><div class="zh">那一天，渴望改變的冰島女性沒有去上班、煮飯、照顧孩子或做家事，而是走上街頭抗議。</div></div>' +
-  clue('L13自 hoping for change = who hoped for change (修飾Icelandic women)<br>L14 in protest (at/against…) 為了抗議(…) / 以表達(對…的)抗議。She resigned in protest against the company\'s unfair policies.<br>in + N 常指「作為(某種應對方式)」：in response (to …) 作為(對…的)回應 / in reply (to …) 作為(對…的)回覆 / in return (for …) 作為(對…的)回報 / in exchange (for …) 作為(對…的)交換') +
-  ops([
-    ["other than", "5%", "= besides / except"],
-    ["in addition to", "23%", "= besides (包含)"],
-    ["except for", "7%", "≒ except (不包含)"],
-    ["instead of", "65%", "沒做…而做…"]
-  ], "D")
-);
+  card(7, "L19", "分詞後位修飾與 strike 三態辨析 (striking)", "現在分詞（主動修飾 mothers）", "A",
+    st("Additionally, mothers [[7|striking]] all day long simply left children in the care of their husbands.", "此外，整天罷工的母親們乾脆把孩子留給丈夫照顧。") +
+    clue("還原關係子句：<code>mothers [who struck (Vi. 罷工) / who went on strike] all day long</code>。母親們是「主動罷工」，簡化為分詞片語須用現在分詞 <code>striking</code>。") +
+    ops(7, [
+      ["striking", "51%", "現在分詞 <code>striking = who struck / who went on strike</code>，表「整天罷工的母親們」。"],
+      ["struck", "18%", "<b>為何錯：</b>過去分詞表「（被物理力量）打擊、擊中」，語態與語意皆錯。<br><b>如何才對：</b>主動罷工用 <code>striking</code>；<code>struck</code> 用法例：<i>Several cars were struck by falling trees.</i> ／ <i>The worker was struck by a falling object and injured his leg.</i> ／ <i>The building was struck by lightning and caught on fire.</i>"],
+      ["stricken", "3%", "<b>為何錯：</b>過去分詞 <code>be stricken by/with</code> 表「被非物理力量打擊（戰爭／天災／悲傷／疾病）」，與罷工無關。<br><b>如何才對：</b>改用 <code>striking</code>；<code>stricken</code> 用法例：<i>He was stricken with grief...</i> ／ <i>The town was stricken by a terrible famine...</i> ／ <i>She was stricken with a rare disease that left her paralyzed.</i>"],
+      ["gone on strike", "28%", "<b>為何錯：</b><code>go on strike</code> 為主動動作，不可用過去分詞 <code>gone</code> 修飾名詞。<br><b>如何才對：</b>改為主動現在分詞 <code>going on strike</code>。"]
+    ], "A") +
+    supp("L20 黑板補充（leave + O + OC & in the care of）", [
+      "<code>leave + O + OC (adj. / Ving / p.p. / 介片)</code>：(1) 使…承受不好的結果；(2) 使…維持原狀態。<br>• <i>The explosion has <b>left</b> one worker <b>dead</b> and (left) four (workers) <b>injured</b>.</i><br>• <i>I'll just <b>leave</b> the engine <b>running</b> while I go in.</i> ／ <i>Don't <b>leave</b> your toys <b>lying</b> around.</i>",
+      "<code>in the care of</code> 由…照顧、保管：<i>He left his valuables <b>in the care of</b> one of his friends.</i> ／ <i>Grandma's old recipe book, now <b>in my care</b>, isn't just about cooking—it's about keeping our family's love alive.</i>"
+    ])
+  ),
 
-h += card("L14", ["動詞片語", "go on strike 罷工"], "B",
-  '<div class="stem"><div class="en">With the majority of women '+fx("[[L14|going on strike]]")+', the country fell into complete chaos.</div><div class="zh">隨著大多數女性罷工，整個國家陷入了完全的混亂。</div></div>' +
-  clue('*with + O + OC用來補充額外的資訊，可放句首或句尾<br>*受詞補語可以是V-ing、p.p.、形容詞、介系詞片語。Please do not talk with your mouth full of food.') +
-  ops([
-    ["going out of business", "17%", "(倒閉) = go under. The small bookstore is going out of business due to the competition from online retailers."],
-    ["going on strike", "74%", "(罷工) The factory workers went on strike to protest against the company's decision to cut their wages."],
-    ["going with the flow", "3%", "(順其自然/順應時勢) I don't like to make plans. I prefer to just go with the flow and see what happens."],
-    ["going beyond expectations", "6%", "(超出預期) The new employee's performance has gone beyond expectations and he has already been promoted to a higher position."]
-  ], "B")
-);
+  card(8, "L21", "複合形容詞字義辨析 (female-run)", "複合形容詞 (N-p.p.)", "A",
+    st("Since the mainly [[8|female-run]] schools and nurseries were closed, fathers were thus forced to take their children with them to work.", "由於主要由女性經營運作的學校和托兒所都關門了，父親們因此被迫帶著孩子去上班。") +
+    clue("<code>female-run schools = schools (which are) run by females</code>（由女性經營管理的；類似國營的 <code>government-run / state-run</code>）。因為教職員大多是女性，罷工當天學校和托兒所就無法運作而關閉。") +
+    ops(8, [
+      ["female-run", "55%", "由女性經營管理的（例：<i>The organization hosts a yearly conference to support female-run startups.</i> 該組織每年舉辦會議，支持由女性經營的新創公司。）。"],
+      ["female-focused", "13%", "<b>為何錯：</b>意為「以女性為中心的（<code>focused on females</code>）」，學校與托兒所收男女孩童，並非只聚焦女性。<br><b>如何才對：</b>用於主題聚焦女性（例：<i>The film festival showcases female-focused films made by women directors.</i>）。"],
+      ["female-owned", "19%", "<b>為何錯：</b>意為「被女性擁有的（老闆是女性的，<code>owned by females</code>）」，但學校和托兒所關門是因為日常運作人力（教職員）罷工，而非所有權問題。<br><b>如何才對：</b>用於企業所有權（例：<i>The bookstore is one of the few female-owned and (female-)operated businesses in the area.</i>）。"],
+      ["female-friendly", "13%", "<b>為何錯：</b>意為「對女性友善的（<code>friendly to females</code>）」，無法解釋為何女性罷工會導致學校關閉。<br><b>如何才對：</b>用於職場政策（例：<i>The company offers a female-friendly policy that provides support for working mothers.</i>）。"]
+    ], "A")
+  ),
 
-h += passage("L15-補充", [
-  [["be in + N 處於某狀態 / fall into + N 變成某狀態", "be in chaos (處於混亂狀態) The situation was in chaos after the earthquake struck the city.<br>fall into chaos (陷入混亂)(變成混亂狀態) The company fell into chaos after the CEO suddenly resigned.<br>fall into debt (陷入債務) After losing his job, he fell into debt and struggled to make ends meet.<br>be in debt (處於負債狀態) He had been in debt for years and couldn't afford to pay off all his loans.<br>fall into despair (陷入絕望) After failing the exam for the third time, she fell into despair and thought about giving up.<br>be in despair (感到絕望)(處於絕望狀態) She was in despair after her husband passed away and didn't know how to go on with her life."]]
-]);
+  card(9, "L23", "受詞補語字彙辨析 (keep children entertained)", "過去分詞（作受詞補語）", "C",
+    st("Some men bought candy and colored pencils in a desperate effort to keep their children [[9|entertained]], while others offered rewards to their older kids to have them take care of the younger ones.", "有些男人買了糖果和彩色鉛筆，拼命想讓孩子們保持開心不吵鬧，而其他人則提供獎勵給較大的孩子，要他們照顧年幼的弟妹。") +
+    clue("買糖果和彩色鉛筆是為了「讓孩子開心、有事做不無聊」，故用 <code>keep their children entertained</code>。") +
+    ops(9, [
+      ["nourished", "20%", "<b>為何錯：</b>意為「滋養的、獲得營養的」，糖果和彩色鉛筆顯然無法提供營養。<br><b>如何才對：</b>用於營養飲食（例：<i>My grandmother always told me that a good breakfast nourished the soul as well as the body.</i>）。"],
+      ["challenged", "5%", "<b>為何錯：</b>意為「受到挑戰的」，爸爸帶孩子上班只求孩子乖乖別鬧，不是要挑戰他們。<br><b>如何才對：</b>用於面對考驗（例：<i>Life often challenges us in ways we don’t expect, but that’s how we grow stronger.</i>）。"],
+      ["entertained", "63%", "意為「使…開心／娛樂」（例：<i>The magician entertained the audience with his amazing tricks and illusions.</i> ／ 招待客人：<i>I usually do the cooking when we entertain.</i>）。"],
+      ["stimulated", "11%", "<b>為何錯：</b>意為「受刺激的、受激發的（如激發想像力）」，不如 <code>entertained</code> 貼近買糖果哄小孩的語境。<br><b>如何才對：</b>用於激發靈感（例：<i>Reading a good book always stimulates my imagination and creativity.</i>）。"]
+    ], "C") +
+    supp("L23–L24 黑板補充（entertain 陷阱、others vs. the others、in an effort to、desperate）", [
+      "<b>★ entertain 沒有下列意思：</b><s>從事休閒活動</s> → <code>engage in leisure activities</code>；<s>放鬆</s> → <code>relax</code>。<br>試翻譯「你平時的娛樂是什麼？」：<code>(X) What’s your usual entertainment?</code>（<code>entertainment n.</code> 指為了使人愉悅而做的<b>表演</b>）→ <code>(O) What do you usually do for fun?</code> ／ 較正經說法：<code>What are your usual hobbies / leisure activities?</code>",
+      "<b>L23</b> <code>Some ... while others/some ...</code>（<code>others = other men</code> 還有些男人，表示還有第三、四種作法） vs. <code>the others</code>（剩下的所有男人都…）。",
+      "<b>L24</b> <code>in an effort to = in an attempt to = in order to try to</code>（為了試著…）；<code>desperate adj.</code> 絕望到什麼都願意做的：<i>Feeling <b>desperate</b> for acceptance, she started to behave in ways that went against her own values, hoping to fit in with the popular crowd.</i>"
+    ])
+  ),
 
-h += card("L16", ["介系詞", "without"], "B",
-  '<div class="stem"><div class="en">Banks and factories came to a standstill as many of their employees were women, flights were grounded because there was no one to provide service, and '+fx("[[L16|without]]")+' actresses, theaters had to cancel performances.</div><div class="zh">銀行和工廠因為許多員工是女性而陷入停擺，航班因為沒有人提供服務而停飛，而且因為沒有女演員，劇院也不得不取消演出。</div></div>' +
-  clue('stand still 保持靜止的 (vi. + SC (adj.)) / still adj. 靜止不動的<br>come to a standstill Vi. = come to a stop Vi. 停止運作或移動. The car suddenly came to a stop when the traffic light turned red. → bring O to a standstill (Vt.) = bring O to a stop (Vt.) 使…停止運作或移動. The heavy snow brought the city to a standstill, causing traffic chaos.<br>come to an end Vi. 結束 → bring O to an end (Vt.) 使…結束<br>come to light 為人所知(被發現) → bring ... to light 使…為人所知(發現). New evidence came to light during the investigation. The journalist brought the scandal to light.<br>come to terms 達成協議 → bring ... to terms 使…接受協議. They finally came to terms after months of arguing. After a long struggle, we brought them to terms.') +
-  ops([
-    ["as a result of", "15%", "= because"],
-    ["without", "78%", "= 連接詞 + 沒有 → 因為沒有/如果沒有…"],
-    ["apart from", "6%", "除…之外"],
-    ["in spite of", "2%", "儘管"]
-  ], "B")
-);
+  card(10, "L27 挑戰題 2", "句子結構與詞性判斷 (名詞主詞 support)", "不可數名詞（作主詞）", "A",
+    st("This protest paralyzed the entire nation. However, if it had not been for this protest, public opinion would not have changed and [[10|support]] for gender equality would not have grown.", "這場抗議癱瘓了整個國家。然而，要不是有這場抗議，輿論就不會改變，對性別平權的支持也不會成長。") +
+    clue("數連接詞與動詞：<code>if (連1) it had not been (V1) for this protest, public opinion would not have changed (V2) and (連2) <b>support</b> (S3) for gender equality would not have grown (V3).</code><br>後方已經有動詞 <code>would not have grown</code>，空格需要的是「主詞名詞」<code>support</code>！") +
+    ops(10, [
+      ["support", "20%", "不可數名詞「支持」，構成主詞 <code>support for gender equality</code>，搭配動詞 <code>would not have grown</code>。"],
+      ["supports", "7%", "<b>為何錯：</b>抽象的「支持」為不可數名詞，不加 <code>-s</code>。<br><b>如何才對：</b>用不可數單數名詞 <code>support</code>。"],
+      ["supported", "69%", "<b>為何錯：</b>高達 69% 誤選！誤將空格當成與 <code>changed</code> 平行的動詞，沒看到後面已有動詞 <code>would not have grown</code>，且 <code>support</code> 當動詞是及物動詞（<code>I support <s>for</s> gender equality</code>，不接 <code>for</code>）。<br><b>如何才對：</b>改用名詞 <code>support</code>。"],
+      ["supporting", "4%", "<b>為何錯：</b>*有名詞可用時，不能用 Ving 當名詞（且及物動詞 <code>supporting</code> 後方不可接 <code>for</code>）。<br><b>如何才對：</b>直接用名詞 <code>support</code>。"]
+    ], "A")
+  ),
 
-h += passage("L17-補充", [
-  [["ground vt. 使…停飛；使…禁足", "All planes were grounded because of the fierce typhoon. 所有的飛機都因為強烈颱風而停飛。<br>I got home at 2 am and Dad grounded me on the spot. 我在凌晨2點回到家，爸爸當場就將我禁足。"]]
-]);
+  card(11, "L30", "關係副詞後移 (when)", "關係副詞 (= in that year)", "C",
+    st("One year later, Iceland established the Gender Equality Council and passed the Gender Equality Act, banning gender discrimination in the workplace and in schools. Then, in 1980, an even bigger triumph was achieved [[11|when]] Iceland elected the world’s first female president of a democratic country.", "一年後，冰島成立了性別平等委員會並通過了《性別平等法》，禁止職場和學校中的性別歧視。接著在 1980 年，當冰島選出世界上第一位民主國家的女總統時，取得了更大的勝利。") +
+    clue("此句因「<b>短前長後</b>」原則而移動，原句為：<code>Then, in 1980, [<b>when</b> Iceland elected the world's first female president of a democratic country (長關係子句)], an even bigger triumph was achieved (短主要子句).</code><br><code>when (關副) = 連 + 時間副詞 = because in that year (1980)</code>。") +
+    ops(11, [
+      ["while", "18%", "<b>為何錯：</b><code>while</code> 多表持續進行的同時動作，或「然而／雖然」，不修飾年份 <code>1980</code> 也不搭配瞬間動作 <code>elected</code>。<br><b>如何才對：</b>改用關係副詞 <code>when</code>。"],
+      ["whereas", "5%", "<b>為何錯：</b>意為「然而、鑑於」，表前後對比，與文意不合。<br><b>如何才對：</b>改用 <code>when</code>。"],
+      ["when", "71%", "關係副詞修飾 <code>1980</code>，說明那一年取得更大勝利的具體事件。"],
+      ["so that", "7%", "<b>為何錯：</b>意為「以便、如此一來」，因果順序顛倒（是選出女總統才成就了更大勝利）。<br><b>如何才對：</b>改用 <code>when</code>。"]
+    ], "C")
+  ),
 
-h += card("L19", ["分詞", "striking"], "A",
-  '<div class="stem"><div class="en">Additionally, mothers '+fx("[[L19|striking]]")+' all day long simply left children in the care of their husbands.</div><div class="zh">此外，整天罷工的母親們乾脆把孩子留給丈夫照顧。</div></div>' +
-  clue('mothers striking = who struck(Vi.) 罷工 = who went on strike(N.)<br>strike, struck, struck/stricken<br>be stricken by/with 經歷某壞事(戰爭/天災/悲傷/疾病等) tip: 被非物理力量打擊. He was stricken with grief when he heard the news of his brother\'s death. The town was stricken by a terrible famine that lasted for years. She was stricken with a rare disease that left her paralyzed.<br>struck p.p. (被以物理力量)打擊. Several cars were struck by falling trees. The worker was struck by a falling object and injured his leg. The building was struck by lightning and caught on fire.<br>L20 leave + O + OC (adj. / Ving / p.p. / 介片) (1) 使…(承受不好的結果) (2) 使…(維持原狀態). The explosion has left one worker dead and (left) four (workers) injured. I\'ll just leave the engine running while I go in. Don\'t leave your toys lying around.<br>in the care of 由…照顧、保管. He left his valuables in the care of one of his friends. Grandma\'s old recipe book, now in my care, isn\'t just about cooking—it\'s about keeping our family\'s love alive.') +
-  ops([
-    ["striking", "51%", ""],
-    ["struck", "18%", "p.p. 被打擊"],
-    ["stricken", "3%", "p.p. 被打擊"],
-    ["gone on strike", "28%", "→ going on strike"]
-  ], "A")
-);
+  card(12, "L36", "讓步介系詞 vs. 連接詞 (despite + N)", "讓步介系詞 despite", "D",
+    st("However, [[12|despite]] all the progress the country had made, the fight for gender equality was not yet over.", "然而，儘管這個國家已經取得了這一切進步，性別平權的奮鬥尚未結束。") +
+    clue("拆解空格後方成分：<code>all the progress (N) + [(that) the country had made (關子/形子)]</code>。因為 <code>the country had made</code> 只是修飾 <code>progress</code> 的形容詞子句，整個逗號前仍是「名詞片語」，必須用介系詞 <code>despite</code>！") +
+    ops(12, [
+      ["even", "6%", "<b>為何錯：</b>副詞，不能單獨接名詞片語表讓步。<br><b>如何才對：</b>改用 <code>despite</code>，或將後方改寫為完整子句 <code>even though the country had made all the progress</code>。"],
+      ["even though", "39%", "<b>為何錯：</b>高誤答陷阱！<code>even though</code> 是連接詞，後面必須接完整子句，但 <code>all the progress (that) the country had made</code> 是名詞片語而非子句。<br><b>如何才對：</b>改用介系詞 <code>despite</code>，或改寫為 <code>even though the country had made all the progress</code>。"],
+      ["without", "4%", "<b>為何錯：</b>意為「沒有」，與「冰島已經取得許多進步」的事實相反。<br><b>如何才對：</b>改用讓步介系詞 <code>despite</code>。"],
+      ["despite", "51%", "介系詞「儘管」，正確接名詞片語 <code>all the progress (that) the country had made</code>。"]
+    ], "D")
+  ),
 
-h += card("L21", ["複合形容詞"], "A",
-  '<div class="stem"><div class="en">Since the mainly '+fx("[[L21|female-run]]")+' schools and nurseries were closed, fathers were thus forced to take their children with them to work.</div><div class="zh">由於主要由女性經營運作的學校和托兒所都關門了，父親們因此被迫帶著孩子去上班。</div></div>' +
-  clue('female-run schools = schools (which are) run by females (N-p.p. = p.p.+介+N).<br>國營的 government-run / state-run') +
-  ops([
-    ["female-run", "55%", "由女性經營管理的. The organization hosts a yearly conference to support female-run startups."],
-    ["female-focused", "13%", "以女性為中心的 = focused on females. The film festival showcases female-focused films made by women directors."],
-    ["female-owned", "19%", "被女性擁有的(老闆是女性的) = owned by females. The bookstore is one of the few female-owned and (female-)operated=female-run businesses in the area."],
-    ["female-friendly", "13%", "對女性友善的 = friendly to females. The company offers a female-friendly policy that provides support for working mothers."]
-  ], "A")
-);
+  card(13, "L37", "複合關係代名詞 (64.15% of what)", "介系詞 of + 複合關代 what", "C",
+    st("In 2005, Iceland’s pay gap showed that women were, on average, still being paid only 64.15% [[13|of what]] men earned.", "2005 年，冰島的薪資差距顯示，女性平均而言仍只領到男性所賺取薪資的 64.15%。") +
+    clue("結構：<code>64.15% of (量詞) + what men earned (名詞子句)</code>。<br><code>what = the thing that/which</code> → <code>only 64.15% of <b>the money (that)</b> men earned</code>。") +
+    ops(13, [
+      ["in which", "7%", "<b>為何錯：</b><code>in which = and in 64.15%</code>，代入變成 <i>only 64.15% and in this 64.15% men earned</i>，語意與結構皆崩壞。<br><b>如何才對：</b>改用 <code>of what</code>。"],
+      ["of which", "63%", "<b>為何錯：</b>高達 63% 誤選！<code>of which = and of 64.15%</code>，代入變成 <i>only 64.15% and of this 64.15% men earned</i>，先行詞錯指 64.15% 且 <code>earned</code> 缺受詞。<br><b>如何才對：</b>因前面沒有「錢（the money）」當先行詞，須用包含先行詞的 <code>of what</code>。"],
+      ["of what", "19%", "<code>of + what (= the money that) men earned</code>，正確表達「男性所賺薪資的 64.15%」。"],
+      ["that", "11%", "<b>為何錯：</b><code>that = and 64.15%</code>，代入變成 <i>only 64.15% and 64.15% men earned</i>，缺介系詞 <code>of</code> 且先行詞錯誤。<br><b>如何才對：</b>改用 <code>of what</code>。"]
+    ], "C") +
+    supp("L38 黑板補充：on average", [
+      "<code>on average (adv.)</code> 平均來說：<i><b>On average</b>, high school students in Taiwan sleep around six hours a day, which is much less than required.</i>"
+    ])
+  ),
 
-h += card("L23", ["字彙選擇", "entertained"], "C",
-  '<div class="stem"><div class="en">Some men bought candy and colored pencils in a desperate effort to keep their children '+fx("[[L23|entertained]]")+', while others offered rewards to their older kids to have them take care of the younger ones.</div><div class="zh">有些男人買了糖果和彩色鉛筆，拼命想讓孩子們保持開心不吵鬧，而其他人則提供獎勵給較大的孩子，要他們照顧年幼的弟妹。</div></div>' +
-  clue('*entertain 指的是「招待客人」或「使…開心」。★ entertain沒有下列意思：從事休閒活動(engage in leisure activities) / 放鬆(relax)。<br>你平時的娛樂是什麼？(X) What’s your usual entertainment? cf. entertainment n. 娛樂(為了使人愉悅而做的表演). (O) What do you usually do for fun? 較正經八百的說法：(O) What are your usual hobbies / leisure activities?<br>while others/some offered rewards... others = other men 還有些男人… (表示還有男人有第三種、第四種作法) / the others = 剩下的所有男人都…(這樣做)<br>in an effort to = in an attempt to = in order to try to 為了試著<br>desperate adj. 絕望到什麼都願意做的. Feeling desperate for acceptance, she started to behave in ways that went against her own values, hoping to fit in with the popular crowd.') +
-  ops([
-    ["nourished", "20%", "(滋養) My grandmother always told me that a good breakfast nourished the soul as well as the body."],
-    ["challenged", "5%", "(挑戰) Life often challenges us in ways we don’t expect, but that’s how we grow stronger."],
-    ["entertained", "63%", "The magician entertained the audience with his amazing tricks and illusions. I usually do the cooking when we entertain."],
-    ["stimulated", "11%", "(刺激) Reading a good book always stimulates my imagination and creativity."]
-  ], "C")
-);
+  card(14, "L39 挑戰題", "過去分詞片語 (compared with)", "過去分詞（被動比較）", "A",
+    st("So on the thirtieth anniversary of the Women’s Day Off, women organized another strike. They left work at 2:08 p.m.—the exact time at which they started working for free [[14|compared]] with men.", "因此在「女性休假日」三十週年那天，女性發起了另一場罷工。她們在下午 2 點 08 分下班——與男性相比，這正是她們開始做白工的確切時間。") +
+    clue("原句為 <code>(when they are) <b>compared</b> with men</code>，固定慣用片語為 <code>compared to / with sth = in comparison to / with sth</code>（（被）與…相比；相較於…）。") +
+    ops(14, [
+      ["compared", "26%", "過去分詞 <code>compared with men</code>（與男性相比）；例：<i>Compared to/with the pressure to fit in, embracing your unique quirks is what truly makes you shine.</i>（相較於融入群體的壓力，擁抱你獨特的怪才是真正讓你閃耀的原因。）"],
+      ["to compare", "19%", "<b>為何錯：</b>不定詞表目的「為了比較」，不符「與男性相比」的條件語意。<br><b>如何才對：</b>改用過去分詞 <code>compared</code>。"],
+      ["comparing", "48%", "<b>為何錯：</b>近半數誤選！<code>compare</code> 為及物動詞（<code>compare A with B</code>），後方沒有受詞 A，且女性是「被拿來與男性比較」。<br><b>如何才對：</b>改用被動 <code>compared</code>。"],
+      ["by comparing", "7%", "<b>為何錯：</b>意為「藉由比較」，後方缺少受詞且不合「相較於男性」的語意。<br><b>如何才對：</b>改用 <code>compared</code>。"]
+    ], "A") +
+    supp("L39 黑板補充（序數拼字、in comparison to/with、compare A to B）", [
+      "<b>拼字提醒：</b><code>thirt<b>ieth</b></code>（第三十）。",
+      "<code>in comparison to/with</code> 與…相比：<i><b>In comparison to/with</b> holding onto resentment, forgiveness can free up your heart and mind for more positive energy.</i>（相較於緊抓著怨恨，寬恕可以釋放你心靈的空間，裝進更多正能量。）",
+      "<code>compare A to B</code> 把 A 比喻作 B：<i>She <b>compared</b> the experience of falling in love <b>to</b> riding a roller coaster.</i>（她將墜入愛河的經歷比作坐雲霄飛車。）"
+    ])
+  ),
 
-h += card("挑戰題2", ["詞性判斷"], "A",
-  '<div class="stem"><div class="en">This protest paralyzed the entire nation. However, if it had not been for this protest, public opinion would not have changed and '+fx("[[挑戰題2|support]]")+' for gender equality would not have grown.</div><div class="zh">這場抗議癱瘓了整個國家。然而，要不是有這場抗議，輿論就不會改變，對性別平權的支持也不會成長。</div></div>' +
-  clue('public opinion(S3) would not have changed(V3) and(連2) support(S4) for gender equality would not have grown(V4).') +
-  ops([
-    ["support", "20%", "n."],
-    ["supports", "7%", ""],
-    ["supported", "69%", "cf. I support for gender equality. (support Vt. 不需介系詞)"],
-    ["supporting", "4%", "*有名詞可用時，不能用Ving當名詞 (support n. / v.)"]
-  ], "A")
-);
+  card(15, "L43", "副詞片語辨析 (this time)", "副詞片語（表這一次）", "A",
+    st("In 2016, women in Iceland again left work early, [[15|this time]] at 2:38 p.m.—the exact time at which they started working for free compared with men.", "2016 年，冰島女性再次提早下班，這一次是在下午 2 點 38 分——與男性相比她們開始做白工的確切時間。") +
+    clue("省略還原：<code>In 2016, women in Iceland again left work early, <s>and</s> <b>this time</b> <s>women in Iceland again left work</s> at 2:38 p.m.</code> 呼應前段 2005 年的 2:08 p.m.，2016 年「這一次」是在 2:38 p.m.。") +
+    ops(15, [
+      ["this time", "29%", "副詞片語「這一次」（例：<i>Maybe this time, reaching out to a friend when you're feeling down will make all the difference. You don't have to carry burdens alone.</i> 或許這次，當你感到沮喪時，向朋友伸出援手會造成很大的不同。你不必獨自承受重擔。）。"],
+      ["by the time", "45%", "<b>為何錯：</b>最多人誤選！<code>by the time</code> 是<b>連接詞</b>（到…的時候），後面必須接完整子句，絕不可只接介系詞片語 <code>at 2:38 p.m.</code>。<br><b>如何才對：</b>接完整子句才用 <code>by the time</code>（例：<i>By the time you find your true passion, all the exploring and trying new things will have been worth it.</i>）。"],
+      ["in the meantime", "10%", "<b>為何錯：</b>副詞，意為「於此同時；在這段時間中」，與 2016 年「這一次」下班時間不合。<br><b>如何才對：</b>用於過渡期間（例：<i>You may be trying hard to figure out what you want to be, but in the meantime, focus on being the best version of yourself.</i>）。"],
+      ["in due time", "16%", "<b>為何錯：</b>副詞，意為「在適當的時間、遲早」，不接明確鐘點 <code>at 2:38 p.m.</code>。<br><b>如何才對：</b>用於未來遲早會發生（例：<i>Don't rush your journey. You will find your place and your people in due time. Trust the unfolding of your own story.</i> 不要急於求成，你遲早會找到屬於你的位置和志同道合的人。）。"]
+    ], "A") +
+    supp("L42 黑板補充：at which", [
+      "<code>at which = and at that time = and at 2:38 p.m. = when</code>。"
+    ])
+  ),
 
-h += card("L30", ["關係副詞"], "C",
-  '<div class="stem"><div class="en">One year later, Iceland established the Gender Equality Council and passed the Gender Equality Act, banning gender discrimination in the workplace and in schools. Then, in 1980, an even bigger triumph was achieved '+fx("[[L30|when]]")+' Iceland elected the world’s first female president of a democratic country.</div><div class="zh">一年後，冰島成立了性別平等委員會並通過了《性別平等法》，禁止職場和學校中的性別歧視。接著在 1980 年，當冰島選出世界上第一位民主國家的女總統時，取得了更大的勝利。</div></div>' +
-  clue('when (關副) = 連 + 時間副詞 = because in that year (1980)<br>*此句因「短前長後」原則而移動，原句長這樣：Then, in 1980, when Iceland elected the world\'s first female president of a democratic country, an even bigger triumph was achieved.') +
-  ops([
-    ["while", "18%", ""],
-    ["whereas", "5%", ""],
-    ["when", "71%", ""],
-    ["so that", "7%", ""]
-  ], "C")
-);
+  card(16, "L44 挑戰題", "be (meant) to VR 結構", "不定詞片語（作主詞補語）", "A",
+    st("This was [[16|to remind]] people that the average woman still earned just 70.42% of the salary usually given to men.", "這麼做是為了提醒人們，一般女性仍然只賺取通常給予男性薪資的 70.42%。") +
+    clue("原句為 <code>This was (meant) <b>to remind</b> people that...</code>（<code>be meant to VR</code> 為了…），英文中 <code>be</code> 和 <code>to VR</code> 中間的字常會省略！") +
+    ops(16, [
+      ["to remind", "33%", "省略 <code>meant</code> 的不定詞片語，表「（目的）是為了提醒人們…」。"],
+      ["reminding", "39%", "<b>為何錯：</b>最多人誤選！變成過去進行式「這件事當時正在提醒人們…」，無法準確表達提早下班背後的「目的」。<br><b>如何才對：</b>表目的用 <code>was (meant) to remind</code>。"],
+      ["a reminder of", "21%", "<b>為何錯：</b><code>a reminder of + N</code> 後方接的是「被想起的事物」，代入變成「這件事讓我們想起人們??」，語意錯誤。<br><b>如何才對：</b>接事物才用 <code>a reminder of</code>（例：<i>The ruined school serves as a reminder of the 921 earthquake.</i>）。"],
+      ["reminded", "6%", "<b>為何錯：</b>變成被動「這件事被提醒人們」，語態與結構皆錯。<br><b>如何才對：</b>改用 <code>to remind</code>。"]
+    ], "A") +
+    supp("L44 黑板補充：be 和 to VR 中間常省略的字", [
+      "<code>will = be (going/about) to</code> ｜ <code>can = be (able) to</code> ｜ <code>may = be (likely) to</code> ｜ <code>should = be (supposed) to</code> ｜ <code>must = be (obliged) to</code>。"
+    ])
+  ),
 
-h += card("L36", ["介系詞"], "D",
-  '<div class="stem"><div class="en">However, '+fx("[[L36|despite]]")+' all the progress the country had made, the fight for gender equality was not yet over.</div><div class="zh">然而，儘管這個國家已經取得了這一切進步，性別平權的奮鬥尚未結束。</div></div>' +
-  clue('despite(介) + all the progress (N) (that) the country had made (關子/形子)') +
-  ops([
-    ["even", "6%", "(adv.) → even though the country had made all the progress"],
-    ["even though", "39%", "(conj.) 改法同上"],
-    ["without", "4%", "語意不合"],
-    ["despite", "51%", ""]
-  ], "D")
-);
+  card(17, "L47", "要命建堅假設語氣與被動 (demand that S (should) be paid)", "被動原形動詞 (be + p.p.)", "D",
+    st("Finally, Iceland decided to get tough on inequality. In 2018, it became the first country to legally demand that men and women [[17|be paid]] equally.", "最後，冰島決定強硬對抗不平等。2018 年，它成為第一個在法律上要求男女同工同酬的國家。") +
+    clue("<code>demand</code>（要求）屬於「要命建堅」動詞，後接 <code>that + S + (should) + VR</code>。男女員工是「被支付薪資」，故用被動原形 <code>(should) be paid</code>。") +
+    ops(17, [
+      ["pay for", "5%", "<b>為何錯：</b>主動且意為「為…付錢」，與「領薪水」相反。<br><b>如何才對：</b>改為被動原形 <code>be paid</code>。"],
+      ["to be paid", "33%", "<b>為何錯：</b><code>that</code> 子句內需要動詞而非不定詞，且切記 <code>demand</code> 不可接 <code>sb to VR</code>（<code>(X) He demanded her to leave.</code> → <code>(O) He demanded that she (should) leave.</code>）。<br><b>如何才對：</b>刪掉 <code>to</code>，直接用原形 <code>be paid</code>。"],
+      ["to pay", "5%", "<b>為何錯：</b>不可用不定詞且主被動語態錯誤。<br><b>如何才對：</b>改用 <code>be paid</code>。"],
+      ["be paid", "57%", "省略 <code>should</code> 的被動原形 <code>(should) be paid</code>。"]
+    ], "D")
+  ),
 
-h += card("L37", ["複合關係代名詞"], "C",
-  '<div class="stem"><div class="en">In 2005, Iceland’s pay gap showed that women were, on average, still being paid only 64.15% '+fx("[[L37|of what]]")+' men earned.</div><div class="zh">2005 年，冰島的薪資差距顯示，女性平均而言仍只領到男性所賺取薪資的 64.15%。</div></div>' +
-  clue('only 64.15%(量詞) of what men earned.(名詞子句)<br>*what = the thing that/which → … only 64.15% of the money (that) men earned<br>L38 on average 平均來說 adv. On average, high school students in Taiwan sleep around six hours a day, which is much less than required.') +
-  ops([
-    ["in which", "7%", "→ in which = and in 64.15% → … only 64.15% and in this 64.15% men earned???"],
-    ["of which", "63%", "→ of which = and of 64.15% → … only 64.15% and of this 64.15% men earned???"],
-    ["of what", "19%", ""],
-    ["that", "11%", "→ that = and 64.15% (關代 = 連 + N) → … only 64.15% and 64.15% men earned???"]
-  ], "C")
-);
+  card(18, "L49", "要命建堅假設語氣 (require that S (should) VR)", "原形動詞", "D",
+    st("The revolutionary new law required that companies with at least twenty-five employees [[18|obtain]] a certificate proving that they were following national equal pay policies; otherwise, they would face heavy fines.", "這項革命性的新法律規定，擁有至少二十五名員工的公司必須取得證明其遵守國家同工同酬政策的證書；否則將面臨巨額罰款。") +
+    clue("<code>required</code> 為「要命建堅」要求動詞，後接 <code>that + S (companies...) + (should) + VR</code>。公司「主動取得」證書，故選原形動詞 <code>obtain</code>（補充：<code>; otherwise,</code> 為副詞）。") +
+    ops(18, [
+      ["to obtain", "19%", "<b>為何錯：</b><code>that</code> 子句中不可用不定詞當動詞。<br><b>如何才對：</b>改用原形動詞 <code>obtain</code>（例：<i>The manager demanded that everyone in the department propose a marketing plan for the product within a week.</i>）。"],
+      ["obtaining", "26%", "<b>為何錯：</b>現在分詞不能單獨當 <code>that</code> 子句的謂語動詞。<br><b>如何才對：</b>改用原形動詞 <code>obtain</code>。"],
+      ["be obtained", "13%", "<b>為何錯：</b>公司是「主動取得」證書，且後方有受詞 <code>a certificate</code>，不可用被動。<br><b>如何才對：</b>改為主動原形 <code>obtain</code>。"],
+      ["obtain", "43%", "省略 <code>should</code> 的原形動詞 <code>(should) obtain</code>。"]
+    ], "D")
+  ),
 
-h += card("挑戰題 (L39)", ["分詞片語"], "A",
-  '<div class="stem"><div class="en">So on the thirtieth anniversary of the Women’s Day Off, women organized another strike. They left work at 2:08 p.m.—the exact time at which they started working for free '+fx("[[挑戰題|compared]]")+' with men.</div><div class="zh">因此在「女性休假日」三十週年那天，女性發起了另一場罷工。她們在下午 2 點 08 分下班——與男性相比，這正是她們開始做白工（無酬工作）的確切時間。</div></div>' +
-  clue('compared with men = (when they are) compared with men.<br>compared to / with sth (被)與...相比；相較於… = in comparison to/with. Compared to/with the pressure to fit in, embracing your unique quirks is what truly makes you shine. 相較於融入群體的壓力，擁抱你獨特的怪才是真正讓你閃耀的原因.<br>in comparison to/with (與...相比) In comparison to/with holding onto resentment, forgiveness can free up your heart and mind for more positive energy.<br>compare A to B (把A比喻作B) She compared the experience of falling in love to riding a roller coaster.') +
-  ops([
-    ["compared", "26%", ""],
-    ["to compare", "19%", ""],
-    ["comparing", "48%", ""],
-    ["by comparing", "7%", ""]
-  ], "A")
-);
+  card(19, "L53", "時間副詞與脈絡銜接 (Today)", "時間副詞", "B",
+    st("[[19|Today]], this Nordic wonderland has some of the world’s strictest laws on workplace equality. Despite having achieved so much, the country continues to take bold steps to eliminate gender discrimination and become a fairer society where every person is treated equally.", "如今，這個北歐仙境擁有世界上最嚴格的職場平權法律。儘管已經取得了如此多的成就，該國仍繼續採取大膽的步伐來消除性別歧視，並成為一個每個人都受到平等對待的更公平社會。") +
+    clue("前文按時間軸依序介紹 1975、1980、2005、2016、2018 年的歷史，本段轉為現在簡單式 <code>has ... continues ...</code>，故用時間副詞 <code>Today</code>（如今）。") +
+    ops(19, [
+      ["Instead", "2%", "<b>為何錯：</b>意為「反而」，前後並無替代或相反關係。<br><b>如何才對：</b>改用時間副詞 <code>Today</code>。"],
+      ["Today", "71%", "意為「如今、現在」，自然承接前文歷史演進並搭配現在簡單式。"],
+      ["Consequently", "20%", "<b>為何錯：</b>意為「因此」，本段是總結冰島「今日」的現況與持續努力，時間軸轉換以 <code>Today</code> 最貼切。<br><b>如何才對：</b>改用 <code>Today</code>。"],
+      ["Likewise", "6%", "<b>為何錯：</b>意為「同樣地」，用於類比另一相似對象，但主詞仍是冰島。<br><b>如何才對：</b>改用 <code>Today</code>。"]
+    ], "B")
+  ),
 
-h += card("L43", ["時間副詞片語"], "A",
-  '<div class="stem"><div class="en">In 2016, women in Iceland again left work early, '+fx("[[L43|this time]]")+' at 2:38 p.m. — the exact time at which they started working for free compared with men.</div><div class="zh">2016 年，冰島女性再次提早下班，這一次是在下午 2 點 38 分——與男性相比她們開始做白工的確切時間。</div></div>' +
-  clue('= In 2016, women in Iceland again left work early, and this time women in Iceland again left work at 2:38 p.m.<br>L42 *at which = and at that time = and at 2:38 p.m. = when') +
-  ops([
-    ["this time", "29%", "(adv. 這一次) Maybe this time, reaching out to a friend when you're feeling down will make all the difference. You don't have to carry burdens alone. (或許這次，當你感到沮喪時，向朋友伸出援手會讓造成很大的不同。你不必獨自承受重擔。)"],
-    ["by the time", "45%", "(conj. 到...的時候) By the time you find your true passion, all the exploring and trying new things will have been worth it."],
-    ["in the meantime", "10%", "(adv. 於此同時；在這段時間中) You may be trying hard to figure out what you want to be, but in the meantime, focus on being the best version of yourself."],
-    ["in due time", "16%", "(adv. 在適當的時間) Don't rush your journey. You will find your place and your people in due time. Trust the unfolding of your own story. (不要急於求成。你遲早會找到屬於你的位置和志同道合的人。要相信屬於你自己的故事會慢慢展開。)"]
-  ], "A")
-);
+  card(20, "L58", "「要不是」假設語氣倒裝 (Were it not for)", "與現在事實相反倒裝句", "B",
+    st("[[20|Were it not for]] Iceland’s marvelous efforts in this regard, the rest of the world would not have such a wonderful role model to follow.", "要不是冰島在這方面付出了非凡的努力，世界其他國家現在就不會有這麼棒的榜樣可以效法了。") +
+    clue("關鍵在後半句主要子句動詞 <code>would not have</code>（<code>would + VR</code>，表<b>與現在事實相反</b>）！<br>與現在事實相反的「要不是」四種等價寫法：<br><code>But for = If it were not for = Were it not for = Without + N</code>。") +
+    ops(20, [
+      ["If it had not been for", "51%", "<b>為何錯：</b>超過半數誤選！這是「與過去事實相反」的寫法，但課本主要子句是表現在的 <code>would not have</code>（而非 <code>would not have had</code>），此處採與現在事實相反的標準句型。<br><b>如何才對：</b>搭配 <code>would not have</code> 須選 <code>Were it not for</code>。"],
+      ["Were it not for", "14%", "<code>If it were not for</code> 省略 <code>If</code> 並將 <code>Were</code> 移至句首的倒裝形式。"],
+      ["If it were not", "18%", "<b>為何錯：</b>漏掉了關鍵介系詞 <code>for</code>，無法連接後方的名詞片語 <code>Iceland’s marvelous efforts</code>。<br><b>如何才對：</b>補上 <code>for</code> 寫成 <code>If it were not for</code>。"],
+      ["If there had not been", "18%", "<b>為何錯：</b>時態為過去完成式且非本課 <code>If it were not for / Were it not for</code> 句型。<br><b>如何才對：</b>改用 <code>Were it not for</code>。"]
+    ], "B")
+  )
+].join('') +
+groupGradeBox("p1", "Part 1 課文選擇題", 1, 20, 5) +
+'<div class="grade-box" id="gbox-all"><span class="gtitle">🏆 全卷選擇題總批改（Q1–Q20，共 20 題，滿分 100 分）</span><button class="gbtn" onclick="gradeAllSingleChoice()">全卷批改</button><button class="gbtn sec" onclick="resetAllSingleChoice()">全卷重練</button><div class="gscore" id="gscore-all"></div></div>';
 
-h += card("挑戰題 (L44)", ["不定詞作補語"], "A",
-  '<div class="stem"><div class="en">This was '+fx("[[挑戰題|to remind]]")+' people that the average woman still earned just 70.42% of the salary usually given to men.</div><div class="zh">這麼做是為了提醒人們，一般女性仍然只賺取通常給予男性薪資的 70.42%。</div></div>' +
-  clue('*be meant to VR 為了<br>This was (meant) to remind people that...<br>be 和 to VR 中間的字常會省略：will = be (going/about) to / can = be (able) to / may = be (likely) to / should = be (supposed) to / must = be (obliged) to') +
-  ops([
-    ["to remind", "33%", ""],
-    ["reminding", "39%", "這件事正在提醒人們…??"],
-    ["a reminder of", "21%", "這件事讓我們想起人們?? The ruined school serves as a reminder of the 921 earthquake."],
-    ["reminded", "6%", "這件事被提醒人們"]
-  ], "A")
-);
+/* ==================== Part 2: 句型 1 補充與翻譯練習 ==================== */
+const h2 = '<h2 id="p2">Part 2：P181–182 補充 ＆ 句型 1（要不是…）課本與講義練習</h2>' +
+  passage("P181–P182 黑板補充（go + adj.、the + adj.、title）", [[
+    ["go + adj.（處於沒有某物或某事未做的狀態）：go barefoot / naked / topless ｜ go unseen / unheard / unnoticed / unpunished", "We both love going barefoot on the beach. / Most of their hard work seems to have gone unnoticed. / The Western powers could not allow such an act of terrorism to go unpunished."],
+    ["make the impossible possible（make + O + OC；the + adj. = N → the impossible = impossible things）", "化不可能為可能。"],
+    ["championship n. 冠軍賽；冠軍頭銜 ｜ title n. 冠軍頭銜", "He is eager to win the world heavyweight title.（他渴望贏得世界重量級冠軍頭銜。）"]
+  ]]) +
+  passage("課本句型 1 Practice A & B 參考答案（勘誤整理）", [[
+    ["Practice A-2: If it were not for / Were it not for her headache, Vicky could go to Joanne’s birthday party this evening.", "注意：If it were not for 與 Were it not for 二擇一，不可寫成 If it were it not for！"],
+    ["Practice A-3: But for Andy’s strong recommendation, we wouldn’t be dining in this restaurant now.", "與現在事實相反（now）。"],
+    ["Practice A-4: If it had not been for / Had it not been for his carelessness, Peter could/would have answered all of the questions correctly.", "與過去事實相反。"],
+    ["Practice A-5: If it had not been for / Had it not been for his parking violation, Steve’s car wouldn’t have been towed away.", "與過去事實相反（被拖吊）。"],
+    ["Practice A-6: Without the company of her best friend, Ashley couldn’t have made it through a period of great depression.", "與過去事實相反（撐過憂鬱期）。"],
+    ["Practice B-2: If it had not been for our strong desire to win, we wouldn’t have survived the tough training.", "要不是我們強烈的求勝慾望，我們無法撐過艱苦的訓練。"],
+    ["Practice B-3: But for Josh’s three-point shot, our team would have lost.", "要不是 Josh 的三分球，我們隊就輸了（已修正講義 out team 筆誤）。"],
+    ["Practice B-4: Without great teamwork, we wouldn’t be celebrating our first championship title now.", "要不是絕佳的團隊合作，我們現在就不會在慶祝首座冠軍頭銜了。"],
+    ["Practice B-5: If it had not been for this competition, I wouldn’t have noticed your potential.", "要不是這場比賽，我不會注意到你的潛力。"],
+    ["Practice B-6: But for their faith in me, I couldn’t be what I am today.", "要不是他們對我的信任，我今天不會有現在的成就。"]
+  ]]) +
+  tcard("s1-1", "句型 1 講義 1", "要不是他的英文很爛，Steve 就會跟那些外國人說話。(If...)", "If it were not for his poor English, Steve would talk to those foreigners. / If it had not been for his bad English, Steve would have talked to those foreigners.", "現在狀態用 <code>were not for ... would talk</code>；若指過去某次情境則用 <code>had not been for ... would have talked</code>。") +
+  tcard("s1-2", "句型 1 講義 2", "要不是她缺乏經驗，Alice 以前就可以申請這份工作。(But for...)", "But for her lack of experience, Alice would/could have applied for this job before.", "時間標記「以前（<code>before</code>）」→ 與過去事實相反。") +
+  tcard("s1-3", "句型 1 講義 3", "要不是有獎學金，Eric 當時就無法從大學畢業。(If...)", "If it had not been for the scholarship, Eric couldn't have graduated from college then.", "時間標記「當時（<code>then</code>）」→ 與過去事實相反。") +
+  tcard("s1-4", "句型 1 講義 4", "要不是有她老師的鼓勵，我姊去年可能不會參加交換學生計畫。(Without)", "Without her teacher's encouragement, my sister might not have participated in the student exchange program last year.", "時間標記「去年（<code>last year</code>）」→ 與過去事實相反。") +
+  tcard("s1-5", "句型 1 講義 5", "要不是有他的手機，Uncle Smith 就會忘記他應該要做的事。(If...)", "If it were not for his phone, Uncle Smith would forget what he should do.", "平時／現在事實相反 → <code>were not for ... would forget</code>。") +
+  tcard("s1-6", "句型 1 講義 6", "要不是她不間斷的練習，Linda 不可能這麼短時間精通西班牙語。(But for)", "But for her constant/consistent/continuous practice, Linda couldn't have mastered Spanish in such a short time.", "注意：「這麼短的時間」為 <code>in such a short time</code>。") +
+  tcard("s1-7", "句型 1 講義 7", "若非 2005 的尾牙，Thomas 可能不會認識他的老婆。(But for...)", "But for the year-end banquet in 2005, Thomas might not have met his wife.", "「尾牙」為 <code>year-end banquet</code>。") +
+  tcard("s1-8", "句型 1 講義 8", "要不是有水壩，河邊有許多房子現在都淹水了。(If...)", "If it were not for the dam, many houses by the river would be flooded now.", "時間標記「現在（<code>now</code>）」→ 與現在事實相反。") +
+  tcard("s1-9", "句型 1 講義 9", "要不是這個誤會，Judy 跟我現在還是朋友。(Without...)", "Without this misunderstanding, Judy and I would still be friends now.", "注意複數 <code>friend<b>s</b></code>。") +
+  tcard("s1-10", "句型 1 講義 10", "要不是全球暖化，海平面不會上升這麼快。", "If it were not for ( / Were it not for / But for / Without) global warming, the sea level wouldn't rise / wouldn't be rising so fast.", "考點：四種「要不是」句型皆可互換。") +
+  tcard("s1-11", "句型 1 講義 11", "要不是這麼高溫，我也不會汗流浹背。", "If it were not for the high temperature, I would not sweat so much. / I wouldn't be so sweaty. / I wouldn't be sweating like a pig.", "黑板道地表達：<code>sweat like a pig</code>（汗流浹背）。") +
+  tcard("s1-12", "句型 1 講義 12", "要不是她父母反對，Jessica 早就嫁給那傢伙。", "If it had not been for her parents’ disapproval, Jessica would have married that guy.", "<b>黑板字辨：</b><br>• <code>opposition (to)</code>：對政策、制度、法律等國家／社會議題的反對；反對黨（<i>There was a great deal of opposition to the war.</i>）<br>• <code>objection (to)</code>：反對的陳述或理由（<i>I would like to put forward several objections to this proposal.</i>）<br>• <code>disapproval (of)</code>：不認同、不贊成、反對（<i>Although they said nothing, she could sense their disapproval of her suggestion.</i>）<br>• <code>disagreement</code>：意見不合、爭吵（<i>We've had a few disagreements, but we're still good friends.</i>）");
 
-h += card("L47", ["要命建堅用法"], "D",
-  '<div class="stem"><div class="en">Finally, Iceland decided to get tough on inequality. In 2018, it became the first country to legally demand that men and women '+fx("[[L47|be paid]]")+' equally.</div><div class="zh">最後，冰島決定強硬對抗不平等。2018 年，它成為第一個在法律上要求男女同工同酬的國家。</div></div>' +
-  clue('demand n. 需求 vt. 要求<br>要命建堅用法：*後接that子句，動詞用原形：demand that S (should) VR<br>*demand不可接to VR<br>(X) He demanded her to leave.<br>(O) He demanded that she (should) leave.') +
-  ops([
-    ["pay for", "5%", ""],
-    ["to be paid", "33%", ""],
-    ["to pay", "5%", ""],
-    ["be paid", "57%", ""]
-  ], "D")
-);
+/* ==================== Part 3: 句型 2 關係副詞限定 vs. 非限定 ==================== */
+const h3 = '<h2 id="p3">Part 3：句型 2 — 關係副詞 (where / when) 限定 vs. 非限定練習</h2>' +
+  passage("句型 2 核心觀念：限定用法（無逗點）vs. 非限定用法（有逗點）", [[
+    ["限定用法（N where/when...）：用來明確指出特定時間或地點，先翻關係子句再翻先行詞。", "The house where I grew up has been sold.（我長大的那間房子已經被賣掉了。）／ I remember the day when we graduated.（我記得我們畢業的那一天。）"],
+    ["非限定用法（N, where/when...）：用在專有名詞、獨一無二的情況、或補充細節，刪除不影響句意，翻成 2 個獨立句子。", "• 專有名詞：Paris, where the Eiffel Tower stands, is a beautiful city.<br>• 獨一無二：My hometown, where everyone knows each other, has a population of 5,000. ／ Last summer, when we traveled to Japan, was unforgettable. ／ 2020, when the pandemic began, was a difficult year.<br>• 補充細節：The library, where I often study, closes at 9 PM. ／ Midnight, when the celebration begins, is only hours away."]
+  ]]) +
+  tcard("s2-a1", "句型 2 Part A-1", "Most children live near the school ____ they study.", "where", "普通名詞 <code>the school</code> 採限定用法，不加逗號。") +
+  tcard("s2-a2", "句型 2 Part A-2", "Central Park is a place ____ people can relax and enjoy the sunshine.", "where", "泛指名詞 <code>a place</code> 採限定用法，不加逗號。") +
+  tcard("s2-a3", "句型 2 Part A-3", "The nineteenth century was the time ____ the British Empire became the strongest world power.", "when", "泛指名詞 <code>the time</code> 採限定用法，不加逗號。") +
+  tcard("s2-a4", "句型 2 Part A-4", "Dora likes to eat at McDonald’s ____ she can enjoy delicious burgers and crispy fries.", ", where", "專有名詞 <code>McDonald’s</code> 採非限定用法，須加逗號 <code>, where</code>。") +
+  tcard("s2-a5", "句型 2 Part A-5", "Richard came home at midnight ____ his wife and kids were asleep.", ", when", "明確特定時間 <code>midnight</code> 採非限定用法，須加逗號 <code>, when</code>。") +
+  tcard("s2-b1", "句型 2 Part B-1", "合併句子：Edison sold the house. He was born there.", "Edison sold the house where he was born.", "不加逗點（限定用法）→ Edison 賣了他出生的房子。") +
+  tcard("s2-b2", "句型 2 Part B-2", "合併句子：You can call me at seven o’clock. I will be awake then.", "You can call me at seven o’clock, when I will be awake.", "<b>黑板翻譯對照：</b><code>(X)</code> 不加逗點 → 你可以在「我已醒來的七點」打給我；<code>(O)</code> 加逗點（獨立翻譯）→ 你可以在七點打給我，（因為）那時我已清醒（<code>when = 連 + 時間副詞 = because at that time</code>）。") +
+  tcard("s2-b3", "句型 2 Part B-3", "合併句子：I will never forget the/those days. I stayed with Helen in London then.", "I will never forget the/those days when I stayed with Helen in London.", "限定用法，修飾 <code>the/those days</code>，不加逗號。") +
+  tcard("s2-b4", "句型 2 Part B-4", "合併句子：You can visit the Louvre Museum. The painting Mona Lisa is housed there.", "You can visit the Louvre Museum, where the painting <i>Mona Lisa</i> is housed.", "專有名詞加逗號（<code>where = 連 + 地方副詞 = because the ... is housed there</code>）。") +
+  tcard("s2-b5", "句型 2 Part B-5", "合併句子：The areas between the shelves are called aisles. Shoppers can walk there.", "The areas between the shelves are called aisles, where shoppers can walk.", "已定義名詞 <code>aisles</code> 補充細節，採非限定 <code>, where</code>。") +
+  '<div class="grade-box" id="gbox-trans"><span class="gtitle">✍️ 句型 1 翻譯 ＆ 句型 2 練習（共 22 題）</span><button class="gbtn" onclick="gradeTrans()">顯示全部參考解答與解析</button><button class="gbtn sec" onclick="resetTrans()">清空重練</button></div>';
 
-h += card("L49", ["要命建堅用法"], "D",
-  '<div class="stem"><div class="en">The revolutionary new law required that companies with at least twenty-five employees '+fx("[[L49|obtain]]")+' a certificate proving that they were following national equal pay policies; otherwise, they would face heavy fines.</div><div class="zh">這項革命性的新法律規定，擁有至少二十五名員工的公司必須取得證明其遵守國家同工同酬政策的證書；否則將面臨巨額罰款。</div></div>' +
-  clue('demand that + S (+ should) + VR 要求⋯做⋯ (要命建堅)<br>The manager demanded that everyone in the department propose a marketing plan for the product within a week.') +
-  ops([
-    ["to obtain", "19%", ""],
-    ["obtaining", "26%", ""],
-    ["be obtained", "13%", ""],
-    ["obtain", "43%", ""]
-  ], "D")
-);
+document.getElementById('app').innerHTML = h1 + h2 + h3;
 
-h += card("L53", ["轉折語"], "B",
-  '<div class="stem"><div class="en">'+fx("[[L53|Today]]")+', this Nordic wonderland has some of the world’s strictest laws on workplace equality. Despite having achieved so much, the country continues to take bold steps to eliminate gender discrimination and become a fairer society where every person is treated equally.</div><div class="zh">如今，這個北歐仙境擁有世界上最嚴格的職場平權法律。儘管已經取得了如此多的成就，該國仍繼續採取大膽的步伐來消除性別歧視，並成為一個每個人都受到平等對待的更公平社會。</div></div>' +
-  clue('') +
-  ops([
-    ["Instead", "2%", ""],
-    ["Today", "71%", ""],
-    ["Consequently", "20%", ""],
-    ["Likewise", "6%", ""]
-  ], "B")
-);
-
-h += card("L58", ["與現在事實相反的假設語氣"], "B",
-  '<div class="stem"><div class="en">'+fx("[[L58|Were it not for]]")+' Iceland’s marvelous efforts in this regard, the rest of the world would not have such a wonderful role model to follow.</div><div class="zh">要不是冰島在這方面付出了非凡的努力，世界其他國家現在就不會有這麼棒的榜樣可以效法了。</div></div>' +
-  clue('But for Iceland\'s marvelous efforts in this regard, = If it were not for = Were it not for = Without... the rest of the world would not have such a wonderful role model to follow.') +
-  ops([
-    ["If it had not been for", "51%", ""],
-    ["Were it not for", "14%", ""],
-    ["If it were not", "18%", ""],
-    ["If there had not been", "18%", ""]
-  ], "B")
-);
-
-h += '<h2 id="p2">句型 1: go + adj / make the impossible possible / If it were not for</h2>';
-
-h += passage("句型 1 重點補充 (P181-182)", [
-  [["go + adj. 處於沒有某物或某事未做的狀態", "go barefoot/naked/topless etc.: We both love going barefoot on the beach.<br>go unseen/unheard etc.: Most of their hard work seems to have gone unnoticed.<br>The Western powers could not allow such an act of terrorism to go unpunished."]],
-  [["make the impossible possible", "make + O + OC<br>the + adj. = N → the impossible = impossible things"]],
-  [["championship n. 冠軍賽；冠軍頭銜", "title n. 冠軍頭銜. He is eager to win the world heavyweight title."]]
-]);
-
-h += card("課本句型 Practice A-2", ["Practice A"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 要不是Vicky頭痛，她今晚就可以去Joanne的生日派對。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(If it) were it not for her headache, Vicky could go to Joanne’s birthday party this evening.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice A-3", ["Practice A"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">3. 要不是Andy的大力推薦，我們現在就不會在這家餐廳用餐了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(But for) Andy’s strong recommendation, we wouldn’t be dining in this restaurant now.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice A-4", ["Practice A"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 要不是Peter粗心大意，他本來可以正確回答所有的問題。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(If it) had not been for his carelessness, Peter could have answered all of the questions correctly.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice A-5", ["Practice A"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 要不是Steve違規停車，他的車就不會被拖走了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(If it) had not been for his parking violation, Steve’s car wouldn’t have been towed away.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice A-6", ["Practice A"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 要不是有她最好朋友的陪伴，Ashley不可能熬過一段重度憂鬱的時期。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|(Without) the company of her best friend, Ashley couldn’t have made it through a period of great depression.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice B-2", ["Practice B"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 要不是我們求勝的強烈渴望，我們撐不過那艱苦的訓練。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it had not been for our strong desire to win, we wouldn’t have survived the tough training.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice B-3", ["Practice B"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">3. 要不是Josh的三分球，我們的球隊就輸了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|But for Josh’s three-point shot, our team would have lost.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice B-4", ["Practice B"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 要不是絕佳的團隊合作，我們現在就不會在這裡慶祝我們第一個冠軍頭銜。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Without great teamwork, we wouldn’t be celebrating our first championship title now.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice B-5", ["Practice B"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 要不是因為這場比賽，我不會注意到你的潛力。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it had not been for this competition, I wouldn’t have noticed your potential.]]")+'</div></div>'
-);
-
-h += card("課本句型 Practice B-6", ["Practice B"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 要不是他們對我有信心，我不可能有今天的成就。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|But for their faith in me, I couldn’t be what I am today.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 1", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">1. 要不是他的英文很爛，Steve就會跟那些外國人說話。(If....)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it were not for his poor English, Steve would talk to those foreigners.]]")+'<br><small>If it had not been for his bad English, Steve would have talked to those foreigners.</small></div></div>'
-);
-
-h += card("講義翻譯 2", ["But for"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 要不是她缺乏經驗，Alice以前就可以申請這份工作。(But for....)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|But for her lack of experience, Alice would have applied for this job before.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 3", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">3. 要不是有獎學金，Eric 當時就無法從大學畢業。(If...)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it had not been for the scholarship, Eric couldn't have graduated from college then.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 4", ["Without"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 要不是有她老師的鼓勵，我姊去年可能不會參加交換學生計畫。(Without)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Without her teacher's encouragement, my sister might not have participated in the student exchange program last year.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 5", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 要不是有他的手機，Uncle Smith就會忘記他應該要做的事。(If...)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it were not for his phone, Uncle Smith would forget what he should do.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 6", ["But for"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 要不是她不間斷的練習，Linda不可能這麼短時間精通西班牙語。(But for)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|But for her constant/consistent/continuous practice, Linda couldn't have mastered Spanish in such a short time.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 7", ["But for"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">7. 若非2005的尾牙，Thomas可能不會認識他的老婆。(But for...)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|But for the year-end banquet in 2005, Thomas might not have met his wife.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 8", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">8. 要不是有水壩，河邊有許多房子現在都淹水了。(If...)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it were not for the dam, many houses by the river would be flooded now.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 9", ["Without"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">9. 要不是這個誤會，Judy跟我現在還是朋友。(Without...)</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Without this misunderstanding, Judy and I would still be friends now.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 10", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">10. 要不是全球暖化，海平面不會上升這麼快。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it were not for global warming, the sea level wouldn't [rise / be rising] so fast.]]")+'</div></div>'
-);
-
-h += card("講義翻譯 11", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">11. 要不是這麼高溫，我也不會汗流浹背。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it were not for the high temperature, I would not sweat so much. (I wouldn't be so sweaty. / I wouldn’t be sweating like a pig.)]]")+'</div></div>'
-);
-
-h += card("講義翻譯 12", ["If"], "參考譯文",
-  '<div class="stem"><div class="zh" style="color:inherit">12. 要不是她父母反對，Jessica早就嫁給那傢伙。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|If it had not been for her parents’ disapproval, she would have married that guy.]]")+'</div></div>'
-);
-
-h += passage("字辨", [
-  [["opposition: 對政策、制度、法律等國家、社會議題的反對；反對黨/在野黨", "There was a great deal of opposition to the war."]],
-  [["objection: 反對的陳述或理由", "I would like to put forward several objections to this proposal."]],
-  [["disapproval: 不認同；不贊成；反對", "Although they said nothing, she could sense their disapproval of her suggestion."]],
-  [["disagreement: 意見不合；爭吵", "We've had a few disagreements, but we're still good friends."]]
-]);
-
-h += '<h2 id="p3">句型 2 關係副詞 (限定與非限定用法)</h2>';
-
-h += passage("關係副詞：限定用法與非限定用法", [
-  [["N where/when… (無逗點)關係副詞之限定用法 / N, where/when… (有逗點)關係副詞之非限定用法", "說明:屬形容詞子句的一種，其語用功能主要是藉由關係副詞來界定或補述某地方或時刻"]],
-  [["限定用法", "★ 用來「明確指出」前面名詞的特定時間或地點。 ★ 不用逗號是因為所提供的資訊是主要子句很重要的一部分。 ★ 先翻關係子句，再翻前面的名詞(先行詞)<br>The house where I grew up has been sold. 我長大的那間房子已經被賣掉了。<br>I remember the day when we graduated. 我記得我們畢業的那一天。"]],
-  [["非限定用法", "★ 提供額外資訊或補充說明，而非用來限定或識別該名詞。 ★ 加逗號是因為該資訊是附加的，刪除亦不影響句意的完整性 ★ 用在專有名詞、獨一無二的情況、或補充細節 ★ 翻成2個獨立句子<br>專有用詞：Paris, where the Eiffel Tower stands, is a beautiful city. 巴黎是個美麗的城市，那裡有艾菲爾鐵塔<br>獨一無二：My hometown, where everyone knows each other, has a population of 5,000. 我的家鄉人口有5,000人，那裡的人們彼此都認識<br>補充細節：The library, where I often study, closes at 9 PM. 那圖書館晚上9點關門，我經常在那裡讀書<br>獨一無二：Last summer, when we traveled to Japan, was unforgettable.<br>獨一無二：2020, when the pandemic began, was a difficult year.<br>補充細節：Midnight, when the celebration begins, is only hours away."]]
-]);
-
-h += card("A-1", ["where"], "where", '<div class="stem"><div class="zh" style="color:inherit">1. 大多數孩子住在他們學習的學校附近。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>Most children live near the school '+fx("[[|where]]")+' they study.</div></div>');
-h += card("A-2", ["where"], "where", '<div class="stem"><div class="zh" style="color:inherit">2. 中央公園是一個人們可以放鬆並享受陽光的地方。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>Central Park is a place '+fx("[[|where]]")+' people can relax and enjoy the sunshine.</div></div>');
-h += card("A-3", ["when"], "when", '<div class="stem"><div class="zh" style="color:inherit">3. 十九世紀是大英帝國成為世界最強大國家的時代。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>The nineteenth century was the time '+fx("[[|when]]")+' the British Empire became the strongest world power.</div></div>');
-h += card("A-4", [", where"], ", where", '<div class="stem"><div class="zh" style="color:inherit">4. Dora 喜歡在麥當勞吃東西，在那裡她可以享用美味的漢堡和酥脆的薯條。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>Dora likes to eat at McDonald’s'+fx("[[|, where]]")+' she can enjoy delicious burgers and crispy fries.</div></div>');
-h += card("A-5", [", when"], ", when", '<div class="stem"><div class="zh" style="color:inherit">5. Richard 午夜回到家，那時候他的妻子和小孩都睡著了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>Richard came home at midnight'+fx("[[|, when]]")+' his wife and kids were asleep.</div></div>');
-
-h += card("B-1", ["where"], "where", '<div class="stem"><div class="zh" style="color:inherit">1. 愛迪生賣了他出生的那棟房子。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>Edison sold the house '+fx("[[|where]]")+' he was born.</div></div>' + clue('不加逗點→Edison賣了他出生的房子'));
-h += card("B-2", [", when"], ", when", '<div class="stem"><div class="zh" style="color:inherit">2. 你可以在七點打給我，那時我已經醒了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>You can call me at seven o\'clock'+fx("[[|, when]]")+' I will be awake.</div></div>' + clue('(X) 不加逗點→你可以在我已醒來的七點打給我<br>加逗點(獨立翻譯) →你可以在七點打給我，(因為)那時我已清醒<br>*when = 連 + 時間副詞 = because at that time'));
-h += card("B-3", ["when"], "when", '<div class="stem"><div class="zh" style="color:inherit">3. 我永遠不會忘記我在倫敦和Helen待了好幾天的那些日子。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>I will never forget those(the) days '+fx("[[|when]]")+' I stayed with Helen in London.</div></div>');
-h += card("B-4", [", where"], ", where", '<div class="stem"><div class="zh" style="color:inherit">4. 你可以參觀羅浮宮，畫作《蒙娜麗莎》就收藏在那裡。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>You can visit the Louvre Museum'+fx("[[|, where]]")+' the painting Mona Lisa is housed.</div></div>' + clue('*where = 連 + 地方副詞 = because the … is housed there'));
-h += card("B-5", [", where"], ", where", '<div class="stem"><div class="zh" style="color:inherit">5. 貨架之間的區域被稱為走道，購物者可以在那裡行走。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>The areas between the shelves are called aisles'+fx("[[|, where]]")+' shoppers can walk.</div></div>');
-
-
-document.getElementById('app').innerHTML = h;
-
-const secs=[
-  ['p1','課前與課文講解'],
-  ['p2','句型 1 假設語氣'],
-  ['p3','句型 2 關係副詞']
-];
+const secs=[['p1','Part 1 課文 (Q1–Q20)'],['p2','Part 2 句型 1（要不是）'],['p3','Part 3 句型 2（where/when）']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
+
+let allOpen=true;
 document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
 };
+
+/* Practice Mode Toggle */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 關閉練習模式（看詳解）':'📝 開啟練習模式';
+};
+
+/* Completion Toggle */
+const PAGE_KEY='done_407blackboard_v2';
+const compBtn=document.getElementById('complete-btn');
+const compBadge=document.getElementById('completed-badge');
+function syncDone(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'✅ 已標記完成（點擊取消）':'⬜ 標記為已完成';
+  compBadge.style.display=done?'inline-block':'none';
+}
+compBtn.onclick=function(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  localStorage.setItem(PAGE_KEY,done?'0':'1');
+  syncDone();
+};
+syncDone();
+
+/* Interactive Selection & Grading */
+function selectOpt(qn,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  USER_SEL[qn]=ch;
+  el.parentElement.querySelectorAll('li').forEach(li=>li.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function evaluateSingleQ(qn){
+  const ans=Q_ANS[qn];
+  const sel=USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return false;
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.add('revealed'));
+  const ul=cardEl.querySelector('ul.op');
+  ul.querySelectorAll('li').forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const opt=li.getAttribute('data-opt');
+    if(opt===ans)li.classList.add('graded-ok');
+    else if(opt===sel&&sel!==ans)li.classList.add('graded-no');
+  });
+  const ok=(sel===ans);
+  fb.style.display='block';
+  fb.className='q-fb '+(ok?'ok':'no');
+  fb.textContent=ok?'✔ 答對！正確答案為 ('+ans+')':(sel?'✘ 答錯（你選了 '+sel+'，正確答案為 '+ans+'）':'✘ 未作答（正確答案為 '+ans+'）');
+  return ok;
+}
+
+function resetSingleQ(qn){
+  delete USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return;
+  cardEl.classList.remove('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.remove('revealed'));
+  cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('selected','graded-ok','graded-no'));
+  if(fb){fb.style.display='none';fb.textContent='';}
+}
+
+const ALL_GROUPS=[
+  {gid:'p1',startQ:1,endQ:20,pts:5}
+];
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,total=0;
+  for(let q=startQ;q<=endQ;q++){total++;if(evaluateSingleQ(q))correct++;}
+  const box=document.getElementById('gscore-'+gid);
+  if(box){
+    box.style.display='block';
+    box.textContent='本區成績：答對 '+correct+' / '+total+' 題（得分 '+(correct*ptsPerQ)+' / '+(total*ptsPerQ)+' 分）';
+  }
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++)resetSingleQ(q);
+  const box=document.getElementById('gscore-'+gid);
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeAllSingleChoice(){
+  let correct=0,total=0,score=0,maxScore=0;
+  ALL_GROUPS.forEach(g=>{
+    gradeGroup(g.gid,g.startQ,g.endQ,g.pts);
+    for(let q=g.startQ;q<=g.endQ;q++){
+      total++;maxScore+=g.pts;
+      if(USER_SEL[q]===Q_ANS[q]){correct++;score+=g.pts;}
+    }
+  });
+  const box=document.getElementById('gscore-all');
+  if(box){
+    box.style.display='block';
+    box.textContent='全卷總成績：答對 '+correct+' / '+total+' 題（總分 '+score+' / '+maxScore+' 分）';
+  }
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g.gid,g.startQ,g.endQ));
+  const box=document.getElementById('gscore-all');
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.add('graded'));
+}
+function resetTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.classList.remove('graded');
+    const inp=c.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+}
+
+/* Secret Triple-Click Page View Counter */
+let clickCount=0,clickTimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){
+    clickCount=0;
+    const box=document.getElementById('busuanzi_box');
+    box.style.display=(box.style.display==='block')?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>
