@@ -488,53 +488,88 @@ const CONFIG = {
     attachToQuestions();
   }
 })();
-// === Sticky Nav 往下滑自動隱藏、往上滑自動顯示 ===
-(function initAutoHideNav() {
-  const nav = document.querySelector('nav');
-  if (!nav) return;
+// === 上方導覽列與各章節按鈕列：自動隱藏 ===
+(function initAutoHideBars() {
+  // 1. 自動找出所有置頂 sticky 的導覽列與章節按鈕列（不只抓第一個 nav）
+  const bars = Array.from(document.querySelectorAll('nav, header, div, section')).filter(el => {
+    const st = window.getComputedStyle(el);
+    const topVal = parseInt(st.top, 10);
+    return st.position === 'sticky' && !isNaN(topVal) && topVal >= 0 && topVal <= 150;
+  });
 
-  // 注入隱藏與平滑過渡樣式
+  // 確保所有 <nav> 都有納入
+  document.querySelectorAll('nav').forEach(n => {
+    if (!bars.includes(n)) bars.push(n);
+  });
+
+  if (bars.length === 0) return;
+
+  // 2. 注入隱藏樣式（多往上推 150px，確保第二排章節列也完全移出畫面）
   const style = document.createElement('style');
   style.textContent = `
-    nav {
-      transition: transform 0.25s ease-in-out;
+    .auto-hide-bar {
+      transition: transform 0.25s ease-in-out !important;
       will-change: transform;
     }
-    nav.nav-hidden {
-      transform: translateY(-100%);
+    .auto-hide-bar.nav-hidden {
+      transform: translateY(calc(-100% - 150px)) !important;
+      pointer-events: none;
     }
   `;
   document.head.appendChild(style);
 
+  bars.forEach(bar => bar.classList.add('auto-hide-bar'));
+
+  const hideAll = () => bars.forEach(b => b.classList.add('nav-hidden'));
+  const showAll = () => bars.forEach(b => b.classList.remove('nav-hidden'));
+
   let lastY = window.scrollY;
   let ticking = false;
+  let ignoreScrollUntil = 0;
 
-  // 靈敏度設定（可依手感微調）
   const TOP_SAFE_ZONE = 80; // 距離頁面頂端 80px 內永遠顯示
   const HIDE_DELTA = 15;    // 往下滑超過 15px 才隱藏
   const SHOW_DELTA = 12;    // 往上滑超過 12px 才顯示
 
+  // 3. 點擊各章節跳轉按鈕後，自動隱藏避免擋住標題
+  bars.forEach(bar => {
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('a[href^="#"], button');
+      if (!btn) return;
+      // 排除「切換練習模式」與「標記完成」這兩顆功能鍵，只針對章節跳轉收起
+      if (btn.id === 'pm-toggle' || btn.id === 'complete-btn') return;
+
+      ignoreScrollUntil = Date.now() + 600;
+      setTimeout(() => {
+        if (window.scrollY > TOP_SAFE_ZONE) hideAll();
+        lastY = window.scrollY;
+      }, 80);
+    });
+  });
+
+  // 4. 捲動偵測
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
 
     window.requestAnimationFrame(() => {
       const currentY = window.scrollY;
+      if (Date.now() < ignoreScrollUntil) {
+        lastY = currentY;
+        ticking = false;
+        return;
+      }
+
       const diff = currentY - lastY;
 
-      // 1. 在頁面最上方（含 iOS 頂部回彈）時強制顯示
       if (currentY <= TOP_SAFE_ZONE) {
-        nav.classList.remove('nav-hidden');
+        showAll();
         lastY = currentY;
-      }
-      // 2. 往下滑超過門檻 -> 隱藏
-      else if (diff > HIDE_DELTA) {
-        nav.classList.add('nav-hidden');
+      } else if (diff > HIDE_DELTA) {
+        hideAll();
         lastY = currentY;
-      }
-      // 3. 往上滑超過門檻 -> 顯示
-      else if (diff < -SHOW_DELTA) {
-        nav.classList.remove('nav-hidden');
+      } else if (diff < -SHOW_DELTA) {
+        showAll();
         lastY = currentY;
       }
 
