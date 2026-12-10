@@ -1,476 +1,681 @@
-html_content = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>409 Blackboard</title>
+<title>409 Blackboard 完整互動詳解 (v2)</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--warn:#b26a00;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--warn:#f0b865;--supp-bg:#272520}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:26px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.9rem;line-height:1.7}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.ctrl-btn:hover,.ctrl-btn.active{background:var(--acc);color:#fff}
+.ctrl-btn.done{border-color:var(--ok);color:var(--ok)}
+.ctrl-btn.done.active,.ctrl-btn.done:hover{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
-nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.86rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
-.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.pas,.q,.tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:12px}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
-.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.03rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--warn)}
+.note s,.supp s,.pas s{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:700}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.91rem}
+.supp ul{margin:4px 0 0;padding-left:18px}
+.supp li{margin:4px 0}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:7px;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
-ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 40%,transparent)}
+ul.op i.badge{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.badge{color:var(--ok)}
+li.no i.badge{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+code{background:var(--supp-bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.grade-box{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grade-box .gtitle{font-weight:700;color:var(--acc);margin-right:auto}
+.gbtn{padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.gbtn.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+.gbtn:hover{opacity:.88}
+.gscore{width:100%;font-weight:700;font-size:.95rem;color:var(--ok);display:none}
+.trans-input{width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+.trans-ans{margin-top:6px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:3px solid var(--ok);border-radius:4px;font-size:.95rem}
+.q-fb{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:700;display:none}
+.q-fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.q-fb.no{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.badge,
+body.practice-mode ul.op small{display:none}
+body.practice-mode ul.op li{border-color:var(--line);background:var(--card);cursor:pointer}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body.practice-mode ul.op li.graded-ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+body.practice-mode ul.op li.graded-no{border:2px solid var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+body.practice-mode .bl:not(.revealed){background:var(--line);color:transparent;border-bottom:2px solid var(--mut);user-select:none}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.badge,
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .zh{display:block}
+body.practice-mode .q.graded .ans{display:inline}
+body.practice-mode .q.graded ul.op i.badge{display:inline}
+body.practice-mode .tcard.graded .trans-ans,
+body.practice-mode .tcard.graded .note{display:block}
+
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-trigger{cursor:default;user-select:none}
+#busuanzi_box{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>409 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>409 Blackboard 完整互動詳解</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>對照 409 Blackboard 原講義（83 頁）逐頁校對補齊｜修正舊版選項與句型段落誤差｜每題含考點標籤、中英對照、解題線索與「為何錯／如何才對」詳解</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「<b>開啟練習模式</b>」可挖空答案、隱藏解析與中文翻譯，直接點選選項或輸入翻譯作答，再點擊各區「<b>批改</b>」或「<b>全卷批改</b>」查看成績與詳解。右側書籤功能支援單題收藏與單字筆記（可至 <code>review.html</code> 複習）。
+  </div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="pm-toggle">📝 開啟練習模式</button>
+    <button class="ctrl-btn done" id="complete-btn">⬜ 標記為已完成</button>
+    <a class="ctrl-btn" href="review.html">🔖 前往複習清單 (review.html)</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger">限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。</span><br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="busuanzi_box">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
+const Q_ANS={};
+const USER_SEL={};
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl" data-q="'+n+'">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+
 function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
-}
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
-const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div>'+(s[1]?'<div class="zh">'+s[1]+'</div>':'')+'</div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 }
 const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
 
-let h = '';
+function ops(qn,list,ans){
+  Q_ANS[qn]=ans;
+  return '<ul class="op" data-q="'+qn+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=(ch===ans);
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+ch+'" onclick="selectOpt('+qn+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（作答率 '+o[1]+'）</small>':'')+' <i class="badge">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
 
-h += '<h2 id="p1">P221 & L1 ~ L60 課文講解</h2>';
+function card(n,srcTag,testTag,posTag,ans,body){
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+srcTag+'</span><span class="tag">考點：'+testTag+'</span><span class="tag pos">詞性需求：'+posTag+'</span><span class="ans">答案：('+ans+')</span></summary><div class="qb">'+body+'<div class="q-fb" id="fb-'+n+'"></div></div></details>';
+}
 
-h += passage("請先進入挑戰題1", [
-  [["P221", ""]],
-  [["Introducing “The Green Book”", "Below is the introduction to a travel guide first published in the United States in 1936:"]]
-]);
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="grade-box" id="gbox-'+gid+'"><span class="gtitle">🎯 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span><button class="gbtn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button><button class="gbtn sec" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button><div class="gscore" id="gscore-'+gid+'"></div></div>';
+}
 
-h += card("挑戰題1", ["字彙測驗", "handy"], "C",
-  st("This book is intended to provide useful information that will keep you from running into difficulties and make your trip more enjoyable. This guide provides a list of hotels, restaurants, gas stations, shops, and tourist spots that welcome black travelers. You will find it [[挑戰題1|handy]] on your travels around the country.", "這本書旨在提供實用的資訊，使您免於遭遇困難並讓旅途更愉快。本指南提供歡迎黑人旅客的飯店、餐廳、加油站、商店和旅遊景點的清單。您在全國各地旅行時會發現它很方便。") +
-  clue('') +
-  ops([
-    ["tasty", "13%", "adj. 好吃的"],
-    ["trendy", "9%", "adj. 時髦的"],
-    ["handy", "57%", "adj. 方便的"],
-    ["cozy", "21%", "adj. 舒適的"]
-  ], "C")
-);
+function tcard(id,label,promptZh,refEn,noteHtml){
+  return '<div class="tcard" id="t-'+id+'"><div class="prompt-text">'+label+'：'+promptZh+'</div><input type="text" class="trans-input" placeholder="在此輸入你的英文翻譯或改寫句子…" autocomplete="off"><div class="trans-ans"><b>參考解答：</b><span class="en">'+refEn+'</span></div>'+(noteHtml?'<div class="note">'+noteHtml+'</div>':'')+'</div>';
+}
 
-h += card("P221-2", ["字彙搭配", "fellow"], "D",
-  st("Each year, a new list will be made as some places move or go out of business. There are also many places that are not included in this guide. If you know of any, send in their names and addresses, so that the information can be shared with your [[P221-2|fellow]] travelers.", "每年都會製作新清單，因為有些地方會搬遷或倒閉。本指南未收錄的地方還有很多。如果您知道任何地方，請寄來它們的名字和地址，以便與您的同胞旅客分享資訊。") +
-  clue('your + fellow + 名詞 = 和你同為(某身份的)人：my fellow students（和我一樣是學生的人） my fellow Taiwanese（和我一樣是台灣人的人）<br>Line 1, paragraph 3: go out of business = go under 倒閉. Thousands of companies went under during the recession.') +
-  ops([
-    ["frequent", "0%", "（頻繁的） → 指「經常旅行的人」，但上下文未強調「頻率」"],
-    ["adventurous", "16%", "（愛冒險的） → 偏離主題，與「共享資訊」無關"],
-    ["weary", "4%", "（疲憊的） → 可形容旅行者，但與文意不符"],
-    ["fellow", "80%", "（同伴的、同類的）"]
-  ], "D")
-);
+/* ==================== Part 1: P221 Introducing "The Green Book" (Q1 ~ Q4) ==================== */
+const h1 = '<h2 id="p1">Part 1：P221 暖身閱讀 — Introducing “The Green Book”（Q1–Q4）</h2>' + [
+  card(1, "P221 挑戰題 1", "形容詞字彙辨析 (handy)", "形容詞（受詞補語）", "C",
+    st("Below is the introduction to a travel guide first published in the United States in 1936: This book is intended to provide useful information that will keep you from running into difficulties and make your trip more enjoyable. This guide provides a list of hotels, restaurants, gas stations, shops, and tourist spots that welcome black travelers. You will find it [[1|handy]] on your travels around the country.", "以下是 1936 年首次在美國出版的一本旅遊指南的簡介：本書旨在提供實用的資訊，避免您遇上麻煩，並讓您的旅途更加愉快。本指南提供歡迎黑人旅客的飯店、餐廳、加油站、商店和旅遊景點清單。您在全國各地旅行時會發現它非常方便好用。") +
+    clue("<code>it</code> 指代這本《綠皮書》旅遊指南（<code>this book / guide</code>），提供實用店家清單，因此旅行時會覺得它「方便好用（<code>handy</code>）」。") +
+    ops(1, [
+      ["tasty", "13%", "<b>為何錯：</b>意為「好吃的」，修飾食物而非書本。<br><b>如何才對：</b>形容指南實用方便用 <code>handy</code>。"],
+      ["trendy", "9%", "<b>為何錯：</b>意為「時髦的」，這本書的目的是安全實用，而非追求時尚。<br><b>如何才對：</b>改用 <code>handy</code>。"],
+      ["handy", "57%", "形容詞「方便的、實用的」，構成 <code>find it handy</code>。"],
+      ["cozy", "21%", "<b>為何錯：</b>意為「舒適的」，通常形容房間或環境，不形容旅遊指南。<br><b>如何才對：</b>改用 <code>handy</code>。"]
+    ], "C")
+  ),
 
-h += card("P221-3", ["倒裝句型", "there will come a day"], "D",
-  st("We believe there will [[P221-3|come]] a day when this guide will not have to be published—when we as a race will have equal rights and be able to go anywhere we please without trouble.", "我們相信終有一天這本指南將不再需要出版——到那時，我們作為一個種族將擁有平等的權利，並且能隨心所欲地去任何地方而不會遇到麻煩。") +
-  clue('L1, paragraph 4: We believe there will come a day when this guide will not have to be published—when we as a race will have equal rights and be able to go anywhere we please without trouble. = We believe a day when … trouble will come.<br>L3, paragraph 4: what(ever)/where(ever)/when(ever) etc. someone pleases = what(ever)/wher(ever)/when(ever) etc. someone wants. She does what she pleases. You can spend the money however you please. With the Explorer pass, you can get on and off the bus as you please. (任意)') +
-  ops([
-    ["celebrate", "4%", ""],
-    ["seize", "7%", ""],
-    ["enjoy", "0%", ""],
-    ["come", "89%", ""]
-  ], "D")
-);
+  card(2, "P221", "形容詞字彙辨析 (fellow)", "形容詞（修飾 travelers）", "D",
+    st("Each year, a new list will be made as some places move or go out of business. There are also many places that are not included in this guide. If you know of any, send in their names and addresses, so that the information can be shared with your [[2|fellow]] travelers.", "每年我們都會製作新清單，因為有些店家會搬遷或倒閉。還有許多地方並未收錄在本指南中。如果您知道任何這類地點，請寄來它們的名稱和地址，以便將資訊分享給您的旅客同胞。") +
+    clue("結構：<code>your + fellow + 名詞</code> ＝ 和你同為（某身分的）人（如 <code>my fellow students</code>、<code>my fellow Taiwanese</code>）。") +
+    ops(2, [
+      ["frequent", "—", "<b>為何錯：</b>意為「頻繁的」，指「經常旅行的人」，但上下文未強調頻率。<br><b>如何才對：</b>表達同為黑人旅客的夥伴用 <code>fellow</code>。"],
+      ["adventurous", "16%", "<b>為何錯：</b>意為「愛冒險的」，偏離主題，與「共享安全資訊」無關。<br><b>如何才對：</b>改用 <code>fellow</code>。"],
+      ["weary", "4%", "<b>為何錯：</b>意為「疲憊的」，雖可形容旅行者，但與分享名單的文意不符。<br><b>如何才對：</b>改用 <code>fellow</code>。"],
+      ["fellow", "80%", "意為「同伴的、同類的」，<code>your fellow travelers</code> 指同樣身為黑人旅客的同胞們。"]
+    ], "D") +
+    supp("P221 黑板補充：go out of business", [
+      "<code>go out of business = go under</code> 倒閉：<i>Thousands of companies <b>went under</b> during the recession.</i>"
+    ])
+  ),
 
-h += card("P221-4", ["介系詞片語", "until then"], "A",
-  st("But [[P221-4|until then]], we shall continue to publish this book every year for your convenience and safety.", "但在那之前，為了您的便利和安全，我們將每年繼續出版這本書。") +
-  clue('') +
-  ops([
-    ["until then", "37%", "= before then"],
-    ["not until then", "30%", "shall we continue…"],
-    ["it is until then", "4%", "… that"],
-    ["it is not until then", "30%", "… that"]
-  ], "A")
-);
+  card(3, "P221", "存在倒裝句 (there will come a day)", "不及物原形動詞 come", "D",
+    st("We believe there will [[3|come]] a day when this guide will not have to be published—when we as a race will have equal rights and be able to go anywhere we please without trouble.", "我們相信終有一天，這本指南將不再需要出版——屆時我們作為一個種族將享有平等權利，並能夠隨心所欲地前往任何地方而不受刁難。") +
+    clue("原句為 <code>We believe <b>a day</b> when ... trouble <b>will come</b>.</code>，因修飾 <code>a day</code> 的關係子句過長，故改用 <code>there will come a day when...</code> 避免頭重腳輕。") +
+    ops(3, [
+      ["celebrate", "4%", "<b>為何錯：</b>及物動詞「慶祝」，不構成 <code>there will celebrate a day</code>。<br><b>如何才對：</b>表「有一天會到來」用 <code>there will come a day</code>。"],
+      ["seize", "7%", "<b>為何錯：</b>及物動詞「抓住」，主詞須為人（如 <i>seize the day</i>）。<br><b>如何才對：</b>改用不及物動詞 <code>come</code>。"],
+      ["enjoy", "—", "<b>為何錯：</b>及物動詞「享受」，不與 <code>there will</code> 構成存在句。<br><b>如何才對：</b>改用 <code>come</code>。"],
+      ["come", "89%", "<code>there will come a day when...</code>（終有一天會到來）。"]
+    ], "D") +
+    supp("P221 黑板補充：someone pleases", [
+      "<code>what(ever) / where(ever) / when(ever) etc. someone pleases = ... someone wants</code>（隨某人任意／想要）。",
+      "例 1：<i>She does <b>what she pleases</b>.</i> ／ 例 2：<i>You can spend the money <b>however you please</b>.</i> ／ 例 3：<i>With the Explorer pass, you can get on and off the bus <b>as you please</b>.</i>（任意）"
+    ])
+  ),
 
-h += passage("請先進入挑戰題2", [
-  [["請先進入挑戰題2", ""]]
-]);
+  card(4, "P221", "時間介系詞片語 (until then)", "時間副詞片語（不倒裝）", "A",
+    st("But [[4|until then]], we shall continue to publish this book every year for your convenience and safety.", "但在那一天到來之前，為了您的便利與安全，我們將繼續每年出版這本書。") +
+    clue("1. 語意：在平等的那一天到來之前（<code>until then = before then</code>），我們會持續出版。<br>2. 結構：後方 <code>we shall continue...</code> <b>沒有倒裝</b>也沒有 <code>that</code>！") +
+    ops(4, [
+      ["until then", "37%", "意為「在那之前（= before then）」，正確搭配不倒裝的 <code>we shall continue...</code>。"],
+      ["not until then", "30%", "<b>為何錯：</b>語意相反（變成直到平等才繼續出版），且若放句首須倒裝為 <code>shall we continue...</code>。<br><b>如何才對：</b>改用 <code>until then</code>。"],
+      ["it is until then", "4%", "<b>為何錯：</b>分裂句後方缺少 <code>that</code>。<br><b>如何才對：</b>直接用副詞片語 <code>until then</code>。"],
+      ["it is not until then", "30%", "<b>為何錯：</b>語意相反且後方缺少 <code>that</code>。<br><b>如何才對：</b>改用 <code>until then</code>。"]
+    ], "A")
+  )
+].join('') + groupGradeBox("p1", "Part 1 P221 暖身閱讀", 1, 4, 5);
 
-h += card("L1", ["句型", "did nothing but + VR"], "A",
-  st("“Remember it’s a sin to kill a mockingbird,” Atticus said, believing that mockingbirds were harmless and did nothing but [[L1|sing]] their hearts out for people to enjoy.", "「記住，殺死仿聲鳥是一種罪，」Atticus 說，他相信仿聲鳥是無害的，什麼都沒做，只是盡情地為人們唱歌享受。") +
-  clue('*mockingbird 反舌鳥，在此書中象徵無辜的人<br>L3 do/does/did nothing but + VR 什麼都沒做只(做了) 例 He did nothing but cry. (but = except) doing nothing but + Ving 例 He spent the whole day doing nothing but watching TV.<br>L2 自 Atticus said, believing that… 分詞構句 = Atticus said, and (he) believed that.... 因動詞believed為主動，故寫為分詞構句時使用現在分詞') +
-  ops([
-    ["sing", "26%", ""],
-    ["sang", "26%", ""],
-    ["sung", "0%", ""],
-    ["singing", "48%", ""]
-  ], "A")
-);
+/* ==================== Part 2: L1 ~ L66 課文講解與隨堂選擇題 (Q5 ~ Q24) ==================== */
+const h2 = '<h2 id="p2">Part 2：L1–L66 課文講解與隨堂選擇題（Q5–Q24）</h2>' + [
+  card(5, "L1–L3 挑戰題 2", "do nothing but + VR", "原形動詞", "A",
+    st("“Remember it’s a sin to kill a mockingbird,” Atticus said, believing that mockingbirds were harmless and did nothing but [[5|sing]] their hearts out for people to enjoy.", "「記住，殺死一隻反舌鳥是一種罪過，」亞提克斯說道，他認為反舌鳥是無害的，什麼壞事也不做，只是盡情歌唱供人們欣賞。") +
+    clue("公式：<code>do / does / did nothing but + <b>VR</b></code>（什麼都沒做只做了…，<code>but = except</code>，例：<i>He did nothing but cry.</i>）。注意：若前面是 <code>doing nothing but</code>，後面才接 <code>V-ing</code>（例：<i>He spent the whole day doing nothing but watching TV.</i>）。") +
+    ops(5, [
+      ["sing", "26%", "前面有 <code>did nothing but</code>，後面必接原形動詞 <code>sing</code>。"],
+      ["sang", "26%", "<b>為何錯：</b><code>did nothing but</code> 後方不接過去式。<br><b>如何才對：</b>改為原形動詞 <code>sing</code>。"],
+      ["sung", "0%", "<b>為何錯：</b>過去分詞不可置於 <code>did nothing but</code> 後。<br><b>如何才對：</b>改為原形 <code>sing</code>。"],
+      ["singing", "48%", "<b>為何錯：</b>近半數誤選！只有前面是 <code>doing nothing but</code> 時才接 <code>V-ing</code>。<br><b>如何才對：</b>前面是 <code>did nothing but</code>，須接原形 <code>sing</code>。"]
+    ], "A") +
+    supp("L1–L2 黑板補充", [
+      "<code>mockingbird</code> 反舌鳥，在此書中象徵無辜的人。",
+      "<b>L2</b> <code>Atticus said, believing that... = Atticus said, and (he) believed that...</code>（分詞構句：因動詞 <code>believed</code> 為主動，改寫時用現在分詞）。"
+    ])
+  ),
 
-h += card("L3", ["片語", "sing one's heart out"], "C",
-  st("“They [[L3|sang]] their hearts out and deserves the win over us,” Coach Gellar said to the media.", "「他們全力以赴地唱歌，並且贏過我們是實至名歸的，」Gellar 教練對媒體說。") +
-  clue('play / work / sing one’s heart out 全力打球/工作/歌唱<br>eat one’s heart out 為了得不到的人/事物而傷心. I\'m not going to mope* at home, eating my heart out for some man. *mope vi. 自怨自艾 = pity oneself') +
-  ops([
-    ["played", "7%", ""],
-    ["worked", "13%", ""],
-    ["sang", "68%", ""],
-    ["ate", "13%", ""]
-  ], "C")
-);
+  card(6, "L3 隨堂補充題", "one's heart out 慣用語搭配", "過去式動詞 played", "A",
+    st("“They [[6|played]] their hearts out and deserves the win over us,” Coach Gellar said to the media.", "「他們全力以赴地打球，值得贏過我們，」蓋拉教練對媒體說道。") +
+    clue("關鍵人物是 <code>Coach Gellar</code>（教練）與 <code>the win over us</code>（贏過我們），可知是指球員在比賽中「全力打球（<code>played their hearts out</code>）」。") +
+    ops(6, [
+      ["played", "7%", "<code>play / work / sing one's heart out</code>（全力打球／工作／歌唱），符合教練賽後受訪語境。"],
+      ["worked", "13%", "<b>為何錯：</b>教練誇讚對手贏得比賽，講的是場上打球表現而非工作。<br><b>如何才對：</b>改用 <code>played</code>。"],
+      ["sang", "68%", "<b>為何錯：</b>高達 68% 受前句反舌鳥 <code>sing their hearts out</code> 影響而誤選，但這是教練談論比賽勝負！<br><b>如何才對：</b>改用 <code>played</code>。"],
+      ["ate", "13%", "<b>為何錯：</b><code>eat one's heart out</code> 意為「為了得不到的人／事物而傷心」（例：<i>I'm not going to mope at home, eating my heart out for some man.</i> <code>*mope vi. 自怨自艾 = pity oneself</code>）。<br><b>如何才對：</b>改用 <code>played</code>。"]
+    ], "A")
+  ),
 
-h += card("L5", ["地方副詞倒裝", "there lived"], "D",
-  st("In the town of Maycomb, Alabama, in the 1930s, [[L5|there]] lived a little girl, Scout Finch, her older brother, Jem, and their widowed father, Atticus.", "在 1930 年代阿拉巴馬州的 Maycomb 鎮，住著一個小女孩 Scout Finch、她的哥哥 Jem 和他們喪偶的父親 Atticus。") +
-  clue('句型：地adv. + Vi. / be + S 用此句型常是為了「短前長後」原則(主詞太長故後移)<br>In the town of Maycomb, Alabama, in the 1930s,(時間副詞 地方副詞) there(地方副詞) lived(唯一動詞) a little girl, Scout Finch, her older brother, Jem, and their widowed father, Atticus.(主詞)<br>= A little girl, Scout Finch, her older brother, Jem, and their widowed father, Atticus, lived (there) in the town of Maycomb, Alabama in the 1930s.<br>解題關鍵：因為本句只有唯一動詞lived，不需連接詞。故有連接詞功能的where/when/which都可直接刪去') +
-  ops([
-    ["when", "3%", ""],
-    ["where", "61%", ""],
-    ["which", "13%", ""],
-    ["there", "23%", ""]
-  ], "D")
-);
+  card(7, "L5", "地方副詞倒裝 (there lived + 長主詞)", "地方副詞 there", "D",
+    st("In the town of Maycomb, Alabama, in the 1930s, [[7|there]] lived a little girl, Scout Finch, her older brother, Jem, and their widowed father, Atticus.", "在 1930 年代的阿拉巴馬州梅岡鎮，住著一個小女孩絲考特・芬奇、她的哥哥傑姆，以及他們喪偶的父親亞提克斯。") +
+    clue("<b>解題關鍵：</b>整句話只有唯一動詞 <code>lived</code>，不需要連接詞！故有連接詞功能的 <code>where / when / which</code> 全部直接刪去。此句因主詞太長，採「短前長後」原則構成 <code>地 adv. + Vi. + S</code>。") +
+    ops(7, [
+      ["when", "3%", "<b>為何錯：</b>具連接詞功能，會讓整句只剩從屬子句而無主要子句。<br><b>如何才對：</b>改用無連接詞功能的 <code>there</code>。"],
+      ["where", "61%", "<b>為何錯：</b>高達 61% 誤選！看到地點就選 <code>where</code>，卻沒發現整句只有一個動詞 <code>lived</code>。<br><b>如何才對：</b>改用 <code>there</code>。"],
+      ["which", "13%", "<b>為何錯：</b>具連接詞功能，且後方已有主詞 <code>a little girl...</code>。<br><b>如何才對：</b>改用 <code>there</code>。"],
+      ["there", "23%", "引導存在倒裝句 <code>there lived + 長主詞</code>。"]
+    ], "D")
+  ),
 
-h += card("L7", ["動詞時態", "taught"], "C",
-  st("Their father, a well-respected lawyer in the community, [[L7|taught]] them to be empathetic and just.", "他們的父親是社區裡一位備受尊敬的律師，教導他們要有同理心且公正。") +
-  clue('L7 自 well-respected是結構為「adv.-p.p.」的複合形容詞，在這裡也可將其改寫為關係子句：a lawyer who/that was well respected in the community *其他類似用法還有well-known、well-educated等。*若是ly結尾的副詞，則與後面的p.p.之間不需再加連字號。<br>L7 just adj. 公正的；公道的 (morally right) justice n. 正義；司法 justify vt. 證明…是正當的；將…合理化. How can we justify spending so much money on arms軍火? You can\'t justify neglecting your wife and children.') +
-  ops([
-    ["teaches", "6%", ""],
-    ["teaching", "43%", ""],
-    ["taught", "46%", ""],
-    ["having taught", "6%", ""]
-  ], "C")
-);
+  card(8, "L7", "句子主要動詞 (S, 同位語, + V)", "過去式動詞 taught", "C",
+    st("Their father, a well-respected lawyer in the community, [[8|taught]] them to be empathetic and just.", "他們的父親是社區裡備受尊敬的律師，教導他們要有同理心且公正。") +
+    clue("兩個逗號之間的 <code>a well-respected lawyer in the community</code> 只是同位語，整句話缺主要動詞！配合過去式故事背景，選 <code>taught</code>。") +
+    ops(8, [
+      ["teaches", "6%", "<b>為何錯：</b>現在式與 1930 年代的過去式敘事基調不合。<br><b>如何才對：</b>改用過去式 <code>taught</code>。"],
+      ["teaching", "43%", "<b>為何錯：</b>現在分詞不能單獨當整句話的主要動詞。<br><b>如何才對：</b>改用限定動詞 <code>taught</code>。"],
+      ["taught", "46%", "過去式及物動詞，作主詞 <code>Their father</code> 的主要動詞。"],
+      ["having taught", "6%", "<b>為何錯：</b>完成分詞不能當句子的主要動詞。<br><b>如何才對：</b>改用 <code>taught</code>。"]
+    ], "C") +
+    supp("L7 & L9 黑板補充（adv.-p.p.、just 家族、-path 字根）", [
+      "<b>L7</b> <code>well-respected</code>（<code>adv.-p.p.</code> 複合形容詞，同 <code>well-known / well-educated</code>；*若是 <code>-ly</code> 結尾的副詞則不加連字號）。",
+      "<code>just adj.</code> 公正的 (morally right) ／ <code>justice n.</code> 正義、司法 ／ <code>justify vt.</code> 證明…正當、合理化：<i>How can we <b>justify</b> spending so much money on arms (軍火)?</i> ／ <i>You can't <b>justify</b> neglecting your wife and children.</i>",
+      "<b>L9 字根 <code>-path = feeling</code>：</b><code>empathy / empathetic</code>（<code>em- = into</code> 同理心）、<code>sympathy / sympathetic</code>（<code>sym- = same</code> 同情）、<code>apathy</code>（<code>a- = without</code> 冷漠）、<code>telepathy</code>（<code>tele- = distance</code> 心電感應）、<code>antipathy</code>（<code>anti- = against</code> 反感）。"
+    ])
+  ),
 
-h += passage("L9", [
-  [["-path = feeling", "em- = en- = in/into<br>empathy 把自己放進別人的感受裡 → n. 同理心 / empathetic adj.<br>sym- = same / sympathetic adj. 同情的 / sympathy n. 同情<br>a- = without / apathy → without interest, enthusiasm, or responsiveness. 冷漠<br>tele- = distance / telepathy → 心電感應<br>anti- = against / antipathy → 反感"]]
-]);
+  card(9, "L10", "介系詞 + 副詞 + 動名詞 (accused of sexually assaulting)", "副詞 + 動名詞", "C",
+    st("When Scout was in second grade, Atticus was appointed to defend Tom Robinson, a black man accused of [[9|sexually assaulting]] Mayella Ewell. Mayella Ewell came from Maycomb’s poorest white family, and her father was a widowed drunkard who wasted all his money on alcohol instead of food for his hungry children.", "當絲考特讀二年級時，亞提克斯被指派為湯姆・羅賓森辯護，這名黑人男子被指控性侵梅耶拉・尤爾。梅耶拉來自梅岡鎮最窮的白人家庭，她的父親是個喪偶的酒鬼，把所有的錢都浪費在買酒上，而不是買食物給飢餓的孩子。") +
+    clue("介系詞 <code>of</code> 後方接動名詞，且後方有受詞人名 <code>Mayella Ewell</code>，故須用及物動名詞 <code>assaulting</code> 並由副詞 <code>sexually</code> 修飾。") +
+    ops(9, [
+      ["sexual assault", "25%", "<b>為何錯：</b>名詞「性侵罪」，後面不能直接加人名 <code>Mayella Ewell</code> 當受詞。<br><b>如何才對：</b>改用動名詞 <code>sexually assaulting</code>（或名詞後加介系詞 <code>sexual assault on/against</code>）。"],
+      ["sexually assault", "8%", "<b>為何錯：</b>介系詞 <code>of</code> 後不可接原形動詞。<br><b>如何才對：</b>改為動名詞 <code>sexually assaulting</code>。"],
+      ["sexually assaulting", "58%", "副詞 <code>sexually</code> + 動名詞 <code>assaulting</code> + 受詞 <code>Mayella Ewell</code>（日常用語為 <code>rape vt./n.</code>）。"],
+      ["sexually assaulted", "8%", "<b>為何錯：</b>介系詞 <code>of</code> 後不用過去式，且湯姆被控為主動加害方。<br><b>如何才對：</b>改用 <code>sexually assaulting</code>。"]
+    ], "C") +
+    supp("L11 & L14 黑板補充（accuse vs. charge、spend/waste 邏輯）", [
+      "<b>L11</b> <code>accuse sb of V-ing/N</code> 指控（不一定進入司法程序）：<i>The media often <b>accuses</b> politicians <b>of</b> dishonesty during election campaigns.</i> vs. <code>charge sb with + 罪名</code>（法）控告：<i>The company owner <b>was charged with</b> tax evasion by the authorities.</i>",
+      "<b>L14</b> <code>waste/spend time/money on N / doing sth</code>：<i>More money should be spent <b>on education</b>.</i> ／ <i>Stacey spends all her free time <s>on</s> <b>painting</b>.</i>",
+      "<b>L14 邏輯挑錯：</b>課文寫 <code>wasted all his money on alcohol instead of (wasting...) food</code> 其實怪怪的（買食物不算浪費），寫成 <code><b>spent</b> all his money on alcohol instead of (spending the money on) food</code> 邏輯更精準！"
+    ])
+  ),
 
-h += passage("L10 引導式翻譯：", [
-  [["在我高二時，我加入了辯論社團以提升我的公眾演講技巧(不限一字)", "When I was a junior / in my junior year in high school, I joined the debate club to improve my public speaking skills."]],
-  [["國高中小的各種年級寫法", "高一/高二/高三學生 a freshman / a junior / a senior in high school<br>在我高一/高二/高三那年 in my freshman/junior/senior year in high school ≒ when I was a freshman/junior/senior year(X) in high school<br>升上高一/高二/高三 become a freshman/junior/senior in high school<br>在我小五時 when I was in fifth grade / when I was a fifth grader"]]
-]);
+  card(10, "L16", "轉折副詞片語 (That said / Even so)", "轉折副詞片語", "C",
+    st("All the other people in Maycomb despised the Ewells. [[10|That said]], when people found out that Atticus was the man assigned to serve as the defense lawyer in this sexual assault case, they were on the Ewells’ side.", "梅岡鎮上的其他所有人都鄙視尤爾一家人。話雖如此（然而），當人們發現亞提克斯就是被指派在這起性侵案中擔任辯護律師的人時，他們卻站在尤爾一家那邊。") +
+    clue("前句鄙視尤爾一家、後句卻站在尤爾一家那邊，前後強烈轉折！課本原句用 <code>Even so</code>，同義替換為 <code>That said (= however / nonetheless / nevertheless / in spite of that / despite that)</code>。") +
+    ops(10, [
+      ["Rather", "46%", "<b>為何錯：</b>最多人誤選！<code>Rather</code>（反而、確切地說）用於推翻前句否定並提出更精確的說法，不表「雖然前面如此，但後面卻…」。<br><b>如何才對：</b>表讓步轉折用 <code>That said / Even so</code>。"],
+      ["Consequently", "21%", "<b>為何錯：</b>意為「因此」，因果邏輯相反。<br><b>如何才對：</b>改用 <code>That said</code>。"],
+      ["That said", "11%", "副詞片語「話雖如此、然而」（由 <code><s>Although</s> that <s>was</s> said</code> 簡化而來，例：<i>The economy is struggling. That said, house prices rose slightly last month.</i>）。"],
+      ["Without doubt", "21%", "<b>為何錯：</b>意為「毫無疑問地」，無轉折語意。<br><b>如何才對：</b>改用 <code>That said</code>。"]
+    ], "C") +
+    supp("L17 黑板補充：serve as", [
+      "<code>serve as</code> 擔任（後接身分或職稱）：<i>Being able to speak English and Japanese fluently, Phoebe <b>served as</b> an interpreter (口譯員) at the conference.</i>"
+    ])
+  ),
 
-h += card("L10", ["介系詞 + V-ing", "accused of sexually assaulting"], "C",
-  st("When Scout was in second grade, Atticus was appointed to defend Tom Robinson, a black man accused of [[L10|sexually assaulting]] Mayella Ewell. Mayella Ewell came from Maycomb’s poorest white family, and her father was a widowed drunkard who wasted all his money on alcohol instead of food for his hungry children.", "當 Scout 讀小學二年級時，Atticus 被指派為 Tom Robinson 辯護，Tom 是一個被指控性侵 Mayella Ewell 的黑人。Mayella Ewell 來自 Maycomb 最窮的白人家庭，她的父親是個喪偶的酒鬼，把所有的錢都浪費在酒上，而不是買食物給他飢餓的孩子們。") +
-  clue('sexual assault n. (法律用語)強暴罪 / sexually assault sb (法律用語)強暴某人 / rape vt. / n. 強暴(日常用語)<br>L11 … a black man (who was) accused of… accuse sb of V-ing/N 指控…做了某壞事 (不一定進入司法程序) The media often accuses politicians of dishonesty during election campaigns. 媒體常常指責政治人物在選舉期間不誠實。<br>charge sb with + 罪名 (法)控告(司法程序) The company owner was charged with tax evasion by the authorities. 公司老闆被當局以逃稅罪名起訴。<br>L14 waste/spend time/money on N / doing sth. 例 More money should be spent on education. 例 Stacey spends all her free time on(X) painting.<br>L14 … who wasted all his money on alcohol instead of food for his hungry children. 這句話聽起來有沒有哪裡怪怪的？比較：☹ … who wasted all his money on alcohol instead of (wasting all his money on) food for his hungry children. 🤷‍♂️ / ☺ … who spent all his money on alcohol instead of (spending the money on) food for his hungry children.') +
-  ops([
-    ["sexual assault", "25%", ""],
-    ["sexually assault", "8%", ""],
-    ["sexually assaulting", "58%", ""],
-    ["sexually assaulted", "8%", ""]
-  ], "C")
-);
+  card(11, "L21", "非限定關係代名詞 (, which 指前整件事)", "逗號 + which", "C",
+    st("The Finches faced criticism from the community and even their own relatives. People called Atticus [[11|a “nigger-lover,” which]] angered Jem and Scout.", "芬奇一家面臨來自社區甚至自己親戚的批評。人們稱亞提克斯為「愛黑鬼的人」，這件事讓傑姆和絲考特非常生氣。") +
+    clue("當 <code>which</code> 指前述某件事或情況（人們辱罵亞提克斯這整件事）時，<b>必須在前面加逗號</b>構成非限定用法！") +
+    ops(11, [
+      ["a “nigger-lover” that", "5%", "<b>為何錯：</b>無逗號，且 <code>that</code> 不能指代前面整件事。<br><b>如何才對：</b>改為 <code>a “nigger-lover,” which</code>。"],
+      ["a “nigger-lover” which", "16%", "<b>為何錯：</b>缺少逗號！指代前面整件事必須用非限定逗號。<br><b>如何才對：</b>加上逗號寫成 <code>a “nigger-lover,” which</code>。"],
+      ["a “nigger-lover,” which", "78%", "非限定 <code>, which</code> 指代前面整句話，作 <code>angered</code> 的主詞。"],
+      ["a “nigger-lover,” it", "0%", "<b>為何錯：</b>少連接詞！逗號無法連接兩個獨立子句。<br><b>如何才對：</b>改用關代 <code>, which</code>（或 <code>, and it</code>）。"]
+    ], "C")
+  ),
 
-h += card("L16", ["轉折副詞", "That said"], "C",
-  st("All the other people in Maycomb despised the Ewells. [[L16|That said]], when people found out that Atticus was the man assigned to serve as the defense lawyer in this sexual assault case, they were on the Ewells’ side.", "Maycomb 裡所有其他人都鄙視 Ewells 一家。話雖如此，當人們發現 Atticus 被指派擔任這起性侵案的辯護律師時，他們卻站在 Ewells 一家那邊。") +
-  clue('even so = however / nonetheless / nevertheless = in spite of that = despite that = that said 以上全部視為副詞，表「然而」<br>The economy is struggling. That said, house prices rose slightly last month.<br>that said 可以這樣理解：= Although(X) that was(X) said *前後主詞不同時，可只省略連接詞和be動詞 *通常不會這樣寫喔 → Although that was said<br>L17 自 serve as表「擔任」，後接某種身分或職稱。 Being able to speak English and Japanese fluently, Phoebe served as an interpreter (口譯員) at the conference.') +
-  ops([
-    ["Rather", "46%", ""],
-    ["Consequently", "21%", ""],
-    ["That said", "11%", ""],
-    ["Without doubt", "21%", ""]
-  ], "C")
-);
+  card(12, "L22", "regard 相關片語辨析 (regardless of)", "介系詞片語（不論）", "D",
+    st("Atticus comforted them, telling them a lawyer should stand up for the rights of people [[12|regardless of]] their skin color, and he encouraged them to hold their heads up and keep their fists down.", "亞提克斯安慰他們，告訴他們律師應該挺身捍衛人們的權利，不論其膚色為何，並鼓勵他們抬頭挺胸、放下拳頭。") +
+    clue("捍衛人們的權利（<code>*rights</code> 權利，如 <code>human rights / civil rights</code>），「不論、無論」其膚色為何，選 <code>regardless of</code>。") +
+    ops(12, [
+      ["in regard to", "—", "<b>為何錯：</b>意為「關於（<code>= regarding = about</code>）」，語意不合。<br><b>如何才對：</b>用於引出話題（例：<i>In regard to your question about the project deadline, we have decided to extend it by one week.</i>）。"],
+      ["regarding", "—", "<b>為何錯：</b>意為「關於」，不表「不論膚色」。<br><b>如何才對：</b>用於會議主題（例：<i>The teacher had a meeting with the parents regarding the student's performance in class.</i>）。"],
+      ["with kind regards", "—", "<b>為何錯：</b>意為「敬上、祝福」，用於書信結尾問候。<br><b>如何才對：</b>用於信末署名（例：<i>(With) kind regards, John</i>）。"],
+      ["regardless of", "—", "意為「不論、無論」（例：<i>The school provides equal opportunities for all students, regardless of their academic abilities.</i>）。"]
+    ], "D")
+  ),
 
-h += card("L21", ["非限定關係代名詞", "which angered"], "C",
-  st("The Finches faced criticism from the community and even their own relatives. People called Atticus [[L21|a “nigger-lover,” which]] angered Jem and Scout.", "Finch 一家面臨來自社區甚至他們自己親戚的批評。人們稱 Atticus 為「愛黑鬼的人」，這件事激怒了 Jem 和 Scout。") +
-  clue('*此處的which angered Jem and Scout為非限定用法 *當which指前述某件事或情況時，必須在前面加逗號') +
-  ops([
-    ["a “nigger-lover” that", "5%", "= (B)"],
-    ["a “nigger-lover” which", "16%", ""],
-    ["a “nigger-lover,” which", "78%", ""],
-    ["a “nigger-lover,” it", "0%", "少連接詞"]
-  ], "C")
-);
+  card(13, "L26", "不定詞表目的 (slipped in to watch)", "不定詞片語", "B",
+    st("On the day of the trial, the courthouse was packed, and Jem and Scout secretly slipped in [[13|to watch]].", "在審判當天，法院擠滿了人，傑姆和絲考特偷偷溜進去觀看。") +
+    clue("<code>slipped in</code>（<code>in adv. = inside</code> 溜進去）的目的是「為了觀看（<code>to watch = in order to watch</code>）」。") +
+    ops(13, [
+      ["and watch", "5%", "<b>為何錯：</b>與前面過去式 <code>slipped</code> 時態不平行。<br><b>如何才對：</b>須改為 <code>and watched</code>。"],
+      ["to watch", "61%", "不定詞 <code>to watch (= in order to watch)</code> 表目的。"],
+      ["by watching", "16%", "<b>為何錯：</b>變成「藉著觀看而溜進去」，手段與目的顛倒。<br><b>如何才對：</b>改用 <code>to watch</code>。"],
+      ["watching", "18%", "<b>為何錯：</b>分詞構句通常省略從屬連接詞（<code>when/although/because they were watching</code>），變成「當他們在觀看時溜進去」，邏輯不通。<br><b>如何才對：</b>改用表目的的 <code>to watch</code>。"]
+    ], "B") +
+    supp("L26 黑板補充（FANBOYS & jam-packed）", [
+      "<b>對等連接詞只有 7 個（口訣 FANBOYS）：</b><code>for, and, nor, but, or, yet, so</code>（引導的子句可獨立）；其餘皆為從屬連接詞（引導的子句不可獨立）。",
+      "<code>be (jam-)packed (with ...)</code> 擠滿／塞滿：<i>The place <b>was jam-packed with</b> tourists.</i>"
+    ])
+  ),
 
-h += card("L22", ["介系詞", "regardless of"], "D",
-  st("Atticus comforted them, telling them a lawyer should stand up for the rights of people [[L22|regardless of]] their skin color, and he encouraged them to hold their heads up and keep their fists down.", "Atticus 安慰他們，告訴他們律師應該挺身維護人們的權利，不論他們的膚色為何，他並鼓勵他們抬起頭來，放下拳頭。") +
-  clue('*rights 權利 human rights / civil rights 人/民權<br>(A) in/with regard to (關於) = regarding = about. In regard to your question about the project deadline, we have decided to extend it by one week.<br>(B) regarding (關於) The teacher had a meeting with the parents regarding the student\'s performance in class.<br>(C) (with) best/kind regards (敬上，祝福) I would like to thank you for your assistance with the project. (With) kind regards, John<br>(D) regardless of (不論，無論) The school provides equal opportunities for all students, regardless of their academic abilities.') +
-  ops([
-    ["in regard to", "0%", ""],
-    ["regarding", "0%", ""],
-    ["with kind regards", "0%", ""],
-    ["regardless of", "0%", ""]
-  ], "D")
-);
+  card(14, "L27 挑戰題", "過去完成式 (had asked)", "過去完成式動詞", "C",
+    st("The Ewells’ story was that Mayella [[14|had asked]] Tom to come over to fix something. While there, Tom beat and sexually assaulted Mayella until Mr. Ewell came home, scaring Tom off.", "尤爾一家的說法是，梅耶拉曾請湯姆過來修理東西。湯姆在那裡時毆打並性侵了梅耶拉，直到尤爾先生回家才把湯姆嚇跑。") +
+    clue("「請湯姆過來」發生在下一句「<code>Tom beat and sexually assaulted Mayella</code>」<b>更早之前</b>（過去的過去），故用過去完成式 <code>had asked</code>。") +
+    ops(14, [
+      ["asking / asked", "50%", "<b>為何錯：</b>若為 <code>asking</code> 則子句缺動詞；若為過去式 <code>asked</code> 則未精準體現比後續毆打事件「更早發生」的先後順序。<br><b>如何才對：</b>用過去完成式 <code>had asked</code>。"],
+      ["has asked", "3%", "<b>為何錯：</b>現在完成式與過去式敘事基調 <code>was / beat</code> 不合。<br><b>如何才對：</b>改用過去完成式 <code>had asked</code>。"],
+      ["had asked", "43%", "過去完成式，準確表達發生在後續過去事件之前。"],
+      ["could have asked", "3%", "<b>為何錯：</b>表「過去本來可以請（卻沒請）」或推測，與尤爾一家陳述既定說法不符。<br><b>如何才對：</b>改用 <code>had asked</code>。"]
+    ], "C") +
+    supp("L29–L30 黑板補充", [
+      "<code>While there = While he was there</code>；<code>beat, beat, beaten</code>（三態）。",
+      "<code>scaring Tom off = which scared Tom off</code>（<code>which</code> 指前面的陳述 <code>Mr. Ewell came home</code>）。"
+    ])
+  ),
 
-h += card("L26", ["不定詞表目的", "to watch"], "B",
-  st("On the day of the trial, the courthouse was packed, and Jem and Scout secretly slipped in [[L26|to watch]].", "在審判當天，法院擠滿了人，Jem 和 Scout 偷偷溜進去觀看。") +
-  clue('in (adv.) = inside / to watch = in order to watch<br>(D) watching = when/although/because they were watching 當他們在觀看時溜進去 / 雖然… / 因為… *分詞構句通常是省略某個從屬連接詞 *凡是引導的子句不可獨立者皆為從屬連接詞 *引導的子句可獨立者，為對等連接詞 *對等連接詞只有7個(口訣：fanboys)，其它皆為從屬連接詞<br>L26 自 be (jam-)packed (with …) 擠滿(…)；塞滿(…) The place was jam-packed with tourists.') +
-  ops([
-    ["and watch", "5%", "→ and watched"],
-    ["to watch", "61%", ""],
-    ["by watching", "16%", "藉著觀看而溜進去？"],
-    ["watching", "18%", ""]
-  ], "B")
-);
+  card(15, "L31", "名詞字彙搭配 (version of the story)", "名詞 story", "B",
+    st("However, Tom’s version of the [[15|story]] was that Mayella came on to him and kissed him, and he pushed her away.", "然而，湯姆的說法版本則是梅耶拉主動勾引並親吻他，而他把她推開了。") +
+    clue("呼應前段的 <code>The Ewells’ story</code>，<code>story</code> 指「對事情經過的描述（真真假假都有可能）」，固定搭配 <code>one's version of the story</code>（某人那一方的說法）。") +
+    ops(15, [
+      ["report", "10%", "<b>為何錯：</b>意為「報告」，通常指官方或新聞書面報告，而非雙方各自陳述的經歷版本。<br><b>如何才對：</b>改用 <code>story</code>。"],
+      ["story", "75%", "對事情經過的描述（例：<i>Her parents did not believe her story.</i> ／ <i>or so the story goes</i> 聽說是這樣 ／ <i>hear his half/side of the story</i> 聽他那一方的說法）。"],
+      ["rumor", "7%", "<b>為何錯：</b>意為「謠言」，湯姆是在法庭上正式作證，不是在講謠言。<br><b>如何才對：</b>改用 <code>story</code>。"],
+      ["crime", "8%", "<b>為何錯：</b>意為「犯罪」，湯姆主張自己是無辜的，不可能稱之為「他版本的犯罪」。<br><b>如何才對：</b>改用 <code>story</code>。"]
+    ], "B") +
+    supp("L31–L34 課文段落與黑板補充", [
+      "<b>L31</b> <code>come on to sb</code> 勾引某人。",
+      "<b>L32–L34 課文：</b><i>At just that moment, Mr. Ewell arrived home and flew into a rage. Mr. Ewell yelled at Mayella, and he ran away <b>out of fear</b>.</i>（<code>out of = because of</code> 出於、因為：<i><b>Out of curiosity</b>, John opened the envelope and read the letter addressed to his wife.</i>）"
+    ])
+  ),
 
-h += card("挑戰題 (L27)", ["過去完成式", "had asked"], "C",
-  st("The Ewells’ story was that Mayella [[挑戰題|had asked]] Tom to come over to fix something. While there, Tom beat and sexually assaulted Mayella until Mr. Ewell came home, scaring Tom off.", "Ewells 一家的說法是 Mayella 曾經請 Tom 過來修理東西。在那裡的時候，Tom 毆打並性侵了 Mayella，直到 Ewell 先生回家把 Tom 嚇跑。") +
-  clue('這裡用過去完成式had asked是因為此動作比下一句的Tom beat and sexually assaulted Mayella更早發生。<br>L29 自 While there = While he was there<br>L29 beat, beat, beaten<br>L30 scaring Tom off = which scared Tom off which 指前面的陳述(Mr. Ewell came home)') +
-  ops([
-    ["asking", "50%", ""],
-    ["has asked", "3%", ""],
-    ["had asked", "43%", ""],
-    ["could have asked", "3%", ""]
-  ], "C")
-);
+  card(16, "L36 挑戰題 3", "對過去的肯定推測 (must have been)", "must have been + p.p.", "C",
+    st("After hearing both sides’ testimonies, the sheriff of Maycomb pointed out that Mayella’s bruises were on the right side of her face. Upon hearing this, the audience in the courtroom realized that her injuries [[16|must have been]] caused by somebody left-handed.", "在聽完雙方的證詞後，梅岡鎮的警長指出梅耶拉的瘀傷在她臉部的右側。一聽到這點，法庭上的觀眾意識到她的傷勢必定是由左撇子的人所造成的。") +
+    clue("由「瘀傷在右臉」這個確鑿證據，觀眾對過去發生的事做出強烈肯定推測（「當時必定是左撇子打的」），故選 <code>must have been</code>。") +
+    ops(16, [
+      ["would have been", "9%", "<b>為何錯：</b>用於與過去事實相反的假設（「本來會是」），例：<i>He would have been happier if he had followed his heart.</i><br><b>如何才對：</b>對過去事實推測用 <code>must have been</code>。"],
+      ["should have been", "25%", "<b>為何錯：</b>用於與過去事實相反（「過去本應該做卻沒做」），例：<i>They should have been here by now, but they must have gotten stuck in traffic.</i><br><b>如何才對：</b>改用 <code>must have been</code>。"],
+      ["must have been", "66%", "對過去的強烈肯定推測「一定…吧」（例：<i>They must have been relieved when they found out the test was postponed.</i>）。"],
+      ["will have been", "—", "<b>為何錯：</b>未來完成式（到了某時間將已…），例：<i>By next year, they will have been married for 10 years.</i><br><b>如何才對：</b>改用 <code>must have been</code>。"]
+    ], "C") +
+    supp("L36–L40 黑板補充（-test 字根、Upon + Ving、adj.-Ned）", [
+      "<b>L36 字根 <code>-test = 證明</code>：</b><code>test</code>（證明實力）、<code>contest</code>（<code>con- = together</code> 比賽）、<code>protest</code>（<code>pro- = forward</code> 抗議）、<code>testify</code>（作證）、<code>testimony</code>（證辭）。",
+      "<b>L38</b> <code>Upon/On + N/V-ing, S + V... = As soon as + 完整子句, S + V...</code>（一…就…）：<i><b>Upon seeing her</b>, I knew there was something wrong. → <b>As soon as I saw her</b>, I knew there was something wrong.</i>",
+      "<b>L40</b> <code>left-handed</code>（<code>adj.-Ned</code> 複合形容詞），同類：<code>absent-minded</code>（心不在焉的）、<code>short-sighted</code>（目光短淺的／英近視的）、<code>nearsighted</code>（美近視的）。"
+    ])
+  ),
 
-h += card("L31", ["名詞字彙", "story"], "B",
-  st("However, Tom’s version of the [[L31|story]] was that Mayella came on to him and kissed him, and he pushed her away.", "然而，Tom 版本的說法是 Mayella 對他暗送秋波並吻了他，而他把她推開。") +
-  clue('*come on to sb勾引<br>story 對事情經過的描述(真真假假都有可能) an account of something that has happened, usually one that people tell each other, and which may not be true. Her parents did not believe her story. He was having an affair with Julie, or so the story goes (=people are saying this). She gave me her version of what had happened, but it would be interesting to hear his half/side of the story (= the events as described by him).<br>L32 At just that moment, Mr. Ewell arrived home and flew into a rage. Mr. Ewell yelled at Mayella, and he ran away out of fear.<br>L34 out of 出於；因為 = because of. Out of curiosity, John opened the envelope and read the letter addressed to his wife.') +
-  ops([
-    ["report", "10%", "報告"],
-    ["story", "75%", ""],
-    ["rumor", "7%", "謠言"],
-    ["crime", "8%", "犯罪"]
-  ], "B")
-);
+  card(17, "L40", "分詞構句指代前文 (, meaning)", "現在分詞 (= which meant)", "A",
+    st("They also noticed that Tom’s left arm had been injured in an accident, [[17|meaning]] he must have been innocent of giving Mayella her bruises.", "他們也注意到湯姆的左臂曾在一次意外中受傷，這意味著他對於造成梅耶拉臉上的瘀傷必定是無辜的。") +
+    clue("原句為 <code>..., which meant (= and this meant) he must have been innocent...</code>，簡化為現在分詞構句 <code>, meaning</code>。") +
+    ops(17, [
+      ["meaning", "26%", "由 <code>, which meant</code> 簡化而來的現在分詞構句，表「這意味著…」。"],
+      ["meant", "10%", "<b>為何錯：</b>無連接詞，且「意味著」為主動概念，不可用過去分詞。<br><b>如何才對：</b>改用現在分詞 <code>meaning</code>（或 <code>which meant</code>）。"],
+      ["meaningfully", "1%", "<b>為何錯：</b>副詞「有意義地」，無法連接後方子句。<br><b>如何才對：</b>改用 <code>meaning</code>。"],
+      ["meaninglessly / which means", "63%", "<b>為何錯：</b>若為 <code>meaninglessly</code>（毫無意義地）詞性語意皆錯；若為解析頁的 <code>which means</code> 則<b>時態不對</b>（全文過去式，應為 <code>which meant</code>）。<br><b>如何才對：</b>改用 <code>meaning</code> 或 <code>which meant</code>。"]
+    ], "A") +
+    supp("L42 黑板補充：innocent vs. naïve", [
+      "<code>innocent</code> 清白的；單純的（cf. <code>naïve</code> 天真的 ≒ stupid：<i>Her <b>naïve</b> kindness made her trust people too easily.</i>）。",
+      "<code>be innocent of sth</code> 沒犯某罪【反】<code>be guilty of sth</code>：<i>She is <b>innocent of</b> any wrongdoing.</i>（她沒做錯什麼事。）"
+    ])
+  ),
 
-h += passage("請先進入挑戰題3", [
-  [["請先進入挑戰題3", ""]]
-]);
+  card(18, "L43", "對過去的唯一可能推測 (could only have been done)", "could only have been + p.p.", "C",
+    st("Meanwhile, Atticus asked Mr. Ewell to write his name. To the audience’s surprise, he instinctively used his left hand. Therefore, the injuries [[18|could only have been done]] by Mr. Ewell himself, and the Ewells must have been lying to protect Mayella’s reputation.", "與此同時，亞提克斯要求尤爾先生寫下自己的名字。令觀眾驚訝的是，他本能地使用了左手。因此，那些傷勢只可能是尤爾先生自己造成的，而尤爾一家必定是為了維護梅耶拉的名聲而在說謊。") +
+    clue("發現尤爾先生是左撇子後，對過去做出「只可能是被他自己造成的」推論，故選 <code>could only have been done</code>。") +
+    ops(18, [
+      ["should only have been done", "42%", "<b>為何錯：</b>最多人誤選！表與過去相反「本應該只能被…（但他沒做）」，例：<i>Important repairs should only have been done by certified technicians.</i><br><b>如何才對：</b>表過去唯一可能推測用 <code>could only have been done</code>。"],
+      ["would only have been done", "21%", "<b>為何錯：</b>表與過去相反「本來只會被…」，例：<i>The project would only have been done if everyone had worked as a team.</i><br><b>如何才對：</b>改用 <code>could only have been done</code>。"],
+      ["could only have been done", "33%", "過去推測「只有可能被…吧」（例：<i>The masterpiece could only have been painted by a skilled artist.</i> 這件傑作只有可能是一位熟練的藝術家繪製。）。"],
+      ["will only have been done", "3%", "<b>為何錯：</b>未來完成式「將會已被」，例：<i>By the end of the month, the renovations will only have been done on the first floor.</i><br><b>如何才對：</b>改用 <code>could only have been done</code>。"]
+    ], "C") +
+    supp("L43 黑板補充：to one's surprise", [
+      "<code>(much) to one's + surprise / excitement / embarrassment / satisfaction</code> 令某人感到（非常）…的是：<i><b>(Much) to David’s satisfaction</b>, his daughter looks stunning in the dress he bought for her.</i>"
+    ])
+  ),
 
-h += card("L36", ["過去推測", "must have been"], "C",
-  st("After hearing both sides’ testimonies, the sheriff of Maycomb pointed out that Mayella’s bruises were on the right side of her face. Upon hearing this, the audience in the courtroom realized that her injuries [[L36|must have been]] caused by somebody left-handed.", "在聽完雙方的證詞後，Maycomb 的警長指出 Mayella 的瘀傷在她臉的右側。一聽到這點，法庭裡的觀眾意識到她的傷一定是由左撇子造成的。") +
-  clue('L36 -test 【字根】證明 → 考試 = 證明實力 / contest (con- = together → 聚在一起證明實力) → 比賽 / protest (pro- = forward → 站出來證明別人不對) →抗議 / testify 作證 / testimony 證辭<br>L38 Upon/On + N/V-ing, S + V... 一… 就... = as soon as + 完整子句, S + V.... Upon seeing her, I knew there was something wrong. → As soon as I saw her, I knew there was something wrong.<br>L40 left-handed是結構為「adj.-Ned」的複合形容詞。類似的複合形容詞：absent-minded 心不在焉的；迷糊的 / short-sighted 目光短淺的；(英)近視的 / nearsighted (美)近視的') +
-  ops([
-    ["would have been", "9%", "與過反(本來是). He would have been happier if he had followed his heart."],
-    ["should have been", "25%", "與過反(過去該做卻沒做). They should have been here by now, but they must have gotten stuck in traffic. 他們本應該現在已經到了，但是他們可能被堵在車陣中了。"],
-    ["must have been", "66%", "過去推測(一定…吧). They must have been relieved when they found out the test was postponed. 當他們得知考試延期時，他們一定感到鬆了口氣。"],
-    ["will have been", "0%", "未來完成(到了某時間將已…). By next year, they will have been married for 10 years."]
-  ], "C")
-);
+  card(19, "L48 (1)", "法律受詞補語被動 (be found guilty)", "過去分詞 found", "A",
+    st("Despite the strong evidence, Tom was [[19|found]] guilty by the all-white jury and sent to prison.", "儘管有強力的證據，湯姆仍被全由白人組成的陪審團判定有罪並送進監獄。") +
+    clue("固定法律搭配：<code>find sb guilty / innocent</code>（（陪審團）判某人有罪／無罪），被動即為 <code>was found guilty</code>。") +
+    ops(19, [
+      ["found", "29%", "<code>be found guilty</code>（被陪審團判定有罪）。"],
+      ["sentenced", "20%", "<b>為何錯：</b><code>sentence vt.</code> 指法官判決刑罰，必須搭配 <code>to + 刑罰</code>（例：<i>He was sentenced to life imprisonment.</i>），不可直接接 <code>guilty</code>。<br><b>如何才對：</b>改用 <code>found</code>。"],
+      ["charged", "17%", "<b>為何錯：</b><code>charge</code>（起訴）須搭配 <code>with + 罪名</code>，不可接 <code>guilty</code>。<br><b>如何才對：</b>改用 <code>found</code>。"],
+      ["accused", "34%", "<b>為何錯：</b><code>accuse</code>（指控）須搭配 <code>of + N/Ving</code>，不可接 <code>guilty</code>。<br><b>如何才對：</b>改用 <code>found</code>。"]
+    ], "A") +
+    supp("L48–L49 黑板補充（find + O + OC & all- 複合形容詞）", [
+      "<code>find + O + OC</code> 覺得…是…：<i><b>How do you find him?</b></i>（你覺得他是個怎樣的人？→ <i>I find him honest and sincere.</i>） vs. 「你是怎麼找到他的？」→ <i><b>How did you find him?</b></i>",
+      "<b>L49</b> <code>the all-white jury</code>（完全由白人組成的陪審團）；同類：<code>an all-day seminar</code>（全日研討會）、<code>an all-girl school</code>、<code>an all-wool coat</code>。"
+    ])
+  ),
 
-h += card("L40", ["分詞構句", "meaning"], "A",
-  st("They also noticed that Tom’s left arm had been injured in an accident, [[L40|meaning]] he must have been innocent of giving Mayella her bruises.", "他們也注意到 Tom 的左臂在一次意外中受傷了，這意味著他不可能是造成 Mayella 瘀傷的人。") +
-  clue('which meant = meaning = and this meant.<br>L42 innocent清白的；單純的 cf. naïve 天真的 ≒ stupid. Her naïve kindness made her trust people too easily.<br>be innocent of sth 沒犯某罪；沒做某壞事 【反】be guilty of sth. She is innocent of any wrongdoing. 她沒做錯什麼事') +
-  ops([
-    ["meaning", "26%", ""],
-    ["meant", "10%", ""],
-    ["meaningfully", "1%", ""],
-    ["which means", "63%", "時態不對 → which meant"]
-  ], "A")
-);
+  card(20, "L49 (2)", "feel + N vs. adj. 與字義辨析 (despair)", "不可數名詞 despair", "A",
+    st("Feeling [[20|despair]] for his future in a white-dominated legal system, Tom tried to escape from prison but was shot to death.", "在白人主導的司法體系中對自己的未來感到絕望，湯姆試圖越獄，卻遭射殺身亡。") +
+    clue("<code>feel + N / feel + adj.</code> 都可表示「感到…」。此處表「對未來感到絕望」，選不可數名詞 <code>despair</code>。") +
+    ops(20, [
+      ["despair", "69%", "名詞「絕望」，構成 <code>Feeling despair for his future</code>。"],
+      ["desperate", "15%", "<b>為何錯：</b><code>be desperate for = be eager for</code>（渴望得到，例：<i>The team is desperate for a win. / I was desperate for a cup of coffee.</i>）；單獨用時意為「因為感到絕望而不顧一切的」（非單純「感到絕望的」，例：<i>I had no money left and was desperate.</i>）。<br><b>如何才對：</b>對未來感到絕望須用名詞 <code>despair</code>。"],
+      ["deadly", "0%", "<b>為何錯：</b>意為「致命的」，不能形容對未來的感受。<br><b>如何才對：</b>改用 <code>despair</code>。"],
+      ["depressing", "15%", "<b>為何錯：</b>意為「令人沮喪的」（修飾事物）；人感到沮喪應為 <code>depressed</code>。<br><b>如何才對：</b>改用 <code>despair</code>。"]
+    ], "A")
+  ),
 
-h += card("L43", ["過去推測", "could only have been done"], "C",
-  st("Meanwhile, Atticus asked Mr. Ewell to write his name. To the audience’s surprise, he instinctively used his left hand. Therefore, the injuries [[L43|could only have been done]] by Mr. Ewell himself, and the Ewells must have been lying to protect Mayella’s reputation.", "同時，Atticus 請 Ewell 先生寫下他的名字。令觀眾驚訝的是，他本能地使用了左手。因此，這些傷只可能是 Ewell 先生自己造成的，而 Ewells 一家一定在說謊以保護 Mayella 的名聲。") +
-  clue('L43 to one’s surprise 令某人驚訝的是 / (much) to one’s + excitement, embarrassment, satisfaction, etc. 令…感到(非常)…的是 (Much) to David’s satisfaction, his daughter looks stunning in the dress he bought for her.') +
-  ops([
-    ["should only have been done", "42%", "與過反(過去該被但他沒做) Important repairs should only have been done by certified technicians. 重要的維修工作本應該只能由認證技術人員進行。"],
-    ["would only have been done", "21%", "與過反(本來只會被) The project would only have been done if everyone had worked as a team. 這個專案本來就只有在大家合作的情況下才會完成。"],
-    ["could only have been done", "33%", "過去推測(只有可能被…吧) The masterpiece could only have been painted by a skilled artist. 這件傑作只有可能是一位熟練的藝術家繪製。"],
-    ["will only have been done", "3%", "未來完成(將會已被) By the end of the month, the renovations will only have been done on the first floor. 到月底時，只有一樓的翻新工作將被完成。"]
-  ], "C")
-);
+  card(21, "L50 (3)", "複合形容詞 (white-dominated)", "複合形容詞 (N-p.p.)", "A",
+    st("Feeling despair for his future in a [[21|white-dominated]] legal system, Tom tried to escape from prison but was shot to death.", "在白人主導的司法體系中對自己的未來感到絕望，湯姆試圖越獄，卻遭射殺身亡。") +
+    clue("<code>a white-dominated legal system = a legal system (which is) dominated by white (people)</code>（<code>N-p.p. = p.p. + 介 + N</code>）。") +
+    ops(21, [
+      ["white-dominated", "73%", "由白人主導的（被動 <code>dominated by whites</code>）。"],
+      ["white-dominating", "22%", "<b>為何錯：</b>變成主動「主導白人的司法體系」，語意顛倒。<br><b>如何才對：</b>改用被動 <code>white-dominated</code>。"],
+      ["white-domination", "5%", "<b>為何錯：</b><code>domination</code> 為名詞，不構成此複合形容詞。<br><b>如何才對：</b>改用 <code>white-dominated</code>。"],
+      ["dominating-white", "0%", "<b>為何錯：</b>詞序與語態皆錯。<br><b>如何才對：</b>改用 <code>white-dominated</code>。"]
+    ], "A") +
+    supp("L51–L57 課文段落與黑板補充（to death、笑死、devastated、everyday、作文應用）", [
+      "<b>L51</b> <code>to death</code> 至死；極度：<i>The man was severely injured and almost <b>bled to death</b>.</i> ／ <i>...we were all <b>bored to death</b>.</i><br>「笑死」怎麼說：開懷大笑 <code>laugh out loud</code> ／ 笑個不停 <code>laughed his head off</code> ／ 網路聊天 <code>lmao (laugh my *** off)</code> ／ <code>You’re killing me.</code>（我快被你笑死了；cf. <i>My back is killing me.</i> 我的背快痛死了）。",
+      "<b>L51–L54 課文：</b><i>Jem and Scout, who had watched the entire trial, had had high hopes that Tom would be found innocent. They were <b>devastated</b> (= heartbroken / shattered) by the injustice of Tom’s <b>heartbreaking</b> fate.</i>（*不要再說 sad 或 sorrowful，<code>sorrowful</code> 不可形容人：<i>With a <b>sorrowful</b> sigh...</i> ／ <code>(X) She felt lonely and sorrowful.</code> → <code>(O) She felt lonely and depressed.</i>）。",
+      "<b>L56–L57 課文：</b><i>Atticus explained that most people make sensible and moral decisions in <b>everyday</b> life, but when race is <b>involved</b>, they tend to be swayed by the person’s skin color, turning into someone unrecognizable.</i>（<code>every day adv.</code> 每天 vs. <code>everyday = daily adj.</code> 日常的：<i>I read daily newspaper every day.</i>；<code>involve ≒ include</code> 涉及：<i>The accident involved three cars. = Three cars were involved in the accident. / a story involving life on a farm</i>）。",
+      "<b>43. 作文萬用句型應用：</b><i>Most people make sensible and moral decisions in everyday life, but when [<b>money / love / politics</b>] is involved, they tend to be swayed by ____, turning into someone unrecognizable.</i><br>• money → <code>greed / self-interest / the lure of profit (利益的誘惑)</code><br>• love → <code>blind passion / obsession (執念) / the illusion of perfection (把對象想得太完美)</code><br>• politics → <code>stupid fake news / weaponized disinformation (刻意製造的假訊息) / misinformation (錯誤訊息) / the outrage-industrial complex (憤怒工業複合體)</code>"
+    ])
+  ),
 
-h += card("L48-1", ["動詞字彙", "found"], "A",
-  st("Despite the strong evidence, Tom was [[L48-1|found]] guilty by the all-white jury and sent to prison.", "儘管有強烈的證據，Tom 還是被全白人的陪審團判決有罪並送入監獄。") +
-  clue('find sb guilty/innocent (陪審團)判…有罪/無罪<br>請問這句話是什麼意思：How do you find him? / find + O + OC 覺得…是… How(OC) do you find him(O)? 你覺得他是個怎樣的人？ / I find him(O) honest and sincere(OC).<br>那這句話怎麼說：你是怎麼找到他的？ How did you find him?<br>L49 the all-white jury 完全由白人組成的陪審團. an all-day seminar 全日的研討會 / an all-girl school / an all-wool coat') +
-  ops([
-    ["found", "29%", ""],
-    ["sentenced", "20%", "vt. (法官)判決 He was sentenced to life imprisonment."],
-    ["charged", "17%", ""],
-    ["accused", "34%", ""]
-  ], "A")
-);
+  card(22, "L59 (1)", "不及物動詞 remain vs. 及物動詞 maintain/retain/sustain", "不及物動詞 remained", "A",
+    st("Nevertheless, for Maycomb, a glimmer of hope [[22|remained]].", "儘管如此，對梅岡鎮而言，一絲希望依然存在。") +
+    clue("空格後方直接打句點（沒有受詞），因此必須選<b>不及物動詞</b> <code>remain</code>（繼續存在／被留下來 <code>= is left</code>）！其餘三者皆為及物動詞（須接受詞）。") +
+    ops(22, [
+      ["remained", "72%", "不及物動詞「依然存在、留存」（例：<i>Little of the original building remains (= is left).</i> ／ <i>with fifteen minutes remaining (= left)</i>；作連綴動詞 <code>remain + S.C.</code>：<i>She remained calm. / The victim's identity remains a mystery.</i>）。"],
+      ["maintained", "12%", "<b>為何錯：</b>及物動詞，後方必須接受詞（如 <i>maintained its popularity</i>）。<br><b>如何才對：</b>無受詞時用不及物動詞 <code>remained</code>。"],
+      ["retained", "7%", "<b>為何錯：</b>及物動詞「保持（keep sth）」，後方缺受詞（例：<i>The TV show has retained/maintained its popularity for many years.</i>）。<br><b>如何才對：</b>改用 <code>remained</code>。"],
+      ["sustained", "9%", "<b>為何錯：</b>及物動詞「維持（make sth continue）」，後方缺受詞（例：<i>He found it difficult to sustain/maintain relationships with women.</i>）。<br><b>如何才對：</b>改用 <code>remained</code>。"]
+    ], "A")
+  ),
 
-h += card("L49-2", ["形容詞字彙", "desperate"], "B",
-  st("Feeling [[L49-2|desperate]] for his future in a white-dominated legal system, Tom tried to escape from prison but was shot to death.", "對在一個白人主導的法律系統中的未來感到絕望而不顧一切，Tom 試圖逃獄，但被開槍射死。") +
-  clue('feel + N / feel + adj. 都可表示「感到…」<br>*解題關鍵：desperate (X) 感到絕望的 (O) 因為感到絕望而不顧一切的. I had no money left and was desperate. Time was running out and we were getting desperate.<br>L51 to death 至死；極度 The man was severely injured and almost bled to death. The conference lasted for three hours, and we were all bored to death.<br>「笑死」怎麼說？ 笑死 = 開懷大笑 He\'s one of the few writers who can make me laugh out loud. 笑死 = 笑個不停 When I told him what had happened he laughed his head off. (網路聊天時)笑死 = 好好笑 lmao = laugh my *** off. You’re killing me. 我快被你笑死了 cf. My back is killing me. 我的背快痛死了') +
-  ops([
-    ["despair", "69%", "n."],
-    ["desperate", "15%", "be desperate for = be eager for 渴望得到. The team is desperate for a win. I was desperate for a cup of coffee."],
-    ["deadly", "0%", "致命的"],
-    ["depressing", "15%", "令人沮喪的 (depressed 感到沮喪的)"]
-  ], "B")
-);
+  card(23, "L60 (2)", "花費動詞句型 (人 + spend + 時間 + V-ing)", "過去分詞 spent", "C",
+    st("Atticus noted that the jury had [[23|spent]] a few hours deliberating the verdict.", "亞提克斯指出，陪審團花了幾個小時商議裁決。") +
+    clue("主詞是人（<code>the jury</code>），後面有時間 <code>a few hours</code> + 動名詞 <code>deliberating</code>，唯一符合 <code>人 + spend + 錢/時間 + V-ing / on sth</code> 的動詞是 <code>spent</code>！") +
+    ops(23, [
+      ["cost", "4%", "<b>為何錯：</b>主詞須為「事／物」且花費的是「錢」（例：<i>The book cost me NT$80.</i>）。<br><b>如何才對：</b>人花時間做某事用 <code>spent</code>。"],
+      ["taken", "42%", "<b>為何錯：</b><code>take</code> 焦點在「事」（<code>事 + take + (sb) 時間 + to VR</code>，例：<i>It took me 2 days to find him.</i>），不可配人當主詞又接 <code>V-ing</code>。<br><b>如何才對：</b>改用 <code>spent</code>（例：<i>I spend 2 hours <s>on</s> reading / on the book.</i>）。"],
+      ["spent", "54%", "<code>had spent a few hours deliberating...</code>（焦點在人花多久時間做某事）。"],
+      ["used", "0%", "<b>為何錯：</b><code>use</code> 不接「時間 + V-ing」表花時間做某事。<br><b>如何才對：</b>改用 <code>spent</code>。"]
+    ], "C") +
+    supp("L62 課文段落與黑板補充：believe in vs. believe", [
+      "<b>L62 課文：</b><i>This was an encouraging sign because usually a jury would require only a few minutes to find a black person guilty. This delay in the verdict meant that at least one member of the jury must have <b>believed in</b> Tom’s innocence.</i>",
+      "<code>believe in sb/sth <s>+ that</s></code>（不可接 that 子句）信任／對…有信心／相信…存在／認為…是好的：<i>The people want a President they can believe in.</i> ／ <i>Do you believe in God?</i> ／ <i>She doesn’t believe in marriage.</i>",
+      "<code>believe sb</code> 相信（某人沒說謊）：<i>I believed him, even though his story sounded unlikely.</i> ／ <code>believe (that) + 完整子句</code> 相信某件事：<i>I don’t believe (that) he is only 15 years old.</i>"
+    ])
+  ),
 
-h += card("L50-3", ["複合形容詞", "white-dominated"], "A",
-  st("Feeling desperate for his future in a [[L50-3|white-dominated]] legal system, Tom tried to escape from prison but was shot to death.", "對在一個白人主導的法律系統中的未來感到絕望而不顧一切，Tom 試圖逃獄，但被開槍射死。") +
-  clue('a white-dominated legal system = a legal system (which is) dominated by white (people) (N-p.p. = p.p. + 介 + N)') +
-  ops([
-    ["white-dominated", "73%", ""],
-    ["white-dominating", "22%", ""],
-    ["white-domination", "5%", ""],
-    ["dominating-white", "0%", ""]
-  ], "A")
-);
+  card(24, "L66", "被視為被動句型 (be considered (to be) + N)", "過去分詞 considered", "D",
+    st("Therefore, although the guilty verdict could not really be [[24|considered]] a victory, the delay definitely represented progress and positive change.", "因此，雖然有罪的裁決不能真正被視為一場勝利，但這次的延遲確實代表了進步與正向的改變。") +
+    clue("空格後直接接名詞 <code>a victory</code>（<b>沒有介系詞 <code>as</code></b>），只有 <code>consider + O + (to be) + OC</code> 不需要加 <code>as</code>（<code>Liz was considered (to be) <s>as</s> an excellent teacher.</code>）！") +
+    ops(24, [
+      ["regarded", "8%", "<b>為何錯：</b>必須搭配 <code>as</code>（<code>be regarded as</code>）。<br><b>如何才對：</b>補上 <code>as</code>，或改用 <code>considered</code>。"],
+      ["looked on", "2%", "<b>為何錯：</b>必須搭配 <code>as</code>（<code>be looked (up)on as</code>）。<br><b>如何才對：</b>補上 <code>as</code>，或改用 <code>considered</code>。"],
+      ["referred to", "28%", "<b>為何錯：</b>意為「稱…為…」，且必須搭配 <code>as</code>（例：<i>Marcia referred to him as a dear friend.</i>）。<br><b>如何才對：</b>改用 <code>considered</code>。"],
+      ["considered", "62%", "唯一可直接接名詞 <code>a victory</code> 而不加 <code>as</code> 的動詞（補充：<code>consider + N/Ving</code> 考慮：<i>We are considering going to Japan.</i>）。"]
+    ], "D") +
+    supp("L66 黑板補充：100 學測翻譯題", [
+      "臺灣的夜市早已被認為足以代表我們的在地文化。【100 學測】<br>→ <i>Night markets in Taiwan have long been [thought of / looked upon / regarded / viewed / seen] <b>as</b> [representative / representation] of our local culture.</i>"
+    ])
+  )
+].join('') +
+groupGradeBox("p2", "Part 2 課文選擇題", 5, 24, 4) +
+'<div class="grade-box" id="gbox-all"><span class="gtitle">🏆 全卷選擇題總批改（Q1–Q24，共 24 題）</span><button class="gbtn" onclick="gradeAllSingleChoice()">全卷批改</button><button class="gbtn sec" onclick="resetAllSingleChoice()">全卷重練</button><div class="gscore" id="gscore-all"></div></div>';
 
-h += passage("L51-L54", [
-  [["Jem and Scout, who had watched the entire trial, had had high hopes that Tom would be found innocent.", ""]],
-  [["They were devastated by the injustice of Tom’s heartbreaking fate. = They were heartbroken by the injustice of Tom’s heartbreaking fate.", "感到極傷心的 令人極傷心的"]],
-  [["devastated = very shocked and upset = shattered", "*不要再說sad 或 sorrowful囉，而且sorrowful根本不能形容人. She was utterly devastated when her husband died. With a sorrowful sigh she folded the letter and put it away. (X) She felt lonely and sorrowful. (O) She felt lonely and depressed."]]
-]);
+/* ==================== Part 3: 課本與講義句型 1 & 句型 2 練習 ==================== */
+const h3 = '<h2 id="p3">Part 3：L10 引導式翻譯、句型 1（助動詞推測）＆ 句型 2（分詞後位修飾）</h2>' +
+  tcard("l10-grade", "L10 引導式翻譯（年級寫法）", "在我高二時，我加入了辯論社團以提升我的公眾演講技巧。When I was ____ in high school, I joined the debate club to improve my public speaking skills.", "a junior / in my junior year", "<b>國高中小年級寫法：</b><br>• 高一／高二／高三學生：<code>a freshman / a junior / a senior in high school</code><br>• 在我高一／高二／高三那年：<code>in my freshman/junior/senior year in high school</code> ≒ <code>when I was a freshman/junior/senior <s>year</s> in high school</code><br>• 升上高一／二／三：<code>become a freshman/junior/senior in high school</code><br>• 在我小五時：<code>when I was in fifth grade / when I was a fifth grader</code>") +
 
-h += passage("L56", [
-  [["Atticus explained that most people make sensible and moral decisions in everyday life, but when race is involved, they tend to be swayed by the person’s skin color, turning into someone unrecognizable.", ""]],
-  [["every day adv 每天 / everyday = daily adj 日常的；每日的", "I read daily newspaper every day. 我每天都看日報。"]],
-  [["involve ≒ include 涉及", "The accident involved three cars. = Three cars were involved in the accident. He told us a story involving life on a farm."]]
-]);
+  passage("句型 1 課本參考答案（Practice A & B）", [[
+    ["Practice A：2. A thief must have broken into the house. ／ 3. She must/may/might/could be waiting for her boyfriend ... he must be late. ／ 4. A big test must/may/might/could be around the corner. ／ 5. Their grandparents must/may/might have passed away. ／ 6. Something valuable must/may/might/could have been buried underground.", "課本句型 1 Practice A（助動詞現在／進行／過去推測）。"],
+    ["Practice B：2. must have been so surprised ／ 3. could have created ／ 4. could/might have been ／ 5. might/could/may have been able to ／ 6. must/may/might/could have built", "課本句型 1 Practice B 完整解答。"]
+  ]]) +
+  tcard("s1-1", "句型 1 講義 1", "他一定已經遲到了吧，因為我剛看到他匆忙跑過去。", "He must have been late because I (just) saw him running past/by / rushing by/past in a hurry.", "<b>老師紅筆訂正：</b>「一定<b>已經</b>遲到」用 <code>must <s>be</s> <b>have been</b></code>；「跑過去」用 <code><s>run over there</s> <b>running past/by / rushing by</b></code>（<code>(X) run away</code> 是跑走／逃走）。") +
+  tcard("s1-2", "句型 1 講義 2", "小男孩正狼吞虎嚥地吃 (wolf down) 晚餐，他一定餓壞了吧。", "The (little) boy is wolfing down the/his dinner. He must be starved / starving.", "考點：對現在狀態的肯定推測用 <code>must be + adj.</code>。") +
+  tcard("s1-3", "句型 1 講義 3", "Gary 辭了工作又買了豪宅和一輛跑車，他一定是中了樂透吧。", "Gary quit his job and bought a mansion/big house/fancy apartment and a sports car. He must have won the lottery.", "考點：對過去已發生事件的肯定推測用 <code>must have won</code>。") +
+  tcard("s1-4", "句型 1 講義 4", "上週我多次打電話給史密斯一家，但沒人接電話。他們可能去度假了吧。", "I called the Smiths many times last week, but no one answered (the phone). They might have gone on (a) vacation.", "<b>老師紅筆訂正：</b>史密斯一家為 <code>the Smith<b>s</b> <s>family</s></code>；「可能去度假了」用 <code><s>must</s> <b>might</b> have <s>been</s> <b>gone</b> on <s>a</s> vacation</code>。") +
+  tcard("s1-5", "句型 1 講義 5", "最近 Tina 日以繼夜在練琴。她可能在準備比賽吧。", "Recently Tina has been practicing the piano day and night. She might/may be preparing for a competition/contest.", "<b>老師紅筆訂正：</b>「可能<b>在</b>準備」用進行式推測 <code>might <s>prepare</s> <b>be preparing for</b></code>。") +
+  tcard("s1-6", "句型 1 講義 6", "Wilson 先生在這所學校任教已有二十多年。他可能已忘記他的一些學生了吧。", "Mr. Wilson has been teaching / has taught in/at this school for more than/over twenty years. He may/might have forgotten some of his students.", "<b>老師紅筆訂正：</b>時間副詞 <code>for more than twenty years</code> 應置於地點 <code>in the school</code> 之後；注意過去分詞拼字 <code>forgot<b>ten</b></code>。") +
 
-h += passage("作文應用：", [
-  [["Most people make sensible and moral decisions in everyday life, but when money is involved, they tend to be swayed by ____, turning into someone unrecognizable.", "📌 greed 📌 self-interest 📌 the lure of profit 利益的誘惑"]],
-  [["Most people make sensible and moral decisions in everyday life, but when love is involved, they tend to be swayed by ____, turning into someone unrecognizable.", "✏️ blind passion ✏️ obsession 執念 (sunk cost) ✏️ the illusion of perfection 把對象想得太完美"]],
-  [["Most people make sensible and moral decisions in everyday life, but when politics is involved, they tend to be swayed by ____, turning into someone unrecognizable.", "✅ stupid fake news ✅ weaponized disinformation / misinformation 刻意製造的假訊息 錯誤訊息 ✅ the outrage-industrial complex（憤怒工業複合體）"]]
-]);
+  passage("句型 2（Language in Use：分詞片語後位修飾名詞）講義翻譯", [[
+    ["主動動作 → N + V-ing... ｜ 被動狀態 → N + p.p....", "由關係子句省略「關代 + be 動詞」或轉為主動分詞簡化而來。"]
+  ]]) +
+  tcard("s2-1", "句型 2 講義 1", "戴紅色圍巾的女孩是我同事。", "The girl wearing a red scarf is one of my colleagues / my friend from work.", "<b>老師提醒：</b><code>one of my colleague<b>s</b></code>（複數）；<code>colleague</code>（文職同事） vs. <code>coworker</code>（勞工同事）；<code>with the red scarf</code> 不一定戴在身上，用 <code>wearing</code> 最精確。") +
+  tcard("s2-2", "句型 2 講義 2", "老師要求我們寫一篇由十個句子組成的文章。", "The teacher asked us to write an article/essay composed of / consisting of / made up of / comprised of ten sentences.", "<b>老師提醒：</b>冠詞用 <code>a<b>n</b> article/essay</code>；四大「由…組成」分詞片語皆可互換。") +
+  tcard("s2-3", "句型 2 講義 3", "上週被綁架的小女孩自己逃出來了。", "The girl kidnapped last week escaped on her own / (by) herself.", "考點：被動分詞 <code>kidnapped last week</code> 修飾 <code>The girl</code>。") +
+  tcard("s2-4", "句型 2 講義 4", "這位作家所創作的許多角色都有許多祕密。", "Many characters created by this writer have lots of / many secrets.", "<b>老師提醒：</b>作家用 <code>writer</code>，不可用 <code>(X) <s>author</s></code>（author 側重某特定作品之作者）。") +
+  tcard("s2-5", "句型 2 講義 5", "被颱風破壞的建築物已經被修復了。", "The building(s) damaged by the typhoon has/have been restored/repaired.", "<b>老師提醒：</b>能修復代表只是受損（<code>damaged</code>），不可用 <code>(X) ruin / destroy</code>（徹底摧毀）。") +
+  tcard("s2-6", "句型 2 講義 6", "看守大門的老先生離奇地 (mysteriously) 消失了。", "The old man guarding the gate disappeared mysteriously.", "考點：主動現在分詞 <code>guarding the gate</code> 修飾 <code>The old man</code>。") +
+  '<div class="grade-box" id="gbox-trans"><span class="gtitle">✍️ 翻譯與句型練習（共 13 題）</span><button class="gbtn" onclick="gradeTrans()">顯示全部參考解答與訂正</button><button class="gbtn sec" onclick="resetTrans()">清空重練</button></div>';
 
-h += card("L59-1", ["動詞字彙", "remained"], "A",
-  st("Nevertheless, for Maycomb, a glimmer of hope [[L59-1|remained]]. Atticus noted that the jury had spent a few hours deliberating the verdict.", "然而，對 Maycomb 來說，仍有一絲希望留存。Atticus 注意到陪審團花了幾個小時商議裁決。") +
-  clue('(A) remain Vi. 繼續存在/被留下來；依然是. Little of the original building remains. (= is left) The score is tied, with fifteen minutes remaining. (= left)<br>*表示「維持」的動詞分連綴動詞和及物動詞兩大類<br>連綴動詞：remain + S.C. (adj. / N ) 依然(是) / 維持(是) / 保持(是). She remained calm. 她保持(是)冷靜(的) (加上「是」仍合理就是連綴動詞). The victim\'s identity remains a mystery. 受害者的身份依然是個謎<br>及物動詞：sustain / maintain + O (N.) 維持 (= make sth continue) / retain / maintain + O (N.) 保持 (keep sth). The TV show has retained/maintained its popularity for many years. 這個節目多年來一直維持是(X)其受歡迎度 (加上「是」不合理就是一般動詞). He found it difficult to sustain/maintain relationships with women. 他覺得很難和女人維持是(X)感情.<br>* sustain, maintain, retain 在表示「維持」、或「保持」的情況下，有時是可以通用的，所以不會考這兩個意思的字辨，不必太糾結') +
-  ops([
-    ["remained", "72%", ""],
-    ["maintained", "12%", ""],
-    ["retained", "7%", ""],
-    ["sustained", "9%", ""]
-  ], "A")
-);
+document.getElementById('app').innerHTML = h1 + h2 + h3;
 
-h += card("L59-2", ["動詞搭配", "spent"], "C",
-  st("Nevertheless, for Maycomb, a glimmer of hope remained. Atticus noted that the jury had [[L59-2|spent]] a few hours deliberating the verdict.", "然而，對 Maycomb 來說，仍有一絲希望留存。Atticus 注意到陪審團花了幾個小時商議裁決。") +
-  clue('人 spend 錢/時間 Ving / on sth (I spend 2 hours on(X) [reading / on the book].)<br>事 cost 錢 (The book cost me NT$80.)<br>事 take (sb) 時間 (to VR)<br>* take的用法表示「做某事花了…多久時間」(焦點在事)，而非某人花多久時間做某事(spend)(焦點在人)。It took me 2 days to find him. 找他花了我兩天的時間。') +
-  ops([
-    ["cost", "4%", ""],
-    ["taken", "42%", ""],
-    ["spent", "54%", ""],
-    ["used", "0%", ""]
-  ], "C")
-);
-
-h += passage("L62", [
-  [["This was an encouraging sign because usually a jury would require only a few minutes to find a black person guilty. This delay in the verdict meant that at least one member of the jury must have believed in Tom’s innocence.", "這是一個令人鼓舞的跡象，因為通常陪審團只需要幾分鐘就會判定一個黑人有罪。判決的延遲意味著陪審團中至少有一名成員一定相信了 Tom 的清白。"]],
-  [["believe in sb/sth + that(X) (不可接that子句) 信任 / 對…有信心 / 相信…的存在 / 認為…是好的", "The people want a President they can believe in. Do you believe in God? She doesn’t believe in marriage."]],
-  [["believe sb 相信(某人沒說謊)", "I believed him, even though his story sounded unlikely."]],
-  [["believe (that) + 完整子句 相信(某件事)", "I don’t believe (that) he is only 15 years old."]]
-]);
-
-h += card("L66", ["動詞片語", "considered"], "D",
-  st("Therefore, although the guilty verdict could not really be [[L66|considered]] a victory, the delay definitely represented progress and positive change.", "因此，雖然有罪判決不能真正被視為勝利，但延遲絕對代表了進步和積極的改變。") +
-  clue('consider + O + (to be) + OC 把…視為 / consider + N / Ving 考慮(要做某事)<br>Liz was considered (to be) an excellent teacher. as(X) / We are considering going to Japan.<br>think of/look (up)on/see/view/regard/take O + as + OC 將…視為… I want you to think of this as your home.<br>臺灣的夜市早已被認為足以代表我們的在地文化。【100學測】Night markets in Taiwan have long been [thought of / looked upon / regarded / viewed / seen] as [representative / representation] of our local culture.<br>refer to … as … 指的是「稱…為…」 Marcia referred to him as a dear friend.') +
-  ops([
-    ["regarded", "8%", "+ as"],
-    ["looked on", "2%", "+ as"],
-    ["referred to", "28%", "+ as"],
-    ["considered", "62%", ""]
-  ], "D")
-);
-
-h += '<h2 id="p2">句型 1 過去推測句型</h2>';
-
-h += passage("句型1課本參考答案", [
-  [["Practice A", "2. A thief must have broken into the house.<br>3. She must/may/might/could be waiting for her boyfriend … he must be late<br>4. A big test must/may/might/could be around the corner.<br>5. Their grandparents must/may/might have passed away.<br>6. Something valuable must/may/might/could have been buried underground."]],
-  [["Practice B", "2. must have been so surprised<br>3. could have created<br>4. could/might have been<br>5. might/could/may have been able to<br>6. must/may/might/could have built"]]
-]);
-
-h += card("句1-1", ["過去推測"], "must have been",
-  '<div class="stem"><div class="zh" style="color:inherit">1. 他一定已經遲到了吧，因為我剛看到他匆忙跑過去。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|He must have been late because I just saw him rushing by/past.]]")+'</div></div>' + clue('He must be(X) have been late because I saw him run over there(X) in a hurry. running past/by. rushing by. (X) … run away 跑走/逃走')
-);
-
-h += card("句1-2", ["過去推測"], "must be",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 小男孩正狼吞虎嚥地吃（wolf down）晚餐，他一定餓壞了吧。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The little boy is wolfing down his dinner. He must be starving.]]")+'</div></div>' + clue('The boy is wolfing down the dinner. He must be starved / starving.')
-);
-
-h += card("句1-3", ["過去推測"], "must have won",
-  '<div class="stem"><div class="zh" style="color:inherit">3. Gary辭了工作又買了豪宅和一輛跑車，他一定是中了樂透吧。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Gary quit his job and bought a big house and a sports car. He must have won the lottery.]]")+'</div></div>' + clue('Gary quit his job and bought a mansion/big house/fancy apartment and a sports car. He must have won the lottery.')
-);
-
-h += card("句1-4", ["過去推測"], "might have gone",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 上週我多次打電話給史密斯一家，但沒人接電話。他們可能去度假了吧。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|I called the Smiths many times last week, but no one answered the phone. They might have gone on a vacation.]]")+'</div></div>' + clue('I called the Smiths family(X) many times last week but no one answered (the phone), they must(X) might have been(X) gone on a(X) vacation.')
-);
-
-h += card("句1-5", ["現在推測進行"], "may be preparing",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 最近Tina日以繼夜在練琴。她可能在準備比賽吧。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Recently Tina has been practicing the piano day and night. She may be preparing for a contest.]]")+'</div></div>' + clue('Recently Tina has been practicing the piano day and night. She might prepare(X) be preparing for a competition/contest.')
-);
-
-h += card("句1-6", ["過去推測"], "might have forgotten",
-  '<div class="stem"><div class="zh" style="color:inherit">6. Wilson先生在這所學校任教已有二十多年。他可能已忘記他的一些學生了吧。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Mr. Wilson has taught at this school for over twenty years. He might have forgotten some of his students.]]")+'</div></div>' + clue('Mr.Wilson has been teaching for more than twenty years(X) in the school for more than twenty years. He may have forgotten some of his students.')
-);
-
-h += '<h2 id="p3">句型 2 分詞片語後位修飾</h2>';
-
-h += card("句2-1", ["分詞片語"], "The girl wearing a red scarf is my friend from work.",
-  '<div class="stem"><div class="zh" style="color:inherit">1. 戴紅色圍巾的女孩是我同事。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The girl wearing a red scarf is my friend from work.]]")+'</div></div>' + clue('The girl wearing a red scarf is one of my colleagues / my friend from work. colleague 文職同事 coworker 勞工同事 with the red scarf不一定戴著')
-);
-
-h += card("句2-2", ["分詞片語"], "The teacher asked us to write an essay [made up/consisting/comprised/composed] of ten sentences.",
-  '<div class="stem"><div class="zh" style="color:inherit">2. 老師要求我們寫一篇由十個句子組成的文章。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The teacher asked us to write an essay [made up/consisting/comprised/composed] of ten sentences.]]")+'</div></div>' + clue('The teacher asked us to write an article composed of ten sentences. essay consisting of ten sentences. = made up of / comprised of')
-);
-
-h += card("句2-3", ["分詞片語"], "The girl kidnapped last week escaped on her own.",
-  '<div class="stem"><div class="zh" style="color:inherit">3. 上週被綁架的小女孩自己逃出來了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The girl kidnapped last week escaped on her own.]]")+'</div></div>' + clue('The girl kidnapped last week escaped on her own / (by) herself.')
-);
-
-h += card("句2-4", ["分詞片語"], "Many characters created by this writer have many secrets.",
-  '<div class="stem"><div class="zh" style="color:inherit">4. 這位作家所創作的許多角色都有許多祕密。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|Many characters created by this writer have many secrets.]]")+'</div></div>' + clue('Many characters created by this writer (X)author(X)作者have lots of secrets.')
-);
-
-h += card("句2-5", ["分詞片語"], "The buildings damaged by the typhoon have been repaired.",
-  '<div class="stem"><div class="zh" style="color:inherit">5. 被颱風破壞的建築物已經被修復了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The buildings damaged by the typhoon have been repaired.]]")+'</div></div>' + clue('The building(s) damaged by the typhoon have/has been restored/repaired. (X) ruin / destroy 摧毀')
-);
-
-h += card("句2-6", ["分詞片語"], "The old man guarding the gate disappeared mysteriously.",
-  '<div class="stem"><div class="zh" style="color:inherit">6. 看守大門的老先生離奇地（mysteriously）消失了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b><br>'+fx("[[|The old man guarding the gate disappeared mysteriously.]]")+'</div></div>' + clue('The old man guarding the gate disappeared mysteriously.')
-);
-
-
-document.getElementById('app').innerHTML = h;
-
-const secs=[
-  ['p1','Thinking Ahead & 課文講解'],
-  ['p2','句型 1 過去推測句型'],
-  ['p3','句型 2 分詞片語後位修飾']
-];
+const secs=[['p1','Part 1 P221 (Q1–Q4)'],['p2','Part 2 課文 (Q5–Q24)'],['p3','Part 3 句型 1 & 2 翻譯']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
+
+let allOpen=true;
 document.getElementById('tg').onclick=function(){
-  open=!open;
-  document.querySelectorAll('details.q').forEach(d=>d.open=open);
-  this.textContent=open?'全部收合':'全部展開';
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
 };
+
+/* Practice Mode Toggle */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 關閉練習模式（看詳解）':'📝 開啟練習模式';
+};
+
+/* Completion Toggle */
+const PAGE_KEY='done_409blackboard_v2';
+const compBtn=document.getElementById('complete-btn');
+const compBadge=document.getElementById('completed-badge');
+function syncDone(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'✅ 已標記完成（點擊取消）':'⬜ 標記為已完成';
+  compBadge.style.display=done?'inline-block':'none';
+}
+compBtn.onclick=function(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  localStorage.setItem(PAGE_KEY,done?'0':'1');
+  syncDone();
+};
+syncDone();
+
+/* Interactive Selection & Grading */
+function selectOpt(qn,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  USER_SEL[qn]=ch;
+  el.parentElement.querySelectorAll('li').forEach(li=>li.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function evaluateSingleQ(qn){
+  const ans=Q_ANS[qn];
+  const sel=USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return false;
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.add('revealed'));
+  const ul=cardEl.querySelector('ul.op');
+  ul.querySelectorAll('li').forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const opt=li.getAttribute('data-opt');
+    if(opt===ans)li.classList.add('graded-ok');
+    else if(opt===sel&&sel!==ans)li.classList.add('graded-no');
+  });
+  const ok=(sel===ans);
+  fb.style.display='block';
+  fb.className='q-fb '+(ok?'ok':'no');
+  fb.textContent=ok?'✔ 答對！正確答案為 ('+ans+')':(sel?'✘ 答錯（你選了 '+sel+'，正確答案為 '+ans+'）':'✘ 未作答（正確答案為 '+ans+'）');
+  return ok;
+}
+
+function resetSingleQ(qn){
+  delete USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return;
+  cardEl.classList.remove('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.remove('revealed'));
+  cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('selected','graded-ok','graded-no'));
+  if(fb){fb.style.display='none';fb.textContent='';}
+}
+
+const ALL_GROUPS=[
+  {gid:'p1',startQ:1,endQ:4,pts:5},
+  {gid:'p2',startQ:5,endQ:24,pts:4}
+];
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,total=0;
+  for(let q=startQ;q<=endQ;q++){total++;if(evaluateSingleQ(q))correct++;}
+  const box=document.getElementById('gscore-'+gid);
+  if(box){
+    box.style.display='block';
+    box.textContent='本區成績：答對 '+correct+' / '+total+' 題（得分 '+(correct*ptsPerQ)+' / '+(total*ptsPerQ)+' 分）';
+  }
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++)resetSingleQ(q);
+  const box=document.getElementById('gscore-'+gid);
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeAllSingleChoice(){
+  let correct=0,total=0,score=0,maxScore=0;
+  ALL_GROUPS.forEach(g=>{
+    gradeGroup(g.gid,g.startQ,g.endQ,g.pts);
+    for(let q=g.startQ;q<=g.endQ;q++){
+      total++;maxScore+=g.pts;
+      if(USER_SEL[q]===Q_ANS[q]){correct++;score+=g.pts;}
+    }
+  });
+  const box=document.getElementById('gscore-all');
+  if(box){
+    box.style.display='block';
+    box.textContent='全卷總成績：答對 '+correct+' / '+total+' 題（總分 '+score+' / '+maxScore+' 分）';
+  }
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g.gid,g.startQ,g.endQ));
+  const box=document.getElementById('gscore-all');
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.add('graded'));
+}
+function resetTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.classList.remove('graded');
+    const inp=c.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+}
+
+/* Secret Triple-Click Page View Counter */
+let clickCount=0,clickTimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){
+    clickCount=0;
+    const box=document.getElementById('busuanzi_box');
+    box.style.display=(box.style.display==='block')?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>
-"""
-
-with open("409 Blackboard 2.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("File written: 409 Blackboard 2.html")
