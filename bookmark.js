@@ -488,3 +488,57 @@ const CONFIG = {
     attachToQuestions();
   }
 })();
+// === Sticky Nav 往下滑自動隱藏、往上滑自動顯示 ===
+(function initAutoHideNav() {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+
+  // 注入隱藏與平滑過渡樣式
+  const style = document.createElement('style');
+  style.textContent = `
+    nav {
+      transition: transform 0.25s ease-in-out;
+      will-change: transform;
+    }
+    nav.nav-hidden {
+      transform: translateY(-100%);
+    }
+  `;
+  document.head.appendChild(style);
+
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  // 靈敏度設定（可依手感微調）
+  const TOP_SAFE_ZONE = 80; // 距離頁面頂端 80px 內永遠顯示
+  const HIDE_DELTA = 15;    // 往下滑超過 15px 才隱藏
+  const SHOW_DELTA = 12;    // 往上滑超過 12px 才顯示
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+
+    window.requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      const diff = currentY - lastY;
+
+      // 1. 在頁面最上方（含 iOS 頂部回彈）時強制顯示
+      if (currentY <= TOP_SAFE_ZONE) {
+        nav.classList.remove('nav-hidden');
+        lastY = currentY;
+      }
+      // 2. 往下滑超過門檻 -> 隱藏
+      else if (diff > HIDE_DELTA) {
+        nav.classList.add('nav-hidden');
+        lastY = currentY;
+      }
+      // 3. 往上滑超過門檻 -> 顯示
+      else if (diff < -SHOW_DELTA) {
+        nav.classList.remove('nav-hidden');
+        lastY = currentY;
+      }
+
+      ticking = false;
+    });
+  }, { passive: true });
+})();
