@@ -3,377 +3,656 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>506 Blackboard</title>
+<title>506 Blackboard — I Have a Dream 完整詳解與互動練習</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--supp-bg:#2a2822}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:28px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+body.is-completed #completed-badge{display:inline-block}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.88rem;color:var(--fg)}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--acc);color:#fff}
+.btn.active{background:var(--acc);color:#fff}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.ok:hover,.btn.ok.active{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
 nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
 .pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.para{margin-bottom:12px}
+.para:last-child{margin-bottom:0}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
 .en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-size:1rem;font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 12px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--acc)}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:600}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:8px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.92rem}
+.supp ul{margin:4px 0 0;padding-left:20px}
+.supp li{margin:4px 0}
+code{background:color-mix(in srgb,var(--acc) 10%,transparent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+s{color:var(--no);text-decoration-thickness:2px}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:8px;border:1px solid var(--line);font-size:.95rem;transition:.15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
 ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op i.mark{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.mark{color:var(--ok)}li.no i.mark{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+.gbox{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gbox-title{font-weight:700;color:var(--acc);margin-right:auto}
+.gbox-res{width:100%;font-size:.94rem;font-weight:600;color:var(--fg)}
+.trans-input{width:100%;padding:9px 12px;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:1rem/1.5 Georgia,"Times New Roman",serif}
+.trans-input:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.trans-ans{margin-top:6px;padding:8px 12px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:4px solid var(--ok);border-radius:0 6px 6px 0;font-size:.95rem}
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-counter{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.mark,
+body.practice-mode ul.op small{display:none !important}
+body.practice-mode .bl:not(.revealed){color:transparent;user-select:none;min-width:64px;display:inline-block;text-align:center}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode ul.op li{cursor:pointer;border-color:var(--line);background:var(--card)}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.picked{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:600}
+body.practice-mode ul.op li.graded-ok{border-color:var(--ok) !important;background:color-mix(in srgb,var(--ok) 15%,transparent) !important}
+body.practice-mode ul.op li.graded-no{border-color:var(--no) !important;background:color-mix(in srgb,var(--no) 14%,transparent) !important}
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .supp,
+body.practice-mode .q.graded .tag,
+body.practice-mode .q.graded .zh,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.mark,
+body.practice-mode .q.graded ul.op small{display:revert !important}
+body.practice-mode .q.trans-graded .trans-ans,
+body.practice-mode .q.trans-graded .clue,
+body.practice-mode .q.trans-graded .note{display:block !important}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>506 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>506 Blackboard — I Have a Dream</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>每題含：行數來源 → 考點與詞性標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答「為何錯／如何才對」剖析 → 完整黑板補充</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「進入練習模式」可隱藏答案、翻譯與解析，直接點選選項或輸入翻譯作答，並按區段或全卷批改。雙擊單字或點擊題號旁書籤（搭配 <code>bookmark.js</code>）即可收藏至個人複習清單。
+  </div>
+  <div class="ctrl-bar">
+    <button class="btn" id="pm-toggle">🎯 進入練習模式</button>
+    <button class="btn ok" id="complete-btn">☐ 標記為已完成</button>
+    <a class="btn" href="review.html">📚 錯題與單字複習</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger" style="cursor:default">限定用途教學教材。</span>本詳解為教學輔助，題目版權屬原出版單位。<br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="secret-counter">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
-function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
-}
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
-const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
-}
-
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
 const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+const pas=(title,paras,note)=>'<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 
-/* === Part 1: L1 ~ L107 課文講解與非題目句子依序呈現 === */
-const h1 = '<h2 id="p1">L1 ~ L107 課文講解 (I Have a Dream)</h2>' + [
-  card("L1", ["慣用搭配與語意精析", "treat A as equals 把…當作地位平等的人對待"], "C",
-    st("On August 28, 1963, Martin Luther King, Jr., marched to the Lincoln Memorial in Washington, DC and delivered a historic speech before a crowd of over 250,000 people. In that speech, King outlined his hopes for the future—a time when racism would end and African Americans would be treated by whites [[L1|as equals]].", "1963 年 8 月 28 日，馬丁・路德・金恩二世遊行至華盛頓特區的林肯紀念堂，在超過二十五萬名群眾面前發表了一場歷史性的演說。在那場演說中，金恩勾勒出他對未來的希望——一個種族歧視終結、非裔美國人被白人當作地位平等的人來對待的時代。") +
-    clue("注意 <code>equally</code> 與 <code>as equals</code> 的細膩語意差異：<br>• <code>equal</code> (n.)：地位同等之人（8. L7）；<code>treat A as B</code>：把 A 當作 B 來看待（7. L6）。<br>• 若說 <code>African Americans would be treated by whites equally</code>：只代表「所有黑人被白人一視同仁地對待（沒有哪個黑人比較尊貴，就算全部黑人都一起被白人平等地虐待也叫 treated equally）」，並未表達「黑人與白人地位平等」！<br>• <code>African Americans would be treated by whites <b>as equals</b></code>：才是「黑人被白人當作（與白人自己）<b>地位平等的人</b>來對待」！") +
-    ops([
-      ["to equal", "2%", "動詞「等同於、比得上」，不合 treat 用法。"],
-      ["equally", "73%", "超高誤答率！忽略主詞只有 African Americans（而非 Everyone），需用 <code>as equals</code> 才能表達「被白人視為與白人地位對等的人」。"],
-      ["as equals", "23%", "作為地位平等的人（<code>treat sb as equals</code>）。"],
-      ["to be equaled", "2%", "被比得上、被追平。"]
+const ANS_MAP={};
+const PICKS={};
+
+function ops(qnum,list,ans){
+  ANS_MAP[qnum]=ans;
+  return '<ul class="op" data-q="'+qnum+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=ans.indexOf(ch)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-q="'+qnum+'" data-ch="'+ch+'" onclick="pickOp('+qnum+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（班級選答率 '+o[1]+'）</small>':'')+' <i class="mark">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+
+function card(n,src,topic,pos,ans,body){
+  const ansLabel=ans.length>1?ans.split('').join(' / '):ans;
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+src+'</span><span class="tag">考點：'+topic+'</span><span class="tag pos">詞性需求：'+pos+'</span><span class="ans">答案：'+ansLabel+'</span></summary><div class="qb">'+body+'</div></details>';
+}
+
+function transCard(id,num,src,topic,zhPrompt,refHtml,clueHtml,noteHtml){
+  return '<details class="q trans-q" id="t'+num+'" open><summary><span class="n">'+id+'</span><span class="tag src">'+src+'</span><span class="tag">考點：'+topic+'</span><span class="ans">翻譯練習</span></summary><div class="qb">'
+    +'<div class="prompt-text">'+num+'. '+zhPrompt+'</div>'
+    +'<input type="text" class="trans-input" id="ti-'+num+'" placeholder="請在此輸入英文翻譯練習...">'
+    +'<div class="trans-ans"><b>參考譯文：</b>'+refHtml+'</div>'
+    +(clueHtml?clue(clueHtml):'')
+    +(noteHtml?'<div class="note"><b>老師紅筆訂正與補充：</b>'+noteHtml+'</div>':'')
+    +'</div></details>';
+}
+
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="gbox" id="gbox-'+gid+'"><span class="gbox-title">📝 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span>'
+    +'<button class="btn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button>'
+    +'<button class="btn" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button>'
+    +'<div class="gbox-res" id="gres-'+gid+'"></div></div>';
+}
+
+const ALL_GROUPS=[['p1',1,16,6.25]];
+
+/* === Part 1: L1 ~ L107 課文講解與隨堂測驗 === */
+const h1 = '<h2 id="p1">Part 1：L1 ~ L107 課文講解 (I Have a Dream)</h2>' + [
+
+  card(1, "L1 (挑戰題 1)", "慣用搭配與語意精析 (treat A as equals)", "介系詞片語 (as + N.)", "C",
+    st("On August 28, 1963, Martin Luther King, Jr., marched to the Lincoln Memorial in Washington, DC and delivered a historic speech before a crowd of over 250,000 people. In that speech, King outlined his hopes for the future—a time when racism would end and African Americans would be treated by whites [[1|as equals]].",
+       "1963 年 8 月 28 日，馬丁・路德・金恩二世遊行至華盛頓特區的林肯紀念堂，在超過二十五萬名群眾面前發表了一場歷史性的演說。在那場演說中，金恩勾勒出他對未來的希望——一個種族歧視終結、非裔美國人被白人當作地位平等的人來對待的時代。") +
+    clue("本題關鍵在於辨析 <code>equally</code>（副詞）與 <code>as equals</code>（介系詞片語）的精確語意差異：<br>• 句型：<code>treat A as B</code>（把 A 當作 B 來看待），被動為 <code>A be treated as B</code>；<code>equal</code> 當名詞指「地位同等之人」。<br>• 主詞只有 <code>African Americans</code>，若填 <code>equally</code>，語意只表示「所有黑人被白人一視同仁地對待（沒有哪個黑人比較尊貴）」，無法表達「黑人與白人地位對等」；唯有 <code>as equals</code> 才表示「被白人當作（與白人自己）地位平等的人來對待」。") +
+    ops(1, [
+      ["to equal", "2%", "<b>為何錯：</b><code>equal</code> 當動詞意為「等同於、比得上」，但 <code>treat</code> 後方不接不定詞 <code>to V</code> 當補語，結構不合法。<br><b>如何才對：</b>動詞 <code>equal</code> 應直接作謂語或被動，例：<i>His achievements in the field of science cannot be easily equaled by others.</i>（他在科學領域的成就不容易被其他人超越。）"],
+      ["equally", "73%", "<b>為何錯：</b>超高陷阱題！主詞僅為 <code>African Americans</code>（不含白人），寫 <code>be treated by whites equally</code> 僅指「黑人彼此之間被白人一視同仁地對待」，未表達「黑白地位平等」。<br><b>如何才對：</b>若主詞涵蓋所有人，即可用 <code>equally</code>，例：<i>In a fair society, everyone should be treated equally, regardless of their background.</i>（在公平的社會中，每個人都應該被平等對待，不論其背景為何。）"],
+      ["as equals", "23%", "正確！<code>treat sb as equals</code> 表示「把某人當作地位平等的夥伴／人來對待」。例：<i>The two nations sat down for negotiations as equals, seeking a diplomatic solution.</i>（這兩個國家作為平等的夥伴坐下來談判，尋求外交解決方案。）"],
+      ["to be equaled", "2%", "<b>為何錯：</b><code>to be equaled</code> 意為「被比得上、被追平」，放入 <code>treated by whites</code> 後面語意與文法皆不通。<br><b>如何才對：</b>常搭配 <code>has yet to be equaled</code>，例：<i>The record-breaking performance by the athlete has yet to be equaled by any competitor.</i>（這位運動員的刷新紀錄表現還未被任何競爭對手比得上。）"]
     ], "C") +
-    passage("2. L1 ~ 8. L7 補充例句", [[
-      ["(A) His achievements in the field of science cannot be easily equaled by others.", "他在科學領域的成就不容易被其他人追平（超越）。"],
-      ["(B) In a fair society, everyone should be treated equally, regardless of their background.", "在公平的社會中，每個人都應該被平等對待，不論其背景為何。"],
-      ["(C) The two nations sat down for negotiations as equals, seeking a diplomatic solution.", "這兩個國家作為地位平等的夥伴坐下來談判，尋求外交解決方案。"],
-      ["(D) The record-breaking performance by the athlete has yet to be equaled by any competitor.", "這位運動員破紀錄的表現尚未被任何競爭對手追平。"],
-      ["3. L2 march (1) 遊行；行軍 (2) walk determinedly and angrily 生氣地走：She marched in and demanded an apology.", "她氣沖沖地走進來要求道歉。"],
-      ["4. L3 make/give/deliver a speech 做演講 ｜ 5. L5 a time when... = a time in which = a future in which ｜ 6. blacks = black people (negro 為舊時稱呼，現代具冒犯性)；黃種人 Asian", "課文用法整理。"],
-      ["7. L6 treat A as B 表「把 A 當作 B 來看待」：The B&B owner treats his guests as his own family.", "這位民宿老闆把客人當作自己的家人對待。"]
-    ]])
-  ),
-
-  card("L7", ["turn out 三大句型結構", "S + turned out to be..."], "C",
-    st("[[L7|That speech turned out]] to be a decisive moment in the civil rights movement.", "那場演說結果成為民權運動中的一個決定性時刻。") +
-    clue("觀察空格後面直接接的是不定詞 <code><b>to be</b> a decisive moment...</code>，而且整句話沒有其他動詞或子句！<br><code>turn out</code> 三種句型對照：<br>1. <code><b>S + turn out</b> + to be...</code>（單一主詞 + 動詞 + 不定詞）<br>2. <code><b>It turns out that</b> + S + V...</code>（that 後面必須是完整動詞 <code>was</code> 而非 to be！）<br>3. <code><b>As it turned out,</b> S + V...</code>（As 引導從屬子句，逗號後還必須有另一個主要子句！）") +
-    ops([
-      ["As that speech turned out", "11%", "As 是連接詞，後面必須有第 2 個句子與動詞，不能只接 to be。"],
-      ["It turned out that the speech", "10%", "that 子句內必須有完整動詞 <code>was</code>（不可接 to be）。"],
-      ["That speech turned out", "79%", "構成 <code>That speech (S) turned out (V) to be...</code>。"],
-      ["With that speech turned out", "0%", "介系詞片語，會導致整句話沒有動詞。"]
-    ], "C") +
-    passage("9. L7 補充例句", [[
-      ["Everyone thought the quiet new student was unfriendly, but she turned out to be the most loyal friend I've ever had.", "大家都以為那位安靜的新同學不友善，但她結果卻是我有過最忠實的朋友。"],
-      ["As it turned out, they were both right. / As it turned out, he passed the exam quite easily.", "結果證明，他們兩個都是對的。／結果他相當輕鬆地通過了考試。"],
-      ["It turned out that (= As it turned out,) she had known him when they were children.", "原來她小時候就認識他了。"]
-    ]])
-  ),
-
-  card("L8", ["省略 If 之假設倒裝", "Had + S + not + p.p."], "D",
-    st("[[L8|Had]] Dr. King not made the speech, the United States might not have introduced a series of laws to grant new rights to African Americans within just a few years.", "要是當時金恩博士沒有發表那場演說，美國可能就不會在短短幾年內推出一連串賦予非裔美國人新權利的法律。") +
-    clue("觀察空格後面已經有主詞 <code>Dr. King</code> 以及否定過去分詞 <code>not made the speech</code>！<br>原句為 <code>If Dr. King had not made the speech</code>，省略 <code>If</code> 後將助動詞 <code>Had</code> 移至句首倒裝：<code><b>Had</b> Dr. King not made the speech</code>（= <code>Had it not been for / Without / But for Dr. King's speech</code>）。<br>11. L11：<code>within</code> 在…（時間、範圍）之內：<i>You should learn to live within your means.</i>（量入為出；<code>means</code> 財富/方法/工具，單複同形；<code>riches</code> 財富，複數）。") +
-    ops([
-      ["Had it not been", "10%", "缺少介系詞 <code>for</code>，且後方是子句 <code>Dr. King not made...</code> 而非名詞片語。"],
-      ["If it had not been for", "30%", "<code>If it had not been for</code> 後面只能接<b>名詞片語</b>（如 <i>Dr. King's speech</i>），不能接 <code>Dr. King not made the speech</code>！"],
-      ["Should", "6%", "Should 用於萬一假設（後接原形 make），不接過去分詞 made。"],
-      ["Had", "55%", "省略 If 的過去完成式假設倒裝：<code>Had + S + not + p.p.</code>。"]
-    ], "D")
-  ),
-
-  card("L12", ["介系詞 + 複合關係代名詞", "in what (= in the demonstration that)"], "D",
-    st("I am happy to join with you today [[L12|in what]] will go down in history as the greatest demonstration for freedom in the history of our nation.", "我很高興今天能與你們一起參與這場將在歷史上留名、成為我國歷史上最偉大爭取自由示威遊行的盛會。") +
-    clue("1. <code>join (with) sb <b>in</b> + 活動</code>（與某人一起參與某活動）。<br>2. 空格前面是時間副詞 <code>today</code>（<b>沒有先行詞名詞</b>！），而空格後面直接接動詞 <code>will go down in history...</code>（缺主詞！），故必須用包含先行詞的複合關係代名詞 <code>what</code>（= <code>the thing/demonstration that</code>），合起來即為 <code>in what</code>！") +
-    ops([
-      ["when", "19%", "when 後面必須接完整子句（S + V），但後面缺主詞。"],
-      ["which", "53%", "超高誤答率！前面是 <code>you today</code>，沒有先行詞名詞可供 which 修飾，且缺介系詞 in！"],
-      ["in which", "15%", "前面沒有先行詞名詞，且 in which 後面必須接完整子句（S + V）。"],
-      ["in what", "13%", "<code>in + what (= the demonstration that) will go down in history...</code>。"]
-    ], "D")
-  ),
-
-  card("L15", ["介系詞 + 所有格關係代名詞", "in whose symbolic shadow"], "C",
-    st("Five score years ago, a great American, [[L15|in whose]] symbolic shadow we stand today, signed the Emancipation Proclamation.", "一百年前，一位偉大的美國人——今天我們就站在他象徵性的庇蔭之下——簽署了《解放奴隸宣言》。") +
-    clue("結構拆解：主詞是 <code>a great American</code>（指林肯總統，因為紀念集會就辦在林肯紀念堂林肯雕像前），主要動詞是最後面的 <code>signed the Emancipation Proclamation</code>。<br>兩個逗號中間為非限定關係子句：還原為 <code>and we stand <b>in his</b> symbolic shadow today</code>。<br>因為「连接詞 + 所有格（<code>and + his</code>）」＝ <code><b>whose</b></code>，連同前面的介系詞 <code>in</code> 一起移到關係子句句首，即為 <code><b>in whose</b> symbolic shadow we stand today</code>！") +
-    ops([
-      ["in that", "7%", "in that 表「因為」，且 symbolic shadow 前缺所有格。"],
-      ["where", "23%", "若選 where，後面的名詞 <code>symbolic shadow</code> 就會懸空沒有介系詞與所有格連接。"],
-      ["in whose", "45%", "<code>= and in his (symbolic shadow)</code>，介系詞 in + 所有格關代 whose。"],
-      ["in which", "25%", "which 是主格或受格，不能修飾無冠詞的名詞片語 symbolic shadow（需用所有格 whose）。"]
-    ], "C") +
-    passage("14. L15 ~ 18. L20 課文與補充例句", [[
-      ["14. L15 score = 20（Five score years ago = 100 年前，呼應林肯《蓋茲堡演說》the Gettysburg Address 開頭名句：“Four score and seven years ago our fathers brought forth, on this continent, a new nation...” 八十七年前…）。", "演說典故與數字用法。"],
-      ["15. L15 score, hundred, thousand, million, billion, dozen, ton 用法：前有數字不加 s（Five score years）；前無數字加 s + of（scores of people 許多人）。", "數量詞複習。"],
-      ["16. L17 This momentous decree came as a great beacon light of hope to millions of Negro slaves who had been seared in the flames of withering injustice.", "這道重大的法令對於數百萬在令人畏縮的不公烈焰中備受煎熬的黑奴而言，宛如一座巨大的希望燈塔。"],
-      ["come as a surprise / relief / blow, etc. (to sb) ≒ be a surprise / relief / blow (to sb)：The decision came as a great relief to us all. / The news will come as no surprise to his colleagues.", "這項決定讓我們所有人都如釋重負。／這則消息對他的同事來說一點也不意外。"],
-      ["17. L19 withering adj. 令人畏縮的（wither vi. 枯萎 / vt. 使枯萎；使畏縮）", "字彙註解。"],
-      ["18. L20 It came as a joyous daybreak to end the long night of their captivity.", "它宛如歡樂的破曉黎明，終結了他們漫長的黑夜囚禁歲月。"]
-    ]])
-  ),
-
-  card("L22", ["修辭平行意象與字彙", "chains of discrimination 歧視的枷鎖"], "B",
-    st("But one hundred years later, the Negro still is not free. One hundred years later, the life of the Negro is still sadly crippled by the manacles of segregation and the [[L22|chains]] of discrimination.", "但一百年後的今天，黑人依然沒有獲得自由。一百年後的今天，黑人的生活依然悲慘地受到種族隔離的手銬與種族歧視的枷鎖所桎梏。") +
-    clue("觀察前面的平行暗喻修辭：<code>the <b>manacles</b> (手銬、鐐銬) of segregation</code>，後方對應的即是「歧視的鎖鏈／枷鎖（<code>the <b>chains</b> of discrimination</code>）」！<br>20. L24 字根：<code>segregation</code>（種族隔離）：<code>se- = apart</code>（分開）+ <code>greg- = group</code>（群體，如 <code>gregarious</code> 合群的／群居的）。") +
-    ops([
-      ["forms", "23%", "形式（缺乏與 manacles 呼應的枷鎖比喻意象）。"],
-      ["chains", "60%", "鎖鏈、枷鎖（與前面的 <code>manacles</code> 手銬構成完美對仗修辭）。"],
-      ["grounds", "6%", "理由、根據（常作 <code>on the grounds of</code>）。"],
-      ["claims", "11%", "主張、指控。"]
-    ], "B") +
-    passage("19. L22 選項補充例句", [[
-      ["(A) Various forms of discrimination exist in society, including racial, gender, and age discrimination.", "社會上存在著各種形式的歧視，包括種族、性別與年齡歧視。"],
-      ["(C) Discrimination on the grounds of race or gender is unacceptable in any civilized society.", "基於種族或性別理由的歧視在任何文明社會中都是不可接受的。"],
-      ["(D) Individuals have the right to file claims of discrimination if they experience unequal treatment.", "如果個人遭受不平等待遇，有權提出歧視指控。"]
-    ]])
-  ),
-
-  card("L25", ["對比修辭與字彙", "poverty vs. material prosperity (物質繁榮)"], "C",
-    st("One hundred years later, the Negro lives on a lonely island of poverty in the midst of a vast ocean of material [[L25|prosperity]]. One hundred years later, the Negro is still languishing in the corners of American society and finds himself an exile in his own land. And so we’ve come here today to dramatize a shameful condition.", "一百年後的今天，黑人生活在汪洋般龐大物質繁榮包圍下的一座貧窮孤島上。一百年後的今天，黑人依然在美國社會的角落裡受苦萎靡，發現自己在自己的土地上成了流亡者。因此，我們今天來到這裡，將這種可恥的處境公諸於世。") +
-    clue("觀察強烈的對比修辭：<br>• <code>a lonely island</code>（孤島） ↔ <code>a vast ocean</code>（汪洋大海）<br>• <code>of <b>poverty</b></code>（貧窮） ↔ <code>of material <b>prosperity</b></code>（物質繁榮／富裕）！") +
-    ops([
-      ["properties", "23%", "物理或化學的「物質特性（material properties）」。"],
-      ["support", "25%", "物質支援。"],
-      ["prosperity", "38%", "物質繁榮、富裕（<code>material prosperity</code>，與前面的 <code>poverty</code> 貧窮形成強烈對比）。"],
-      ["conditions", "14%", "物質條件。"]
-    ], "C") +
-    passage("21. L25 ~ 26. L36 課文與補充例句", [[
-      ["(C) The government's economic policies aim to promote material prosperity and improve living standards.", "政府的經濟政策旨在促進物質繁榮並提升生活水準。"],
-      ["(A) Engineers study the material properties of different metals to determine their suitability for specific applications.", "工程師研究不同金屬的物質特性，以確定其對特定應用的適用性。"],
-      ["(B) Providing material support to those in need is a humanitarian responsibility.", "為有需要的人提供物質支援是一項人道責任。"],
-      ["(D) The study aimed to assess the material conditions of households in low-income neighborhoods.", "該研究旨在評估低收入社區家庭的物質條件。"],
-      ["22. L29 find + O + OC（OC 可為名詞、形容詞、分詞或介系詞片語）：John found the errand boy an asset to his company. (名詞) / Everybody found Shanice very pleasant. (形容詞) / The residents found trash piled up everywhere in their neighborhood park. (分詞) / Lena now finds herself in the same situation that her husband was in a year ago. (介片)", "find + O + OC 四種補語例句。"],
-      ["24. L32 演講原文：There are those who are asking the devotees of civil rights, “When will you be satisfied?” We can never be satisfied as long as the Negro is the victim of the unspeakable horrors of police brutality. (devotee = someone who is devoted to sth 熱衷支持者)", "有人問民權運動的追隨者：「你們什麼時候才會滿足？」只要黑人仍是警察暴行難以言喻之恐怖下的受害者，我們就永遠不會滿足。"],
-      ["25. L34 horrors (usu. pl. = shocking or frightening things)：Nuclear war is one of the horrors that face the modern world. (be faced with = face 面臨)", "核戰是現代世界所面臨的恐怖威脅之一。"],
-      ["26. L36 We can never be satisfied as long as our bodies, heavy with the fatigue of travel, cannot gain lodging in the motels of the highways and the hotels of the cities.", "只要我們因旅途勞頓而沉重的身軀，無法在公路旁的汽車旅館與城市裡的飯店獲得住宿，我們就永遠不會滿足。（lodging = accommodation 住宿：It's £90 a week for board and lodging 膳宿費每週 90 英鎊；呼應第 9 課 1962 年背景的《幸福綠皮書》Green Book！）"]
-    ]])
-  ),
-
-  card("L39", ["剝奪動詞搭配", "be stripped of 被剝奪…"], "D",
-    st("We cannot be satisfied as long as the Negro’s basic mobility is from a smaller ghetto to a larger one. We can never be satisfied as long as our children are [[L39|stripped]] of their self-hood and (our children are) robbed of their dignity by a sign stating: “For Whites Only.”", "只要黑人的基本流動只是從較小的貧民窟搬到較大的貧民窟，我們就無法滿足。只要我們的孩子因為一塊寫著「限白人專用」的告示牌，而被剝奪了自我認同並被奪走尊嚴，我們就永遠不會滿足。") +
-    clue("三大「剝奪、奪走」動詞片語（與後方的 <code>and robbed of their dignity</code> 平行對稱）：<br>主動：<code>deprive / strip / rob + sb (人) + <b>of</b> + sth (被奪走之物)</code><br>被動：<code>sb + be deprived / <b>stripped</b> / <b>robbed</b> + <b>of</b> + sth</code>（= lose 失去／被奪走）。") +
-    ops([
-      ["rid", "30%", "<code>be rid of</code> 意為「擺脫（不想要的壞事物）」，但自我認同（self-hood）是寶貴的事物，是被「剝奪（stripped of）」而非擺脫！"],
-      ["in favor", "7%", "<code>be in favor of</code> 支持、贊同。"],
-      ["in awe", "4%", "<code>be in awe of</code> 對…感到敬畏。"],
-      ["stripped", "59%", "<code>are stripped of their self-hood</code>（被剝奪了他們的自我人格與認同）。"]
-    ], "D") +
-    passage("27. L39 補充例句", [[
-      ["(A) After a thorough decluttering, I was finally rid of unnecessary belongings in my home.", "經過徹底斷捨離整理後，我終於擺脫了家中不必要的物品。"],
-      ["(B) Public opinion is generally in favor of investing in renewable energy sources.", "輿論普遍支持投資再生能源。"],
-      ["(C) The young musicians were in awe of the famous conductor they had the opportunity to work with.", "年輕音樂家們對有機會合作的著名指揮家心懷敬畏。"],
-      ["(D) After the scandal, the athlete was stripped of his medals and banned from competing.", "醜聞曝光後，該運動員被剝奪獎牌並禁止參賽。"],
-      ["A lot of these children have been deprived/stripped/robbed of a normal home life. / The courts cannot deprive/strip/rob me of the right to see my child.", "這些孩子中有許多人被剝奪了正常的家庭生活。／法院不能剝奪我探視孩子的權利。"]
-    ]])
-  ),
-
-  card("L41", ["介系詞 + 關代 + to VR", "nothing for which to vote"], "A",
-    st("We cannot be satisfied as long as a Negro in Mississippi cannot vote and a Negro in New York believes he has nothing [[L41|for which]] to vote.", "只要密西西比州的黑人無法投票，而且紐約州的黑人認為自己沒有任何值得投票支持的對象，我們就無法滿足。") +
-    clue("結構還原：<br><code>he has nothing [which he can vote <b>for</b>]</code><br>= <code>he has nothing [to vote <b>for</b>]</code><br>= <code>he has nothing [<b>for which</b> to vote]</code>（將介系詞 <code>for</code> 移至關係代名詞 <code>which</code> 之前，並保留不定詞 <code>to vote</code>）！<br>因為「投票支持（某候選人或理念）」是 <code>vote <b>for</b></code>，故選 <code>for which</code>。") +
-    ops([
-      ["for which", "70%", "<code>nothing for which to vote = nothing to vote for</code>（沒有值得投票支持的對象或目標）。"],
-      ["in which", "11%", "在某場所投票。"],
-      ["against which", "19%", "投票反對。"],
-      ["by which", "0%", "透過某種投票方式。"]
-    ], "A") +
-    passage("28. L41 選項補充例句", [[
-      ["(A) I have carefully considered the candidates, and I am still unsure for which to vote in the upcoming election.", "我仔細考慮了各候選人，但在即將到來的選舉中仍不確定該投給誰。"],
-      ["(B) The polling station is well-organized, providing a comfortable environment in which to vote.", "投票所規劃完善，提供舒適的投票環境。"],
-      ["(C) After thorough consideration, I have decided against which to vote on the proposed changes to the city's traffic regulations.", "深思熟慮後，我已決定對該市交通法規修改案投下反對票。"],
-      ["(D) The election committee discussed the various methods by which to vote, including both traditional and electronic options.", "選委會討論了各種投票方式，包括傳統與電子投票選項。"]
-    ]])
-  ),
-
-  card("L44", ["句型搭配", "not ... until 直到…才…"], "D",
-    st("No, no, we are not satisfied, and we will not be satisfied [[L44|until]] justice rolls down like waters, and righteousness (rolls down) like a mighty stream.", "不，不，我們並不滿足，而且我們永遠不會滿足，直到正義如水奔流，公義如浩瀚溪流般傾瀉而下。") +
-    clue("與前面的否定 <code>we will not be satisfied</code> 構成 <code>not ... until ...</code>（直到正義如水奔流，我們才會滿足）。<br>30. L47：<code>Let us not wallow in the valley of despair, I say to you today, my friends.</code>（<code>wallow in self-pity / despair / defeat = indulge in</code> 沉溺於自憐／絕望／挫敗之中：<i>His tired mind continued to wallow in self-pity.</i>）。") +
-    ops([
-      ["whereas", "3%", "然而。"],
-      ["since", "3%", "自從／既然。"],
-      ["as if", "7%", "彷彿。"],
-      ["until", "87%", "<code>not ... until</code> 直到…才…。"]
-    ], "D")
-  ),
-
-  card("L49", ["分詞片語搭配", "deeply rooted in 深植於…"], "B",
-    st("And so even though we face the difficulties of today and tomorrow, I still have a dream. It is a dream deeply [[L49|rooted]] in the American dream.", "因此，儘管我們面對今日與明日的種種困難，我依然有一個夢。這是一個深深植根於美國夢之中的夢想。") +
-    clue("注意空格前是 <code>It is a dream deeply ___ in...</code>（過去分詞片語 <code>(which is) deeply ___ in</code> 修飾 a dream）：<br>• <code>be (deeply) rooted in...</code>：深深植根於、根源於…（✔）<br>• <code>originate in / derive from</code>：當「起源於…」時為<b>主動不及物用法</b>，不可用被動過去分詞 <code>originated in / derived in</code>！") +
-    ops([
-      ["originated", "7%", "originate in 為主動不及物，不用過去分詞表被動。"],
-      ["rooted", "85%", "<code>(which is) deeply rooted in the American dream</code>（深深植根於美國夢）。"],
-      ["immersed", "0%", "沉浸於（通常指人沉浸於活動或文化中）。"],
-      ["derived", "7%", "derive 搭配介系詞 <code>from</code>（derive from），不搭配 in。"]
-    ], "B") +
-    passage("31. L49 選項補充例句", [[
-      ["(A) Many popular sayings and proverbs originate in folk wisdom and cultural traditions.", "許多通俗諺語起源於民間智慧與文化傳統。"],
-      ["(B) Her values and principles are rooted in her upbringing and cultural background.", "她的價值觀與原則根植於她的成長與文化背景。"],
-      ["(C) The students were fully immersed in the cultural exchange program, learning about traditions from around the world.", "學生們完全沉浸在文化交流計畫中，學習世界各地的傳統。"],
-      ["(D) The customs of the celebration derive from ancient rituals and practices.", "這項慶典的習俗源自古老的儀式與做法。"]
-    ]])
-  ),
-
-  card("L52", ["同位語名詞子句後移（短前長後）", "these truths ..., that all men are created equal"], "B",
-    st("I have a dream that one day this nation will rise up and live out the true meaning of its creed: “We hold these truths to be self-evident, [[L52|that]] all men are created equal.”", "我有一個夢，有一天這個國家將奮起，並實踐其立國信條的真正意義：「我們認為這些真理是不證自明的——人人生而平等。」") +
-    clue("《美國獨立宣言》（The Declaration of Independence, 1776）最著名的開頭句型：<br>「短前長後」原則：原結構為 <code>We hold (O: <b>these truths [that all men are created equal]</b>) (OC: <b>to be self-evident</b>).</code><br>因為後面還有好幾個平行的 <code>that</code> 同位語名詞子句（說明 <code>these truths</code> 的具體內容），為了避免受詞太長把受詞補語 <code>to be self-evident</code> 擠到太後面，故先講完受詞補語 <code>to be self-evident</code>，再用 <code>, <b>that</b> all men are created equal</code> 引出同位語名詞子句！") +
-    ops([
-      ["in which", "30%", "後方是說明 truths 的內容（同位語），而非在真理裡面做某事。"],
-      ["that", "19%", "引導名詞子句作 <code>these truths</code> 的同位語。"],
-      ["since", "37%", "常見誤答！「人人生而平等」本身就是那個不證自明的真理（truth）內容，不是原因！"],
-      ["so that", "15%", "表目的或結果，語意不合。"]
-    ], "B") +
-    passage("32. L52 ~ 35. L55 課文與補充例句", [[
-      ["《美國獨立宣言》(1776) 原文：We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.", "我們認為這些真理是不證自明的：人人生而平等，造物者賦予他們若干不可剝奪的權利，其中包括生命權、自由權和追求幸福的權利。"],
-      ["33. L53 hold / consider + O + (to be) + OC 把…視為：She was held to be one of the most talented actors of her time.", "她被公認為是她那個時代最有才華的演員之一。"],
-      ["34. L54 all men are created (X) equally → (O) equal (= When all men are created, they are equal，主詞相同時省略「連接詞 + 主詞 + be」，保留主詞補語形容詞 equal！)", "重要文法觀念。"],
-      ["35. L55 I have a dream that one day on the red hills of Georgia, the sons of former slaves and the sons of former slave owners will be able to sit down together at the table of brotherhood.", "我有一個夢，有一天在喬治亞州的紅山丘上，昔日黑奴的後代與昔日奴隸主的後代，將能夠在手足情誼的桌旁並肩坐在一起。"]
-    ]])
-  ),
-
-  card("L58", ["同位語插入後之主要動詞", "even the state of Mississippi ... will be transformed"], "A",
-    st("I have a dream that one day even the state of Mississippi, a state sweltering with the heat of injustice, sweltering with the heat of oppression, [[L58|will be]] transformed into an oasis of freedom and justice.", "我有一個夢，有一天甚至連密西西比州——一個在不公的熱浪中煎熬、在壓迫的熱浪中煎熬的州——也將轉變為自由與正義的綠洲。") +
-    clue("結構剖析：在 <code>that</code> 子句中，主詞是 <code>even the state of Mississippi</code>，兩個逗號中間的 <code>, a state sweltering with the heat of injustice, sweltering with the heat of oppression,</code> 是修飾密西西比州的同位語，因此空格處需要填 that 子句的<b>主要動詞</b>（與前後段落的 <code>will rise up / will be able to...</code> 時態一致），故填 <code>will be</code>！") +
-    ops([
-      ["will be", "48%", "與整段 <code>I have a dream that one day ... will ...</code> 平行的未來被動式。"],
-      ["to be", "0%", "不定詞不能作 that 子句的主要動詞。"],
-      ["being", "30%", "常見誤答！分詞不能單獨作子句的主要動詞！"],
-      ["would be", "22%", "全段排比句主動詞為現在式 <code>I have a dream that one day...</code>，子句皆用真實未來式 <code>will</code> 而非過去式 would。"]
-    ], "A") +
-    passage("36. L60 補充例句", [[
-      ["sweltering = scorching = searing (adj. = extremely hot 酷熱難耐的)：High school students in Taiwan generally live in a hell sweltering with (incessant/endless) exams and tests.", "台灣的高中生普遍生活在一個充滿無盡大小考試煎熬的地獄裡。"],
-      ["with = because of（因為…而…）：They were trembling with fear. / Jack beamed with pleasure when he heard the news. / He was too weak with hunger to cry.", "他們因恐懼而顫抖。／傑克聽到消息時高興得眉開眼笑。／他餓到虛弱得哭不出來。"]
-    ]])
-  ),
-
-  card("L63", ["名句字彙辨析", "the content of their character 品格的內涵"], "C",
-    st("I have a dream that my four little children will one day live in a nation where they will not be judged by the color of their skin but by the content of their [[L63|character]].", "我有一個夢，我的四個年幼孩子有一天將生活在一個不以他們的膚色，而是以他們品格的內涵來評價他們的國家。") +
-    clue("金恩博士最廣為人知的千古名句：<code>not be judged by the color of their skin, but by the content of their <b>character</b></code>（不是依他們的膚色，而是依他們「品格／品性的內涵」來評斷）！<br><code>character vs. personality</code>：<br>• <code>character</code>：品格、品性（與道德、正直、是非對錯有關的內在人格特質，且與 <code>color</code> 構成頭韻 <b>c</b>olor / <b>c</b>ontent / <b>c</b>haracter！）<br>• <code>personality</code>：外在社交個性（如外向、害羞、幽默等，無關道德評判）") +
-    ops([
-      ["ratings", "3%", "評分、收視率／滿意度（如 <i>approval rating</i>）。"],
-      ["messages", "7%", "訊息。"],
-      ["character", "31%", "品格、品性（<code>the content of their character</code>）。"],
-      ["personality", "59%", "常見誤答！評斷一個人是否值得尊重是看其道德「品格（character）」，而非外向或內向的「社交個性（personality）」！"]
-    ], "C") +
-    passage("38. L63 ~ 53. L91 課文與補充例句完整收錄", [
-      [
-        ["There is a negative side to his character that you haven't seen yet. / It’s a small town of (great) character. / Despite their different personalities, they became best friends. / She is intelligent, hard-working and personable (adj. 外表與個性討人喜歡的).", "他品性中有消極的一面是你還沒見過的。／這是個很有特色的小鎮。／儘管個性不同，他們仍成為摯友。／她既聰明、勤奮又討人喜歡。"],
-        ["39. L64 not... but... 表「不是…而是…」，連接詞性相同的字詞：The whale is not a fish but a mammal. (N.) / The child is not stupid but naïve. (adj.) / The book was found not in my car but in my office. (介片) / The young man got what he wanted not because he was lucky but because he was determined. (副子) 【注意】此句型通常不用在動詞：(X) I won’t wait until tomorrow but do it now. → (O) I won’t wait until tomorrow. Instead, I’ll do it now.", "not A but B 對等結構與動詞限制。"],
-        ["40. L64 by 表「依據…(判斷)」：Never judge a book by its cover. / Her performance was amazing by any standard.", "切勿以貌取人。／以任何標準來看，她的表現都令人驚艷。"]
-      ],
-      [
-        ["41. L67 I have a dream that one day, down in Alabama, with its vicious racists, with its governor having his lips dripping with the words of “interposition” and “nullification”—one day right there in Alabama little black boys and black girls will be able to join hands with little white boys and white girls as sisters and brothers.", "我有一個夢，有一天在南方的阿拉巴馬州——儘管那裡有惡毒的種族主義者，儘管那裡的州長嘴裡滿是「州權干預」與「拒絕執行聯邦法」的言詞——有一天就在阿拉巴馬州那裡，黑人小男孩與小女孩將能與白人小男孩與小女孩如兄弟姊妹般手牽著手。"],
-        ["down = in / toward the south（在南方／往南）：They drove all the way down from Taipei to Kenting. / Now he's bought a villa down south (= in the south).", "他們一路從台北開車南下到墾丁。／現在他在南方買了一棟別墅。"],
-        ["42. & 43. L67 with + O + OC 表「附帶狀態／在…的情況下」：It is not polite to speak with your mouth full of food. / Esther sat under a tree with her head down. / The girl ran away with tears running down her cheeks. / The boy lay on the grass with his eyes closed. / The robber with a gun in his hand burst into the bank.", "with + O + OC 五種常見補語例句。"],
-        ["44. L68 使役動詞 have 三種補語：1. have + sb/sth + V-ing（使…持續處於某動作狀態）：The joke had the whole class roaring with laughter. / The strange object in the sky had the woman shouting “Aliens!” ｜ 2. have + sb + VR（= get sb to VR 叫/安排某人做）：The minister will have his press officer announce the news tomorrow. ｜ 3. have + sth + p.p.（安排讓某事被完成）：Don’t worry. I’ll have the report finished before the board meeting. / We had a burglar alarm fitted by a security company last year.", "have + O + V-ing / VR / p.p. 完整比較。"],
-        ["45. L68 drip (vi. 滴水) / be dripping (濕到滴水) / be dripping with (充滿著…)：Her boots were muddy and her hair was dripping. / The hand that held the gun was dripping with sweat. / The complaint letter was dripping with anger and accusation.", "她的靴子沾滿泥巴，頭髮濕得滴水。／握槍的手滿是汗水。／這封投訴信充滿了憤怒與指責。"]
-      ],
-      [
-        ["46. L75 I have a dream that one day every valley shall be exalted, and every hill and mountain shall be made low, the rough places will be made plain, and the crooked places will be made straight; and the glory of the Lord shall be revealed and all flesh shall see it together.", "我有一個夢，有一天每座深谷都將升起，每座山岡與高山都將被削平，崎嶇之地將成為平原，彎曲之處將被修直；主的榮耀將顯現，凡有血氣的眾生都將一同看見。"],
-        ["L76 shall (formal) 表示發言者的決心 (= will)：You shall receive all the money that is owed to you. / He shall be given a fair trial.", "你必定會收到所有欠你的錢。／他必定會獲得公平的審判。"],
-        ["47. L76 exalt = raise / praise（使升高；讚頌；字根 alt- = high：altitude 海拔高度、altar 祭壇/聖餐桌）：After a five-year courtship, he led her to the altar (= married her).", "經過五年的交往，他與她步入禮堂。"],
-        ["48. L81 all flesh 所有凡人、眾生（相對於神） vs. all human beings 全人類（相對於動物，或強調人性）", "聖經修辭用語。"],
-        ["49. L82 This is our hope, and this is the faith that I go back to the South with. (= ... the faith with which I go back to the South.)", "這是我們的希望，也是我帶回南方的信念。"],
-        ["50. L84 With this faith, we will be able to hew out of the mountain of despair a stone of hope. (hew/cut/carve A out of B 從 B 鑿/剪/雕刻出 A，因受詞 a stone of hope 較重要且為尾重排比，將 out of the mountain of despair 前置)：I cut this article out of a magazine for you. / The monument was hewn out of the side of a mountain.", "懷著這個信念，我們將能從絕望的高山中鑿出一塊希望之石。／我從雜誌上剪下這篇文章給你。／這座紀念碑是從山壁上鑿出來的。"],
-        ["51. L85 With this faith, we will be able to transform the jangling discords of our nation into a beautiful symphony of brotherhood.", "懷著這個信念，我們將能把我們國家刺耳的不和諧音，轉化為一首手足情誼的美麗交響曲。"],
-        ["52. L87 With this faith, we will be able to work together, to pray together, to struggle together, to go to jail together, to stand up for freedom together, knowing that we will be free one day. (★ 自由的雙重意涵：External Freedom 外在法律政治自由 vs. Internal Freedom 內在心靈解放：I unlocked the cage to set the prisoner free and realized that I was the prisoner.)", "懷著這個信念，我們將能一起工作、一起祈禱、一起奮鬥、一起入獄、一起為自由挺身而出，因為我們知道我們終有一天會獲得自由。"],
-        ["53. L91 And when this happens, when we allow freedom [to] ring, when we let it ring from every village and every hamlet (小村落), from every state and every city, we will be able to speed up that day when (= and on that day = on which) all of God’s children, black men and white men, Jews and Gentiles, Protestants and Catholics, will be able to join hands and sing in the words of the old Negro spiritual: Free at last! Free at last! Thank God Almighty, we are free at last!", "而當這一切發生時，當我們讓自由之聲響起，當我們讓它從每一個村莊與每一個小聚落、從每一州與每一座城市響起時，我們就能加速那一天的到來——屆時上帝所有的兒女，黑人與白人、猶太人與非猶太人、新教徒與天主教徒，將能攜手同唱那首古老的黑人靈歌：終於自由了！終於自由了！感謝全能的上帝，我們終於自由了！"]
-      ]
+    supp("L2 ~ L7 黑板重點整理", [
+      "<b>3. L2 march</b>：(1) 遊行；行軍 (2) <i>walk determinedly and angrily</i> 生氣地走：<i>She <b>marched</b> in and demanded an apology.</i>（她生氣地衝進來要求道歉。）",
+      "<b>4. L3 做演講搭配動詞</b>：<code>make / give / deliver a speech</code>（課文用 <code>delivered a historic speech</code>）。",
+      "<b>5. L5 關係副詞替換</b>：<code>a time when... = a time in which = a future in which</code>。",
+      "<b>6. 族群稱呼注意</b>：<code>blacks = black people</code>；<code>negro ☹</code>（舊時用語，現代具冒犯性）；黃種人用 <code>Asian</code>。",
+      "<b>7. L6 treat A as B</b>：表「把 A 當作 B 來看待」：<i>The B&amp;B owner treats his guests as his own family.</i>（這位民宿老闆把客人當作自己的家人對待。）",
+      "<b>8. L7 equal (n.)</b>：地位同等之人。"
     ])
   ),
 
-  card("L102", ["動詞片語與過去時態", "appealed to human emotions 打動人類情感"], "A",
-    st("Although Dr. King’s dream has yet to be fully realized, his speech did lead to significant change. His eloquence [[L102|appealed]] to human emotions, and his rhetorical skills awoke the consciences of many Americans who had ignored or condoned racial oppression.", "雖然金恩博士的夢想尚未完全實現，但他的演說確實帶來了重大的改變。他的雄辯口才打動（訴諸）了人類的情感，而他的修辭技巧喚醒了許多曾忽視或縱容種族壓迫的美國人的良知。") +
-    clue("1. 前後動詞皆為過去式（<code>did lead ... awoke ... had ignored</code>），選項中只有 <code>(A) appealed</code> 是過去式！<br>2. <code>appeal to human emotions</code> 表示「打動、觸動、訴諸於人類的情感」。") +
-    ops([
-      ["appealed", "21%", "過去式，構成 <code>appealed to human emotions</code>（打動人心、訴諸情感）。"],
-      ["cater", "7%", "迎合、滿足（時態錯誤，且語意不合）。"],
-      ["give rise", "69%", "超高誤答率！一來時態是現在式（與過去式 awoke 不合），二來「口才」不是「製造出人類原本沒有的情緒（give rise to）」，而是「打動／訴諸於（appealed to）」人們的情感！"],
-      ["adjust", "3%", "適應、調整（時態與語意皆錯）。"]
-    ], "A") +
-    passage("54. L102 選項補充例句", [[
-      ["(A) The charismatic speaker's words appealed to the emotions of the crowd.", "這位充滿魅力的演講者的話語打動了群眾的情感。"],
-      ["(B) The restaurant has a menu designed to cater to both vegetarians and meat lovers.", "這家餐廳的菜單設計同時滿足素食者與肉食愛好者。"],
-      ["(C) The new policy gave rise to a heated debate among the members of the committee.", "新政策在委員會成員間引發了激烈辯論。"],
-      ["(D) After the upgrade, users need to adjust to the new interface of the software.", "升級後，使用者需要適應軟體的新介面。"]
-    ]])
+  card(2, "L7", "turn out 三大句型與子句結構", "主詞 + 動詞 (S + V)", "C",
+    st("[[2|That speech turned out]] to be a decisive moment in the civil rights movement.",
+       "那場演說結果成為民權運動中的一個決定性時刻。") +
+    clue("觀察空格後方直接接不定詞 <code>to be a decisive moment...</code>，且全句沒有任何其他主要動詞！因此空格必須提供「主詞 + 主要動詞」以構成完整單句。<br><code>turn out</code> 三大核心句型：<br>1. <code>S + turn out + to be...</code>（單句，直接接不定詞 <code>to be</code>）<br>2. <code>It turns out that + S + V...</code>（<code>that</code> 引導完整子句，內需有限定動詞如 <code>was</code>）<br>3. <code>As it turned out, S + V...</code>（<code>As</code> 引導副詞子句，逗號後需有主要子句）") +
+    ops(2, [
+      ["As that speech turned out", "11%", "<b>為何錯：</b><code>As</code> 是從屬連接詞，引導副詞子句後，整句必須有第二個主要子句與動詞；此處後方只有 <code>to be</code>，缺少主要動詞。<br><b>如何才對：</b>可改為 <i>As it turned out, that speech was a decisive moment...</i> 或例句：<i>As it turned out, they were both right.</i>"],
+      ["It turned out that the speech", "10%", "<b>為何錯：</b><code>that</code> 引導名詞子句，內部必須有完整動詞，不能接不定詞 <code>to be</code>。<br><b>如何才對：</b>須將後方的 <code><s>to be</s></code> 改為過去式動詞 <code>was</code>：<i>It turned out that the speech <b>was</b> a decisive moment...</i>"],
+      ["That speech turned out", "79%", "正確！構成完整單句 <code>That speech (S) + turned out (V) + to be...</code>，意為「那場演說結果證明是…」。"],
+      ["With that speech turned out", "0%", "<b>為何錯：</b><code>With + O + OC</code> 是介系詞片語，不是主要子句，會導致整句話完全缺少主要動詞。<br><b>如何才對：</b>刪去 <code>With</code>，直接用主詞 + 動詞 <code>That speech turned out</code>。"]
+    ], "C") +
+    supp("9. L7 turn out 補充例句", [
+      "<b>turn out to be... 竟然是／原來是／結果證明是</b>：<i>Everyone thought the quiet new student was unfriendly, but she <b>turned out to be</b> the most loyal friend I've ever had.</i>",
+      "<b>As it turned out, S + V... 後來發現…；結果…；原來…</b>：<i><b>As it turned out</b>, they were both right.</i> ／ <i><b>As it turned out</b>, he passed the exam quite easily.</i>",
+      "<b>It turns out that... 原來…；後來發現…</b>：<i><b>It turned out that</b> she had known him when they were children.</i> (= <i><b>As it turned out</b>, she had known him when they were children.</i>)"
+    ])
   ),
 
-  card("L104", ["類比句型", "A is to B what/as C is to D"], "C, D",
-    st("“I Have a Dream” was to civil rights supporters [[L104|what / as]] a battle cry is to a warrior.", "《我有一個夢》之於民權支持者，就如同戰吼之於戰士一般。") +
-    clue("經典類比句型：<code>A is to B <b>what / as</b> C is to D</code>（A 之於 B，猶如 C 之於 D）。<br>句型推導：<br>① <i>Women are a puzzle to men.</i>（女人對男人而言就像個謎）<br>② <i>Greek is a puzzle to the world.</i> → 轉為名詞子句 <code>what Greek is to the world</code>（希臘文對世人而言是什麼）<br>③ 代入①的 <i>a puzzle</i> 並依短前長後原則將 <code>to men</code> 移前：<i>Women are <b>to men what</b> Greek is <b>to the world</b>.</i><br>56. L107：<i>The speech continues to inspire people to this day and will likely do so (= inspire people) as long as inequality exists.</i>") +
-    ops([
-      ["that", "15%", "不可用 that。"],
-      ["which", "3%", "不可用 which。"],
-      ["what", "18%", "標準用法：<code>A is to B what C is to D</code>。"],
-      ["as", "64%", "標準用法：<code>A is to B as C is to D</code>（what 與 as 皆正確）。"]
-    ], "CD")
-  )
+  card(3, "L8", "與過去事實相反假設語氣倒裝", "助動詞 (Had)", "D",
+    st("[[3|Had]] Dr. King not made the speech, the United States might not have introduced a series of laws to grant new rights to African Americans within just a few years.",
+       "要是當時金恩博士沒有發表那場演說，美國可能就不會在短短幾年內推出一連串賦予非裔美國人新權利的法律。") +
+    clue("主要子句動詞為 <code>might not have introduced</code>（與過去事實相反），且空格後已出現完整的主詞 <code>Dr. King</code> 與否定過去分詞 <code>not made the speech</code>。<br>原句為 <code>If Dr. King had not made the speech</code>，省略 <code>If</code> 後將助動詞 <code>Had</code> 移至句首倒裝，即為 <code>Had Dr. King not made the speech</code>。") +
+    ops(3, [
+      ["Had it not been", "10%", "<b>為何錯：</b>一來缺少介系詞 <code>for</code>，二來 <code>Had it not been for</code> 後方只能接「名詞片語」，不能接主詞 + 動詞分詞 <code>Dr. King not made the speech</code>。<br><b>如何才對：</b>須改為 <i>Had it not been <b>for Dr. King's speech</b>, ...</i>"],
+      ["If it had not been for", "30%", "<b>為何錯：</b>常見誤答！<code>If it had not been for</code>（= Without / But for）是介系詞結尾，後方只能接名詞，不能接 <code>Dr. King not made the speech</code>。<br><b>如何才對：</b>後方改為名詞片語：<i>If it had not been for <b>Dr. King's speech</b>, ...</i>"],
+      ["Should", "6%", "<b>為何錯：</b><code>Should + S + VR</code> 用於「萬一…」的未來假設倒裝，後方須接原形動詞 <code>make</code>，不能接過去分詞 <code>made</code>，且與後句過去假設 <code>might not have introduced</code> 時態衝突。<br><b>如何才對：</b>例：<i>Should it rain tomorrow, we will cancel the picnic.</i>"],
+      ["Had", "55%", "正確！省略 <code>If</code> 的過去完成式假設倒裝：<code>Had Dr. King not made the speech</code> (= <code>If Dr. King had not made the speech</code> = <code>Without / But for Dr. King's speech</code>)。"]
+    ], "D") +
+    supp("11. L11 within 與 means / riches 補充", [
+      "<b>within 在…（時間、範圍）之內</b>：<i>You should learn to <b>live within your means</b>.</i>（你應該學會量入為出。）",
+      "<b>*means</b>：財富／方法／工具（單複同形，必加 s）。",
+      "<b>riches</b>：財富（恆為複數）。"
+    ])
+  ),
+
+  card(4, "L12", "介系詞 + 複合關係代名詞 (in what)", "介系詞 + 複合關代", "D",
+    st("I am happy to join with you today [[4|in what]] will go down in history as the greatest demonstration for freedom in the history of our nation.",
+       "我很高興今天能與你們一起參與這場將在歷史上留名、成為我國歷史上最偉大爭取自由示威遊行的盛會。") +
+    clue("1. 動詞搭配：<code>join (with) sb <b>in</b> + 活動</code>（與某人一起參與某事），故空格必含介系詞 <code>in</code>。<br>2. 空格前是時間副詞 <code>today</code>（<b>缺少先行詞名詞</b>），空格後直接接動詞 <code>will go down...</code>（<b>缺少主詞</b>）。因此必須使用本身包含先行詞的複合關係代名詞 <code>what</code>（= <code>the thing/demonstration that/which</code>），合為 <code>in what</code>。") +
+    ops(4, [
+      ["when", "19%", "<b>為何錯：</b>關係副詞 <code>when</code> 後方必須接完整子句（<code>+ S + V</code>），但空格後直接接動詞 <code>will go down</code>，缺少主詞。<br><b>如何才對：</b>後方須補主詞，例如：<i>today when <b>we</b> gather here...</i>"],
+      ["which", "53%", "<b>為何錯：</b>超高誤答率！關係代名詞 <code>which</code> 前面必須有先行詞名詞，但此處前面是 <code>you today</code>（缺先行詞），且缺少 <code>join sb <b>in</b></code> 的介系詞 <code>in</code>。<br><b>如何才對：</b>補上介系詞與先行詞：<i>join with you today <b>in the demonstration which</b> will go down in history...</i>"],
+      ["in which", "15%", "<b>為何錯：</b><code>in which</code>（= where / when）前方需要先行詞，且後方須接完整子句（<code>+ S + V</code>），不能直接接動詞 <code>will go down</code>。<br><b>如何才對：</b>將 <code>which</code> 改為包含先行詞的 <code>what</code>：<code>in what</code>。"],
+      ["in what", "13%", "正確！<code>in what</code> = <code>in the thing/demonstration that/which</code>，既提供介系詞 <code>in</code>，又同時充當先行詞與後面子句的主詞。"]
+    ], "D")
+  ),
+
+  card(5, "L15", "介系詞 + 所有格關係代名詞 (in whose)", "介系詞 + 所有格關代", "C",
+    st("Five score years ago, a great American, [[5|in whose]] symbolic shadow we stand today, signed the Emancipation Proclamation.",
+       "一百年前，一位偉大的美國人——今天我們就站在他象徵性的庇蔭之下——簽署了《解放奴隸宣言》。") +
+    clue("主詞是 <code>a great American</code>（林肯總統），主要動詞是 <code>signed</code>。兩逗號之間為非限定關係子句，還原為並列句：<br>• <code>and we stand <b>in his</b> symbolic shadow today</code><br>• <code>and + his</code>（連接詞 + 所有格）= <code><b>whose</b></code>，連同介系詞 <code>in</code> 一併提前，成為 <code><b>in whose</b> symbolic shadow we stand today</code>。") +
+    ops(5, [
+      ["in that", "7%", "<b>為何錯：</b><code>in that</code> 為從屬連接詞，意為「因為」，放進逗號插入句中不合文法，且 <code>symbolic shadow</code> 前缺少所有格修飾。<br><b>如何才對：</b>改用所有格關代 <code>in whose</code>。"],
+      ["where", "23%", "<b>為何錯：</b>若填 <code>where</code>，後方名詞片語 <code>symbolic shadow</code> 既沒有介系詞引導，也沒有所有格修飾，會變成懸空多餘的名詞。<br><b>如何才對：</b>改用 <code>in whose</code> 修飾 <code>symbolic shadow</code>。"],
+      ["in whose", "45%", "正確！<code>in whose symbolic shadow we stand</code> = <code>and in his symbolic shadow we stand</code>（今天我們站在他象徵性的庇蔭之中）。"],
+      ["in which", "25%", "<b>為何錯：</b><code>which</code> 是主格或受格關代，不能當所有格來修飾沒有冠詞的名詞片語 <code>symbolic shadow</code>。<br><b>如何才對：</b>必須改用所有格關代 <code>whose</code>，即 <code>in whose</code>。"]
+    ], "C") +
+    supp("14. L15 ~ 18. L20 數量詞、典故與課文補充", [
+      "<b>14. L15 score = 20</b>：Five score years ago = 100 年前。呼應林肯《蓋茲堡演說》（<i>the Gettysburg Address</i>）：<i><b>Four score and seven years ago</b> our fathers brought forth, on this continent, a new nation...</i>（87 年前…）。",
+      "<b>15. L15 score, hundred, thousand, million, billion, dozen, ton 用法</b>：<br>(1) 前有數字、many 等字時，不需加 s：例 <code>2 dozen<s>s</s> eggs</code> / <code>3 hundred<s>s</s> people</code>。<br>(2) 前無數字時需加 s：例 <code>dozens of people</code> / <code>millions of dollars</code>。<br>(3) <code>tens of thousands of</code>（數萬）／<code>hundreds of thousands of</code>（數十萬）。★放在前面的只能是 <code>tens of</code> 或 <code>hundreds of</code>，其它一律不適用！",
+      "<b>16. L17 come as + N. (to sb) ≒ be + N. (to sb)</b>：<i>This momentous decree <b>came as a great beacon light of hope</b> to millions of Negro slaves who had been seared in the flames of withering injustice.</i><br>• <i>The decision <b>came as</b> (≒ was) a great relief to us all.</i><br>• <i>The news will <b>come as</b> (≒ be) no surprise to his colleagues.</i>",
+      "<b>17. L19 withering (adj.)</b>：令人畏縮的（<code>wither</code> vi. 枯萎；vt. 使…枯萎／使…畏縮）。",
+      "<b>18. L20 課文暗喻</b>：<i>It came as a joyous <b>daybreak</b> to end <b>the long night</b> of their captivity.</i>（它宛如歡樂的破曉，終結了他們漫長的黑夜囚禁。）"
+    ])
+  ),
+
+  card(6, "L22", "修辭平行意象與名詞字彙", "複數名詞 (N.)", "B",
+    st("But one hundred years later, the Negro still is not free. One hundred years later, the life of the Negro is still sadly crippled by the manacles of segregation and the [[6|chains]] of discrimination.",
+       "但一百年後的今天，黑人依然沒有獲得自由。一百年後的今天，黑人的生活依然悲慘地受到種族隔離的手銬與種族歧視的枷鎖所桎梏。") +
+    clue("前半句使用了具體的「束縛」暗喻：<code>crippled by the <b>manacles</b> (手銬、鐐銬) of segregation</code>，因此 <code>and</code> 後方必須填入能與 <code>manacles</code> 對仗呼應的束縛意象名詞 <code>chains</code>（鎖鏈、枷鎖）。") +
+    ops(6, [
+      ["forms", "23%", "<b>為何錯：</b><code>forms of discrimination</code>（歧視的形式）為抽象概念，無法與前面的 <code>crippled by the manacles</code>（被手銬桎梏）形成具體平行的暗喻修辭。<br><b>如何才對：</b>用於一般敘述，例：<i>Various forms of discrimination exist in society, including racial, gender, and age discrimination.</i>"],
+      ["chains", "60%", "正確！<code>the chains of discrimination</code>（歧視的枷鎖）與 <code>the manacles of segregation</code>（隔離的手銬）完美對仗。"],
+      ["grounds", "6%", "<b>為何錯：</b><code>grounds</code> 指「理由、根據」，無法「使生活殘廢／受桎梏（crippled by）」。<br><b>如何才對：</b>常與介系詞 <code>on</code> 連用，例：<i>Discrimination on the grounds of race or gender is unacceptable in any civilized society.</i>"],
+      ["claims", "11%", "<b>為何錯：</b><code>claims of discrimination</code> 指「歧視的主張／指控」，語意與前後文完全相反（指控是受害者提出的，不是壓迫黑人的枷鎖）。<br><b>如何才對：</b>例：<i>Individuals have the right to file claims of discrimination if they experience unequal treatment.</i>"]
+    ], "B") +
+    supp("20. L24 字根拆解", [
+      "<b>segregation</b>（種族隔離）：<code>se-</code> (= apart 分開) + <code>greg-</code> (= group 群體)。",
+      "同字根延伸：<code>gregarious</code>（合群的／群居的）。"
+    ])
+  ),
+
+  card(7, "L25", "對比修辭與字彙搭配", "不可數名詞 (N.)", "C",
+    st("One hundred years later, the Negro lives on a lonely island of poverty in the midst of a vast ocean of material [[7|prosperity]]. One hundred years later, the Negro is still languishing in the corners of American society and finds himself an exile in his own land. And so we’ve come here today to dramatize a shameful condition.",
+       "一百年後的今天，黑人生活在汪洋般龐大物質繁榮包圍下的一座貧窮孤島上。一百年後的今天，黑人依然在美國社會的角落裡受苦萎靡，發現自己在自己的土地上成了流亡者。因此，我們今天來到這裡，將這種可恥的處境公諸於世。") +
+    clue("利用強烈對比修辭解題：<br>• <code>a lonely island</code>（孤島） ↔ <code>a vast ocean</code>（汪洋大海）<br>• <code>of <b>poverty</b></code>（貧窮） ↔ <code>of material <b>prosperity</b></code>（物質繁榮／富裕）") +
+    ops(7, [
+      ["properties", "23%", "<b>為何錯：</b><code>material properties</code> 是物理／工程術語，意為「物質特性」，與「貧窮（poverty）」無法構成對比。<br><b>如何才對：</b>例：<i>Engineers study the material properties of different metals to determine their suitability for specific applications.</i>"],
+      ["support", "25%", "<b>為何錯：</b><code>material support</code> 意為「物質支援」，但演說意在凸顯美國整體社會的富裕與黑人貧窮的強烈反差，並非指白人提供大量物質支援。<br><b>如何才對：</b>例：<i>Providing material support to those in need is a humanitarian responsibility.</i>"],
+      ["prosperity", "38%", "正確！<code>material prosperity</code>（物質繁榮），與前文 <code>poverty</code> 形成鮮明對比。例：<i>The government's economic policies aim to promote material prosperity and improve living standards.</i>"],
+      ["conditions", "14%", "<b>為何錯：</b><code>material conditions</code>（物質條件）為中性詞，無法表達「富裕繁榮」以對比 <code>poverty</code>。<br><b>如何才對：</b>例：<i>The study aimed to assess the material conditions of households in low-income neighborhoods.</i>"]
+    ], "C") +
+    supp("22. L29 ~ 26. L36 課文與句型補充 (挑戰題 2 前後)", [
+      "<b>22. L29 find + O + OC</b>（OC 可為名詞、形容詞、分詞或介系詞片語）：<br>• 名詞：<i>John found the errand boy <b>an asset</b> to his company.</i><br>• 形容詞：<i>Everybody found Shanice very <b>pleasant</b>.</i><br>• 分詞：<i>The residents found trash <b>piled up</b> everywhere in their neighborhood park.</i><br>• 介系詞片語：<i>Lena now finds herself <b>in the same situation</b> that her husband was in a year ago.</i>",
+      "<b>24. L32 演講原文與字尾 -ee</b>：<i>There are those who are asking the <b>devotees</b> of civil rights, “When will you be satisfied?” We can never be satisfied as long as the Negro is the victim of the unspeakable horrors of police brutality.</i><br>• <code>devotee</code> = someone who is devoted to sth（cf. <code>employee</code> = someone who is employed）。",
+      "<b>25. L34 horrors (usu. pl.)</b> = shocking or frightening things：<i>Nuclear war is one of the <b>horrors</b> that face the modern world.</i>（<code>be faced with = face</code> 面臨）。",
+      "<b>26. L36 lodging</b> = accommodation = a place to stay：<i>We can never be satisfied as long as our bodies, <b>heavy with</b> the fatigue of travel, cannot gain lodging in the motels of the highways and the hotels of the cities.</i><br>• <i>It's £90 a week for <b>board and lodging</b> (= meals and a room).</i><br>• 參考電影：<i>Green Book《幸福綠皮書》</i>（背景 1962 年；“I Have A Dream” 演說為 1963/8/28）。"
+    ])
+  ),
+
+  card(8, "L39", "剝奪動詞片語與平行結構", "過去分詞 (p.p.)", "D",
+    st("We cannot be satisfied as long as the Negro’s basic mobility is from a smaller ghetto to a larger one. We can never be satisfied as long as our children are [[8|stripped]] of their self-hood and (our children are) robbed of their dignity by a sign stating: “For Whites Only.”",
+       "只要黑人的基本流動只是從較小的貧民窟搬到較大的貧民窟，我們就無法滿足。只要我們的孩子因為一塊寫著「限白人專用」的告示牌，而被剝奪了自我認同並被奪走尊嚴，我們就永遠不會滿足。") +
+    clue("觀察對等連接詞 <code>and</code> 後方的平行結構：<code>and robbed of their dignity</code>（被奪走尊嚴），因此空格需填入與 <code>robbed of</code> 同義、表「被剝奪…」的過去分詞 <code>stripped</code>（<code>be stripped of = be deprived of = be robbed of = lose</code>）。") +
+    ops(8, [
+      ["rid", "30%", "<b>為何錯：</b><code>be rid of</code> 意為「擺脫、去除（不想要的壞東西）」，但 <code>self-hood</code>（自我人格／認同）是珍貴的正面事物，不能說「擺脫」。<br><b>如何才對：</b>用於擺脫負擔或雜物，例：<i>After a thorough decluttering, I was finally rid of unnecessary belongings in my home.</i>"],
+      ["in favor", "7%", "<b>為何錯：</b><code>be in favor of</code> 意為「支持、贊同」，與後方 <code>robbed of their dignity</code> 及告示牌壓迫的語境完全不合。<br><b>如何才對：</b>例：<i>Public opinion is generally in favor of investing in renewable energy sources.</i>"],
+      ["in awe", "4%", "<b>為何錯：</b><code>be in awe of</code> 意為「對…感到敬畏／驚嘆」，語意不合。<br><b>如何才對：</b>例：<i>The young musicians were in awe of the famous conductor they had the opportunity to work with.</i>"],
+      ["stripped", "59%", "正確！<code>be stripped of sth</code> 意為「被剝奪、剝除某物」。例：<i>After the scandal, the athlete was stripped of his medals and banned from competing.</i>"]
+    ], "D") +
+    supp("27. L39 剝奪三兄弟句型", [
+      "主動：<code>deprive / strip / rob + sb + of + sth</code>（奪走某人的…）。例：<i>The courts cannot <b>deprive/strip/rob</b> me <b>of</b> the right to see my child.</i>",
+      "被動：<code>be deprived / stripped / robbed of = lose</code>（失去／被奪走）。例：<i>A lot of these children have <b>been deprived/stripped/robbed of</b> a normal home life.</i>"
+    ])
+  ),
+
+  card(9, "L44", "介系詞 + 關係代名詞 + to VR", "介系詞 + 關代", "A",
+    st("We cannot be satisfied as long as a Negro in Mississippi cannot vote and a Negro in New York believes he has nothing [[9|for which]] to vote.",
+       "只要密西西比州的黑人無法投票，而且紐約州的黑人認為自己沒有任何值得投票支持的對象，我們就無法滿足。") +
+    clue("結構推導（<code>to = 連 + S + 助</code>）：<br>• <code>he has nothing <b>which he can</b> vote <b>for</b></code><br>= <code>he has nothing <b>to</b> vote <b>for</b></code><br>= <code>he has nothing <b>for which</b> to vote</code>（將介系詞 <code>for</code> 移至 <code>which</code> 之前，形成正式書面語）。<br>「投票支持…」為 <code>vote for</code>，故選 <code>for which</code>。") +
+    ops(9, [
+      ["for which", "70%", "正確！<code>for which to vote</code> 表「為哪個候選人或選項投票」。例：<i>I have carefully considered the candidates, and I am still unsure for which to vote in the upcoming election.</i>"],
+      ["in which", "11%", "<b>為何錯：</b><code>in which to vote</code> 指「在某個地方／環境投票」，但先行詞是 <code>nothing</code>（沒有值得投票的對象／理念），不是地點。<br><b>如何才對：</b>先行詞改為場所，例：<i>The polling station is well-organized, providing a comfortable environment in which to vote.</i>"],
+      ["against which", "19%", "<b>為何錯：</b><code>against which to vote</code> 指「投票反對哪個提案」，但紐約黑人對體制絕望的是「沒有值得支持投票的對象（nothing to vote for）」。<br><b>如何才對：</b>例：<i>After thorough consideration, I have decided against which to vote on the proposed changes to the city's traffic regulations.</i>"],
+      ["by which", "0%", "<b>為何錯：</b><code>by which to vote</code> 指「透過哪種方式進行投票」，先行詞應為 <code>methods / ways</code>，不合 <code>nothing</code>。<br><b>如何才對：</b>例：<i>The election committee discussed the various methods by which to vote, including both traditional and electronic options.</i>"]
+    ], "A")
+  ),
+
+  card(10, "L44", "從屬連接詞 (not ... until)", "從屬連接詞 (Conj.)", "D",
+    st("No, no, we are not satisfied, and we will not be satisfied [[10|until]] justice rolls down like waters, and righteousness (rolls down) like a mighty stream.",
+       "不，不，我們並不滿足，而且我們永遠不會滿足，直到正義如水奔流，公義如浩瀚溪流般傾瀉而下。") +
+    clue("前句有明確否定 <code>we will <b>not</b> be satisfied</code>，搭配 <code>until</code> 構成 <code>not ... until ...</code>（直到…才…）。注意後半句 <code>and righteousness (rolls down) like a mighty stream</code> 省略了重複的動詞 <code>rolls down</code>。") +
+    ops(10, [
+      ["whereas", "3%", "<b>為何錯：</b><code>whereas</code> 表「然而、反之（對比）」，與否定詞 <code>not</code> 無法構成時間終點條件。<br><b>如何才對：</b>用於前後對比，例：<i>Some people prefer coffee, whereas others prefer tea.</i>"],
+      ["since", "3%", "<b>為何錯：</b><code>since</code> 表「自從…」或「既然…」，若填 <code>since</code> 會變成「既然正義如水奔流，我們就不會滿足」，語意完全顛倒。<br><b>如何才對：</b>用於原因或過去起點，例：<i>We have been fighting for justice since the movement began.</i>"],
+      ["as if", "7%", "<b>為何錯：</b><code>as if</code> 表「彷彿、好像」，不合「直到正義實現才滿足」的語意。<br><b>如何才對：</b>例：<i>He spoke as if he knew everything.</i>"],
+      ["until", "87%", "正確！<code>not ... until</code> 表示「直到正義如水奔流、公義如浩瀚溪流般傾瀉，我們才會滿足」。"]
+    ], "D") +
+    supp("30. L47 wallow in 補充", [
+      "<i>Let us not <b>wallow in</b> the valley of despair, I say to you today, my friends.</i>",
+      "<b>wallow in self-pity / despair / defeat</b>（= <code>indulge in</code>）：陷入自憐／絕望／失敗之中。例：<i>His tired mind continued to <b>wallow in</b> self-pity.</i>"
+    ])
+  ),
+
+  card(11, "L49", "過去分詞片語搭配 (be rooted in)", "過去分詞 (p.p.)", "B",
+    st("And so even though we face the difficulties of today and tomorrow, I still have a dream. It is a dream deeply [[11|rooted]] in the American dream.",
+       "因此，儘管我們面對今日與明日的種種困難，我依然有一個夢。這是一個深深植根於美國夢之中的夢想。") +
+    clue("空格修飾 <code>a dream</code>，為關係子句省略 <code>which is</code> 後的過去分詞片語：<code>a dream (which is) deeply ___ in the American dream</code>。<br>需選用可構成被動慣用語且搭配介系詞 <code>in</code> 的字詞：<code>be (deeply) rooted in</code>（深深植根於…）。") +
+    ops(11, [
+      ["originated", "7%", "<b>為何錯：</b><code>originate in</code>（起源於）是「不及物動詞片語」，主動用法即可，沒有被動式，因此不可用過去分詞 <code>originated in</code> 修飾名詞。<br><b>如何才對：</b>主動使用，例：<i>Many popular sayings and proverbs <b>originate in</b> folk wisdom and cultural traditions.</i>（若要改分詞片語則用主動 <code>originating in</code>）。"],
+      ["rooted", "85%", "正確！<code>be rooted in</code> 表「根植於…」。例：<i>Her values and principles <b>are rooted in</b> her upbringing and cultural background.</i>"],
+      ["immersed", "0%", "<b>為何錯：</b><code>be immersed in</code> 意為「沉浸於…」，主詞通常是「人」沉浸於活動、學習或環境中，不搭配抽象的「夢想（a dream）」。<br><b>如何才對：</b>例：<i>The students <b>were</b> fully <b>immersed in</b> the cultural exchange program, learning about traditions from around the world.</i>"],
+      ["derived", "7%", "<b>為何錯：</b><code>derive</code> 搭配的介系詞是 <code>from</code>（<code>derive from</code> 起源於），不能搭配題幹中的 <code>in</code>。<br><b>如何才對：</b>改用介系詞 <code>from</code>，例：<i>The customs of the celebration <b>derive from</b> ancient rituals and practices.</i>"]
+    ], "B")
+  ),
+
+  card(12, "L52", "同位語名詞子句後移（短前長後）", "名詞子句連接詞 (that)", "B",
+    st("I have a dream that one day this nation will rise up and live out the true meaning of its creed: “We hold these truths to be self-evident, [[12|that]] all men are created equal.”",
+       "我有一個夢，有一天這個國家將奮起，並實踐其立國信條的真正意義：「我們認為這些真理是不證自明的——人人生而平等。」") +
+    clue("引用 1776 年《美國獨立宣言》名句，採用「短前長後原則」：<br>• 原序：<code>We hold [O: these truths <b>that all men are created equal</b>] [OC: to be self-evident].</code><br>• 因為 <code>that all men are created equal</code> 是解釋 <code>these truths</code> 具體內容的<b>同位語名詞子句</b>，長度較長，為避免頭重腳輕而移至受詞補語 <code>to be self-evident</code> 之後。") +
+    ops(12, [
+      ["in which", "30%", "<b>為何錯：</b><code>in which</code>（在其中）用來引導形容詞子句，但後方 <code>all men are created equal</code> 並非「在這些真理裡面發生」，而是直接說明「真理的內容本身」，且 <code>in which</code> 與逗號後結構不合。<br><b>如何才對：</b>說明抽象名詞（truth, fact, belief, dream）的內容，須用同位語連接詞 <code>that</code>。"],
+      ["that", "19%", "正確！引導同位語名詞子句，說明 <code>these truths</code> 的內容（原文後面還有許多平行的 <code>that</code> 子句，故用複數 <code>truths</code>）。"],
+      ["since", "37%", "<b>為何錯：</b>最高誤答率！<code>since</code> 表「因為」，但「人人生而平等」是真理的<b>內容本身</b>，而非我們認為真理不證自明的「原因」。<br><b>如何才對：</b>改用同位語連接詞 <code>that</code>。"],
+      ["so that", "15%", "<b>為何錯：</b><code>so that</code> 表「以便、結果」，放進句中會變成「為了讓人人生而平等，我們認為這些真理不證自明」，邏輯不通。<br><b>如何才對：</b>改用同位語連接詞 <code>that</code>。"]
+    ], "B") +
+    supp("32. L52 ~ 35. L55 獨立宣言原文與重要文法", [
+      "<b>The Declaration of Independence《美國獨立宣言》(1776)</b>：<i>We hold these <b>truths</b> to be self-evident, <b>that</b> all men are created equal, <b>that</b> they are endowed by their Creator with certain unalienable（不可剝奪的）Rights, <b>that</b> among these are Life, Liberty and the pursuit of Happiness.</i>（原文中還有很多 that 子句，故用 truths）。",
+      "<b>33. L53 (L43) hold / consider + O + (to be) + OC 把…視為</b>：<i>She was <b>held to be</b> one of the most talented actors of her time.</i>",
+      "<b>34. L54 (L44) 主詞補語形容詞</b>：<code>all men are created (X) equally → (O) equal</code>（= <code><s>When</s> all men are created<s>, they are</s> equal</code>，主詞相同時可省略「連接詞 + 主詞 + be」）。",
+      "<b>35. L55 課文排比</b>：<i>I have a dream that one day on the red hills of Georgia, the sons of former slaves and the sons of former slave owners will be able to sit down together at the table of brotherhood.</i>"
+    ])
+  ),
+
+  card(13, "L58", "同位語插入後之主要動詞判斷", "助動詞 + be (will be)", "A",
+    st("I have a dream that one day even the state of Mississippi, a state sweltering with the heat of injustice, sweltering with the heat of oppression, [[13|will be]] transformed into an oasis of freedom and justice.",
+       "我有一個夢，有一天甚至連密西西比州——一個在不公的熱浪中煎熬、在壓迫的熱浪中煎熬的州——也將轉變為自由與正義的綠洲。") +
+    clue("抓出 <code>that</code> 子句的骨幹：<br>• 主詞 (S)：<code>even the state of Mississippi</code><br>• 插入同位語（修飾密西西比州）：<code>, a state sweltering with the heat of injustice, sweltering with the heat of oppression,</code><br>• 動詞 (V)：空格 + <code>transformed into...</code>。因主句為現在式 <code>I have a dream</code>，且全篇排比皆用未來式 <code>will</code> 表堅定信念，故填 <code>will be</code>。") +
+    ops(13, [
+      ["will be", "48%", "正確！作為 <code>that</code> 子句的主要動詞（未來被動式），與前後段 <code>will rise up / will be able to</code> 時態一致。"],
+      ["to be", "0%", "<b>為何錯：</b>不定詞 <code>to be</code> 無法當作子句的主要動詞，會導致整個 <code>that</code> 子句缺少動詞。<br><b>如何才對：</b>改用限定動詞 <code>will be</code>。"],
+      ["being", "30%", "<b>為何錯：</b>常見誤答！被前面兩個分詞 <code>sweltering</code> 誤導，但現在分詞 <code>being</code> 不能單獨作子句的主要動詞。<br><b>如何才對：</b>補上未來式助動詞 <code>will be</code>。"],
+      ["would be", "22%", "<b>為何錯：</b>主句為現在式 <code>I have a dream</code>，且金恩博士表達的是「必將實現的未來願景」，並非與現在相反的假設語氣，不應用過去式 <code>would be</code>。<br><b>如何才對：</b>改用真實未來式 <code>will be</code>。"]
+    ], "A") +
+    supp("36. L60 sweltering 與 with = because of", [
+      "<b>sweltering = scorching = searing (adj.) = extremely hot</b>：<i>High school students in Taiwan generally <b>live in a hell sweltering with</b> (incessant/endless) exams and tests.</i>",
+      "<b>with = because of（因為…）</b>：<br>• <i>They were trembling <b>with</b> fear.</i>（他們因恐懼而顫抖。）<br>• <i>Jack beamed <b>with</b> pleasure when he heard the news.</i>（*beam 愉快地微笑）<br>• <i>He was too weak <b>with</b> hunger to cry.</i>（他餓到沒力氣哭泣。）"
+    ])
+  ),
+
+  card(14, "L63 (挑戰題 3)", "易混淆名詞辨析 (character vs. personality)", "名詞 (N.)", "C",
+    st("I have a dream that my four little children will one day live in a nation where they will not be judged by the color of their skin but by the content of their [[14|character]].",
+       "我有一個夢，我的四個年幼孩子有一天將生活在一個不以他們的膚色，而是以他們品格的內涵來評價他們的國家。") +
+    clue("辨析 <code>character</code> 與 <code>personality</code>（兩者皆指許多特質的綜合體）：<br>• <code>character</code>（品性／品格）：指某人或事物所有與<b>道德、正直、對錯</b>有關的內在性格特質。<br>• <code>personality</code>（個性）：指與<b>人際互動、社交</b>有關的外在個性（自信、害羞、友善等）。<br>評斷一個人應看其「品格內涵」，且與前文構成頭韻（<b>c</b>olor / <b>c</b>ontent / <b>c</b>haracter），故選 <code>character</code>。") +
+    ops(14, [
+      ["ratings", "3%", "<b>為何錯：</b><code>ratings</code> 指「評分、滿意度、收視率」，不能說「評分的內涵（content of their ratings）」。<br><b>如何才對：</b>例：<i>the mayor's approval rating</i>（市長滿意度分數）。"],
+      ["messages", "7%", "<b>為何錯：</b><code>messages</code> 指「訊息」，不符合評價一個人內在價值的語境。<br><b>如何才對：</b>改用表示道德品格的 <code>character</code>。"],
+      ["character", "31%", "正確！<code>the content of their character</code>（品格的內涵）。例：<i>There is a negative side to his <b>character</b> that you haven't seen yet.</i> ／ <i>It's a small town of (great) <b>character</b>.</i>"],
+      ["personality", "59%", "<b>為何錯：</b>最高誤答率！<code>personality</code> 偏重社交層面的個性（內向、外向、活潑等），不涉及道德是非與內在品格。<br><b>如何才對：</b>用於人際個性差異，例：<i>Despite their different <b>personalities</b>, they became best friends.</i>（延伸：<code>personable</code> adj. 討人喜歡的：<i>She is intelligent, hard-working and <b>personable</b>.</i>）"]
+    ], "C") +
+    supp("39. L64 ~ 53. L91 課文核心文法與修辭全收錄", [
+      "<b>39. L64 not... but...（不是…而是…）</b>：連接詞性相同的字詞：<br>• 名詞：<i>The whale is not <b>a fish</b> but <b>a mammal</b>.</i><br>• 形容詞：<i>The child is not <b>stupid</b> but <b>naïve</b>.</i><br>• 介系詞片語：<i>The book was found not <b>in my car</b> but <b>in my office</b>.</i><br>• 副詞子句：<i>The young man got what he wanted not <b>because he was lucky</b> but <b>because he was determined</b>.</i><br>• 【注意】通常不用在動詞：<code>(X) I won't wait until tomorrow but do it now.</code> → <code>(O) I won't wait until tomorrow. <b>Instead</b>, I'll do it now.</code><br>• ★不一定會完美對等，因為許多人習慣把 <code>not</code> 放在助動詞後：<i>where they <b>will not</b> be judged <b>by the color of their skin</b> <b>but</b> <b>by the content of their character</b>.</i>（完美對等為：<i>where they will be judged <b>not by</b> the color of their skin <b>but by</b> the content of their character.</i>）",
+      "<b>40. L64 by 表「依據…（判斷）」</b>：<i>Never judge a book <b>by</b> its cover.</i> ／ <i>Her performance was amazing <b>by</b> any standard.</i>",
+      "<b>41. L67 down = in / toward the south</b>：<i>I have a dream that one day, <b>down in Alabama</b>, with its vicious racists, with its governor having his lips dripping with the words of “interposition” and “nullification”—one day right there in Alabama little black boys and black girls will be able to join hands with little white boys and white girls as sisters and brothers.</i><br>• <i>They drove all the way <b>down</b> from Taipei to Kenting.</i> ／ <i>Now he's bought a villa <b>down south</b> (= in the south).</i>",
+      "<b>42. &amp; 43. L67 with + O + OC（附帶狀態／在…的情況下）</b>：<br>• OC 可為形容詞、分詞或介系詞片語：<i>speak <b>with your mouth full of food</b></i> ／ <i>sat <b>with her head down</b></i> ／ <i>ran away <b>with tears running down her cheeks</b></i> ／ <i>lay <b>with his eyes closed</b></i> ／ <i>The robber <b>with a gun in his hand</b> burst into the bank.</i><br>• 課文結構拆解：<code>with its vicious racists (O1), with its governor (O2) having (OC) his lips dripping with...</code> = <code>with its vicious racists <b>and</b> its governor having his lips dripping with the words of “interposition” and “nullification”</code>。",
+      "<b>44. L68 使役動詞 have 三大用法</b>：<br>• <code>have + sb./sth. + V-ing</code>（使…反覆、持續）：<i>The joke had the whole class <b>roaring</b> with laughter.</i> ／ <i>The strange object in the sky had the woman <b>shouting</b> “Aliens!”</i><br>• <code>have + sb. + VR</code>（= <code>get sb. + to VR</code> 叫／安排某人做）：<i>The minister will <b>have</b> his <u>press officer</u>（發言人／媒體顧問）<b>announce</b> the news tomorrow.</i><br>• <code>have + sth. + p.p.</code>：①（安排）讓…被…：<i>I'll <b>have the report finished</b> before the board meeting.</i> ② 安排人做…；請人做…：<i>We <b>had a burglar alarm fitted</b> by a security company last year.</i>",
+      "<b>45. L68 drip (vi. 滴水)</b>：<code>be dripping</code>（濕到會滴水）：<i>Her boots were muddy and her hair <b>was dripping</b>.</i> ／ <i>The hand that held the gun <b>was dripping with</b> sweat.</i>；<code>be dripping with</code>（充滿著…）：<i>The complaint letter <b>was dripping with</b> anger and accusation.</i>",
+      "<b>46. L75 ~ 48. L81 聖經引用與字根</b>：<i>...every valley <b>shall</b> be exalted...</i><br>• <code>shall (formal)</code> 表示發言者的決心 (= will)：<i>You <b>shall</b> receive all the money that is owed to you.</i> ／ <i>He <b>shall</b> be given a fair trial.</i><br>• <code>exalt = raise / praise</code>（字根 <code>alt- = high</code>：<code>altitude</code> 海拔高度；<code>altar</code> 祭壇／聖餐桌：<i>After a five-year courtship, he <b>led her to the altar</b>（與…結婚）.</i>）<br>• <code>all flesh</code>：所有凡人（相對於神） vs. <code>all human beings</code>：全人類（相對於動物，或強調人性）。",
+      "<b>49. L82 介系詞提前</b>：<i>This is our hope, and this is the faith <b>that</b> I go back to the South <b>with</b>.</i> = <i>...the faith <b>with which</b> I go back to the South.</i>",
+      "<b>50. L84 hew/cut/carve A out of B（從 B 鑿／剪／雕刻出 A）</b>：<i>hew out of [the mountain of despair (B)] [a stone of hope (A)]</i> = <i>hew [a stone of hope (A)] out of [the mountain of despair (B)]</i>。例：<i>I <b>cut</b> this article <b>out of</b> a magazine for you.</i> ／ <i>The monument <b>was hewn out of</b> the side of a mountain.</i>",
+      "<b>51. L85</b>：<i>With this faith, we will be able to <b>transform</b> the jangling discords of our nation <b>into</b> a beautiful symphony of brotherhood.</i>",
+      "<b>52. L87 自由的雙重意涵</b>：外在的自由 (External Freedom：法律和政治上的解放與自由) vs. 內在的自由 (Internal Freedom：精神和心理上的解放)。★ <i>I unlocked the cage to set the prisoner free and realized that I was the prisoner.</i>",
+      "<b>53. L91 ~ L94</b>：<code>hamlet</code>（小村落）；<code>that day <b>when</b></code>（= 連 + 時間副詞 = <code>and on that day</code> = <code>on which</code>）。"
+    ])
+  ),
+
+  card(15, "L102", "動詞片語與過去時態一致性", "過去式動詞 (V-ed)", "A",
+    st("Although Dr. King’s dream has yet to be fully realized, his speech did lead to significant change. His eloquence [[15|appealed]] to human emotions, and his rhetorical skills awoke the consciences of many Americans who had ignored or condoned racial oppression.",
+       "雖然金恩博士的夢想尚未完全實現，但他的演說確實帶來了重大的改變。他的雄辯口才打動（訴諸）了人類的情感，而他的修辭技巧喚醒了許多曾忽視或縱容種族壓迫的美國人的良知。") +
+    clue("1. <b>時態線索</b>：前後句動詞皆為過去式（<code>did lead</code>、<code>awoke</code>、<code>had ignored</code>），且主詞 <code>His eloquence</code> 為第三人稱單數；四個選項中只有 <code>(A) appealed</code> 符合過去式！<br>2. <b>語意線索</b>：<code>appeal to human emotions</code> 表示「啟發、感動、訴諸於人類情感」。") +
+    ops(15, [
+      ["appealed", "21%", "正確！<code>appeal to</code>（啟發、感動、訴諸於），且為過去式。例：<i>The charismatic speaker's words <b>appealed to</b> the emotions of the crowd.</i>"],
+      ["cater", "7%", "<b>為何錯：</b>一來為原形動詞（時態與單複數皆錯），二來 <code>cater to</code> 意為「迎合、滿足（需求或口味）」，不適用於崇高的民權演說打動人心。<br><b>如何才對：</b>例：<i>The restaurant has a menu designed to <b>cater to</b> both vegetarians and meat lovers.</i>"],
+      ["give rise", "69%", "<b>為何錯：</b>超高陷阱題！一來 <code>give</code> 為原形（主詞單數且全文過去式，文法必錯），二來 <code>give rise to</code> 意為「引起、產生（事件或問題）」，口才並非「製造出人類情感」。<br><b>如何才對：</b>例：<i>The new policy <b>gave rise to</b> a heated debate among the members of the committee.</i>"],
+      ["adjust", "3%", "<b>為何錯：</b>一來原形動詞時態錯誤，二來 <code>adjust to</code> 意為「適應、調整」，語意不合。<br><b>如何才對：</b>例：<i>After the upgrade, users need to <b>adjust to</b> the new interface of the software.</i>"]
+    ], "A")
+  ),
+
+  card(16, "L104", "類比句型 (A is to B what/as C is to D)", "連接詞／關係詞 (what / as)", "CD",
+    st("“I Have a Dream” was to civil rights supporters [[16|what / as]] a battle cry is to a warrior.",
+       "《我有一個夢》之於民權支持者，就如同戰吼之於戰士一般。") +
+    clue("經典類比句型：<code>A is to B <b>what / as</b> C is to D</code>（A 之於 B 猶如 C 之於 D），本題 <b>(C) what</b> 與 <b>(D) as</b> 皆為正確答案！<br>句型推導：<br>• 基本句型 <code>A is B to C</code>：<i>Women are <b>a puzzle</b> to men.</i> ／ <i>Greek is <b>a puzzle</b> to the world.</i><br>• 疑問句：<i>What is Greek to the world?</i> → 名詞子句：<code>what Greek is to the world</code><br>• 套進 <code>a puzzle</code> 位置：<i>Women are [what Greek is to the world] to men.</i> → 依短前長後原則移位：<i>Women are <b>to men what</b> Greek is <b>to the world</b>.</i>") +
+    ops(16, [
+      ["that", "15%", "<b>為何錯：</b><code>that</code> 不能用於 <code>A is to B ___ C is to D</code> 的類比結構中，因為後方子句缺少補語（<code>a battle cry is [what] to a warrior</code>）。<br><b>如何才對：</b>須改用 <code>what</code> 或 <code>as</code>。"],
+      ["which", "3%", "<b>為何錯：</b><code>which</code> 前方無先行詞，無法引導此類比子句。<br><b>如何才對：</b>須改用 <code>what</code> 或 <code>as</code>。"],
+      ["what", "18%", "正確！<code>A is to B what C is to D</code> 為最道地的類比句型。例：<i>The Amazon rainforest is to the earth（新觀點）<b>what</b> the lungs are to the human body（舊知識）.</i>"],
+      ["as", "64%", "正確！<code>A is to B as C is to D</code> 亦為標準類比句型（本題 C、D 皆對）。"]
+    ], "CD") +
+    supp("56. L107 替代動詞 do so", [
+      "<i>The speech continues to inspire people to this day and will likely <b>do so</b> as long as inequality exists.</i>",
+      "<code>do so = inspire people</code>（避免重複前述動詞片語）。"
+    ])
+  ),
+
+  groupGradeBox("p1", "Part 1 隨堂測驗批改", 1, 16, 6.25),
+
+  '<div class="gbox" id="gbox-all"><span class="gbox-title">🏆 全卷單選總批改（共 16 題，滿分 100 分）</span>'
+  +'<button class="btn" onclick="gradeAllSingleChoice()">批改全卷</button>'
+  +'<button class="btn" onclick="resetAllSingleChoice()">重練全卷</button>'
+  +'<div class="gbox-res" id="gres-all"></div></div>'
 ].join('');
 
-/* === Part 2: 句型講義與翻譯練習（省略 If 之假設倒裝 Were / Had / Should） === */
-const h2 = '<h2 id="p2">課本句型與翻譯練習（省略 If 之假設倒裝：Were / Had / Should）</h2>' + [
-  card("句型-1", ["省略 If 過去假設倒裝", "Had + S + p.p."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 如果早知道你要來，我就會準備你最愛的點心。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Had I known you were coming (would come), I would have prepared your favorite snacks.]]")+'</div></div>' + clue("<code>If I had known...</code> 省略 If 倒裝為 <code>Had I known...</code>（in advance = beforehand 事先）。")),
-  card("句型-2", ["省略 If 過去假設倒裝", "Had + S + not + p.p."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. 如果你當時沒有邊走路邊打簡訊，就不會撞到樹了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Had you not texted and walked at the same time, you would not have bumped into a tree.]]")+'<br>（或：'+fx("[[|Had you not been texting while (you were) walking, you might/would not have bumped into the tree.]]")+'）</div></div>' + clue("注意：否定倒裝時，<code>not</code> 必須放在主詞 <code>you</code> 後面（<code>Had you not...</code>，絕對不可寫 Hadn't you...）！")),
-  card("句型-3", ["省略 If 過去假設倒裝", "Had + S + not been..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 要不是他醉成那樣，他不會把你誤認為 Samantha。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Had he not been so drunk, he wouldn’t have mistaken you for Samantha.]]")+'</div></div>' + clue("「把 A 誤認為 B」為 <code>mistake A for B</code>（三態：<code>mistake - mistook - mistaken</code>）。")),
-  card("句型-4", ["省略 If 過去假設倒裝", "Had + S + not been..."], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">4. 如果那時候 Leah 沒有懷孕，他們可能就不會結婚了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Had Leah not been pregnant, they might not have gotten/got married.]]")+'</div></div>' + clue("<code>If Leah had not been pregnant</code> → <code>Had Leah not been pregnant</code>。")),
-  card("句型-5", ["省略 If 未來絕無可能假設倒裝", "Were + S + to VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">5. 如果哪天人類可以回到過去，你想回到哪個時刻？</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Were humans to go back in time (to the past), what moment/time would you like/want to return/go back to?]]")+'</div></div>' + clue("與未來事實相反或極不可能實現的假設：<code>If + S + were to VR</code> → 倒裝為 <code>Were + S + to VR</code>。")),
-  card("句型-6", ["省略 If 萬一假設倒裝", "Should + S + VR"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">6. 萬一這個有花到你任何錢，把帳單寄給我。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Should this cost you anything (any money), just send me the bill (send the bill to me).]]")+'</div></div>' + clue("萬一假設句可搭配祈使句：<code>If this should cost...</code> → 倒裝為 <code>Should this cost...</code>。")),
-  card("句型-7", ["Were it not for + N", "與現在事實相反"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">7. 若沒有國際合作，疫苗的研發就無法成為可能。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Were it not for international/global cooperation, the development of vaccines (vaccine development) would not be possible.]]")+'</div></div>' + clue("<code>If it were not for + N</code> → 倒裝為 <code>Were it not for + N</code>（= But for / If not for / Without）。")),
-  card("句型-8", ["Had it not been for + N", "與過去事實相反"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">8. 若不是因為定期健檢，他不會發現自己有癌症。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Had it not been for the regular health check-ups (examination), he would not have found (out) that he had cancer.]]")+'</div></div>' + clue("<code>If it had not been for + N</code> → 倒裝為 <code>Had it not been for + N</code>。")),
-  card("句型-9", ["Were it not for + N", "與現在事實相反"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">9. 若不是因為這個 COVID-19 大流行 (pandemic)，我們就不會在家工作或在家上課了。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|Were it not for the COVID-19 pandemic, we would not be working from home or studying from home.]]")+'</div></div>' + clue("描述當時正在進行的居家辦公與上課狀態，主要子句用 <code>would not be V-ing</code>，條件句用 <code>Were it not for...</code>。"))
-].join('');
+/* === Part 2: 句型講義與翻譯練習 === */
+const h2 = '<h2 id="p2">Part 2：句型講義與翻譯練習（省略 If 之假設倒裝）</h2>'
+  + pas("句型講義前置字彙筆記", [[
+    ["in advance = beforehand（事先） ｜ but for = if not for（要不是） ｜ go extinct（滅絕）", "課堂黑板補充片語。"]
+  ]])
+  + [
+    transCard("句型-1", 1, "句型講義 Q1", "與過去事實相反倒裝 (Had + S + p.p.)",
+      "如果早知道你要來，我就會準備你最愛的點心。",
+      "<code>Had I known you were coming / would come, I would have prepared your favorite snacks.</code>",
+      "原句為 <code>If I had known...</code>，省略 <code>If</code> 後將 <code>Had</code> 移至句首倒裝。",
+      "老師黑板特別劃掉 <code><s>already</s></code>（不可寫 <code>Had I <s>already</s> known</code>），直接用 <code>Had I known</code> 即可表達「如果早知道」。"
+    ),
+    transCard("句型-2", 2, "句型講義 Q2", "與過去事實相反否定倒裝 (Had + S + not + p.p.)",
+      "如果你當時沒有邊走路邊打簡訊，就不會撞到樹了。",
+      "版本一：<code>Had you not been texting while (you were) walking, you might not have bumped into the tree.</code><br>版本二：<code>Had you not texted and walked at the same time, you would not have bumped into a tree.</code>",
+      "否定倒裝時，<code>not</code> 必須放在主詞 <code>you</code> 後面（<code>Had you not...</code>），絕不可縮寫成 <code>Hadn't you...</code>！",
+      "「撞到樹」可用 <code>bump into a/the tree</code>；「邊走路邊打簡訊」可用過去進行式 <code>been texting while (you were) walking</code> 或並列 <code>texted and walked at the same time</code>。"
+    ),
+    transCard("句型-3", 3, "句型講義 Q3", "與過去事實相反否定倒裝 (Had + S + not been...)",
+      "要不是他醉成那樣，他不會把你誤認為 Samantha。",
+      "<code>Had he not been so drunk, he would not (wouldn’t) have mistaken you for Samantha.</code>",
+      "「把 A 誤認為 B」為 <code>mistake A for B</code>（三態：<code>mistake - mistook - mistaken</code>）。",
+      "原句 <code>If he had not been so drunk</code> 倒裝為 <code>Had he not been so drunk</code>。"
+    ),
+    transCard("句型-4", 4, "句型講義 Q4", "與過去事實相反否定倒裝 (Had + S + not been...)",
+      "如果那時候 Leah 沒有懷孕，他們可能就不會結婚了。",
+      "<code>Had Leah not been pregnant, they might not have gotten (got) married.</code>",
+      "「可能不會」用 <code>might not have + p.p.</code>；「結婚」可用 <code>get married</code>（過去分詞 <code>gotten</code> 或 <code>got</code> 皆可）。",
+      "否定詞 <code>not</code> 位於主詞 <code>Leah</code> 之後。"
+    ),
+    transCard("句型-5", 5, "句型講義 Q5", "與未來絕無可能假設倒裝 (Were + S + to VR)",
+      "如果哪天人類可以回到過去，你想回到哪個時刻？",
+      "版本一：<code>Were humans to go back to the past (someday), what time/moment would you want to go back to?</code><br>版本二：<code>Were humans to go back in time, what moment would you like to return to?</code>",
+      "未來極不可能實現的假設：<code>If + S + were to VR</code> → 省略 <code>If</code> 倒裝為 <code>Were + S + to VR</code>。",
+      "注意問句結尾的介系詞 <code>to</code> 不可遺漏（<code>go back <b>to</b> / return <b>to</b></code> that moment）。"
+    ),
+    transCard("句型-6", 6, "句型講義 Q6", "萬一假設倒裝 (Should + S + VR)",
+      "萬一這個有花到你任何錢，把帳單寄給我。",
+      "<code>Should this cost you anything / any amount of money, (just) send the bill to me / send me the bill.</code>",
+      "萬一假設（<code>If + S + should + VR</code>）倒裝為 <code>Should + S + VR</code>，主要子句可直接用祈使句 <code>send...</code>。",
+      "老師黑板特別劃掉 <code><s>any money</s></code>，修正為更自然的 <code>anything</code> 或 <code>any amount of money</code>！"
+    ),
+    transCard("句型-7", 7, "句型講義 Q7", "Were it not for + N（與現在事實相反）",
+      "若沒有國際合作，疫苗的研發就無法成為可能。",
+      "版本一：<code>Were it not for international cooperation, vaccine development wouldn’t be possible.</code><br>版本二：<code>Were it not for international cooperation, the development of vaccines would not be possible.</code>",
+      "<code>If it were not for + N</code>（要不是有…，與現在相反）倒裝為 <code>Were it not for + N</code>（= But for / Without）。",
+      "老師黑板特別劃掉 <code><s>global</s></code>，修正為準確對應「國際」的 <code>international</code>！"
+    ),
+    transCard("句型-8", 8, "句型講義 Q8", "Had it not been for + N（與過去事實相反）",
+      "若不是因為定期健檢，他不會發現自己有癌症。",
+      "版本一：<code>Had it not been for the regular health check-ups (checks), he wouldn’t have found (out) that he had cancer.</code><br>版本二：<code>Had it not been for the regular examination, he would not have found that he had cancer.</code>",
+      "<code>If it had not been for + N</code>（當時要不是有…，與過去相反）倒裝為 <code>Had it not been for + N</code>。",
+      "「定期健檢」可用 <code>the regular health check-ups / health checks / examination</code>；注意後句時態一致用 <code>he had cancer</code>。"
+    ),
+    transCard("句型-9", 9, "句型講義 Q9", "Were it not for + N（與現在進行事實相反）",
+      "若不是因為這個 COVID-19 大流行 (pandemic)，我們就不會在家工作或在家上課了。",
+      "<code>Were it not for the COVID-19 pandemic, we would not be working (from home) or studying from home.</code>",
+      "表達「現在正在進行」的反事實狀態，主要子句使用 <code>would not be + V-ing</code>。",
+      "前方的 <code>working (from home)</code> 可與後方 <code>studying from home</code> 共享 <code>from home</code>。"
+    ),
+    '<div class="gbox" id="gbox-trans"><span class="gbox-title">✍️ 句型翻譯練習批改（共 9 題）</span>'
+    +'<button class="btn" onclick="gradeTrans()">顯示參考譯文與訂正</button>'
+    +'<button class="btn" onclick="resetTrans()">清空重練</button>'
+    +'<div class="gbox-res" id="gres-trans"></div></div>'
+  ].join('');
 
 document.getElementById('app').innerHTML = h1 + h2;
-const secs=[['p1','L1~L107 課文講解'],['p2','假設倒裝句型與翻譯']];
+
+const secs=[['p1','Part 1：課文講解 (Q1–Q16)'],['p2','Part 2：假設倒裝句型翻譯 (9題)']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
-document.getElementById('tg').onclick=function(){open=!open;document.querySelectorAll('details.q').forEach(d=>d.open=open);this.textContent=open?'全部收合':'全部展開';};
+
+let allOpen=true;
+document.getElementById('tg').onclick=function(){
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
+};
+
+/* Practice Mode */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 退出練習模式（看詳解）':'🎯 進入練習模式';
+};
+
+/* Completion Toggle */
+const STORE_KEY='bb_done_506';
+const compBtn=document.getElementById('complete-btn');
+function syncDone(done){
+  document.body.classList.toggle('is-completed',done);
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'☑ 已完成複習':'☐ 標記為已完成';
+}
+syncDone(localStorage.getItem(STORE_KEY)==='1');
+compBtn.onclick=function(){
+  const next=!document.body.classList.contains('is-completed');
+  localStorage.setItem(STORE_KEY,next?'1':'0');
+  syncDone(next);
+};
+
+/* Single-choice interactive grading */
+function pickOp(qnum,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  PICKS[qnum]=ch;
+  const ul=el.parentElement;
+  ul.querySelectorAll('li').forEach(li=>li.classList.remove('picked'));
+  el.classList.add('picked');
+}
+
+function evaluateSingleQ(qnum){
+  const cardEl=document.getElementById('q'+qnum);
+  if(!cardEl)return {ok:false,answered:false};
+  const ans=ANS_MAP[qnum]||'';
+  const pick=PICKS[qnum];
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl').forEach(b=>b.classList.add('revealed'));
+  const lis=cardEl.querySelectorAll('ul.op li');
+  lis.forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const ch=li.getAttribute('data-ch');
+    if(ans.indexOf(ch)>=0)li.classList.add('graded-ok');
+    else if(ch===pick)li.classList.add('graded-no');
+  });
+  return {ok:!!(pick && ans.indexOf(pick)>=0), answered:!!pick};
+}
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,answered=0,total=endQ-startQ+1;
+  for(let q=startQ;q<=endQ;q++){
+    const r=evaluateSingleQ(q);
+    if(r.answered)answered++;
+    if(r.ok)correct++;
+  }
+  const score=Math.round(correct*ptsPerQ*10)/10;
+  const maxScore=Math.round(total*ptsPerQ*10)/10;
+  document.getElementById('gres-'+gid).textContent='作答 '+answered+'/'+total+' 題 ｜ 答對 '+correct+' 題 ｜ 得分：'+score+' / '+maxScore+' 分';
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++){
+    delete PICKS[q];
+    const cardEl=document.getElementById('q'+q);
+    if(!cardEl)continue;
+    cardEl.classList.remove('graded');
+    cardEl.querySelectorAll('.bl').forEach(b=>b.classList.remove('revealed'));
+    cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('picked','graded-ok','graded-no'));
+  }
+  document.getElementById('gres-'+gid).textContent='';
+}
+
+function gradeAllSingleChoice(){
+  let totalQ=0,totalCorrect=0,totalScore=0,maxTotal=0;
+  ALL_GROUPS.forEach(g=>{
+    const [gid,s,e,pts]=g;
+    gradeGroup(gid,s,e,pts);
+    for(let q=s;q<=e;q++){
+      totalQ++;
+      maxTotal+=pts;
+      const ans=ANS_MAP[q]||'';
+      if(PICKS[q] && ans.indexOf(PICKS[q])>=0){totalCorrect++;totalScore+=pts;}
+    }
+  });
+  document.getElementById('gres-all').textContent='全卷批改完成：答對 '+totalCorrect+' / '+totalQ+' 題 ｜ 總分：'+Math.round(totalScore*10)/10+' / '+Math.round(maxTotal*10)/10+' 分';
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g[0],g[1],g[2]));
+  document.getElementById('gres-all').textContent='';
+}
+
+/* Translation Grading */
+function gradeTrans(){
+  let filled=0,total=0;
+  document.querySelectorAll('.trans-q').forEach(q=>{
+    total++;
+    q.classList.add('trans-graded');
+    const inp=q.querySelector('.trans-input');
+    if(inp && inp.value.trim())filled++;
+  });
+  document.getElementById('gres-trans').textContent='已作答 '+filled+' / '+total+' 題，已展開所有參考譯文與老師訂正筆記供核對。';
+}
+
+function resetTrans(){
+  document.querySelectorAll('.trans-q').forEach(q=>{
+    q.classList.remove('trans-graded');
+    const inp=q.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+  document.getElementById('gres-trans').textContent='';
+}
+
+/* Secret Busuanzi Counter (triple-click) */
+let clicks=0,ctimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clicks++;
+  clearTimeout(ctimer);
+  ctimer=setTimeout(()=>{clicks=0;},600);
+  if(clicks>=3){
+    clicks=0;
+    const sc=document.getElementById('secret-counter');
+    sc.style.display=sc.style.display==='block'?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>

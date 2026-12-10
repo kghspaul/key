@@ -3,383 +3,584 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>503 Blackboard</title>
+<title>503 Blackboard 完整互動詳解 (v2)</title>
 <style>
-:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9;--warn:#b26a00;--supp-bg:#f4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c;--warn:#f0b865;--supp-bg:#272520}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.top{max-width:900px;margin:auto;padding:28px 18px 10px}
-.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
-.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.top{max-width:920px;margin:auto;padding:26px 18px 12px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.top h1{margin:0;font-size:1.65rem;color:var(--acc)}
+#completed-badge{display:none;background:var(--ok);color:#fff;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.top p{margin:4px 0;color:var(--mut);font-size:.92rem}
+.feature-box{margin:12px 0 6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;font-size:.9rem;line-height:1.7}
+.feature-box b{color:var(--acc)}
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{padding:6px 14px;border:1px solid var(--acc);border-radius:99px;background:var(--card);color:var(--acc);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.ctrl-btn:hover,.ctrl-btn.active{background:var(--acc);color:#fff}
+.ctrl-btn.done{border-color:var(--ok);color:var(--ok)}
+.ctrl-btn.done.active,.ctrl-btn.done:hover{background:var(--ok);color:#fff}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
-nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.86rem;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:900px;margin:auto;padding:0 16px 70px}
-h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+main{max-width:920px;margin:auto;padding:0 16px 70px}
+h2{margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
 h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
-.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.para{margin-bottom:14px}
+.pas,.q,.tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:12px}
 .s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
-.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.03rem}
 .zh{color:var(--mut);font-size:.93rem}
-.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
-.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.prompt-text{font-weight:600;color:var(--fg);margin-bottom:6px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--supp-bg);border-radius:6px;border-left:3px solid var(--warn)}
+.note s,.supp s,.pas s,.clue s,.op-exp s{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:700}
 .bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
-.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.q>summary::-webkit-details-marker{display:none}
-.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1rem}
 .tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.src{border-color:var(--mut);color:var(--mut);font-weight:600}
 .tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans{margin-left:auto;font-weight:700;color:var(--ok)}
 .qb{margin-top:10px}
-.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
-.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
-.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
-ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem}
+.stem{margin-bottom:8px;padding:10px 12px;background:var(--bg);border-radius:6px}
+.clue{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem}
+.clue h4,.supp h4{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.supp{margin:10px 0 0;padding:10px 12px;background:var(--supp-bg);border:1px dashed var(--line);border-radius:8px;font-size:.91rem}
+.supp ul{margin:4px 0 0;padding-left:18px}
+.supp li{margin:4px 0}
+ul.op{list-style:none;margin:8px 0 0;padding:0}
+ul.op li{padding:8px 12px;margin:6px 0;border-radius:7px;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s}
 ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
-ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
-ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
-li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 40%,transparent)}
+ul.op i.badge{font-style:normal;font-weight:700;font-size:.82rem;margin-left:4px}
+li.ok i.badge{color:var(--ok)}
+li.no i.badge{color:var(--no)}
+.op-exp{margin-top:4px;font-size:.92rem;line-height:1.65}
 small{color:var(--mut)}
-footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
-footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
-footer a:hover{text-decoration:underline;}
+code{background:var(--supp-bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.grade-box{margin:18px 0 26px;padding:14px 16px;background:var(--card);border:2px solid var(--acc);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grade-box .gtitle{font-weight:700;color:var(--acc);margin-right:auto}
+.gbtn{padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.gbtn.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+.gbtn:hover{opacity:.88}
+.gscore{width:100%;font-weight:700;font-size:.95rem;color:var(--ok);display:none}
+.trans-input{width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+.trans-ans{margin-top:6px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:3px solid var(--ok);border-radius:4px;font-size:.95rem}
+.q-fb{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:700;display:none}
+.q-fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.q-fb.no{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}
+
+/* Practice Mode */
+body.practice-mode .ans,
+body.practice-mode .clue,
+body.practice-mode .supp,
+body.practice-mode .tag:not(.src),
+body.practice-mode .zh,
+body.practice-mode .trans-ans,
+body.practice-mode .note,
+body.practice-mode .op-exp,
+body.practice-mode ul.op i.badge,
+body.practice-mode ul.op small{display:none}
+body.practice-mode ul.op li{border-color:var(--line);background:var(--card);cursor:pointer}
+body.practice-mode ul.op li:hover{border-color:var(--acc)}
+body.practice-mode ul.op li.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body.practice-mode ul.op li.graded-ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+body.practice-mode ul.op li.graded-no{border:2px solid var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+body.practice-mode .bl:not(.revealed){background:var(--line);color:transparent;border-bottom:2px solid var(--mut);user-select:none}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc)}
+body.practice-mode .q.graded .clue,
+body.practice-mode .q.graded .op-exp,
+body.practice-mode .q.graded ul.op i.badge,
+body.practice-mode .q.graded .ans,
+body.practice-mode .q.graded .zh{display:block}
+body.practice-mode .q.graded .ans{display:inline}
+body.practice-mode .q.graded ul.op i.badge{display:inline}
+body.practice-mode .tcard.graded .trans-ans,
+body.practice-mode .tcard.graded .note{display:block}
+
+footer{max-width:920px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer a:hover{text-decoration:underline}
+#secret-trigger{cursor:default;user-select:none}
+#busuanzi_box{display:none;margin-top:6px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>503 Blackboard</h1>
-  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
-  <p>圖例：<span class="bl">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag">考點</span></p>
+  <div class="top-row">
+    <h1>503 Blackboard 完整互動詳解</h1>
+    <span id="completed-badge">✔ 已完成複習</span>
+  </div>
+  <p>對照 503 Blackboard 原講義（64 頁）逐頁校對補齊｜每題含考點標籤、完整中英對照、解題線索、正解與全部誤答「為何錯／如何才對」詳解</p>
+  <div class="feature-box">
+    <b>使用說明：</b>點擊上方「<b>開啟練習模式</b>」可挖空答案、隱藏解析與中文翻譯，直接點選選項或輸入翻譯作答，再點擊各區「<b>批改</b>」或「<b>全卷批改</b>」查看成績與詳解。右側書籤功能支援單題收藏與單字筆記（可至 <code>review.html</code> 複習）。
+  </div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="pm-toggle">📝 開啟練習模式</button>
+    <button class="ctrl-btn done" id="complete-btn">⬜ 標記為已完成</button>
+    <a class="ctrl-btn" href="review.html">🔖 前往複習清單 (review.html)</a>
+  </div>
 </div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>
-  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  <span id="secret-trigger">限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。</span><br>
   💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+  <div id="busuanzi_box">👀 本頁瀏覽人次：<span id="busuanzi_value_page_pv">--</span></div>
 </footer>
 
 <script>
 const L="ABCD";
-const fx=s=>s.replace(/^\*([A-Z][^*]*)\*/,'<i>$1</i>').replace(/ \*([A-Z][^*]*)\*\./,' <i>$1</i>.').replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
-const SENT={};
+const Q_ANS={};
+const USER_SEL={};
+const fx=s=>s.replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl" data-q="'+n+'">'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+
 function passage(title,paras,note){
-  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[([^|\]]+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
-  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+  return '<section class="pas"><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div>'+(s[1]?'<div class="zh">'+s[1]+'</div>':'')+'</div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
 }
-function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
-const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
-function ops(list,ans,lab){lab=lab||'ABCDEF';return '<ul class="op">'+list.map((o,i)=>{const k=ans.indexOf(lab[i])>=0;return '<li class="'+(k?'ok':'no')+'"><b>'+(lab==='ABCDEF'&&list.length<=4?'('+L[i]+') ':lab==='ABCDEF'?'('+'ABCDEF'[i]+') ':'')+o[0]+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><br>'+o[2]+'</li>';}).join('')+'</ul>';}
-function card(n,tags,ans,body){
-  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
-}
-
 const st=(en,zh)=>'<div class="stem"><div class="en">'+fx(en)+'</div><div class="zh">'+zh+'</div></div>';
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+const supp=(title,items)=>'<div class="supp"><h4>📌 '+title+'</h4><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
 
-/* === Part 1: L1 ~ L71 課文講解與非題目句子依序呈現 === */
-const h1 = '<h2 id="p1">L1 ~ L71 課文講解</h2>' +
-  passage("2. L1 課文與補充例句", [[
+function ops(qn,list,ans){
+  Q_ANS[qn]=ans;
+  return '<ul class="op" data-q="'+qn+'">'+list.map((o,i)=>{
+    const ch=L[i];
+    const k=(ch===ans);
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+ch+'" onclick="selectOpt('+qn+',\''+ch+'\',this)"><b>('+ch+') '+o[0]+'</b>'+(o[1]?' <small>（作答率 '+o[1]+'）</small>':'')+' <i class="badge">'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="op-exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+
+function card(n,srcTag,testTag,posTag,ans,body){
+  return '<details class="q" id="q'+n+'" data-q="'+n+'" open><summary><span class="n">Q'+n+'</span><span class="tag src">'+srcTag+'</span><span class="tag">考點：'+testTag+'</span><span class="tag pos">詞性需求：'+posTag+'</span><span class="ans">答案：('+ans+')</span></summary><div class="qb">'+body+'<div class="q-fb" id="fb-'+n+'"></div></div></details>';
+}
+
+function groupGradeBox(gid,title,startQ,endQ,ptsPerQ){
+  return '<div class="grade-box" id="gbox-'+gid+'"><span class="gtitle">🎯 '+title+'（Q'+startQ+'–Q'+endQ+'，每題 '+ptsPerQ+' 分）</span><button class="gbtn" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">批改本區</button><button class="gbtn sec" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">重練本區</button><div class="gscore" id="gscore-'+gid+'"></div></div>';
+}
+
+function tcard(id,label,promptZh,refEn,noteHtml){
+  return '<div class="tcard" id="t-'+id+'"><div class="prompt-text">'+label+'：'+promptZh+'</div><input type="text" class="trans-input" placeholder="在此輸入你的英文翻譯或改寫句子…" autocomplete="off"><div class="trans-ans"><b>參考解答：</b><span class="en">'+refEn+'</span></div>'+(noteHtml?'<div class="note">'+noteHtml+'</div>':'')+'</div>';
+}
+
+/* ==================== Part 1: L1 ~ L35 課文講解 (Q1 ~ Q10) ==================== */
+const h1 = '<h2 id="p1">Part 1：L1–L35 課文講解與隨堂選擇題（Q1–Q10）</h2>' +
+  passage("L1 課文開頭與補充例句", [[
     ["“Formosa” is commonly known as an unofficial name for Taiwan.", "「福爾摩沙」是眾所周知代表台灣的非正式名稱。"],
     ["be known as（以某種身分或名稱而知名） vs. be known for（以某特點或長處而知名）：Yushan, (which is) also known as Jade Mountain, is the highest mountain in Taiwan. / Kenting National Park is known for its lush forests and splendid beaches.", "玉山，又稱為 Jade Mountain，是台灣最高的山。／墾丁國家公園以其茂密的森林與美麗的海灘而聞名。"]
   ]]) + [
-  card("L2", ["分詞片語修飾", "situated = located 位於"], "C",
-    st("However, what many people don’t know is that there is another Formosa [[L2|situated]] on the banks of the Paraguay River in Argentina. Let’s take a detailed look at these two namesakes and investigate the aspects in which they are similar and those in which they differ.", "然而，許多人不知道的是，在阿根廷的巴拉圭河畔還有另一個福爾摩沙。讓我們仔細看看這兩個同名的地方，並探究它們相似與相異的面向。") +
-    clue("• 位於：<code>be located in/on/at = be situated in/on/at</code>（此處由 <code>(which is) located/situated</code> 簡化為過去分詞）。<br>• 動詞三態與 V-ing：<br>躺/位於/存在：<code>lie, lay, lain, lying</code><br>說謊：<code>lie, lied, lied, lying</code><br>放置：<code>lay, laid, laid, laying</code>") +
-    ops([
-      ["laid", "33%", "「放置（lay）」的過去分詞。"],
-      ["locates", "11%", "locate 為「使位於」，主動錯誤且前面已有動詞 is。"],
-      ["situated", "44%", "<code>= located</code>，過去分詞片語修飾 another Formosa。"],
-      ["lain", "11%", "lie（位於）為不及物動詞，分詞簡化應為主動現在分詞 <code>lying</code>。"]
-    ], "C")
+  card(1, "L2 挑戰題 1", "分詞後位修飾與 lie/lay 三態 (situated = located)", "過去分詞 situated", "C",
+    st("However, what many people don’t know is that there is another Formosa [[1|situated]] on the banks of the Paraguay River in Argentina. Let’s take a detailed look at these two namesakes and investigate the aspects in which they are similar and those in which they differ.", "然而，許多人不知道的是，在阿根廷的巴拉圭河畔還有另一個福爾摩沙。讓我們仔細看看這兩個同名的地方，並探究它們相似與相異的面向。") +
+    clue("表「位於」：<code>be located in/on/at = be situated in/on/at</code>，由 <code>(which is) located/situated</code> 省略關代與 be 動詞而來。") +
+    ops(1, [
+      ["laid", "33%", "<b>為何錯：</b><code>laid</code> 是及物動詞 <code>lay</code>（放置；下蛋）的過去分詞，非「位於」。<br><b>如何才對：</b>改用 <code>situated</code>（或主動 <code>lying</code>）。"],
+      ["locates", "11%", "<b>為何錯：</b>前面已有動詞 <code>is</code>，且 <code>locate</code> 表位於須用被動 <code>is located</code>。<br><b>如何才對：</b>改用過去分詞 <code>situated / located</code>。"],
+      ["situated", "44%", "<code>= located</code>，過去分詞片語修飾 <code>another Formosa</code>。"],
+      ["lain", "11%", "<b>為何錯：</b><code>lie</code>（位於）是不及物動詞，沒有被動，不可用過去分詞 <code>lain</code> 修飾名詞。<br><b>如何才對：</b>改為主動現在分詞 <code>lying</code>。"]
+    ], "C") +
+    supp("L2 黑板補充：lie / lay 三態與 V-ing 總表", [
+      "躺／位於／存在：<code>lie, lay, lain, lying</code>",
+      "說謊：<code>lie, lied, lied, lying</code>",
+      "放置：<code>lay, laid, laid, laying</code>"
+    ])
   ),
 
-  card("L8", ["語氣副詞", "Interestingly 有趣的是"], "B",
-    st("[[L8|Interestingly]], it appears that both Formosas were unintentionally discovered by European explorers in the sixteenth century.", "有趣的是，這兩個福爾摩沙似乎都是在十六世紀被歐洲探險家無意間發現的。") +
-    clue("• <code>Interestingly = Interesting to say</code> 說來有趣<br>• <code>Strangely = Strange to say</code> 說來奇怪") +
-    ops([
-      ["Additionally", "26%", "= In addition 此外。"],
-      ["Interestingly", "59%", "有趣的是（引出第一個有趣的歷史巧合）。"],
-      ["Accordingly", "11%", "= Therefore 因此。"],
-      ["Incidentally", "4%", "= By the way 附帶一提。"]
+  card(2, "L8", "語氣副詞辨析 (Interestingly)", "語氣副詞 Interestingly", "B",
+    st("[[2|Interestingly]], it appears that both Formosas were unintentionally discovered by European explorers in the sixteenth century.", "有趣的是，這兩個福爾摩沙似乎都是在十六世紀被歐洲探險家無意間發現的。") +
+    clue("兩地都在 16 世紀被歐洲探險家無意間發現，引出這個有趣的巧合用 <code>Interestingly (= Interesting to say 說來有趣；同 Strangely = Strange to say 說來奇怪)</code>。") +
+    ops(2, [
+      ["Additionally", "26%", "<b>為何錯：</b><code>= In addition</code>（此外），此處是全段第一個巧合，尚無前項可附加。<br><b>如何才對：</b>改用 <code>Interestingly</code>。"],
+      ["Interestingly", "59%", "意為「有趣的是」，自然引出接下來的歷史巧合。"],
+      ["Accordingly", "11%", "<b>為何錯：</b><code>= Therefore</code>（因此），前後並無因果推論。<br><b>如何才對：</b>改用 <code>Interestingly</code>。"],
+      ["Incidentally", "4%", "<b>為何錯：</b><code>= By the way</code>（附帶一提），用於離題插話而非主軸段落首句。<br><b>如何才對：</b>改用 <code>Interestingly</code>。"]
     ], "B")
   ),
 
-  card("L10", ["轉折與相似副詞", "Similarly = Likewise 同樣地"], "D",
-    st("It is believed that a crew of Portuguese sailors first came across Taiwan and named it “Ilha Formosa,” which means “beautiful island.” [[L10|Similarly]], Formosa was the European name given to an area of land discovered in South America by Spanish explorers around the same time.", "據信一群葡萄牙水手首先偶然發現了台灣，並將其命名為「Ilha Formosa」，意為「美麗之島」。同樣地，在大約同一時期，「福爾摩沙」也是西班牙探險家為在南美洲發現的一塊土地所取的歐洲名稱。") +
-    clue("兩地都是在約莫同一時期被歐洲探險家發現並命名為 Formosa，故用 <code>Similarly = Likewise</code>（同樣地）。") +
-    ops([
-      ["However", "33%", "然而（前後是相似巧合而非轉折）。"],
-      ["In consequence", "7%", "= As a consequence/result 因此。"],
-      ["On the contrary", "22%", "相反地（用在比較相同的人事物並反駁前句，如 <i>The risk of infection hasn't diminished; on the contrary, it has increased.</i>）。"],
-      ["Similarly", "37%", "= Likewise 同樣地。"]
+  card(3, "L10", "轉折與相似副詞 (Similarly = Likewise)", "相似副詞 Similarly", "D",
+    st("It is believed that a crew of Portuguese sailors first came across Taiwan and named it “Ilha Formosa,” which means “beautiful island.” [[3|Similarly]], Formosa was the European name given to an area of land discovered in South America by Spanish explorers around the same time.", "據信一群葡萄牙水手首先偶然發現了台灣，並將其命名為「Ilha Formosa」，意為「美麗之島」。同樣地，在大約同一時期，「福爾摩沙」也是西班牙探險家為在南美洲發現的一塊土地所取的歐洲名稱。") +
+    clue("葡萄牙水手發現台灣並命名為 Formosa，西班牙探險家也在同一時期於南美洲做了同樣的事，前後高度相似，選 <code>Similarly (= Likewise)</code>。") +
+    ops(3, [
+      ["However", "33%", "<b>為何錯：</b>意為「然而」，前後是相似巧合而非對立轉折。<br><b>如何才對：</b>改用 <code>Similarly</code>。"],
+      ["In consequence", "7%", "<b>為何錯：</b><code>= As a consequence/result</code>（因此），葡萄牙人命名台灣並不是西班牙人命名南美的原因。<br><b>如何才對：</b>改用 <code>Similarly</code>。"],
+      ["On the contrary", "22%", "<b>為何錯：</b>意為「相反地」，用在比較相同人事物並反駁前句（例：<i>The risk of infection hasn't diminished; on the contrary, it has increased.</i>）。<br><b>如何才對：</b>改用 <code>Similarly</code>。"],
+      ["Similarly", "37%", "<code>Similarly = Likewise</code>（同樣地）。"]
     ], "D")
   ),
 
-  card("L14", ["結果副詞子句", "such + adj. + N + that..."], "D",
-    st("These explorers considered the area (which) they had found to possess [[L14|such]] exceptional beauty that they decided to settle there.", "這些探險家認為他們發現的這個地區擁有如此非凡的美麗，以至於他們決定在那裡定居。") +
-    clue("觀察空格後是「形容詞 + 不可數名詞（<code>exceptional beauty</code>）」+ <code>that + 完整子句</code>！<br>• <code>such + (a/an) + adj. + N + that + 完整子句</code>（單數、複數、不可數名詞皆可用！）<br>• <code>so + adj. + (a/an + 單數可數N) + that + 完整子句</code>（<b>不可用不可數或複數名詞</b>！若用 so 應改寫為 <i>so beautiful (an area) that...</i>）") +
-    ops([
-      ["so", "11%", "後方有不可數名詞 beauty，不可用 so。"],
-      ["highly", "16%", "highly 無法與 that 構成「如此…以至於…」句型。"],
-      ["most", "3%", "most 無法與 that 構成結果子句。"],
-      ["such", "68%", "<code>such exceptional beauty that...</code>。"]
+  card(4, "L14", "結果副詞子句 (such + adj. + N + that)", "限定詞 such", "D",
+    st("These explorers considered the area (which) they had found to possess [[4|such]] exceptional beauty that they decided to settle there.", "這些探險家認為他們發現的這個地區擁有如此非凡的美麗，以至於他們決定在那裡定居。") +
+    clue("空格後為「形容詞 + 不可數名詞（<code>exceptional beauty</code>）」+ <code>that + 完整子句</code>。<br>• <code>such ... N + that + 完整子句</code>（單數、複數、不可數皆可）<br>• <code>so + adj./adv. (a + N) + that + 完整子句</code>（<b>限用單數可數名詞，不可用不可數或複數名詞！</b>）") +
+    ops(4, [
+      ["so", "11%", "<b>為何錯：</b>後方有不可數名詞 <code>beauty</code>，不可用 <code>so</code>。<br><b>如何才對：</b>改用 <code>such</code>；若用 <code>so</code> 須改寫為 <code>to be so beautiful (an area) that...</code>。"],
+      ["highly", "16%", "<b>為何錯：</b><code>highly</code> 無法與後方的 <code>that</code> 構成「如此…以至於…」結果子句。<br><b>如何才對：</b>改用 <code>such</code>。"],
+      ["most", "3%", "<b>為何錯：</b><code>most</code> 無法與 <code>that</code> 構成結果子句。<br><b>如何才對：</b>改用 <code>such</code>。"],
+      ["such", "68%", "構成 <code>such exceptional beauty that...</code>（例：<i>It's such a (tiny) kitchen that I don't have to do much to keep it clean.</i>）。"]
     ], "D") +
-    passage("2. L14 補充例句", [[
-      ["It's such a (tiny) kitchen that I don't have to do much to keep it clean.", "這間廚房是如此之小，以至於我不必花太多力氣就能保持乾淨。"],
-      ["These explorers considered the area they had found to be so beautiful (an area) that they decided to settle there.", "so + adj. + (a + 單數N) + that... 改寫對照。"],
-      ["*adv. + adj./adv. + (a + N)：She is as beautiful (a girl) as Nina (is). / That was too much (a burden) for her.", "她和妮娜一樣是個漂亮的女孩。／那對她來說是個太沉重的負擔。"]
-    ]])
+    supp("L14 黑板補充：adv. + adj./adv. + (a + N)", [
+      "<i>She is <b>as beautiful (a girl) as</b> Nina (is).</i> ／ <i>That was <b>too much (a burden)</b> for her.</i>"
+    ])
   ),
 
-  card("L18", ["介系詞片語辨析", "Aside from 除…之外"], "A",
-    st("[[L18|Aside from]] their shared name and historical similarities, there is another interesting geographical phenomenon that connects these two locations.", "除了它們共同的名稱與歷史相似之處外，還有另一個有趣的地理現象將這兩個地點連結在一起。") +
-    clue("<code>apart from / aside from / other than</code> 可同時當 <code>besides</code>（包含在內）或 <code>except</code>（不包含在內）。此處後文有 <code>another interesting geographical phenomenon</code>，故等於 <code>Besides / In addition to</code>。") +
-    ops([
+  card(5, "L18 挑戰題 2", "介系詞片語辨析 (Aside from)", "介系詞片語 Aside from", "A",
+    st("[[5|Aside from]] their shared name and historical similarities, there is another interesting geographical phenomenon that connects these two locations.", "除了它們共同的名稱與歷史相似之處外，還有另一個有趣的地理現象將這兩個地點連結在一起。") +
+    clue("<code>apart from / aside from / other than</code> 可同時當 <code>besides</code>（包含）或 <code>except</code>（不包含）。後句有 <code>another</code>，可知表「除了…之外還有」。") +
+    ops(5, [
       ["Aside from", "86%", "除了…之外（還有…）。"],
-      ["In spite of", "8%", "儘管。"],
-      ["Regardless of", "2%", "不管。"],
-      ["As of", "4%", "從…起（如 <i>As of today…</i> 從今天起）。"]
+      ["In spite of", "8%", "<b>為何錯：</b>意為「儘管」，前後為同向補充而非轉折。<br><b>如何才對：</b>改用 <code>Aside from</code>。"],
+      ["Regardless of", "2%", "<b>為何錯：</b>意為「不管、不論」，語意不合。<br><b>如何才對：</b>改用 <code>Aside from</code>。"],
+      ["As of", "4%", "<b>為何錯：</b>意為「從…起（如 <i>As of today...</i> 從今天起）」，不接非時間名詞。<br><b>如何才對：</b>改用 <code>Aside from</code>。"]
     ], "A") +
-    passage("4. L18 小練習", [[
-      ["I didn’t eat anything all day, apart from some peanuts. → apart from = [[|except]]", "我整天除了幾顆花生之外什麼也沒吃。"],
-      ["Apart from the cabin, Mark also owns a house by the lake. → Apart from = [[|besides]]", "除了小木屋之外，馬克在湖邊還有一棟房子。"]
-    ]])
+    supp("L18 黑板小練習：apart from = except vs. besides", [
+      "<i>I didn’t eat anything all day, <b>apart from</b> some peanuts.</i>（<code>= except</code> 不包含）",
+      "<i><b>Apart from</b> the cabin, Mark also owns a house by the lake.</i>（<code>= Besides</code> 包含）"
+    ])
   ),
 
-  card("L20", ["表示「位於」之動詞", "sits / lies / stands + 介系詞"], "B",
-    st("Taiwan is located at 23° N and Argentina’s Formosa (is located) at 23° S, which means both areas are roughly the same distance from the equator. What’s more, each of them [[L20|sits]] on the exact opposite side of the world from the other.", "台灣位於北緯 23 度，而阿根廷的福爾摩沙位於南緯 23 度，這意味著兩個地區與赤道的距離大致相同。更有甚者，它們各自位於地球上與對方完全相反的另一端（對蹠點）。") +
-    clue("表達「位於…」的兩種公式：<br>• 被動：<code>be located / situated + 介系詞</code><br>• 主動不及物：<code>lie / stand / sit + 介系詞</code><br>此處空格前沒有 be 動詞 <code>is</code>，故須選主動不及物動詞 <code>sits</code>！") +
-    ops([
-      ["lays", "29%", "lay 為及物動詞「放置；下蛋」，表位於應為 <code>lies</code>。"],
-      ["sits", "57%", "不及物動詞表「位於（= lies / is located）」。"],
-      ["locates", "10%", "必須用被動 <code>is located</code>。"],
-      ["situates", "4%", "必須用被動 <code>is situated</code>。"]
+  card(6, "L20", "表「位於」之不及物動詞 (sits / lies / stands)", "不及物動詞 sits", "B",
+    st("Taiwan is located at 23° N and Argentina’s Formosa (is located) at 23° S, which means both areas are roughly the same distance from the equator. What’s more, each of them [[6|sits]] on the exact opposite side of the world from the other.", "台灣位於北緯 23 度，而阿根廷的福爾摩沙位於南緯 23 度，這意味著兩個地區與赤道的距離大致相同。更有甚者，它們各自位於地球上與對方完全相反的另一端。") +
+    clue("公式：<code>be located / situated + 介系詞 = lie / stand / sit + 介系詞</code>。空格前沒有 be 動詞 <code>is</code>，故須選主動不及物動詞 <code>sits</code>！") +
+    ops(6, [
+      ["lays", "29%", "<b>為何錯：</b><code>lay</code> 是及物動詞「放置」，表「位於」的不及物動詞應為 <code>lies</code>。<br><b>如何才對：</b>改用 <code>sits</code> 或 <code>lies</code>。"],
+      ["sits", "57%", "不及物動詞表「位於」（例：<i>The park is located/situated in = lies/stands/sits in the center of the city.</i>）。"],
+      ["locates", "10%", "<b>為何錯：</b><code>locate</code> 表位於須用被動 <code>is located</code>。<br><b>如何才對：</b>改用 <code>sits</code>。"],
+      ["situates", "4%", "<b>為何錯：</b><code>situate</code> 表位於須用被動 <code>is situated</code>。<br><b>如何才對：</b>改用 <code>sits</code>。"]
     ], "B") +
-    passage("5. L20 & 6. L23 補充例句", [[
-      ["The park is located/situated in the center of the city. = The park lies/stands/sits in the center of the city.", "這座公園位於市中心。"],
-      ["6. L23 on the opposite side of … from…（與…在…相對的兩邊/對面）：The church is on the opposite side of the road from the school. = The church is opposite (to) the school. ((X) from) = The church is across from the school.", "教堂在學校的馬路對面。"]
-    ]])
+    supp("L23 黑板補充：opposite 介系詞陷阱", [
+      "<code>on the opposite side of ... from ...</code>（與…在…相對的兩邊／對面）：<i>The church is <b>on the opposite side of the road from</b> the school.</i>",
+      "= <i>The church is <b>opposite <s>to</s> <s>from</s></b> the school.</i>（<code>opposite</code> 本身即可當介系詞，不加 <code>from</code>！）= <i>The church is <b>across from</b> the school.</i>"
+    ])
   ),
 
-  card("L24", ["與現在/未來事實相反的假設", "If + S + V-ed, S + would + VR"], "C",
-    st("If someone in northern Taiwan dug a hole straight down into the Earth, penetrated its core, and then continued digging to the surface on the other side, he or she [[L24|would end]] up in Formosa, Argentina!", "如果有人在台灣北部筆直往地下挖一個洞，穿過地心，然後繼續挖到另一端的地表，他或她最終就會來到阿根廷的福爾摩沙！") +
-    clue("注意：<code>straight</code> 本身即為形容詞與副詞（筆直地，不可加 -ly！）。<br>If 子句中三個平行的過去式動詞 <code>dug ... penetrated ... and continued ...</code> 為與現在事實相反的假設（人不可能真的挖穿地心），故主要子句用 <code>would + VR (end)</code>。") +
-    ops([
-      ["ended up", "0%", "缺少助動詞 would。"],
-      ["would have ended", "31%", "過去完成式假設用於與過去某特定事件相反，此處為假想地理位置的恆常推論。"],
-      ["would end", "67%", "<code>would end up in Formosa, Argentina</code>。"],
-      ["must have ended", "0%", "對過去事實的推測，不合假設語氣。"]
+  card(7, "L24", "與現在事實相反的假設 (If + V-ed, S + would VR)", "would + 原形動詞", "C",
+    st("If someone in northern Taiwan dug a hole straight down into the Earth, penetrated its core, and then continued digging to the surface on the other side, he or she [[7|would end]] up in Formosa, Argentina!", "如果有人在台灣北部筆直往地下挖一個洞，穿過地心，然後繼續挖到另一端的地表，他或她最終就會來到阿根廷的福爾摩沙！") +
+    clue("If 子句三個平行過去式動詞 <code>dug ... penetrated ... continued ...</code> 表與現在事實相反的假設（註：<code>straight<s>ly</s></code> 本身就是副詞！），主要子句必用 <code>would + VR (end)</code>。") +
+    ops(7, [
+      ["ended up", "—", "<b>為何錯：</b>與現在事實相反的主要子句缺少助動詞 <code>would</code>。<br><b>如何才對：</b>改用 <code>would end</code>。"],
+      ["would have ended", "31%", "<b>為何錯：</b>過去完成假設用於「與過去某事件相反」，但此句 If 子句是過去式而非過去完成式 <code>had dug</code>。<br><b>如何才對：</b>改用 <code>would end</code>。"],
+      ["would end", "67%", "正確搭配 If 子句過去式 <code>dug / penetrated / continued</code>。"],
+      ["must have ended", "—", "<b>為何錯：</b>表對過去事實的肯定推測，非假設語氣。<br><b>如何才對：</b>改用 <code>would end</code>。"]
     ], "C")
   ),
 
-  card("L28", ["原因連接詞", "Since 既然/由於"], "A",
-    st("[[L28|Since]] most of the globe is covered in ocean, it is even more amazing that these two bits of land are exactly antipodal!", "由於地球大部分面積都被海洋覆蓋，這兩塊陸地正好互為對蹠點就更加令人驚奇了！") +
-    clue("「地球大部分是海洋」是讓「兩塊陸地剛好在正對面更顯驚奇」的<b>原因／理由</b>，且置於句首，故用從屬連接詞 <code>Since</code>（由於、既然）。") +
-    ops([
-      ["Since", "51%", "由於、既然（引導原因副詞子句置於句首）。"],
-      ["While", "14%", "儘管（邏輯不合）。"],
-      ["For", "16%", "<code>For</code> 表「因為」時為對等連接詞，只能放在逗號後作補充說明，<b>不可置於句首</b>！"],
-      ["Though", "20%", "雖然（邏輯不合）。"]
+  card(8, "L28", "句首原因連接詞 (Since)", "從屬連接詞 Since", "A",
+    st("[[8|Since]] most of the globe is covered in ocean, it is even more amazing that these two bits of land are exactly antipodal!", "由於地球大部分面積都被海洋覆蓋，這兩塊陸地正好互為對蹠點就更加令人驚奇了！") +
+    clue("「地球大多是海洋」是讓兩地剛好互為對蹠點更驚奇的「原因」，且位於句首，須用從屬連接詞 <code>Since</code>。") +
+    ops(8, [
+      ["Since", "51%", "由於、既然，可置於句首引導原因子句。"],
+      ["While", "14%", "<b>為何錯：</b>表「雖然／然而」，前後為因果而非轉折。<br><b>如何才對：</b>改用 <code>Since</code>。"],
+      ["For", "16%", "<b>為何錯：</b><code>for</code> 表「因為」時是對等連接詞，只能放句中逗號後，<b>絕對不可置於句首</b>！<br><b>如何才對：</b>置於句首須用 <code>Since / Because / As</code>。"],
+      ["Though", "20%", "<b>為何錯：</b>意為「雖然」，邏輯不合。<br><b>如何才對：</b>改用 <code>Since</code>。"]
     ], "A")
   ),
 
-  card("L32", ["讓步介系詞片語", "In spite of 儘管"], "C",
-    st("[[L32|In spite of]] these two special links, the two Formosas are, in many ways, still worlds apart.", "儘管有這兩個特殊的連結，這兩個福爾摩沙在許多方面仍然截然不同（天差地遠）。") +
-    clue("前文講兩地的相似處（同名、互為對蹠點），此段開始轉折講兩地的差異（<code>still worlds apart</code>），且後方受詞為名詞片語 <code>these two special links</code>，故用介系詞片語 <code>In spite of</code>（= Despite 儘管）。<br>• 10. L34：<code>Their natural landscapes, for a start, differ considerably.</code>（<code>for a start = to begin with = for starters</code> 首先）<br>• 11. L35：<code>differ considerably = are considerably different</code>（相差甚遠）。") +
-    ops([
-      ["With regard to", "10%", "關於（= In regard to = regarding = about）。"],
-      ["On account of", "0%", "因為（= because of）。"],
-      ["In spite of", "71%", "儘管（有）= despite。"],
-      ["In addition to", "20%", "除…之外還有。"]
-    ], "C")
-  ),
-
-  card("L35", ["非限定關係代名詞", ", some of which"], "D",
-    st("Two thirds of Taiwan’s 36,000 square kilometers are made up of majestic mountains covered in dense forest, some of [[L35|which]] soar thousands of meters above sea level.", "台灣三萬六千平方公里的土地中，有三分之二是由濃密森林覆蓋的雄偉高山所組成，其中有些山峰高聳入雲、海拔達數千公尺。") +
-    clue("前半句已有動詞 <code>are made up of</code>（V1），逗號後面又有動詞 <code>soar</code>（V2），中間沒有連接詞 <code>and</code>，故必須選兼具連接詞與代名詞功能的關係代名詞 <code>which</code>（代替 mountains）！") +
-    ops([
-      ["it", "0%", "無連接詞且單複數不合。"],
-      ["them", "24%", "無連接詞（若前面有 and 才寫 <i>and some of them</i>）。"],
-      ["those", "20%", "無連接詞。"],
-      ["which", "57%", "<code>, some of which soar...</code>（本題缺連接詞，故選 which）。"]
-    ], "D") +
-    passage("13. L35 (分數表達法) & 14. L39 課文與補充", [[
-      ["13. L35 分數的形式：分子在前（使用基數 one, two, three...）；分母在後（使用序數 first, third, fourth, fifth, tenth...）。*若分母為 2 則用 half（如 1/2 為 one half）；*若分子大於 1，分母序數須加 -s（如 two thirds = 2/3, three fifths = 3/5）。", "分數文法規則。"],
-      ["14. L39 Furthermore, the island’s mountains, valleys, rivers, and reefs are home to hundreds of unique species found only in Taiwan.", "此外，島上的高山、山谷、河流與珊瑚礁是數百種台灣特有物種的棲息地。"],
-      ["A be home to B（A 是 B 的棲息地/所在地）：The Congo is home to approximately 1,000 species of birds.", "剛果是大約一千種鳥類的棲息地。"]
-    ]])
-  ),
-
-  card("L41", ["句子主要動詞判斷", "S, 插入關係子句, + V (is)"], "C",
-    st("By contrast, most of Argentina’s Formosa, which is two times the size of Taiwan, [[L41|is]] fairly flat and covered with trees, grassland, or marshland.", "相較之下，面積是台灣兩倍大的阿根廷福爾摩沙，大部分地區相當平坦，並覆蓋著樹木、草原或沼澤地。") +
-    clue("結構剖析：<code>most of Argentina’s Formosa (S), [which is two times the size of Taiwan (非限定形容詞子句/插入修飾語)], <b>is</b> (V) fairly flat and (is) covered with...</code>。<br>兩個逗號中間是修飾主詞的關係子句，因此空格要填的是主詞 <code>most of Argentina's Formosa</code>（不可數／單數地名）的主要動詞 <code>is</code>！") +
-    ops([
-      ["in which", "14%", "會導致主詞沒有主要動詞。"],
-      ["it is", "0%", "前面已有主詞 most of Argentina's Formosa，不可重複加主詞 it。"],
-      ["is", "47%", "主要子句的單數動詞。"],
-      ["which is", "39%", "常見誤答！前面已經有一個 <code>, which is...</code> 插入子句了，若再填 which is 會導致整句話沒有主要動詞！"]
-    ], "C")
-  ),
-
-  card("L44", ["動詞字彙搭配", "receive rain 降雨/獲得雨水"], "A",
-    st("Its eastern region [[L44|receives]] more rain than its other parts and also has more forests and streams.", "其東部地區比其他地區獲得更多雨水（降雨量較多），也擁有較多的森林與溪流。") +
-    clue("表示某地區「常下雨、獲得降雨」的標準搭配動詞為 <code>get / have / receive lots of rain</code>。") +
-    ops([
-      ["receives", "80%", "獲得（降雨）。"],
-      ["inherits", "2%", "繼承（遺產、珠寶或基因特徵）。"],
-      ["sustains", "8%", "維持（= maintain）；遭受（= suffer 傷亡或損失）。"],
-      ["undergoes", "10%", "經歷（手術、治療或重大變革）。"]
-    ], "A") +
-    passage("16. L44 選項補充例句", [[
-      ["(A) The farmers in this region receive rain during the monsoon season, which is essential for their crops. / This area doesn't receive much rain, so water conservation is crucial.", "該地區的農民在季風季獲得降雨，這對作物至關重要。／這個地區雨水不多，因此節約用水非常重要。"],
-      ["(B) She inherits her grandmother's antique jewelry collection, which has been passed down through generations.", "她繼承了祖母代代相傳的古董珠寶收藏。"],
-      ["(C) A balanced diet and regular exercise are essential to sustain good health.", "均衡飲食與規律運動對於維持良好健康至關重要。"],
-      ["(D) After the accident, he underwent extensive physical therapy to regain mobility.", "事故發生後，他接受了廣泛的物理治療以恢復行動能力。"]
-    ]])
-  ),
-
-  card("L47", ["轉折與附加副詞", "What’s more 此外/而且"], "C",
-    st("There is, in addition, a stark contrast between their economies. Present-day Taiwan is known worldwide for its lively economy and its advanced information technology industry. [[L47|What’s more]], the Asian island is famous for its natural beauty and friendly people and thus attracts visitors from far and wide.", "此外，兩地的經濟也存在鮮明的對比。今日的台灣以其蓬勃的經濟與先進的資訊科技產業聞名全球。而且，這座亞洲島嶼還以自然美景與友善人民聞名，因此吸引了來自四面八方的遊客。") +
-    clue("前句講台灣以經濟和科技業聞名，本句進一步補充台灣還以自然美景和友善人民聞名，故用表「而且、此外」的 <code>What’s more</code>（= moreover, furthermore, besides, also, additionally, in addition）。<br>19. 補充：已開發國家 <code>developed countries</code> vs. 未開發（低度開發）國家 <code>underdeveloped / least developed countries</code>。") +
-    ops([
-      ["On the contrary", "28%", "相反地。"],
-      ["On the other hand", "9%", "另一方面（≒ however）。"],
-      ["What’s more", "62%", "而且，此外。"],
-      ["In general", "2%", "一般來說。"]
+  card(9, "L32", "讓步介系詞片語 (In spite of)", "讓步介系詞片語", "C",
+    st("[[9|In spite of]] these two special links, the two Formosas are, in many ways, still worlds apart.", "儘管有這兩個特殊的連結，這兩個福爾摩沙在許多方面仍然截然不同（天差地遠）。") +
+    clue("前文講相似處，本段轉折講兩地天差地遠（<code>worlds apart</code>），空格後為名詞片語 <code>these two special links</code>，故用 <code>In spite of (= Despite)</code>（翻譯 tip：可自行加上中文主詞／動詞，翻成「儘管有這兩個特殊連結」）。") +
+    ops(9, [
+      ["With regard to", "10%", "<b>為何錯：</b><code>With/In regard to = regarding = about</code>（關於），無轉折語意。<br><b>如何才對：</b>改用 <code>In spite of</code>。"],
+      ["On account of", "0%", "<b>為何錯：</b><code>= because of</code>（因為），因果邏輯相反。<br><b>如何才對：</b>改用 <code>In spite of</code>。"],
+      ["In spite of", "71%", "儘管（有）= <code>despite</code>（介系詞）。"],
+      ["In addition to", "20%", "<b>為何錯：</b>意為「除…之外」，無轉折語意。<br><b>如何才對：</b>改用 <code>In spite of</code>。"]
     ], "C") +
-    passage("18. L47 選項補充例句", [[
-      ["(A) I expected the movie to be boring, but on the contrary, it was quite entertaining.", "我原以為這部電影很無聊，但恰恰相反，它相當有趣。"],
-      ["(B) I enjoy spending time outdoors, but on the other hand, I also like reading books indoors.", "我喜歡在戶外度過時光，但另一方面，我也喜歡在室內看書。"],
-      ["(C) I already have a busy schedule, and what's more, I just got a new project at work.", "我的行程已經很滿了，而且工作上又剛接了一個新專案。"],
-      ["(D) In general, exercise is good for your health, but it's important to consult a doctor before starting any new fitness routine.", "一般來說，運動對健康有益，但在開始任何新健身計畫前諮詢醫生是很重要的。"]
-    ]])
+    supp("L34–L35 黑板補充", [
+      "<b>L34</b> <code>Their natural landscapes, <b>for a start</b>, differ considerably.</code>（<code>for a start (英) = to begin with = for starters (口)</code> 首先）。",
+      "<b>L35</b> <code>differ considerably = are considerably different</code>。"
+    ])
   ),
 
-  card("L54", ["易混淆動詞四兄弟", "cattle raising 養牛業"], "D",
-    st("By contrast, Formosa is one of Argentina’s least developed areas. Its economy relies primarily on cattle [[L54|raising]] and other agricultural activities, such as growing cotton and fruit.", "相較之下，福爾摩沙是阿根廷開發程度最低的地區之一。其經濟主要依賴養牛業和其他農業活動，例如種植棉花和水果。") +
-    clue("必考動詞四兄弟：<br>• <code>arise - arose - arisen</code> (vi.)：（問題、困難）發生、出現；起身<br>• <code>arouse - aroused - aroused</code> (vt.)：引起、激起（情緒、懷疑、興趣）<br>• <code>rise - rose - risen</code> (vi.)：升起；上漲；起身<br>• <code>raise - raised - raised</code> (vt.)：舉起；提高；<b>飼養（動物）／撫養（小孩）</b>；募款<br>「養牛（<code>raise cattle</code>）」轉為複合名詞即為 <code>cattle raising</code>。") +
-    ops([
-      ["arising", "10%", "vi. 發生、出現。"],
-      ["arousing", "10%", "vt. 激起（情緒）。"],
-      ["rising", "12%", "vi. 升起、上漲（不及物動詞）。"],
-      ["raising", "68%", "vt. 飼養（<code>cattle raising</code> 養牛業）。"]
+  card(10, "L35 挑戰題", "非限定關係代名詞 (, some of which)", "關係代名詞 which", "D",
+    st("Two thirds of Taiwan’s 36,000 square kilometers are made up of majestic mountains covered in dense forest, some of [[10|which]] soar thousands of meters above sea level.", "台灣三萬六千平方公里的土地中，有三分之二是由濃密森林覆蓋的雄偉高山所組成，其中有些山峰高聳入雲、海拔達數千公尺。") +
+    clue("數動詞：前句有 <code>are</code>（V1），後句有 <code>soar</code>（V2），中間沒有連接詞（<code>covered</code> 是 p.p./adj.），<b>本題缺連接詞</b>，故選 <code>which</code>！") +
+    ops(10, [
+      ["it", "—", "<b>為何錯：</b>無連接詞功能，且單數與複數 <code>mountains / soar</code> 不合。<br><b>如何才對：</b>改用 <code>which</code>。"],
+      ["them", "24%", "<b>為何錯：</b>無連接詞功能！逗號無法連接兩個獨立子句。<br><b>如何才對：</b>改用 <code>which</code>（或補上 <code>and</code> 寫成 <code>and some of them</code>）。"],
+      ["those", "20%", "<b>為何錯：</b>無連接詞功能。<br><b>如何才對：</b>改用 <code>which</code>。"],
+      ["which", "57%", "<code>, some of which soar...</code>，兼具連接與指代 <code>mountains</code> 功能。"]
     ], "D") +
-    passage("20. L54 選項補充例句", [[
-      ["(A) A problem arose in the project, and we need to address it immediately.", "專案中出現了一個問題，我們需要立即解決。"],
-      ["(B) The passionate speech by the leader was capable of arousing strong emotions in the audience.", "領袖充滿熱情的演講激起了聽眾強烈的情緒。"],
-      ["(C) The rising sun painted the sky with vibrant colors.", "冉冉升起的太陽將天空染上了鮮豔的色彩。"],
-      ["(D) She is raising her hand to ask a question in class.", "她在課堂上舉手提問。"]
-    ]])
-  ),
-
-  card("L59", ["可數與不可數數量詞", "number of cattle (cattle 為複數可數)"], "C",
-    st("Ranching is also extremely important to Formosa’s economy. The area’s total [[L59|number]] of cattle exceeds 1.5 million, which is more than three times the number of people living there!", "畜牧業對福爾摩沙的經濟也極為重要。該地區的牛隻總數超過一百五十萬頭，是當地居住人口數量的三倍以上！") +
-    clue("關鍵字：<code>cattle</code>（牛隻總稱，= a group of cows）<b>本身就是複數可數名詞，且沒有單數形式</b>！<br>既然是複數可數名詞，且後方有明確數字 <code>1.5 million</code> 及對照的 <code>the number of people</code>，故必須用可數的 <code>number</code>！") +
-    ops([
-      ["ratio", "5%", "比例（如 <i>The ratio of men to women is 3 to 1.</i>）。"],
-      ["rates", "5%", "比率、速率（如 <i>interest rates</i>）。"],
-      ["number", "53%", "可數名詞的數量（搭配複數可數名詞 <code>cattle</code>）。"],
-      ["amount", "37%", "常見誤答！<code>amount</code> 只能用於「不可數名詞（如 money, water, time）」，不能修飾複數可數的 cattle！"]
-    ], "C") +
-    passage("21. L59 選項補充例句", [[
-      ["(A) The ratio of men to women in the company is 3 to 1.", "這家公司的男女比例是 3 比 1。"],
-      ["(B) The interest rates on these loans have been increasing steadily.", "這些貸款的利率一直在穩定上升。"],
-      ["(C) The number of participants in the event exceeded our expectations.", "這場活動的參與人數超出了我們的預期。"],
-      ["(D) The total amount of money raised for charity was impressive.", "為慈善事業募集的總金額令人印象深刻。"]
-    ]])
-  ),
-
-  card("L62", ["複合關係形容詞讓步", "Whatever + N + V (No matter what...)"], "D",
-    st("[[L62|Whatever]] differences or similarities exist between the pair, thanks to those who explored the globe hundreds of years ago, people can now pay a visit to two “beautiful” lands.", "無論這兩地之間存在著什麼樣的差異或相似之處，多虧了數百年前探索地球的人們，現在人們得以造訪這兩片「美麗的」土地。") +
-    clue("空格後有主詞名詞 <code>differences or similarities</code> 以及動詞 <code>exist</code>！<br>• <code>Whatever + N + V = No matter what + N + V</code>（無論存在著什麼樣的差異或相似處）。<br>23. 補充：<code>thanks to</code>（多虧了…）只用在正面的理由。") +
-    ops([
-      ["Despite", "28%", "介系詞，後面不可有動詞 <code>exist</code>！"],
-      ["Whether", "10%", "無論是否（通常搭配 or not，不修飾名詞 differences or similarities 表「無論什麼樣的差異」）。"],
-      ["No matter", "18%", "<code>No matter</code> 後面必須加上疑問詞 <code>what</code>（<code>No matter what differences...</code>）才能接名詞與動詞！"],
-      ["Whatever", "43%", "複合關係形容詞（= No matter what），引導讓步副詞子句。"]
-    ], "D") +
-    passage("22. L62 & 24. L65 補充例句", [[
-      ["(A) Despite the heavy rain, they decided to go hiking in the mountains.", "儘管下著大雨，他們仍決定去山上健行。"],
-      ["(B) Whether you like it or not, you have to complete the assignment by tomorrow.", "無論你喜不喜歡，你都必須在明天之前完成這份作業。"],
-      ["(C) No matter how busy I am, I always find time to spend with my family.", "無論我有多忙，我總是會抽空陪伴家人。"],
-      ["(D) Whatever happens, I'll always be there to support you. (副子) / I’ll give him whatever (= anything that) he wants. (名子)", "無論發生什麼事，我都會一直在這裡支持你。／我會給他任何他想要的東西。"],
-      ["24. L65 with = 連 + S + have = which have：with its gorgeous green plains and lush forests = because it has / which has gorgeous green plains and lush forests.", "擁有美麗綠色平原與茂密森林的（阿根廷福爾摩沙）。"]
-    ]])
-  ),
-
-  card("L65", ["片語與動詞辨析", "be sure to VR 必定會…"], "A",
-    st("Both Argentina’s Formosa, with its gorgeous green plains and lush forests, and Taiwan, with its bustling cities and mighty, mountainous landscapes, [[L65|are sure]] to impress visitors.", "擁有美麗綠色平原與茂密森林的阿根廷福爾摩沙，以及擁有繁華城市與壯麗高山景觀的台灣，兩者必定都能讓遊客留下深刻印象。") +
-    clue("主詞是 <code>Both Argentina's Formosa ... and Taiwan ...</code>（複數主詞），空格後接不定詞 <code>to impress visitors</code>：<br>• <code>be sure to VR</code>：必定會…（表說話者的確信推論）／務必要…（祈使句）<br>• <code>make sure</code>：後接 <code>(that) + 完整子句</code> 或 <code>of + N</code>（一般不直接接 to VR 表「必定會」）<br>• <code>ensure</code> (vt.)：確保（後接 N 或 that 子句，不可接 to VR！）") +
-    ops([
-      ["are sure", "68%", "<code>are sure to impress visitors</code>（必定會讓遊客留下深刻印象）。"],
-      ["make sure", "15%", "人當主詞表「確認（make sure that...）」，兩處地名不會主動去「確認」。"],
-      ["ensure", "15%", "ensure 後面不可接不定詞 <code>to impress</code>！"],
-      ["insure", "2%", "投保、為…買保險。"]
-    ], "A") +
-    passage("25. L65 ~ 27. L69 補充例句", [[
-      ["(A) Be sure to fasten your seatbelt. / You're sure to fail if you do it that way.", "務必要繫上安全帶。／如果你那樣做一定會失敗。"],
-      ["(B) I wanted to make sure you were all right. / Always make sure of your facts before accusing anyone.", "我想確認你沒事。／在指控任何人之前，永遠要先確認事實。"],
-      ["(C) Regular maintenance will help ensure the longevity of your car.", "定期保養有助於確保您愛車的壽命。"],
-      ["(D) Many people insure their homes to protect themselves from unexpected disasters.", "許多人為房屋投保，以保護自己免受意外災害損失。"],
-      ["26. L68 風景字辨：landscape (自然地貌景觀) ｜ scenery [U] (風景總稱) ｜ scene (現場/一幕/畫面) ｜ view (從特定位置看出去的景致)", "四大「風景／景象」名詞辨析。"],
-      ["27. L69 impress (vt. 使佩服讚嘆，必為正面) / impressive (adj. 令人讚嘆的，必為正面) vs. unforgettable (adj. 令人難忘的，不一定正面)：Her talent for playing the piano never fails to impress the audience. / The speaker delivered an impressive presentation. / The accident was an unforgettable tragedy that shook the entire community.", "她彈鋼琴的才華總是令觀眾讚嘆。／演講者做了一場令人印象深刻的簡報。／這場事故是震撼全社區的難忘悲劇。"]
-    ]])
-  ),
-
-  card("L68", ["動詞片語辨析", "get to + VR 有機會可以…"], "B",
-    st("Perhaps the people of these two lands on (the) opposite sides of the world can even come face to face and [[L68|get to]] know each other a little better one day as well!", "也許這兩塊位於地球兩端土地上的人們，有一天甚至能面對面相見，並有機會多認識彼此一些！") +
-    clue("空格後是原形動詞 <code>know</code>！<br>• <code>get to + VR</code>：有機會、得以（= have a chance to VR），<code>get to know each other</code> 即「有機會認識彼此、逐漸了解彼此」。") +
-    ops([
-      ["opt to", "5%", "選擇去做（= choose to VR，語意不如「有機會認識彼此」自然）。"],
-      ["get to", "78%", "<code>get to know each other</code>（有機會認識彼此）。"],
-      ["resort to", "3%", "訴諸於（後面為介系詞 to，須接 N / V-ing，且用於走投無路的負面最後手段）。"],
-      ["look forward to", "13%", "期待（to 為介系詞，後面必須接動名詞 <code>knowing</code> 而非原形 know！）。"]
-    ], "B") +
-    passage("1. L68 & 2. L71 課文與補充例句", [[
-      ["(A) After careful consideration, John opted to pursue a career in music rather than engineering.", "經過仔細考慮，約翰選擇追求音樂事業而非工程。"],
-      ["(B) I'm excited that I get to visit Paris next month for a business conference.", "我很興奮下個月有機會去巴黎參加商務會議。"],
-      ["(C) When faced with financial difficulties, some people may resort to borrowing money from friends. / The company had to resort to layoffs as a last resort to cut costs.", "面臨財務困難時，有些人可能會訴諸向朋友借錢。／公司不得不訴諸裁員作為削減成本的最後手段。"],
-      ["(D) I look forward to spending my summer vacation at the beach.", "我期待在海灘度過暑假。"],
-      ["2. L71 That could make for a beautiful friendship! (A makes for B = A causes or helps to cause B = A makes B possible 促成、造就)：The sunny weather makes for a perfect day at the beach. / Her determination and hard work will surely make for a successful career.", "那可能會促成一段美麗的友誼！／晴朗的天氣造就了在海灘完美的一天。／她的決心與努力必定會造就成功的事業。"]
-    ]])
+    supp("L35 & L39 黑板補充（分數表達法 & be home to）", [
+      "<b>L35 分數形式：</b>分子在前（基數）、分母在後（序數）；分母為 2 用 <code>half</code>（1/2 = <code>one half</code>）；分子大於 1 分母加 <code>s</code>（<code>two thirds = 2/3</code>、<code>three fifths = 3/5</code>）。",
+      "<b>L39 課文：</b><i>Furthermore, the island’s mountains, valleys, rivers, and reefs <b>are home to</b> hundreds of unique species found only in Taiwan.</i>（<code>A be home to B</code>：<i>The Congo is home to approximately 1,000 species of birds.</i>）。"
+    ])
   )
-].join('');
+].join('') + groupGradeBox("p1", "Part 1 課文選擇題（前段）", 1, 10, 5);
 
-/* === Part 2: 句型講義與各班練習訂正完整收錄 === */
-const h2 = '<h2 id="p2">課本句型與翻譯練習（倍數 + the + N + of / that...）</h2>' +
-  passage("句型講義 Practice (1~4) ＆ 課本句型練習（301 / 308 / 316 訂正對照）", [
-    [
-      ["觀念：twice her age = twice the age of her（倍數 + the + 度量/數量名詞 + of N / that 子句）", "本課核心倍數句型。"],
-      ["Practice 1：[[|A new smartphone costs/is twice the price of a second-hand one.]]", "一支新智慧型手機的價格是一支二手手機的兩倍。"],
-      ["Practice 2：[[|The golden retriever is eleven (11) times the weight of the Chihuahua.]]", "這隻黃金獵犬的體重是那隻吉娃娃的十一倍。"],
-      ["Practice 3：[[|Light travels at nearly nine hundred thousand (900,000) times the speed of sound.]]", "光傳播的速度幾乎是音速的九十萬倍。（注意：at the speed of 以…的速度，不可漏掉介系詞 at 或誤寫 travels are！）"],
-      ["Practice 4：[[|Eric has composed half the number of songs that his brother has (composed).]]", "艾瑞克創作的歌曲數量是他哥哥的一半。（注意：不可寫 than his brother has！）"]
-    ],
-    [
-      ["課本句型（巨人國 vs. 小人國 301 / 308 / 316 訂正整理）：", "課堂黑板各班造句與常見錯誤修正。"],
-      ["2. 人口倍數：(X) five times the amount/number of the Kingdom of Giants → (O) [[|Its population is five times the (size of the) population of / five times that of the Kingdom of Giants.]]", "人口（population）搭配 the size of the population 或代名詞 that，不可用 the amount of（且比較對象要對等）！"],
-      ["3. 身高倍數：[[|Giants are seven times the height of Dwarfs.]]", "巨人的身高是矮人的七倍。"],
-      ["4. 體重倍數：[[|They are twenty times the weight of the Dwarfs.]]", "他們的體重是矮人的二十倍。（注意比較對象是 Dwarfs 而非 the Kingdom of Dwarfs）"],
-      ["5. 年齡倍數：[[|He is twice the age of the king of the Kingdom of Giants.]] (= twice as old as...)", "他的年齡是巨人國國王的兩倍。"],
-      ["6. 小孩數量倍數：[[|He has six times the number of children that the king of the Kingdom of Dwarfs has.]]", "他的小孩數量是小人國國王的六倍。"]
-    ]
-  ]) + [
-  card("翻譯-1", ["倍數 + the (amount of) N", "一頭牛產生的廢棄物"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">1. 一頭牛產生的廢物是人的六倍。One cow produces…</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|One cow produces six times the (amount of) waste of a human.]]")+'<br>（= '+fx("[[|One cow produces six times the (amount of) waste that a human does.]]")+'）</div></div>' + clue("注意：<code>human / humans</code> 為可數名詞（= human being(s)）；<code>waste</code> 為不可數名詞，可用 <code>the waste</code> 或 <code>the amount of waste</code>。")),
-  card("翻譯-2", ["倍數 + the (amount of) water", "大象喝的水"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">2. 一隻大象喝的水是一匹馬的五倍。An elephant consumes…</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|An elephant consumes five times the (amount of) water (that) a horse does.]]")+'</div></div>' + clue("注意：(X) <code>the water of a horse</code>（水不是長在馬身上的所有物，是馬「喝（consumes → does）」的水，故後半句須用關係子句 <code>(that) a horse does</code>！）。")),
-  card("翻譯-3", ["twice the amount of time expected", "花兩倍時間做計畫"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">3. 我們花了比預計多兩倍的時間做這個計畫 (project)。We…</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|We spent twice the amount of time (that/which had been) expected doing/on the project.]]")+'</div></div>' + clue("<code>spend + 時間 + V-ing / on sth</code>；「預計的時間」為 <code>the amount of time (that had been) expected</code>。")),
-  card("翻譯-4", ["half the length of", "最長的河的長度"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">4. 台灣最長的河的長度是日本最長的河的一半。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The longest river in Taiwan is half the length of the longest river / that in Japan.]]")+'</div></div>' + clue("可用代名詞 <code>that</code> 代替單數名詞 <code>the longest river</code>。")),
-  card("翻譯-5", ["three times the number / that of", "收看才藝秀的人數"], "參考譯文", '<div class="stem"><div class="zh" style="color:inherit">5. 收看才藝秀 (talent show) 的人數是收看音樂會的人數的 3 倍。</div><div class="en" style="margin-top:6px"><b>參考譯文：</b>'+fx("[[|The number of people watching (who watched) the talent show is three times [the number / that] of people watching (who watched) the concert.]]")+'</div></div>' + clue("注意：「做某事的人數」必須用 <code>The number of people...</code>，絕對不可用 <code>population</code>（population 指整個國家或地區的總人口）！"))
-].join('');
+/* ==================== Part 2: L41 ~ L71 課文講解 (Q11 ~ Q18) ==================== */
+const h2 = '<h2 id="p2">Part 2：L41–L71 課文講解與隨堂選擇題（Q11–Q18）</h2>' + [
+  card(11, "L41", "句子主要動詞判斷 (S, 插入關係子句, + V)", "單數主要動詞 is", "C",
+    st("By contrast, most of Argentina’s Formosa, which is two times the size of Taiwan, [[11|is]] fairly flat and covered with trees, grassland, or marshland.", "相較之下，面積是台灣兩倍大的阿根廷福爾摩沙，大部分地區相當平坦，並覆蓋著樹木、草原或沼澤地。") +
+    clue("拆解結構：<code>most of Argentina’s Formosa (S), [which is two times the size of Taiwan (形容詞子句/插入修飾語)], <b>is</b> (V) fairly flat and (is) covered with...</code>。整句缺主要動詞，選 <code>is</code>！") +
+    ops(11, [
+      ["in which", "14%", "<b>為何錯：</b>加了關代會導致主詞 <code>most of Argentina's Formosa</code> 沒有主要動詞。<br><b>如何才對：</b>直接填主要動詞 <code>is</code>。"],
+      ["it is", "0%", "<b>為何錯：</b>主詞重複！前面已經有主詞 <code>most of Argentina's Formosa</code>。<br><b>如何才對：</b>刪掉 <code>it</code>，直接用 <code>is</code>。"],
+      ["is", "47%", "主詞 <code>most of Argentina's Formosa</code> 的主要動詞。"],
+      ["which is", "39%", "<b>為何錯：</b>39% 誤選！前面已有 <code>which is...</code> 插入子句，再填 <code>which is</code> 會造成全句無主要動詞。<br><b>如何才對：</b>改用 <code>is</code>。"]
+    ], "C")
+  ),
 
-document.getElementById('app').innerHTML = h1 + h2;
-const secs=[['p1','L1~L71 課文講解'],['p2','句型與翻譯練習']];
+  card(12, "L44", "動詞字彙搭配 (receive rain)", "第三人稱單數動詞 receives", "A",
+    st("Its eastern region [[12|receives]] more rain than its other parts and also has more forests and streams.", "其東部地區比其他地區獲得更多雨水，也擁有較多的森林與溪流。") +
+    clue("表示某地區常下雨／降雨量多，固定用 <code>get / have / receive lots of rain</code>。") +
+    ops(12, [
+      ["receives", "80%", "收到、獲得降雨（例：<i>The farmers in this region receive rain during the monsoon season... / This area doesn't receive much rain...</i>）。"],
+      ["inherits", "2%", "<b>為何錯：</b>意為「繼承」（例：<i>She inherits her grandmother's antique jewelry collection...</i>）。<br><b>如何才對：</b>改用 <code>receives</code>。"],
+      ["sustains", "8%", "<b>為何錯：</b>意為「維持（= maintain）／遭受（= suffer）」（例：<i>sustain good health</i>）。<br><b>如何才對：</b>改用 <code>receives</code>。"],
+      ["undergoes", "10%", "<b>為何錯：</b>意為「經歷」（例：<i>underwent extensive physical therapy</i>）。<br><b>如何才對：</b>改用 <code>receives</code>。"]
+    ], "A")
+  ),
+
+  card(13, "L47 挑戰題 3", "附加副詞片語 (What's more)", "附加副詞片語 What's more", "C",
+    st("There is, in addition, a stark contrast between their economies. Present-day Taiwan is known worldwide for its lively economy and its advanced information technology industry. [[13|What’s more]], the Asian island is famous for its natural beauty and friendly people and thus attracts visitors from far and wide.", "此外，兩地的經濟也存在鮮明的對比。今日的台灣以其蓬勃的經濟與先進的資訊科技產業聞名全球。而且，這座亞洲島嶼還以自然美景與友善人民聞名，因此吸引了來自四面八方的遊客。") +
+    clue("前句稱讚台灣的經濟與科技業，後句再補充台灣的自然美景與友善人民，為同向附加，選 <code>What's more (= moreover, furthermore, besides, also, additionally, in addition)</code>。") +
+    ops(13, [
+      ["On the contrary", "28%", "<b>為何錯：</b>意為「相反地」（例：<i>I expected the movie to be boring, but on the contrary, it was quite entertaining.</i>）。<br><b>如何才對：</b>同向附加用 <code>What’s more</code>。"],
+      ["On the other hand", "9%", "<b>為何錯：</b>意為「另一方面（≒ however）」（例：<i>I enjoy spending time outdoors, but on the other hand, I also like reading books indoors.</i>）。<br><b>如何才對：</b>改用 <code>What’s more</code>。"],
+      ["What’s more", "62%", "而且，此外（例：<i>I already have a busy schedule, and what's more, I just got a new project at work.</i>）。"],
+      ["In general", "2%", "<b>為何錯：</b>意為「一般來說」（例：<i>In general, exercise is good for your health...</i>）。<br><b>如何才對：</b>改用 <code>What’s more</code>。"]
+    ], "C") +
+    supp("L47 黑板補充：developed vs. underdeveloped", [
+      "已開發國家 <code>developed countries</code> vs. 未開發國家 <code><b>under</b>developed countries</code>。"
+    ])
+  ),
+
+  card(14, "L54", "易混淆動詞四兄弟 (cattle raising)", "動名詞 raising", "D",
+    st("By contrast, Formosa is one of Argentina’s least developed areas. Its economy relies primarily on cattle [[14|raising]] and other agricultural activities, such as growing cotton and fruit.", "相較之下，福爾摩沙是阿根廷開發程度最低的地區之一。其經濟主要依賴養牛業和其他農業活動，例如種植棉花和水果。") +
+    clue("及物動詞 <code>raise</code>（舉起、提高、<b>飼養</b>、募款）搭配 <code>cattle</code> 構成 <code>cattle raising</code>（養牛業）。") +
+    ops(14, [
+      ["arising", "10%", "<b>為何錯：</b><code>arise - arose - arisen (vi.)</code>（壞事）發生、起源於、起身（例：<i>A problem arose in the project...</i>）。<br><b>如何才對：</b>改用 <code>raising</code>。"],
+      ["arousing", "10%", "<b>為何錯：</b><code>arouse - aroused - aroused (vt.)</code> 引起、激起（情緒）（例：<i>arousing strong emotions in the audience</i>）。<br><b>如何才對：</b>改用 <code>raising</code>。"],
+      ["rising", "12%", "<b>為何錯：</b><code>rise - rose - risen (vi.)</code> 升起、上漲（例：<i>The rising sun...</i>），為不及物動詞。<br><b>如何才對：</b>改用 <code>raising</code>。"],
+      ["raising", "68%", "<code>raise - raised - raised (vt.)</code> 舉起、提高、飼養、募款（例：<i>raising her hand</i>）。"]
+    ], "D")
+  ),
+
+  card(15, "L59", "可數與不可數數量詞 (number of cattle)", "名詞 number", "C",
+    st("Ranching is also extremely important to Formosa’s economy. The area’s total [[15|number]] of cattle exceeds 1.5 million, which is more than three times the number of people living there!", "畜牧業對福爾摩沙的經濟也極為重要。該地區的牛隻總數超過一百五十萬頭，是當地居住人口數量的三倍以上！") +
+    clue("<b>*<code>cattle</code> 本身就是複數名詞，且沒有單數形式</b>（<code>cattle = a group of cows</code>），因此表可數名詞的數量必用 <code>number</code>（主詞 <code>number</code> 配單數動詞 <code>exceeds</code>）！") +
+    ops(15, [
+      ["ratio", "5%", "<b>為何錯：</b>意為「比例」（例：<i>The ratio of men to women in the company is 3 to 1.</i>），不接單一數字 1.5 million。<br><b>如何才對：</b>改用 <code>number</code>。"],
+      ["rates", "5%", "<b>為何錯：</b>意為「率、速率」（例：<i>interest rates</i>），且複數與單數動詞 <code>exceeds</code> 不合。<br><b>如何才對：</b>改用 <code>number</code>。"],
+      ["number", "53%", "可數名詞的數量（例：<i>The number of participants in the event exceeded our expectations.</i>）。"],
+      ["amount", "37%", "<b>為何錯：</b><code>amount</code> 用於<b>不可數名詞</b>的數量（例：<i>The total amount of money raised for charity...</i>），不可修飾複數可數名詞 <code>cattle</code>！<br><b>如何才對：</b>改用 <code>number</code>。"]
+    ], "C")
+  ),
+
+  card(16, "L62", "複合關係形容詞讓步 (Whatever + N + V)", "複合關係形容詞 Whatever", "D",
+    st("[[16|Whatever]] differences or similarities exist between the pair, thanks to those who explored the globe hundreds of years ago, people can now pay a visit to two “beautiful” lands.", "無論這兩地之間存在著什麼樣的差異或相似之處，多虧了數百年前探索地球的人們，現在人們得以造訪這兩片「美麗的」土地。") +
+    clue("空格後有動詞 <code>exist</code>！須用具連接功能的 <code>Whatever (= No matter what)</code> 引導讓步副詞子句（補充：<code>thanks to</code> 只用在正面的理由；<code>with its gorgeous green plains = because it has / which has...</code>）。") +
+    ops(16, [
+      ["Despite", "28%", "<b>為何錯：</b>介系詞，後面<b>不可有動詞 <code>exist</code></b>（例：<i>Despite the heavy rain...</i>）。<br><b>如何才對：</b>改用連接詞 <code>Whatever</code>。"],
+      ["Whether", "10%", "<b>為何錯：</b>意為「不論是否…」（例：<i>Whether you like it or not...</i>），語意不合。<br><b>如何才對：</b>改用 <code>Whatever</code>。"],
+      ["No matter", "18%", "<b>為何錯：</b><code>No matter</code> 後方<b>必須接 wh- 疑問詞</b>（例：<i>No matter how busy I am...</i>），不能直接接名詞 <code>differences</code>。<br><b>如何才對：</b>寫成 <code>No matter what</code> 或 <code>Whatever</code>。"],
+      ["Whatever", "43%", "不論什麼 = <code>No matter what</code>（副子：<i>Whatever happens, I'll always be there...</i>；名子：<i>I'll give him whatever he wants.</i>）。"]
+    ], "D")
+  ),
+
+  card(17, "L65", "片語與動詞辨析 (be sure to VR)", "are sure (+ to VR)", "A",
+    st("Both Argentina’s Formosa, with its gorgeous green plains and lush forests, and Taiwan, with its bustling cities and mighty, mountainous landscapes, [[17|are sure]] to impress visitors.", "擁有美麗綠色平原與茂密森林的阿根廷福爾摩沙，以及擁有繁華城市與壯麗高山景觀的台灣，兩者必定都能讓遊客留下深刻印象。") +
+    clue("主詞是 <code>Both Argentina's Formosa ... and Taiwan ...</code>（複數），後方接不定詞 <code>to impress</code>，唯一可接 <code>to VR</code> 表「必定會…」的是 <code>be sure to VR</code>！") +
+    ops(17, [
+      ["are sure", "68%", "<code>be sure to VR</code> 務必要做…／必定…（例：<i>Be sure to fasten your seatbelt. / You're sure to fail if you do it that way.</i>）。"],
+      ["make sure", "15%", "<b>為何錯：</b>意為「確定／確認」，後接 <code>(that) + 完整子句</code> 或 <code>of (doing) sth</code>（例：<i>make sure you were all right / make sure of your facts</i>）。<br><b>如何才對：</b>改用 <code>are sure</code>。"],
+      ["ensure", "15%", "<b>為何錯：</b>及物動詞「確保」（例：<i>Regular main<b>ten</b>ance will help ensure the longevity of your car.</i>），後方不可接 <code>to VR</code>。<br><b>如何才對：</b>改用 <code>are sure</code>。"],
+      ["insure", "2%", "<b>為何錯：</b>動詞「投保」（例：<i>Many people insure their homes...</i>），語意與結構皆不合。<br><b>如何才對：</b>改用 <code>are sure</code>。"]
+    ], "A") +
+    supp("L68–L69 黑板補充（風景字辨 & impress / unforgettable）", [
+      "<b>L68 風景字辨：</b><code><b>land</b>scape</code>（自然地貌）｜ <code>scenery</code>（風景總稱）｜ <code>scene</code>（現場／一幕／畫面）｜ <code>view</code>（從某位置看到的風景）。",
+      "<b>L69</b> <code>impress vt. / impressive adj.</code> 使佩服讚嘆（<b>必定是正面人事物</b>：<i>never fails to impress the audience / delivered an impressive presentation</i>） vs. <code>unforgettable</code> 令人難忘的（<b>不一定正面</b>：<i>an unforgettable tragedy</i>）。"
+    ])
+  ),
+
+  card(18, "L68", "動詞片語辨析 (get to + VR)", "動詞片語 get to", "B",
+    st("Perhaps the people of these two lands on (the) opposite sides of the world can even come face to face and [[18|get to]] know each other a little better one day as well!", "也許這兩塊位於地球兩端土地上的人們，有一天甚至能面對面相見，並有機會多認識彼此一些！") +
+    clue("空格後是原形動詞 <code>know</code>，表「有機會、得以認識彼此」用 <code>get to + VR (= have a chance to VR)</code>。") +
+    ops(18, [
+      ["opt to", "5%", "<b>為何錯：</b>意為「選擇（<code>opt to + VR</code>）」（例：<i>John opted to pursue a career in music rather than engineering.</i>），語意不如「有機會認識」貼切。<br><b>如何才對：</b>改用 <code>get to</code>。"],
+      ["get to", "78%", "有機會、可以（例：<i>I'm excited that I get to visit Paris next month...</i>）。"],
+      ["resort to", "3%", "<b>為何錯：</b>意為「訴諸於（最後手段）」，<code>to</code> 為介系詞須接 <code>N / V-ing</code>（例：<i>resort to borrowing money / resort to layoffs as a last resort</i>）。<br><b>如何才對：</b>改用 <code>get to</code>。"],
+      ["look forward to", "13%", "<b>為何錯：</b><code>to</code> 為介系詞，後必接 <code>N / V-ing</code>（例：<i>look forward to spending my summer vacation</i>），不可接原形 <code>know</code>！<br><b>如何才對：</b>改用 <code>get to</code>。"]
+    ], "B") +
+    supp("L71 黑板補充：make for", [
+      "<i>That could <b>make for</b> a beautiful friendship!</i>（<code>A makes for B = A causes or helps to cause B = A makes B possible</code>）。",
+      "例 1：<i>The sunny weather <b>makes for</b> a perfect day at the beach.</i> ／ 例 2：<i>Her determination and hard work will surely <b>make for</b> a successful career.</i>"
+    ])
+  )
+].join('') +
+groupGradeBox("p2", "Part 2 課文選擇題（後段）", 11, 18, 5) +
+'<div class="grade-box" id="gbox-all"><span class="gtitle">🏆 全卷單選題總批改（Q1–Q18，共 18 題）</span><button class="gbtn" onclick="gradeAllSingleChoice()">全卷批改</button><button class="gbtn sec" onclick="resetAllSingleChoice()">全卷重練</button><div class="gscore" id="gscore-all"></div></div>';
+
+/* ==================== Part 3: 倍數句型講義、翻譯與各班紅筆訂正 ==================== */
+const h3 = '<h2 id="p3">Part 3：倍數句型講義（Practice & Translation）＆ 各班紅筆訂正</h2>' +
+  passage("句型講義 Practice (1–4) 與 308 / 316 班常見錯誤訂正", [[
+    ["核心觀念：twice her age = twice the age of her（倍數 + the + 度量／數量名詞 + of N / that 子句）", "注意不可混用 as ... as 或 than！"],
+    ["P1: A new smartphone costs/is twice the price of a second-hand one.", "一支新智慧型手機的價格是一支二手手機的兩倍。"],
+    ["P2: The golden retriever is eleven (11) times the weight of the Chihuahua.", "這隻黃金獵犬的體重是那隻吉娃娃的十一倍。（勿漏掉 <code>the</code> Chihuahua）"],
+    ["P3: Light travels at nearly nine hundred thousand (900,000) times the speed of sound.", "<b>老師紅筆訂正：</b><code>(X) Light travels are...</code> → <code>(O) Light travels <b>at</b> nearly 900,000 times the speed of sound.</code>（<code>at the speed of</code> 以…的速度）。"],
+    ["P4: Eric has composed half the number of songs (that) his brother has (composed).", "<b>老師紅筆訂正：</b><code>half the number <b>of</b> songs <s>than</s> <b>(that)</b> his brother has.</code>（用 <code>that</code> 不可用 <code>than</code>！）。"]
+  ]]) +
+  tcard("tr-1", "句型講義翻譯 1", "一頭牛產生的廢物是人的六倍。(One cow produces...)", "One cow produces six times the (amount of) waste of a human. / One cow produces six times the (amount of) waste that a human does.", "<b>老師紅筆訂正：</b><code>six times the (amount of) <s>the</s> waste of a human</code>（不可多一個 <code>the</code>）；<code>human / humans</code> 為可數名詞（<code>= human being(s)</code>）。") +
+  tcard("tr-2", "句型講義翻譯 2", "一隻大象喝的水是一匹馬的五倍。(An elephant consumes...)", "An elephant consumes five times the (amount of) water (that) a horse does.", "<b>老師紅筆訂正：</b><code>(X) the (amount of) water <s>of a horse</s></code>（水不是馬的所有物，是馬喝的水，須用 <code>(that) a horse does</code>！）。") +
+  tcard("tr-3", "句型講義翻譯 3", "我們花了比預計多兩倍的時間做這個計畫 (project)。(We...)", "We spent twice the amount of time (that/which had been) expected doing/on the project.", "<b>老師紅筆訂正（308 / 316）：</b><code>(X) We spend twice the amount of time <s>to fo</s> this project <s>than we predicted</s>.</code> → <code>spend + 時間 + doing/on sth</code>。") +
+  tcard("tr-4", "句型講義翻譯 4", "台灣最長的河的長度是日本最長的河的一半。", "The longest river in Taiwan is half the length of that / the longest river in Japan.", "考點：<code>that = the longest river</code>。") +
+  tcard("tr-5", "句型講義翻譯 5", "收看才藝秀 (talent show) 的人數是收看音樂會的人數的 3 倍。", "The number of people watching (who watched) the talent show is three times the number / that of people watching (who watched) the concert.", "<b>老師提醒：</b><code>(X) population</code>（不可用 population 表收看節目的人數）；<code>that = the number</code>。") +
+
+  passage("課本句型練習（巨人國 vs. 小人國：301 / 308 / 316 班老師紅筆訂正）", [[
+    ["2. 人口倍數：Its population is <s>half the amount of</s> / <s>five times the number of</s> → <b>five times the (size of the) population of / five times that of</b> the Kingdom of Giants.", "that = the population；人口不可用 the amount of 或 the number of the Kingdom。"],
+    ["3. 身高倍數：Giants are seven times the height of Dwarfs.", "巨人的身高是矮人的七倍。"],
+    ["4. 體重倍數：They are twenty times the weight of <s>the Kingdom of</s> / <s>the</s> Dwarfs.", "比較對象應為 Dwarfs（矮人），不可寫 the Kingdom of Dwarfs。"],
+    ["5. 年齡倍數：He is twice <s>as old as</s> <b>the age of</b> the king of the Kingdom of Giants.", "依本課句型使用 <code>twice the age of</code>。"],
+    ["6. 小孩數量倍數：He has <s>five</s> <b>six</b> times the number of <s>the Kingdom of Dwarfs / Giants</s> <b>children</b> (that the king of the Kingdom of Dwarfs has).", "主詞比較的是小孩數量（children）。"]
+  ]]) +
+  '<div class="grade-box" id="gbox-trans"><span class="gtitle">✍️ 句型翻譯練習（共 5 題）</span><button class="gbtn" onclick="gradeTrans()">顯示全部參考解答與訂正</button><button class="gbtn sec" onclick="resetTrans()">清空重練</button></div>';
+
+document.getElementById('app').innerHTML = h1 + h2 + h3;
+
+const secs=[['p1','Part 1 課文前段 (Q1–Q10)'],['p2','Part 2 課文後段 (Q11–Q18)'],['p3','Part 3 倍數句型與訂正']];
 document.getElementById('nav').innerHTML=secs.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'<button id="tg">全部收合</button>';
-let open=true;
-document.getElementById('tg').onclick=function(){open=!open;document.querySelectorAll('details.q').forEach(d=>d.open=open);this.textContent=open?'全部收合':'全部展開';};
+
+let allOpen=true;
+document.getElementById('tg').onclick=function(){
+  allOpen=!allOpen;
+  document.querySelectorAll('details.q').forEach(d=>d.open=allOpen);
+  this.textContent=allOpen?'全部收合':'全部展開';
+};
+
+/* Practice Mode Toggle */
+const pmBtn=document.getElementById('pm-toggle');
+pmBtn.onclick=function(){
+  const on=document.body.classList.toggle('practice-mode');
+  this.classList.toggle('active',on);
+  this.textContent=on?'📖 關閉練習模式（看詳解）':'📝 開啟練習模式';
+};
+
+/* Completion Toggle */
+const PAGE_KEY='done_503blackboard_v2';
+const compBtn=document.getElementById('complete-btn');
+const compBadge=document.getElementById('completed-badge');
+function syncDone(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  compBtn.classList.toggle('active',done);
+  compBtn.textContent=done?'✅ 已標記完成（點擊取消）':'⬜ 標記為已完成';
+  compBadge.style.display=done?'inline-block':'none';
+}
+compBtn.onclick=function(){
+  const done=localStorage.getItem(PAGE_KEY)==='1';
+  localStorage.setItem(PAGE_KEY,done?'0':'1');
+  syncDone();
+};
+syncDone();
+
+/* Interactive Selection & Grading */
+function selectOpt(qn,ch,el){
+  if(!document.body.classList.contains('practice-mode'))return;
+  USER_SEL[qn]=ch;
+  el.parentElement.querySelectorAll('li').forEach(li=>li.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function evaluateSingleQ(qn){
+  const ans=Q_ANS[qn];
+  const sel=USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return false;
+  cardEl.classList.add('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.add('revealed'));
+  const ul=cardEl.querySelector('ul.op');
+  ul.querySelectorAll('li').forEach(li=>{
+    li.classList.remove('graded-ok','graded-no');
+    const opt=li.getAttribute('data-opt');
+    if(opt===ans)li.classList.add('graded-ok');
+    else if(opt===sel&&sel!==ans)li.classList.add('graded-no');
+  });
+  const ok=(sel===ans);
+  fb.style.display='block';
+  fb.className='q-fb '+(ok?'ok':'no');
+  fb.textContent=ok?'✔ 答對！正確答案為 ('+ans+')':(sel?'✘ 答錯（你選了 '+sel+'，正確答案為 '+ans+'）':'✘ 未作答（正確答案為 '+ans+'）');
+  return ok;
+}
+
+function resetSingleQ(qn){
+  delete USER_SEL[qn];
+  const cardEl=document.getElementById('q'+qn);
+  const fb=document.getElementById('fb-'+qn);
+  if(!cardEl)return;
+  cardEl.classList.remove('graded');
+  cardEl.querySelectorAll('.bl[data-q="'+qn+'"]').forEach(b=>b.classList.remove('revealed'));
+  cardEl.querySelectorAll('ul.op li').forEach(li=>li.classList.remove('selected','graded-ok','graded-no'));
+  if(fb){fb.style.display='none';fb.textContent='';}
+}
+
+const ALL_GROUPS=[
+  {gid:'p1',startQ:1,endQ:10,pts:5},
+  {gid:'p2',startQ:11,endQ:18,pts:5}
+];
+
+function gradeGroup(gid,startQ,endQ,ptsPerQ){
+  let correct=0,total=0;
+  for(let q=startQ;q<=endQ;q++){total++;if(evaluateSingleQ(q))correct++;}
+  const box=document.getElementById('gscore-'+gid);
+  if(box){
+    box.style.display='block';
+    box.textContent='本區成績：答對 '+correct+' / '+total+' 題（得分 '+(correct*ptsPerQ)+' / '+(total*ptsPerQ)+' 分）';
+  }
+}
+
+function resetGroup(gid,startQ,endQ){
+  for(let q=startQ;q<=endQ;q++)resetSingleQ(q);
+  const box=document.getElementById('gscore-'+gid);
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeAllSingleChoice(){
+  let correct=0,total=0,score=0,maxScore=0;
+  ALL_GROUPS.forEach(g=>{
+    gradeGroup(g.gid,g.startQ,g.endQ,g.pts);
+    for(let q=g.startQ;q<=g.endQ;q++){
+      total++;maxScore+=g.pts;
+      if(USER_SEL[q]===Q_ANS[q]){correct++;score+=g.pts;}
+    }
+  });
+  const box=document.getElementById('gscore-all');
+  if(box){
+    box.style.display='block';
+    box.textContent='全卷總成績：答對 '+correct+' / '+total+' 題（總分 '+score+' / '+maxScore+' 分）';
+  }
+}
+
+function resetAllSingleChoice(){
+  ALL_GROUPS.forEach(g=>resetGroup(g.gid,g.startQ,g.endQ));
+  const box=document.getElementById('gscore-all');
+  if(box){box.style.display='none';box.textContent='';}
+}
+
+function gradeTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.add('graded'));
+}
+function resetTrans(){
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.classList.remove('graded');
+    const inp=c.querySelector('.trans-input');
+    if(inp)inp.value='';
+  });
+}
+
+/* Secret Triple-Click Page View Counter */
+let clickCount=0,clickTimer=null;
+document.getElementById('secret-trigger').addEventListener('click',function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){
+    clickCount=0;
+    const box=document.getElementById('busuanzi_box');
+    box.style.display=(box.style.display==='block')?'none':'block';
+  }
+});
 </script>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script src="bookmark.js"></script>
 </body>
 </html>
