@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12w1–12w2 雜誌文意字彙與引導式翻譯詳解（亂序版）</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.top{max-width:900px;margin:auto;padding:28px 18px 10px}
+.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
+.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
+main{max-width:900px;margin:auto;padding:0 16px 70px}
+h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
+.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:14px}
+.s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem}
+.zh{color:var(--mut);font-size:.93rem}
+.prompt-text{color:var(--fg);font-size:.97rem;line-height:1.8;font-weight:500;margin-bottom:4px}
+.note{color:var(--mut);font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:var(--bg);border-radius:6px}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
+.bl .bl-hint{display:none}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
+details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.q>summary::-webkit-details-marker{display:none}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.pos{border-color:var(--ok);color:var(--ok)}
+.ans{margin-left:auto;font-weight:700;color:var(--ok)}
+.qb{margin-top:10px}
+.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+ul.op{list-style:none;margin:6px 0 0;padding:0}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s}
+ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
+li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px}
+small{color:var(--mut)}
+code{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc);padding:1px 5px;border-radius:4px;font-size:.9em}
+.trans-ans{margin:8px 0 4px;padding:8px 12px;border-radius:6px;border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent);font-size:.96rem}
+
+/* 拼字與翻譯輸入框 */
+.fill-wrap{display:none;margin:8px 0 4px;align-items:center;gap:8px;flex-wrap:wrap}
+.fill-input,.trans-input{
+  width:100%;
+  padding:8px 12px;
+  border:1.5px solid var(--line);
+  border-radius:6px;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.02rem;
+  transition:border-color .2s, background .2s;
+}
+.fill-input{max-width:340px}
+.trans-input{display:none;margin-top:8px}
+.fill-input:focus,.trans-input:focus{outline:none;border-color:var(--acc)}
+.fill-input.inp-ok,.trans-input.inp-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fill-input.inp-no,.trans-input.inp-no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode .fill-wrap{display:flex}
+body.practice-mode .trans-input{display:block}
+body.practice-mode details.q:not(.graded) .ans{visibility:hidden}
+body.practice-mode details.q:not(.graded) .clue{display:none}
+body.practice-mode details.q:not(.graded) .tag{display:none}
+body.practice-mode details.q:not(.graded) .stem .zh{display:none}
+body.practice-mode details.q:not(.graded) .vocab-detail{display:none}
+body.practice-mode details.q:not(.graded) .trans-ans{display:none}
+body.practice-mode details.q:not(.graded) .note{display:none}
+body.practice-mode .pas:not(.graded) .zh{display:none}
+body.practice-mode .pas:not(.graded) .trans-ans{display:none}
+body.practice-mode .pas:not(.graded) .note{display:none}
+
+body.practice-mode .bl:not(.revealed){
+  background:transparent;
+  border-bottom:2px solid var(--acc);
+  padding:0 4px;
+  color:var(--acc);
+  font-weight:700;
+  letter-spacing:0.03em;
+}
+body.practice-mode .bl:not(.revealed) .bl-ans{display:none}
+body.practice-mode .bl:not(.revealed) .bl-hint{display:inline}
+body.practice-mode .bl:not(.revealed) sup{color:var(--acc);font-weight:700}
+
+/* 已批改題目的作答回饋樣式 */
+.user-status{font-weight:700;font-size:.88rem;padding:1px 8px;border-radius:99px;margin-left:6px}
+.user-status.st-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border:1px solid var(--ok)}
+.user-status.st-no{background:color-mix(in srgb,var(--no) 15%,transparent);color:var(--no);border:1px solid var(--no)}
+.user-status.st-blank{background:var(--hl);color:var(--acc);border:1px solid var(--acc)}
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box{
+  background:var(--card);
+  border:2px dashed var(--acc);
+  border-radius:10px;
+  padding:14px 18px;
+  margin:18px 0 32px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.grade-box.all-box{
+  border:2px solid var(--acc);
+  background:color-mix(in srgb,var(--hl) 45%,var(--card));
+  padding:20px 22px;
+  margin:30px 0 40px;
+}
+.grade-title{font-weight:700;color:var(--acc);font-size:1.02rem}
+.all-box .grade-title{font-size:1.2rem}
+.grade-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-grade,.btn-reset{
+  padding:6px 16px;
+  border-radius:99px;
+  font:inherit;
+  font-size:.92rem;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid var(--acc);
+  transition:transform 0.1s, opacity 0.2s;
+}
+.btn-grade{background:var(--acc);color:#fff}
+.all-box .btn-grade,.all-box .btn-reset{padding:8px 22px;font-size:1rem}
+.btn-reset{background:var(--card);color:var(--mut);border-color:var(--line)}
+.btn-grade:hover,.btn-reset:hover{opacity:0.9;transform:translateY(-1px)}
+.grade-res{
+  width:100%;
+  margin-top:8px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:.95rem;
+  display:none;
+}
+.grade-res.show{display:block}
+.q-Jump{
+  display:inline-block;
+  padding:1px 8px;
+  margin:2px 3px;
+  border-radius:6px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--acc);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.86rem;
+}
+.q-Jump:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><span id="exam-title">12w1–12w2 雜誌文意字彙與引導式翻譯詳解（亂序版）</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索（含時態與單複數字形變化） → 正解精析與易混淆詞比較（共 59 題文意字彙 ＋ 18 題引導式翻譯）</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動挖空文意字彙（保留首尾字母提示如 <code>e____rs</code>、<code>c____med</code>）與引導式翻譯答案，並隱藏中譯與詳解；直接在輸入框拼寫作答後，可點擊各題組下方的「<b>✅ 批改本題組</b>」或最底部的「<b>🏆 一次批改全卷</b>」自動對答案、計分並展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！若對詳解仍有疑問，可點擊每題右上角的「<b>🤖 複製問 AI</b>」一鍵複製題目上下文追問；點擊「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed"><span class="bl-ans">黃底</span></span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
+</div>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
+<main id="app"></main>
+<footer>
+  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+</footer>
+
+<script>
+const fx = s => s
+  .replace(/\*([^*]+)\*/g, '<i>$1</i>')
+  .replace(/\[\[(\d*)\|([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, n, a, h) =>
+    '<span class="bl"' + (n ? ' data-q="' + n + '"' : '') + '>' +
+    (n ? '<sup>' + n + '</sup>' : '') +
+    '<span class="bl-ans">' + a + '</span>' +
+    '<span class="bl-hint">' + (h || '______') + '</span>' +
+    '</span>'
+  );
+
+const Q_META = {};
+
+const clue = t => '<div class="clue"><h4>解題線索</h4>' + t + '</div>';
+
+function card(n, label, tags, ansDisplay, body) {
+  return '<details class="q" id="q' + n + '" open>' +
+    '<summary>' +
+      '<span class="n">' + label + '</span>' +
+      tags.map(t => '<span class="tag' + (t.indexOf('詞性') === 0 ? ' pos' : '') + '">' + t + '</span>').join('') +
+      '<span class="user-status" id="st' + n + '" style="display:none"></span>' +
+      '<span class="ans">答案：' + ansDisplay + '</span>' +
+    '</summary>' +
+    '<div class="qb">' + body + '</div>' +
+  '</details>';
+}
+
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ, labelRange) {
+  ptsPerQ = ptsPerQ || 1;
+  const totalQ = endQ - startQ + 1;
+  const totalPts = totalQ * ptsPerQ;
+  const rangeText = labelRange || ('第 ' + startQ + '–' + endQ + ' 題');
+  return '<div class="grade-box" id="gbox-' + gid + '">' +
+    '<div class="grade-title">📝 ' + title + '（' + rangeText + '，共 ' + totalQ + ' 題 / ' + totalPts + ' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\'' + gid + '\',' + startQ + ',' + endQ + ',' + ptsPerQ + ')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\'' + gid + '\',' + startQ + ',' + endQ + ')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-' + gid + '"></div>' +
+  '</div>';
+}
+
+function normalizeAns(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/[.,!?;:"'()\/、，。…]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="' + n + '"]').forEach(el => el.classList.add('revealed'));
+
+  const inp = document.getElementById('inp-' + n);
+  const st = document.getElementById('st' + n);
+  const meta = Q_META[n];
+  const raw = inp ? inp.value.trim() : '';
+
+  if (inp) {
+    inp.classList.remove('inp-ok', 'inp-no');
+  }
+
+  if (!raw) {
+    if (st) {
+      st.className = 'user-status st-blank';
+      st.textContent = '⚠️ 未作答';
+      st.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+
+  const normUser = normalizeAns(raw);
+  const isOk = meta.accepted.some(a => normalizeAns(a) === normUser);
+
+  if (isOk) {
+    if (inp) inp.classList.add('inp-ok');
+    if (st) {
+      st.className = 'user-status st-ok';
+      st.textContent = '✔ 答對 (' + raw + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (inp) inp.classList.add('inp-no');
+    if (st) {
+      st.className = 'user-status st-no';
+      st.textContent = '✘ 答錯 (你填：' + raw + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  const fmtJump = n => {
+    const lbl = Q_META[n].label;
+    return '<a href="#q' + n + '" class="q-Jump">' + lbl + '</a>';
+  };
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(fmtJump).join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(fmtJump).join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) qEl.classList.remove('graded');
+    const inp = document.getElementById('inp-' + n);
+    if (inp) {
+      inp.value = '';
+      inp.classList.remove('inp-ok', 'inp-no');
+    }
+    const st = document.getElementById('st' + n);
+    if (st) st.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="' + n + '"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+window.gradeTrans = function() {
+  gradeGroup('trans1', 60, 68, 2);
+  gradeGroup('trans2', 69, 77, 2);
+};
+
+window.resetTrans = function() {
+  resetGroup('trans1', 60, 68);
+  resetGroup('trans2', 69, 77);
+};
+
+const ALL_GROUPS = [
+  { gid: 'v1', title: '文意字彙（第 1–15 題）', start: 1, end: 15, pts: 1 },
+  { gid: 'v2', title: '文意字彙（第 16–30 題）', start: 16, end: 30, pts: 1 },
+  { gid: 'v3', title: '文意字彙（第 31–45 題）', start: 31, end: 45, pts: 1 },
+  { gid: 'v4', title: '文意字彙（第 46–59 題）', start: 46, end: 59, pts: 1 },
+  { gid: 'trans1', title: '引導式翻譯（第 1–9 題）', start: 60, end: 68, pts: 2 },
+  { gid: 'trans2', title: '引導式翻譯（第 10–18 題）', start: 69, end: 77, pts: 2 }
+];
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, earnedPts = 0, maxPts = 0;
+  let wrongList = [], blankList = [];
+
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.start, g.end, g.pts);
+    for (let n = g.start; n <= g.end; n++) {
+      totalQ++;
+      maxPts += g.pts;
+      const st = document.getElementById('st' + n);
+      if (st && st.classList.contains('st-ok')) {
+        totalOk++;
+        earnedPts += g.pts;
+      } else if (st && st.classList.contains('st-no')) {
+        wrongList.push(n);
+      } else {
+        blankList.push(n);
+      }
+    }
+  });
+
+  const fmtJump = n => '<a href="#q' + n + '" class="q-Jump">' + Q_META[n].label + '</a>';
+  const resEl = document.getElementById('gres-all');
+  let html = '<div><b>🏆 全卷總批改結果：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題，總分 <b style="color:var(--acc);font-size:1.25rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (totalOk === totalQ ? ' 🎉 滿分太強啦！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>全卷答錯題號（共 ' + wrongList.length + ' 題）：</b>' + wrongList.map(fmtJump).join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>全卷未作答題號（共 ' + blankList.length + ' 題）：</b>' + blankList.map(fmtJump).join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.start, g.end));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// === 功能初始化：練習模式與完成標記 ===
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams') || '[]');
+
+if (comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams') || '[]');
+  if (comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+// === 考題資料與渲染 ===
+const VOCAB_DATA = [{"n": 1, "ans": "entertainers", "hint": "e____rs", "pos_tag": "詞性需求：可數名詞（複數，指人）", "focus_tag": "考點：語意推理＋主詞複數變化", "en": "The annual street festival attracts thousands of families downtown. Talented [[1|entertainers|e____rs]] perform magic tricks and music on corners.", "zh": "一年一度的街頭節慶吸引數千個家庭來到市中心。才華洋溢的表演者們在街角表演魔術和音樂。", "clue": "動詞 <b>perform</b> 為複數形（無 -s），且動作為在街頭表演魔術與音樂（<b>perform magic tricks and music</b>），前面有形容詞 <b>Talented</b>（有才華的），故主詞為指人的複數名詞「表演者、藝人」<b>entertainers</b>。", "analysis": "<b>entertainer</b> (n.) 表演者、藝人、演藝人員（複數加 -s）。<br><b>詞族：</b>entertain (v.) 娛樂、款待；entertainment (n.) 娛樂；entertaining (adj.) 有趣的。<br><b>常見搭配：</b>street entertainers（街頭藝人）、a born entertainer（天生的表演家）。", "confuse": [["employers", "n. 雇主", "雇主負責雇用員工，而非在街頭表演魔術與音樂。<b>何時才對：</b>指「發薪水、雇用員工的老闆或公司」時。"], ["engineers", "n. 工程師", "職業性質與街頭魔術、音樂演出無關。<b>何時才對：</b>指「設計建築、機械或軟體的工程師」時。"]]}, {"n": 2, "ans": "rescued", "hint": "r____ued", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：語意推理＋過去式時態一致", "en": "A small stray kitten became trapped inside the narrow pipe. Kind firefighters carefully [[2|rescued|r____ued]] the trembling animal within minutes.", "zh": "一隻流浪小貓受困在狹窄的管子裡。善良的消防員在幾分鐘內小心翼翼地救出了這隻發抖的小動物。", "clue": "第一句點出情境為小貓「受困」（<b>became trapped</b>），第二句主詞為消防員（<b>firefighters</b>），動作必為「營救、救出」。配合前句過去式 <code>became</code>，此處需用過去式 <b>rescued</b>。", "analysis": "<b>rescue</b> (v.) 營救、拯救；(n.) 救援行動。三態：rescue – rescued – rescued。<br><b>常見搭配：</b>rescue A from B（把 A 從 B 中救出）、come to sb.'s rescue（前來營救某人）、rescue team（搜救隊，見第 44 題）。", "confuse": [["refused", "v. 拒絕", "字尾不是 ued，且消防員不會「拒絕」發抖的受困小貓。<b>何時才對：</b>指「拒絕請求或邀請（refuse to V）」時。"], ["reused", "v. 重複使用", "用於環保再利用物品，不可用於營救動物。<b>何時才對：</b>指「重複使用容器或塑膠袋（reuse plastic bottles）」時。"]]}, {"n": 3, "ans": "humidity", "hint": "h____y", "pos_tag": "詞性需求：不可數名詞", "focus_tag": "考點：常識語意推理（木頭樂器怕濕度劇變）", "en": "Violins require careful storage to keep wooden frames intact. Sudden changes in [[3|humidity|h____y]] can easily crack delicate instruments.", "zh": "小提琴需要妥善存放以保持木質琴身完好無損。濕度的突然變化很容易使脆弱的樂器龜裂。", "clue": "前句提到小提琴的木頭琴身（<b>wooden frames</b>）需要妥善存放，木質樂器最怕空氣中「濕度」急劇變化而膨脹龜裂（<b>crack delicate instruments</b>）。介系詞 <code>in</code> 後接不可數名詞 <b>humidity</b>。", "analysis": "<b>humidity</b> (n.) [U] 濕度、潮濕度。<br><b>詞族：</b>humid (adj.) 潮濕悶熱的。<br><b>常見搭配：</b>changes in humidity（濕度變化）、high/low humidity（高／低濕度）、relative humidity（相對濕度）。", "confuse": [["humanity", "n. 人類、人性", "拼法極相似，但「人類的突然變化」不會讓小提琴木頭裂開。<b>何時才對：</b>指「全人類」或「人性光輝」（見第 55 題）時。"], ["history", "n. 歷史", "與保存木質樂器防止龜裂無關。<b>何時才對：</b>指「過去的事件或歷史學科」時。"]]}, {"n": 4, "ans": "layers", "hint": "l____rs", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：搭配詞（layers of clothing）＋複數形", "en": "Winter temperatures drop sharply once the mountain sun sets. Smart hikers always wear several warm [[4|layers|l____rs]] of clothing.", "zh": "山區一旦太陽下山，冬季氣溫便驟降。聰明的登山客總是會穿上好幾層保暖衣物。", "clue": "山區入夜氣溫驟降，登山客會採洋蔥式穿法，穿「好幾層」衣物（<code>several warm _____ of clothing</code>）。<code>several</code> 後方必須接複數可數名詞，故填 <b>layers</b>。", "analysis": "<b>layer</b> (n.) 層、表層；(v.) 分層堆疊。<br><b>常見搭配：</b>layers of clothing（多層衣物）、dress in layers（洋蔥式穿法）、geological layers（地質層，見第 12 題）。", "confuse": [["lawyers", "n. 律師", "多了一個字母 w，人不會「穿好幾位溫暖的律師」。<b>何時才對：</b>指「辯護律師」時。"], ["leaders", "n. 領袖、領導者", "與冬季保暖穿搭無關。<b>何時才對：</b>指「團隊或國家領袖」時。"]]}, {"n": 5, "ans": "carved", "hint": "c____ved", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：延伸語意（水流蝕刻出峽谷）＋過去式", "en": "Ancient rivers flowed steadily across the rocky desert for centuries. Running water slowly [[5|carved|c____ved]] a deep canyon through stone.", "zh": "古老的河流數世紀以來平穩地流過多岩的沙漠。流動的河水在岩石間緩慢地切鑿出一座深邃的峽谷。", "clue": "前句主詞是 <b>Ancient rivers</b>，動詞為過去式 <b>flowed</b>；後句描述流水歷經數世紀在石頭間「雕鑿／侵蝕出」深峽谷（<b>a deep canyon through stone</b>），填過去式 <b>carved</b>。", "analysis": "<b>carve</b> (v.) 雕刻、切鑿、開闢、切（肉）。三態：carve – carved – carved。<br><b>常見搭配：</b>carve a canyon/path（沖刷出峽谷／開闢小徑）、carve wood/stone（木雕／石雕）、carve out a career（開創一番事業）。", "confuse": [["curved", "v. 彎曲", "不及物動詞居多，不會直接接 a deep canyon through stone 表示侵蝕出峽谷。<b>何時才對：</b>指「道路或河流蜿蜒轉彎（The river curved south.）」時。"], ["craved", "v. 渴望", "流水沒有意識，不會「渴望」一座深峽谷。<b>何時才對：</b>指「人極度渴望某物（crave chocolate/freedom）」時。"]]}, {"n": 6, "ans": "symbolic", "hint": "s____c", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：固定搭配（symbolic meaning）", "en": "The mayor planted an oak tree outside the new library. That simple gesture carried deep [[6|symbolic|s____c]] meaning for residents.", "zh": "市長在新圖書館外種了一棵橡樹。這個簡單的舉動對居民而言具有深遠的象徵意義。", "clue": "種一棵樹是簡單的舉動（<b>simple gesture</b>），卻對居民蘊含深層的「象徵性」意義。固定搭配 <code>symbolic meaning</code>（象徵意義），填形容詞 <b>symbolic</b>。", "analysis": "<b>symbolic</b> (adj.) 象徵性的、有象徵意義的。<br><b>詞族：</b>symbol (n.) 象徵、符號；symbolize (v.) 象徵；symbolism (n.) 象徵主義。<br><b>常見搭配：</b>carry/hold symbolic meaning（具有象徵意義）、be symbolic of...（是……的象徵）、a symbolic gesture（象徵性的舉動）。", "confuse": [["specific", "adj. 具體的、特定的", "市長種樹所承載的是抽象深遠的「象徵」意涵，而非具體細節說明。<b>何時才對：</b>指「具體的規則、時間或對象（specific details）」時。"], ["scientific", "adj. 科學的", "植樹儀式對市民的意義屬於文化象徵，而非科學意義。<b>何時才對：</b>指「科學方法或研究（scientific research）」時。"]]}, {"n": 7, "ans": "drafted", "hint": "d____ted", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：一字多義（動詞：起草提案）", "en": "The city council urgently needed new bicycle safety regulations. Legal experts quickly [[7|drafted|d____ted]] a clear proposal for voting.", "zh": "市議會迫切需要新的自行車安全法規。法律專家迅速起草了一份明確的提案以供表決。", "clue": "第一句提到市議會急需新法規（過去式 <b>needed</b>），第二句法律專家（<b>Legal experts</b>）針對表決（<b>for voting</b>）迅速「起草」明確提案（<b>a clear proposal</b>），故填過去式動詞 <b>drafted</b>。", "analysis": "<b>draft</b> (v.) 起草（法案／計畫）、徵召入伍／選秀；(n.) 草稿、穿堂冷風、匯票。三態：draft – drafted – drafted。<br><b>常見搭配：</b>draft a proposal/bill/contract（起草提案／法案／合約）、first/rough draft（初稿）。", "confuse": [["drifted", "v. 漂流、漂移", "拼法只差一個母音（a vs. i），drifted 為不及物動詞「漂流」，不能接 a clear proposal。<b>何時才對：</b>指「船隻或霧氣飄移」（見第 52 題）時。"], ["doubted", "v. 懷疑", "語意與市議會急需新法規、法律專家準備提案供表決的邏輯不合。<b>何時才對：</b>指「懷疑某事的真實性（doubt his story）」時。"]]}, {"n": 8, "ans": "penetrating", "hint": "p____g", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：延伸搭配（penetrating gaze 銳利洞悉的目光）", "en": "Detective Brooks stared silently at the nervous bank clerk. That sharp, [[8|penetrating|p____g]] gaze made the guilty suspect confess.", "zh": "布魯克斯警探默默地盯著緊張的銀行行員。那道銳利且彷彿能看透人心的目光讓心虛的嫌犯認罪了。", "clue": "前句警探緊盯著緊張的行員（<b>stared silently</b>），與形容詞 <b>sharp</b>（銳利的）並列修飾 <b>gaze</b>（凝視的目光），且強大到讓嫌犯認罪，正是「具穿透力的、銳利洞悉的」<b>penetrating</b>。", "analysis": "<b>penetrating</b> (adj.) （目光／洞察力）銳利的、敏銳透徹的；（寒風／聲音）刺骨的、穿透力強的。<br><b>詞族：</b>penetrate (v.) 穿透、滲透、看穿。<br><b>常見搭配：</b>a penetrating gaze/look（銳利彷彿看穿一切的目光）、a penetrating chill/voice（刺骨寒意／穿透力強的聲音）。", "confuse": [["puzzling", "adj. 令人困惑的", "不會與 sharp 並列，也不會讓有罪嫌犯心虛認罪。<b>何時才對：</b>形容「令人摸不著頭緒的謎團（a puzzling mystery）」時。"], ["pleasing", "adj. 令人愉悅的", "與審訊嫌犯的緊繃氣氛完全相反。<b>何時才對：</b>指「賞心悅目的風景或悅耳的聲音（pleasing to the eye）」時。"]]}, {"n": 9, "ans": "accompanied", "hint": "a____ied", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：語意推理＋去 y 加 ied 拼字變化", "en": "Young children cannot enter the science museum completely alone. Parents or teachers [[9|accompanied|a____ied]] every elementary school group today.", "zh": "年幼的孩童不能完全獨自進入科學博物館。今天每個國小團體都有家長或老師陪同。", "clue": "前句說明年幼孩童不能獨自入場（<b>cannot enter ... completely alone</b>），因此必須由家長或老師「陪同」。提示字尾 <code>-ied</code> 提醒 <code>accompany</code> 改過去式須去 y 加 ied，填 <b>accompanied</b>。", "analysis": "<b>accompany</b> (v.) 陪伴、陪同、伴隨發生、為……伴奏。三態：accompany – accompanied – accompanied。<br><b>詞族：</b>company (n.) 陪伴；companion (n.) 同伴。<br><b>常見搭配：</b>accompany sb. to a place（陪某人去某地）、be accompanied by an adult（由成人陪同）。", "confuse": [["applied", "v. 申請、應用", "不會接 every elementary school group 表示「陪同入場」。<b>何時才對：</b>指「申請工作／學校（apply for/to）」或「運用規則」時。"], ["annoyed", "v. 惹惱", "字尾為 -yed（母音+y 直接加 ed），且語意不合。<b>何時才對：</b>指「噪音或行為讓人心煩」時。"]]}, {"n": 10, "ans": "obstacles", "hint": "o____es", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：固定搭配（overcome obstacles）＋複數形", "en": "Starting a small bakery from scratch demands great persistence. Determined owners overcome numerous [[10|obstacles|o____es]] before earning loyal customers.", "zh": "白手起家開一家小麵包店需要極大的毅力。堅定的店主在贏得忠實顧客之前，得先克服無數的障礙。", "clue": "動詞 <b>overcome</b>（克服）＋ <b>numerous</b>（無數的，後接複數可數名詞），搭配固定詞組 <code>overcome obstacles</code>（克服障礙），填複數 <b>obstacles</b>。", "analysis": "<b>obstacle</b> (n.) 障礙、阻礙、困難。<br><b>常見搭配：</b>overcome/face/remove obstacles（克服／面對／排除障礙）、an obstacle to + N/V-ing（……的絆腳石）。", "confuse": [["opportunities", "n. 機會", "字尾是 ies 不是 es，且「機會」通常搭配 seize/take，而非 overcome（克服）。<b>何時才對：</b>指「把握機會（seize an opportunity）」時。"], ["outcomes", "n. 結果", "我們不會說在贏得顧客前先「克服無數結果」。<b>何時才對：</b>指「計畫或實驗的最終結果（positive outcomes）」時。"]]}, {"n": 11, "ans": "shivered", "hint": "s____red", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：情境推理（冷風吹襲→發抖）＋過去式", "en": "Icy wind blew fiercely across the open train platform. Waiting commuters [[11|shivered|s____red]] while pulling winter jackets tighter.", "zh": "刺骨的寒風猛烈地吹過露天火車月台。候車的通勤族一邊把冬衣拉緊，一邊直打哆嗦。", "clue": "前句描述 <b>Icy wind blew fiercely</b>（刺骨寒風狂吹，過去式），通勤族把冬衣拉得更緊（<b>pulling winter jackets tighter</b>），必然冷得「發抖、打顫」，填過去式 <b>shivered</b>。", "analysis": "<b>shiver</b> (v.) （因冷／恐懼）發抖、打哆嗦；(n.) 寒顫。三態：shiver – shivered – shivered。<br><b>常見搭配：</b>shiver with cold/fear（冷得／嚇得發抖）、shivering in the wind（在風中發抖）。", "confuse": [["shattered", "v. 粉碎", "雖以 -red 結尾，但人不會在月台等車時「粉碎」。<b>何時才對：</b>指「玻璃摔碎」或「希望破滅」時。"], ["sheltered", "v. 庇護、躲避", "在露天月台（open train platform）一邊拉緊外套的生理反應是發抖，而非主動庇護。<b>何時才對：</b>指「躲雨（shelter from the rain）」或「收容災民」時。"]]}, {"n": 12, "ans": "core", "hint": "c____e", "pos_tag": "詞性需求：名詞", "focus_tag": "考點：一字多義（地球核心／地核）", "en": "The earth consists of several distinct geological layers underground. Scientists study the blazing iron [[12|core|c____e]] deep beneath us.", "zh": "地球在地下由數個明顯的地質層組成。科學家研究位於我們腳下深處熾熱的鐵質地核。", "clue": "第一句講地球的地下地質層（<b>geological layers underground</b>），第二句講位於深處熾熱的鐵質「核心／地核」（<b>the blazing iron _____ deep beneath us</b>），故填名詞 <b>core</b>。", "analysis": "<b>core</b> (n.) 地核、核心、果核；(adj.) 核心的。<br><b>常見搭配：</b>the Earth's core（地核）、apple core（蘋果核）、core values（核心價值）、to the core（徹頭徹尾地）。", "confuse": [["cave", "n. 洞穴", "地球最深處由鐵構成的是「地核（core）」，而非洞穴。<b>何時才對：</b>指「探訪天然山洞（explore a cave）」時。"], ["code", "n. 密碼、法典", "與熾熱鐵質地球內部結構無關。<b>何時才對：</b>指「電腦程式碼」或「行為規範（dress code）」時。"]]}, {"n": 13, "ans": "fabrics", "hint": "f____cs", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：情境詞彙（裁縫店與絲質布料）＋複數形", "en": "The busy tailor shop displayed colorful rolls along every wall. Customers touched different silk [[13|fabrics|f____cs]] before choosing evening gowns.", "zh": "這家忙碌的裁縫店在每面牆邊都陳列著色彩繽紛的布捲。顧客們在挑選晚禮服前會觸摸不同的絲質布料。", "clue": "地點是 <b>tailor shop</b>（裁縫店），牆上陳列彩色布捲，顧客挑選晚禮服前會觸摸各種絲質「布料」（<b>different silk _____</b>）。因前有 <code>different</code> 表不同種類，填複數 <b>fabrics</b>。", "analysis": "<b>fabric</b> (n.) 布料、織品（指各種不同材質布料時可數，複數 fabrics）；社會結構。<br><b>常見搭配：</b>silk/cotton/wool fabrics（絲質／棉質／毛料布品）、natural/synthetic fabric（天然／人造布料）。", "confuse": [["factors", "n. 因素", "字尾不是 cs，且顧客無法用手觸摸「絲質因素」。<b>何時才對：</b>指「影響成敗的各項因素（key factors）」時。"], ["fanatics", "n. 狂熱分子", "指極端狂熱的人，不可能搭配 silk（絲質）。<b>何時才對：</b>指「運動或影視狂熱者」時。"]]}, {"n": 14, "ans": "witnessed", "hint": "w____sed", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：詞性活用（witness 作動詞：目擊）", "en": "Emma walked through the downtown plaza right before noon. Emma unexpectedly [[14|witnessed|w____sed]] a lively street dance performance there.", "zh": "艾瑪在中午前正好走過市中心廣場。艾瑪在那裡意外地親眼目睹了一場熱鬧的街舞表演。", "clue": "前句用過去式 <b>walked</b>，後句副詞 <b>unexpectedly</b>（意外地）修飾動詞，受詞為一場現場街舞表演（<b>a lively street dance performance</b>），表示「目擊、親眼看見」，填過去式動詞 <b>witnessed</b>。", "analysis": "<b>witness</b> (v.) 親眼目睹、見證；(n.) 目擊者、證人。三態：witness – witnessed – witnessed。<br><b>常見搭配：</b>witness a performance/crime/change（目睹表演／犯罪／歷史變遷）、eyewitness（現場目擊者）。", "confuse": [["wished", "v. 希望", "字尾為 shed 不是 sed，且不能直接接名詞受詞 a street dance performance。<b>何時才對：</b>指「許願或希望某事（wish for sth. / wish to V）」時。"], ["whispered", "v. 低語", "字尾是 red，且不會「低語一場街舞表演」。<b>何時才對：</b>指「在耳邊悄悄說話（whisper in one's ear）」時。"]]}, {"n": 15, "ans": "embraced", "hint": "e____ced", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：本義用法（熱情擁抱）＋過去式", "en": "Clara waited anxiously at the international airport arrival gate. Clara warmly [[15|embraced|e____ced]] Grandmother after three long years apart.", "zh": "克拉拉焦急地在國際機場入境大廳等候。分別了漫長的三年後，克拉拉熱情地擁抱了祖母。", "clue": "情境為在機場接機，且兩人已分別三年（<b>after three long years apart</b>），修飾動詞的副詞是 <b>warmly</b>（熱情地、溫暖地），故填「擁抱」的過去式 <b>embraced</b>（配合前句過去式 <code>waited</code>）。", "analysis": "<b>embrace</b> (v.) 擁抱；欣然接受（改變／科技）；包含；(n.) 擁抱。三態：embrace – embraced – embraced。<br><b>常見搭配：</b>warmly/tightly embrace sb.（熱情／緊緊擁抱某人）、embrace new ideas（擁抱新觀念）。", "confuse": [["enforced", "v. 強制執行", "與機場溫馨重逢的場面完全違背。<b>何時才對：</b>指「執行法律或校規（enforce the rules）」時。"], ["enhanced", "v. 增強、提升", "不與「人（Grandmother）」搭配表達機場重逢動作。<b>何時才對：</b>指「提升品質、名聲或體驗（enhance quality）」時。"]]}, {"n": 16, "ans": "muddy", "hint": "m____y", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：情境推理（淹水林道→沾滿泥巴的靴子）", "en": "Chloe walked the golden retriever along the flooded forest trail. Both returned home with wet paws and [[16|muddy|m____y]] boots.", "zh": "克蘿伊牽著黃金獵犬沿著積水的森林步道散步。兩者回到家時都是濕漉漉的狗掌和沾滿泥巴的靴子。", "clue": "前句提到 <b>flooded forest trail</b>（積水淹水的森林泥土步道），回家後狗狗腳掌濕透（<b>wet paws</b>），主人的靴子自然是「沾滿泥巴的、泥濘的」，填形容詞 <b>muddy</b>。", "analysis": "<b>muddy</b> (adj.) 泥濘的、沾滿泥巴的、混濁的。<br><b>詞族：</b>mud (n.) 泥巴。<br><b>常見搭配：</b>muddy boots/shoes/trails/water（沾泥靴子／泥濘小徑／混濁河水）。", "confuse": [["misty", "adj. 有霧的", "形容天氣或視線朦朧，無法形容在積水林道走完後的靴子狀態。<b>何時才對：</b>形容「霧濛濛的清晨（a misty morning）」時。"], ["messy", "adj. 凌亂的", "多形容房間、頭髮或局面雜亂，不如 muddy 精準對應 flooded forest trail。<b>何時才對：</b>指「凌亂的書桌（a messy desk）」時。"]]}, {"n": 17, "ans": "damp", "hint": "d____p", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：語意推理（微濕衣物易發霉）", "en": "Hang those wet beach towels outside in bright sunshine. Folding [[17|damp|d____p]] laundry quickly produces stubborn mold spots.", "zh": "把那些濕的海灘毛巾拿到外頭燦爛的陽光下晾乾。把還潮濕的衣物折疊起來很快就會長出頑固的霉斑。", "clue": "前句要你把濕毛巾拿去曬太陽，後句警告如果直接折疊「潮濕未乾的」待洗衣物（<b>_____ laundry</b>），很快就會長霉斑（<b>mold spots</b>），填形容詞 <b>damp</b>。", "analysis": "<b>damp</b> (adj.) 潮濕的、微濕的；(n.) 濕氣。<br><b>詞族：</b>dampen (v.) 弄濕、潑冷水（抑制熱情）。<br><b>常見搭配：</b>damp laundry/towels/air（未乾衣物／微濕毛巾／潮濕空氣）。", "confuse": [["deep", "adj. 深的", "無法形容未乾透的衣物。<b>何時才對：</b>指「深度、深色或深沉睡眠（deep sleep）」時。"], ["dump", "v. 傾倒；n. 垃圾場", "詞性與語意皆無法修飾 laundry。<b>何時才對：</b>指「亂倒垃圾（dump trash）」時。"]]}, {"n": 18, "ans": "memorized", "hint": "m____zed", "pos_tag": "詞性需求：過去分詞（過去完成式）", "focus_tag": "考點：時態變化（By Friday, had + p.p.）", "en": "Dylan practiced the piano piece twenty times every single evening. By Friday, Dylan had [[18|memorized|m____zed]] the entire melody perfectly.", "zh": "狄倫每天晚上把這首鋼琴曲練習二十遍。到了星期五時，狄倫已經把整首旋律完美地背熟了。", "clue": "每晚苦練二十遍鋼琴曲，結果到週五時已完全「背熟、記牢」整首旋律（<b>the entire melody perfectly</b>）。<code>By Friday, S + had + p.p.</code> 過去完成式，填過去分詞 <b>memorized</b>。", "analysis": "<b>memorize</b> (v.) 背誦、熟記。三態：memorize – memorized – memorized。<br><b>詞族：</b>memory (n.) 記憶；memorable (adj.) 難忘的。<br><b>常見搭配：</b>memorize a melody/speech/vocabulary（背熟旋律／演講稿／單字）。", "confuse": [["minimized", "v. 使最小化", "苦練鋼琴不是要把旋律「減到最少」。<b>何時才對：</b>指「降低風險或傷害（minimize damage）」時。"], ["modernized", "v. 使現代化", "與反覆練琴熟記樂譜無關。<b>何時才對：</b>指「現代化老舊工廠或設施（modernize the factory）」時。"]]}, {"n": 19, "ans": "sessions", "hint": "s____ns", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：搭配詞（workshop sessions）＋複數形", "en": "Leo joined a photography club to improve camera skills. Attending weekly workshop [[19|sessions|s____ns]] boosted Leo's confidence noticeably.", "zh": "里歐加入了攝影社來精進相機技巧。參加每週的工作坊課程顯著提升了里歐的信心。", "clue": "前有 <b>weekly workshop</b>（每週的工作坊……），且沒有單數冠詞 a/the，可知指每週一次的多場「課程／時段」，填複數名詞 <b>sessions</b>。", "analysis": "<b>session</b> (n.) 一場（課程／工作坊／會議／訓練）、一段時間。<br><b>常見搭配：</b>workshop/training/study sessions（工作坊／訓練／讀書時段）、in session（開會中／上課中）。", "confuse": [["seasons", "n. 季節、賽季", "不會搭配 weekly（每週的）來形容攝影社工作坊。<b>何時才對：</b>指「春夏秋冬」或「旅遊旺季（peak season）」時。"], ["sections", "n. 區域、章節", "動詞是 Attending（出席／參加），應參加一場場「課程時段（sessions）」，而非「章節」。<b>何時才對：</b>指「報紙版面或書本分節」時。"]]}, {"n": 20, "ans": "clings", "hint": "c____gs", "pos_tag": "詞性需求：動詞（第三人稱單數現在式）", "focus_tag": "考點：固定搭配（cling to）＋三單加 -s", "en": "The frightened toddler refused to leave Mother's warm side. The little boy [[20|clings|c____gs]] to her skirt whenever strangers arrive.", "zh": "受到驚嚇的幼兒拒絕離開母親溫暖的身邊。每當陌生人來訪時，小男孩總是緊緊抓著她的裙襬不放。", "clue": "受到驚嚇的小男孩不願離開媽媽，搭配後方介系詞 <b>to her skirt</b>（抓著她的裙子），對應固定片語 <code>cling to</code>（緊抓、黏著不放）。由 <code>whenever strangers arrive</code>（現在簡單式表習慣）及單數主詞 <code>The little boy</code>，動詞需加 -s 填 <b>clings</b>。", "analysis": "<b>cling</b> (v.) 緊抓不放、黏附、依戀（不規則三態：cling – clung – clung）。<br><b>常見搭配：</b>cling to sb./sth.（緊抓著某人／執著於某信念）、clingy（黏人的）。", "confuse": [["clogs", "v. 堵塞", "字尾是 gs，但意為堵住水管或道路，不搭配 to her skirt。<b>何時才對：</b>指「油垢堵塞排水管（clog the drain）」時。"], ["clangs", "v. 發出鏗鏘巨響", "指金屬敲擊聲，無法形容小男孩緊抓媽媽裙子。<b>何時才對：</b>指「鐵門或鐘發出鏗鏘聲」時。"]]}, {"n": 21, "ans": "worldwide", "hint": "w____e", "pos_tag": "詞性需求：副詞", "focus_tag": "考點：詞性雙用（worldwide 作副詞置於句尾）", "en": "Coffee remains one of the most traded agricultural products. Millions of cafes serve freshly brewed espresso drinks [[21|worldwide|w____e]].", "zh": "咖啡仍是最廣泛交易的農產品之一。全球數以百萬計的咖啡館都在供應現煮的義式濃縮咖啡飲品。", "clue": "前句稱咖啡是最廣泛交易的農產品之一，後句 <b>Millions of cafes serve ...</b> 句子結構已完整，句尾需填表示範圍的副詞「在全世界、全球各地」<b>worldwide</b>。", "analysis": "<b>worldwide</b> (adv.) 在世界各地、遍及全球；(adj.) 全球性的。<br><b>文法注意：</b><code>worldwide</code> 本身就可直接當副詞，前面<b>不加介系詞 in</b>（不可寫 <i>in worldwide</i>）。<br><b>常見搭配：</b>famous/available/sold worldwide（舉世聞名／全球供應／暢銷全球）。", "confuse": [["worthwhile", "adj. 值得的", "詞性為形容詞，不能放在完整句尾當副詞，且與「數百萬間咖啡廳供應咖啡」語意不合。<b>何時才對：</b>指「值得做某事（a worthwhile cause / It is worthwhile to V）」時。"], ["wholesale", "n./adj./adv. 批發", "咖啡館是向一般顧客「零售」現煮飲品，而非批發。<b>何時才對：</b>指「大宗批發價（buy at wholesale prices）」時。"]]}, {"n": 22, "ans": "resembled", "hint": "r____led", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：及物動詞用法（不加 to/like）＋過去式", "en": "The strange white cloud floated slowly above the coastal hills. Everyone laughed because the shape [[22|resembled|r____led]] a giant rabbit.", "zh": "那朵奇特的白雲在海岸山丘上空緩緩飄過。大家都笑了，因為它的形狀長得像一隻巨大的兔子。", "clue": "奇特的白雲形狀（<b>the shape</b>）讓人發笑，因為它「像」一隻大兔子（<b>a giant rabbit</b>）。配合前句 <code>floated</code> 與 <code>laughed</code>（過去式），直接接名詞受詞不加介系詞的及物動詞填 <b>resembled</b>。", "analysis": "<b>resemble</b> (v.) 像、與……相似（= look like）。三態：resemble – resembled – resembled。<br><b>必考提醒：</b><code>resemble</code> 本身即包含「像」的介系詞意味，後面直接接受詞，<b>切勿寫成 resemble to / resemble with</b>。", "confuse": [["assembled", "v. 組裝、集合", "雲朵形狀不會「組裝」一隻大兔子。<b>何時才對：</b>指「組裝機器／家具」或「人群集合在廣場」時。"], ["recalled", "v. 回想起", "雲的形狀沒有記憶，不能回想兔子。<b>何時才對：</b>指「人回想起過去的經歷」（見第 58 題）時。"]]}, {"n": 23, "ans": "potential", "hint": "p____l", "pos_tag": "詞性需求：不可數名詞", "focus_tag": "考點：搭配詞（see great potential for...）", "en": "Abandoned warehouses near the river looked empty and dull. Creative planners saw great [[23|potential|p____l]] for bright art studios.", "zh": "河邊廢棄的倉庫看起來空蕩又沉悶。富有創意的規劃師卻看到了將其改造成明亮藝術工作室的龐大潛力。", "clue": "表面上看來空蕩無趣的廢棄倉庫，在創意規劃師眼中卻具備改建為藝術工作室的「潛力」。固定搭配 <code>see great potential for/in...</code>，填名詞 <b>potential</b>。", "analysis": "<b>potential</b> (n.) [U] 潛力、潛能；(adj.) 潛在的。<br><b>詞族：</b>potentially (adv.) 潛在地。<br><b>常見搭配：</b>see/have/show great potential（看到／擁有／展現巨大潛力）、unlock/reach one's full potential（發揮全部潛能）。", "confuse": [["proposal", "n. 提案", "不可數結構 saw great ___（無冠詞 a）較適合不可數名詞 potential，且規劃師是先從空倉庫「看出潛力」，再提出提案。<b>何時才對：</b>指「提出正式企劃案（submit a proposal）」時。"], ["personal", "adj. 個人的", "詞性為形容詞，無法單獨放在 saw great 之後當受詞。<b>何時才對：</b>修飾名詞如 personal information（個人資料）時。"]]}, {"n": 24, "ans": "uncovered", "hint": "u____red", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：本義用法（挖掘出埋藏物）＋過去式", "en": "Construction workers were digging near the old train station yesterday. Their heavy machines accidentally [[24|uncovered|u____red]] rare Roman coins.", "zh": "建築工人昨天在舊火車站附近進行挖掘。他們的重型機具意外地挖掘出了罕見的羅馬古幣。", "clue": "前句關鍵動作是 <b>were digging ... yesterday</b>（昨天在挖掘），重型機具意外地從地底「挖出、發掘」罕見的羅馬古幣（<b>rare Roman coins</b>），填過去式 <b>uncovered</b>。", "analysis": "<b>uncover</b> (v.) 挖掘出、發現、揭發（真相／醜聞）、掀開。三態：uncover – uncovered – uncovered。<br><b>字根拆解：</b>un-（移除）+ cover（覆蓋物）→ 移去覆蓋泥土 → 挖出／揭露。<br><b>常見搭配：</b>uncover ancient ruins/coins（發掘古蹟／古幣）、uncover the truth（揭露真相）。", "confuse": [["underlined", "v. 畫底線、強調", "字尾是 ned，且挖掘機不會把古幣「畫底線」。<b>何時才對：</b>指「在重點下畫線」或「凸顯問題嚴重性」時。"], ["uttered", "v. 說出", "重型機具無法說話。<b>何時才對：</b>指「開口說出隻字片語（utter a word）」時。"]]}, {"n": 25, "ans": "distinctive", "hint": "d____e", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：上句呼應（stand out clearly）", "en": "Architects designed the opera house to stand out clearly. Its curved white roof became a [[25|distinctive|d____e]] city landmark.", "zh": "建築師將這座歌劇院設計得極為醒目突出。它弧形的白色屋頂成為了一座獨具特色的城市地標。", "clue": "第一句點出設計目標是 <b>stand out clearly</b>（顯眼突出、與眾不同），直接呼應第二句的「獨具特色的、別具一格的」地標（<b>a _____ city landmark</b>），填形容詞 <b>distinctive</b>。", "analysis": "<b>distinctive</b> (adj.) 與眾不同的、有特色的、易於辨識的。<br><b>詞族：</b>distinct (adj.) 明顯不同的（見第 12 題 distinct geological layers）；distinguish (v.) 辨別。<br><b>常見搭配：</b>a distinctive landmark/style/feature（獨特的地標／風格／特徵）。", "confuse": [["destructive", "adj. 破壞性的", "貶義詞，不會用來讚美歌劇院成為城市地標。<b>何時才對：</b>形容「具毀滅性的地震、颱風或行為」時。"], ["defective", "adj. 有瑕疵的", "指產品有缺陷，與建築師打造醒目地標的本意相反。<b>何時才對：</b>指「召回瑕疵品（defective products）」時。"]]}, {"n": 26, "ans": "risky", "hint": "r____y", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：情境推理（濕滑陡峭→太危險／冒險）", "en": "The mountain trail became very slippery after the sudden rainstorm. Hiking up the steep cliff looked too [[26|risky|r____y]].", "zh": "一場突如其來的暴雨過後，山路變得非常濕滑。攀登那座陡峭的懸崖看起來太冒險了。", "clue": "暴雨後山徑 <b>very slippery</b>（非常濕滑），還要爬 <b>steep cliff</b>（陡峭懸崖），感官連綴動詞 <code>looked too + adj.</code> 明確指向「太危險的、太冒險的」<b>risky</b>。", "analysis": "<b>risky</b> (adj.) 有風險的、冒險的、危險的。<br><b>詞族：</b>risk (n./v.) 風險／冒……的險。<br><b>常見搭配：</b>a risky move/decision/climb（冒險的舉動／決定／攀登）、take a risk（冒險）。", "confuse": [["rocky", "adj. 多岩石的", "雖可形容山路（見第 5 題 rocky desert），但此處主詞是動作「攀登陡峭懸崖（Hiking up the steep cliff）」，動作本身只能說「太冒險（risky）」，不能說動作「太多岩石」。<b>何時才對：</b>直接修飾地形（a rocky coast/mountain）時。"], ["rainy", "adj. 下雨的", "同樣不能用來形容「攀登懸崖」這個行為看起來太下雨。<b>何時才對：</b>形容天氣或季節（a rainy day/season）時。"]]}, {"n": 27, "ans": "launched", "hint": "l____hed", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：一字多義（發射火箭）＋過去式", "en": "NASA scientists celebrated after the countdown finally reached zero. The massive rocket [[27|launched|l____hed]] smoothly into the clear sky.", "zh": "倒數計時終於歸零後，美國太空總署的科學家們歡呼慶祝。巨大的火箭平穩地發射升空，飛向晴朗的天空。", "clue": "關鍵字 <b>NASA scientists</b>、<b>countdown finally reached zero</b>（倒數歸零）、<b>The massive rocket ... into the clear sky</b>，標準搭配動詞「發射升空」<b>launch</b>；配合前句過去式 <code>celebrated</code> / <code>reached</code>，填過去式 <b>launched</b>。", "analysis": "<b>launch</b> (v.) 發射（火箭／飛彈）、推出（產品）、發起（活動）；(n.) 發射、上市。三態：launch – launched – launched。<br><b>常見搭配：</b>launch a rocket/satellite（發射火箭／衛星）、launch a new product（推出新產品）。", "confuse": [["laughed", "v. 大笑", "字尾雖是 hed，但火箭不會「平穩地大笑進天空」。<b>何時才對：</b>指「人發笑（laugh at...）」時。"], ["latched", "v. 閂上、扣緊", "指門閂扣上，與火箭升空無關。<b>何時才對：</b>指「把門扣好（latch the gate）」時。"]]}, {"n": 28, "ans": "impulses", "hint": "i____es", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：固定搭配（control impulses）＋複數形", "en": "Meditation trains the mind to stay calm under heavy pressure. Practicing daily helps Caleb control angry [[28|impulses|i____es]] more easily.", "zh": "冥想訓練心智在沉重壓力下保持冷靜。每天練習幫助凱勒更容易控制憤怒的衝動。", "clue": "前句談冥想訓練心智保持平靜（<b>stay calm</b>），後句為 <code>control angry _____</code>（控制憤怒的……），且前無冠詞，應填複數名詞「衝動」<b>impulses</b>。", "analysis": "<b>impulse</b> (n.) 衝動、一時念頭、脈衝。<br><b>詞族：</b>impulsive (adj.) 衝動的。<br><b>常見搭配：</b>control/resist one's impulses（控制／克制衝動）、on (an) impulse（一時衝動）、impulse buying（衝動購物）。", "confuse": [["incomes", "n. 收入", "人不會去控制「憤怒的收入」。<b>何時才對：</b>指「家庭所得（household incomes）」時。"], ["influences", "n. 影響", "字尾雖是 es，但冥想控制的是自身內在的「憤怒衝動（angry impulses）」，而非外在影響。<b>何時才對：</b>指「正面或負面影響（outside influences）」時。"]]}, {"n": 29, "ans": "sustainable", "hint": "s____e", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：環保搭配詞（sustainable packaging）", "en": "Consumers increasingly avoid plastic bags at local grocery stores. Many companies now design [[29|sustainable|s____e]] packaging from recycled paper.", "zh": "消費者在當地雜貨店越來越避免使用塑膠袋。許多企業現在使用再生紙設計永續環保的包裝。", "clue": "減少塑膠袋、改用 <b>recycled paper</b>（再生紙）設計包裝，呼應環保核心形容詞「永續的、可持續發展的」<b>sustainable</b>。", "analysis": "<b>sustainable</b> (adj.) 永續的、對環境友善且可持續的。<br><b>詞族：</b>sustain (v.) 維持、支撐；sustainability (n.) 永續性。<br><b>常見搭配：</b>sustainable packaging/fashion/development（永續包裝／永續時尚／永續發展）。", "confuse": [["suitable", "adj. 適合的", "無法精準傳達「減少塑膠、採用再生紙」背後的環保永續意涵。<b>何時才對：</b>指「符合特定需求（suitable for beginners）」時。"], ["sensible", "adj. 明智的", "通常修飾人的做法或決定，不直接修飾「用再生紙做的包裝」。<b>何時才對：</b>指「理智的建議（sensible advice）」時。"]]}, {"n": 30, "ans": "glimpsed", "hint": "g____sed", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：詞性活用（glimpse 作及物動詞：瞥見）", "en": "The express train raced swiftly past the snowy village. Passengers briefly [[30|glimpsed|g____sed]] bright festival lanterns glowing outside windows.", "zh": "特快列車疾馳掠過白雪皚皚的村莊。乘客們短暫地瞥見窗外閃耀著明亮的節慶燈籠。", "clue": "快車疾馳而過（<b>raced swiftly past</b>），因此乘客只能 <b>briefly</b>（短暫地）「瞥見」窗外的燈籠。配合前句過去式 <code>raced</code>，直接接受詞的及物動詞填 <b>glimpsed</b>。", "analysis": "<b>glimpse</b> (v.) 瞥見、瞄見（及物，直接接受詞，不加 at）；(n.) 一瞥（catch a glimpse of）。三態：glimpse – glimpsed – glimpsed。<br><b>常見搭配：</b>briefly glimpse sth.（短暫瞥見某物）、catch a glimpse of...（瞥見……一眼）。", "confuse": [["guessed", "v. 猜測", "窗外燈籠正在發亮，乘客是親眼「瞥見」而非「猜測」。<b>何時才對：</b>指「猜答案（guess the answer）」時。"], ["glanced", "v. 掃視、瞥一眼", "字尾是 ced（非 sed），且 glance 為不及物動詞，必須搭配介系詞 at（glanced at...）。<b>何時才對：</b>後面接介系詞 <i>at</i>（<i>He glanced at his watch.</i>）時。"]]}, {"n": 31, "ans": "loops", "hint": "l____ps", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：延伸語意（飛機空中翻觔斗／迴圈）＋複數形", "en": "The stunt pilot thrilled spectators during the sunny air show. The silver jet performed three dizzying [[31|loops|l____ps]] overhead.", "zh": "特技飛行員在晴朗的航空展中令觀眾驚嘆不已。這架銀色噴射機在頭頂上空完成了三個令人目眩的空中大迴環。", "clue": "主詞為 <b>stunt pilot</b>（特技飛行員）與 <b>silver jet</b>（噴射機），搭配 <b>three dizzying _____ overhead</b>（三個令人目眩的……），指飛行特技中的「圓形翻滾／空中迴環」。前有數字 <code>three</code>，填複數 <b>loops</b>。", "analysis": "<b>loop</b> (n.) 環、圈、空中迴環特技、迴圈；(v.) 盤旋、成環。<br><b>常見搭配：</b>perform/do a loop（做空中迴環）、keep sb. in the loop（讓某人知情）、out of the loop（狀況外）。", "confuse": [["leaps", "n. 跳躍", "字尾也是 ps，但噴射機在空中（overhead）做的是圓形特技翻轉（loops），不是像動物般的跳躍。<b>何時才對：</b>指「大幅躍進（leaps and bounds）」或「跳躍動作」時。"], ["lamps", "n. 燈具", "噴射機無法在頭頂表演「三個令人頭暈的檯燈」。<b>何時才對：</b>指「桌燈、街燈（street lamps）」時。"]]}, {"n": 32, "ans": "massive", "hint": "m____e", "pos_tag": "詞性需求：形容詞", "focus_tag": "考點：語意推理（巨型貨櫃）", "en": "The shipping company built a new harbor for cargo vessels. Huge cranes lifted [[32|massive|m____e]] steel containers onto waiting trucks.", "zh": "這家航運公司為貨輪興建了一座新港口。巨大的起重機將龐大的鋼鐵貨櫃吊掛到等候的卡車上。", "clue": "動用到 <b>Huge cranes</b>（巨大的起重機）來吊掛 <b>steel containers</b>（鋼製貨櫃），呼應形容詞「龐大的、笨重巨大的」<b>massive</b>。", "analysis": "<b>massive</b> (adj.) 巨大的、厚重的、大規模的。<br><b>詞族：</b>mass (n.) 大量、塊狀物；massively (adv.) 大規模地。<br><b>常見搭配：</b>massive containers/buildings/earthquakes（巨型貨櫃／宏偉建築／強烈地震）。", "confuse": [["mature", "adj. 成熟的", "無法用來形容鋼鐵貨櫃的體積與重量。<b>何時才對：</b>形容「心智成熟或果實成熟」時。"], ["mobile", "adj. 移動式的", "語意無法呼應 Huge cranes（巨型起重機）所強調的重量與龐大體積。<b>何時才對：</b>指「行動電話（mobile phone）」或「行動餐車」時。"]]}, {"n": 33, "ans": "foundations", "hint": "f____ns", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：延伸語意（學習基礎）＋主詞複數一致", "en": "Elementary teachers focus heavily on reading and basic math. Strong early [[33|foundations|f____ns]] prepare children for future academic challenges.", "zh": "小學老師非常著重閱讀與基礎數學。穩固的早期基礎能讓孩子做好面對未來學業挑戰的準備。", "clue": "前句指出小學階段著重閱讀與基礎數學（<b>basic math</b>），後句動詞 <b>prepare</b> 為複數形（無 -s），可知主詞為複數「基礎、根基」<b>foundations</b>。", "analysis": "<b>foundation</b> (n.) 基礎、根基、地基、基金會。<br><b>常見搭配：</b>lay/build strong foundations（打下堅實基礎）、academic foundation（學業基礎）、a charitable foundation（慈善基金會）。", "confuse": [["functions", "n. 功能", "閱讀與基礎數學為孩子打下的是「學業基礎」，而非「早期功能」。<b>何時才對：</b>指「器官或軟體的運作功能（bodily functions）」時。"], ["formations", "n. 隊形、形成物", "與小學閱讀、數學奠基無關。<b>何時才對：</b>指「岩層結構（rock formations）」或「球隊陣形」時。"]]}, {"n": 34, "ans": "fastened", "hint": "f____ned", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：固定搭配（fasten buttons 扣上鈕扣）＋過去式", "en": "Mason pulled the thick wool scarf tightly around the neck. Mason then [[34|fastened|f____ned]] all the brass buttons against the wind.", "zh": "梅森把厚重的羊毛圍巾緊緊圍在脖子上。接著梅森扣上所有的黃銅鈕扣以抵禦寒風。", "clue": "為了抵禦寒風（<b>against the wind</b>），除了圍緊圍巾外，還把所有黃銅鈕扣（<b>all the brass buttons</b>）「扣緊、繫牢」。配合前句過去式 <code>pulled</code>，填過去式 <b>fastened</b>（字母 t 不發音）。", "analysis": "<b>fasten</b> (v.) 扣緊、繫牢、固定。三態：fasten – fastened – fastened。<br><b>常見搭配：</b>fasten buttons/zippers/seatbelts（扣鈕扣／拉拉鍊／繫安全帶）、unfasten（解開）。", "confuse": [["flattened", "v. 壓平", "不會為了擋風而把衣服上的黃銅鈕扣「壓扁」。<b>何時才對：</b>指「把麵團桿平」或「強風夷平農作物」時。"], ["frightened", "v. 嚇到", "與扣鈕扣防風毫無關聯。<b>何時才對：</b>指「雷聲嚇到了小孩」時。"]]}, {"n": 35, "ans": "concepts", "hint": "c____ts", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：搭配詞（basic concepts）＋複數形", "en": "Designing modern software requires mastering logic and clear structure. Beginners must review these basic [[35|concepts|c____ts]] before coding apps.", "zh": "設計現代軟體需要精通邏輯與清晰的架構。初學者在撰寫應用程式碼前必須複習這些基本概念。", "clue": "前句提到邏輯與清晰結構（<b>logic and clear structure</b>），後句以 <b>these basic _____</b> 回指（<code>these</code> 後接複數名詞），故填「基本概念」<b>concepts</b>。", "analysis": "<b>concept</b> (n.) 概念、觀念。<br><b>詞族：</b>conceptual (adj.) 概念上的。<br><b>常見搭配：</b>basic/core/key concepts（基本／核心／關鍵概念）、grasp a concept（理解概念）。", "confuse": [["contents", "n. 內容、目錄", "邏輯與架構屬於寫程式的「觀念／概念」，而非目錄內容。<b>何時才對：</b>指「書本目錄（table of contents）」或「包裹內容物」時。"], ["contexts", "n. 上下文、語境", "與寫程式前複習基本邏輯結構概念不合。<b>何時才對：</b>指「不同文化背景或文章脈絡（in different contexts）」時。"]]}, {"n": 36, "ans": "lyrics", "hint": "l____cs", "pos_tag": "詞性需求：可數名詞（常用複數）", "focus_tag": "考點：音樂字彙（poetic lyrics 充滿詩意的歌詞）", "en": "The acoustic singer wrote deeply personal songs about home. Fans memorized all the poetic [[36|lyrics|l____cs]] from the album.", "zh": "這位不插電歌手寫了關於家鄉、極具個人情感的歌曲。歌迷們背熟了專輯裡所有充滿詩意的歌詞。", "clue": "關鍵字 <b>singer</b>、<b>songs</b>、<b>memorized all the poetic _____ from the album</b>（背熟專輯裡所有富詩意的……），明確指向複數「歌詞」<b>lyrics</b>。", "analysis": "<b>lyrics</b> (n.) [pl.] 歌詞（指整首歌或專輯的歌詞慣用複數；指單一句歌詞時可用單數 lyric）。<br><b>詞族：</b>lyrical (adj.) 抒情的；lyricist (n.) 作詞人。<br><b>常見搭配：</b>write/memorize the lyrics（寫詞／背歌詞）、poetic/meaningful lyrics（富詩意／有深意的歌詞）。", "confuse": [["logics", "n. 邏輯（通常不可數）", "logic 一般不加 s，且歌迷不會背誦專輯裡「充滿詩意的邏輯」。<b>何時才對：</b>單數 logic 指「邏輯思維」時。"], ["linguistics", "n. 語言學", "學科名稱，不與 from the album 搭配。<b>何時才對：</b>指「大學主修語言學（major in linguistics）」時。"]]}, {"n": 37, "ans": "guarantees", "hint": "g____es", "pos_tag": "詞性需求：動詞（第三人稱單數現在式）", "focus_tag": "考點：商業搭配詞（warranty guarantees）＋三單加 -s", "en": "The electronics shop offers reliable protection on every laptop sold. A two-year warranty [[37|guarantees|g____es]] free repairs for customers.", "zh": "這家電子產品店對售出的每台筆電都提供可靠的保障。兩年保固保證顧客可享有免費維修。", "clue": "主詞為 <b>A two-year warranty</b>（兩年保固，單數），受詞為 <b>free repairs</b>（免費維修），表示「保證、擔保」。配合前句現在簡單式 <code>offers</code>，三單主詞動詞加 -s 填 <b>guarantees</b>。", "analysis": "<b>guarantee</b> (v.) 保證、擔保；(n.) 保證、保固書。<br><b>常見搭配：</b>guarantee free repairs/satisfaction（保證免費維修／滿意）、a money-back guarantee（退款保證）。", "confuse": [["generates", "v. 產生", "字尾是 tes（非 es），且保固不是「製造出」免費維修，而是「保證提供」。<b>何時才對：</b>指「發電或創造營收（generate electricity/revenue）」時。"], ["guesses", "v. 猜測", "保固條款是具約束力的保證，不是猜測。<b>何時才對：</b>指「猜測答案或原因」時。"]]}, {"n": 38, "ans": "retained", "hint": "r____ned", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：語意對照（大幅翻修 vs. 保留原貌）＋過去式", "en": "The historic hotel underwent major renovations last summer. Fortunately, the architects [[38|retained|r____ned]] the charming wooden ceiling inside.", "zh": "這家歷史悠久的飯店去年夏天經歷了大規模翻修。幸好，建築師們保留了室內迷人的木質天花板。", "clue": "前句說明歷史飯店歷經大規模翻新（<b>underwent major renovations</b>），第二句以 <b>Fortunately</b>（幸好）轉折，表示建築師「保留了」原本迷人的木天花板，配合過去時間 <code>last summer</code> 填過去式 <b>retained</b>。", "analysis": "<b>retain</b> (v.) 保留、保持、記住。三態：retain – retained – retained。<br><b>詞族：</b>retention (n.) 保留、記憶力。<br><b>常見搭配：</b>retain original features/charm（保留原有特色／魅力）、retain control/information（保有控制權／記住資訊）。", "confuse": [["remained", "v. 依然保持、剩下", "remained 為不及物動詞，後面不可直接接受詞 the charming wooden ceiling。<b>何時才對：</b>主詞直接是天花板（<i>The wooden ceiling remained intact.</i>）時。"], ["returned", "v. 歸還、返回", "建築師在翻修中是「保留」原本的天花板，不是「歸還」天花板。<b>何時才對：</b>指「歸還物品或回到某地」時。"]]}, {"n": 39, "ans": "remarkably", "hint": "r____y", "pos_tag": "詞性需求：副詞", "focus_tag": "考點：副詞修飾形容詞（similar）", "en": "The twin brothers grew up in completely different coastal cities. Yet their musical tastes remained [[39|remarkably|r____y]] similar over time.", "zh": "這對雙胞胎兄弟在截然不同的沿海城市長大。然而隨著時間推移，他們的音樂品味依然驚人地相似。", "clue": "前句說兩人在截然不同的城市長大，後句以 <b>Yet</b>（然而）轉折，強調音樂品味卻「驚人地、異常地」相似（<b>_____ similar</b>）。修飾形容詞 <code>similar</code> 需用副詞 <b>remarkably</b>。", "analysis": "<b>remarkably</b> (adv.) 驚人地、顯著地、異常地。<br><b>詞族：</b>remarkable (adj.) 非凡的、引人注目的（見第 51 題 remarkable effort）；remark (n./v.) 評論。<br><b>常見搭配：</b>remarkably similar/well/effective（驚人地相似／異常良好／極為有效）。", "confuse": [["recently", "adv. 最近", "無法修飾形容詞 similar，也不符合 Yet 帶出的驚奇語氣。<b>何時才對：</b>修飾動作發生在不久前（<i>We met recently.</i>）時。"], ["rarely", "adv. 很少", "若填 rarely similar（很少相似）則與轉折連接詞 Yet 邏輯完全矛盾。<b>何時才對：</b>表達頻率極低時。"]]}, {"n": 40, "ans": "observations", "hint": "o____ns", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：科學語境推理＋指示詞 Those（複數）", "en": "Dr. Chen recorded every detail during the week-long chemistry experiment. Those accurate [[40|observations|o____ns]] later proved the new theory.", "zh": "陳博士在為期一週的化學實驗中記錄了每一個細節。那些精確的觀察結果後來證實了這項新理論。", "clue": "前句提到在化學實驗中記錄每個細節（<b>recorded every detail</b>），後句以 <b>Those accurate _____</b> 回指（<code>Those</code> 後接複數名詞），這些精確的「觀察紀錄／觀測結果」證實了新理論，填 <b>observations</b>。", "analysis": "<b>observation</b> (n.) 觀察、觀測結果、觀察紀錄、評論。<br><b>詞族：</b>observe (v.) 觀察、遵守；observant (adj.) 觀察敏銳的。<br><b>常見搭配：</b>accurate/careful observations（精確／仔細的觀察）、scientific observation（科學觀測）。", "confuse": [["obligations", "n. 義務、責任", "化學實驗中記錄細節並證實理論的不是「義務」。<b>何時才對：</b>指「法律或道德義務（legal obligations）」時。"], ["occupations", "n. 職業", "與實驗紀錄證明科學理論毫無關係。<b>何時才對：</b>指「各行各業的職業」時。"]]}, {"n": 41, "ans": "gripped", "hint": "g____ped", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：短母音單音節重複字尾 p（grip → gripped）", "en": "The roller coaster climbed slowly toward the highest steel peak. Nervous passengers [[41|gripped|g____ped]] the safety bar with sweaty hands.", "zh": "雲霄飛車緩緩爬向最高的鋼鐵頂點。緊張的乘客們用冒汗的雙手緊緊抓著安全護桿。", "clue": "雲霄飛車爬上最高點，緊張的乘客雙手冒汗「緊握、緊抓」安全護桿（<b>the safety bar with sweaty hands</b>）。配合前句過去式 <code>climbed</code>，且短母音閉音節字尾須重複 p，填 <b>gripped</b>。", "analysis": "<b>grip</b> (v.) 緊握、緊抓、深深吸引；(n.) 抓力、抓地力、掌控。三態：grip – gripped – gripped。<br><b>常見搭配：</b>grip the handle/bar/wheel tightly（緊抓把手／護桿／方向盤）、be gripped by fear（被恐懼籠罩）。", "confuse": [["grasped", "v. 抓住、理解", "字尾是 sped 不是 ped（不重複字尾）。<b>何時才對：</b>提示字尾為 -sped 或強調理解抽象概念（grasp the meaning）時。"], ["grouped", "v. 分組", "字尾雖是 ped，但乘客不會把安全護桿「分組」。<b>何時才對：</b>指「將學生或物品分組（group them by age）」時。"]]}, {"n": 42, "ans": "rhythms", "hint": "r____ms", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：音樂語境＋特殊無母音拼法（rhythm）", "en": "Traditional African music features complex drums and joyful chants. Listeners immediately fall in love with those lively [[42|rhythms|r____ms]].", "zh": "傳統非洲音樂以複雜的鼓聲與歡快的吟唱為特色。聽眾立刻就會愛上那些充滿活力的節奏。", "clue": "前句關鍵字為 <b>Traditional African music</b> 與 <b>complex drums</b>（複雜的鼓聲），後句 <code>those lively _____</code> 接複數名詞，指充滿活力的「節奏」<b>rhythms</b>（注意拼法 r-h-y-t-h-m-s）。", "analysis": "<b>rhythm</b> (n.) 節奏、韻律、規律。<br><b>詞族：</b>rhythmic (adj.) 有節奏感的。<br><b>常見搭配：</b>lively/steady rhythms（輕快／穩定的節奏）、a sense of rhythm（節奏感）。", "confuse": [["realms", "n. 領域、王國", "與非洲鼓聲的聽覺節奏無關。<b>何時才對：</b>指「奇幻王國或學術領域（realms of knowledge）」時。"], ["rhymes", "n. 押韻、韻文", "字尾是 mes 不是 ms，且鼓聲產生的是「節奏」而非「押韻」。<b>何時才對：</b>指「押韻詞句或童謠（nursery rhymes）」時。"]]}, {"n": 43, "ans": "overwhelming", "hint": "o____g", "pos_tag": "詞性需求：形容詞（現在分詞）", "focus_tag": "考點：情緒分詞辨析（-ing 修飾事物 workload）", "en": "Audrey faced three tight deadlines during the same stressful week. The sudden workload felt completely [[43|overwhelming|o____g]] at times.", "zh": "奧黛麗在同一個壓力沉重的星期裡面臨三個緊迫的截止日期。這突如其來的工作量有時讓人覺得完全難以負荷。", "clue": "一週內擠了三個緊迫的期限（<b>three tight deadlines</b>），主詞為事物 <b>The sudden workload</b>（突如其來的工作量），連綴動詞 <code>felt completely</code> 後需填表「令人招架不住的、壓倒性的」現在分詞形容詞 <b>overwhelming</b>。", "analysis": "<b>overwhelming</b> (adj.) 令人招架不住的、難以承受的、壓倒性的（修飾事物）；對比 <b>overwhelmed</b>（感到不堪負荷的，修飾人，如 <i>Audrey felt overwhelmed</i>）。<br><b>常見搭配：</b>overwhelming workload/pressure/support（龐大到難以承受的工作量／壓力／壓倒性支持）。", "confuse": [["ongoing", "adj. 持續進行中的", "無法表現三個死線齊發的「難以招架」壓力，也不與副詞 completely（完全地）自然搭配。<b>何時才對：</b>指「仍在進行的計畫或談判（ongoing talks）」時。"], ["outgoing", "adj. 外向的", "形容人的開朗個性，無法形容工作量。<b>何時才對：</b>形容「個性外向善交際的人（an outgoing personality）」時。"]]}, {"n": 44, "ans": "debris", "hint": "d____s", "pos_tag": "詞性需求：不可數名詞", "focus_tag": "考點：災難搜救語境（瓦礫／殘骸）", "en": "Rescue teams searched carefully through the collapsed brick building. Removing the concrete [[44|debris|d____s]] took several hours of work.", "zh": "搜救隊仔細搜尋倒塌的磚造建築。清除混凝土瓦礫花了數小時的工作時間。", "clue": "情境為搜救隊搜尋倒塌建築（<b>collapsed brick building</b>），需要花數小時移除的是混凝土「瓦礫、殘骸」（<b>the concrete _____</b>），填不可數名詞 <b>debris</b>（字尾 s 不發音）。", "analysis": "<b>debris</b> (n.) [U] 瓦礫、殘骸、碎片、散落雜物。<br><b>常見搭配：</b>concrete/building/space debris（混凝土瓦礫／建築殘骸／太空垃圾）、clear/remove debris（清除瓦礫）。", "confuse": [["details", "n. 細節", "搜救隊不會花數小時去搬除「混凝土細節」。<b>何時才對：</b>指「計畫或報導的細節」時。"], ["defects", "n. 缺陷", "倒塌後遍地的是瓦礫殘骸，不是移除「混凝土缺陷」。<b>何時才對：</b>指「產品瑕疵或先天缺陷（birth defects）」時。"]]}, {"n": 45, "ans": "adapted", "hint": "a____ted", "pos_tag": "詞性需求：過去分詞（過去完成式）", "focus_tag": "考點：固定片語（adapt to）＋易混淆字（adapt vs. adopt）", "en": "Moving to Tokyo initially challenged Ryan's daily communication routine. Within six months, Ryan had [[45|adapted|a____ted]] comfortably to local life.", "zh": "搬到東京起初對萊恩的日常溝通習慣是一大挑戰。但不到六個月，萊恩就已經自在地適應了當地生活。", "clue": "搬到異國東京初期面臨溝通挑戰，六個月內便自在地「適應」當地生活。搭配後方介系詞 <b>to local life</b>（<code>adapt to</code>）及過去完成式 <code>had + p.p.</code>，填 <b>adapted</b>。", "analysis": "<b>adapt</b> (v.) 適應（adapt to...）、改編。三態：adapt – adapted – adapted。<br><b>詞族：</b>adaptation (n.) 適應、改編作品；adaptable (adj.) 適應力強的。<br><b>常見搭配：</b>adapt to local life/a new culture/change（適應當地生活／新文化／改變）。", "confuse": [["adopted", "v. 領養、採用", "經典陷阱題！adopt 為及物動詞，後面直接接受詞，不能搭配介系詞 to 表示適應生活。<b>何時才對：</b>指「領養小孩／寵物（adopt a dog）」或「採納方法（adopt a new strategy）」時。"], ["admitted", "v. 承認、准許進入", "雖可接 to（admit to doing sth. 承認做了某事），但與搬去東京克服挑戰後融入當地生活的語意不合。<b>何時才對：</b>指「承認犯錯（admit to making a mistake）」時。"]]}, {"n": 46, "ans": "limitations", "hint": "l____ns", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：上句定義呼應（what models cannot predict）＋複數", "en": "Honest scientists openly admit what current models cannot predict. Understanding these [[46|limitations|l____ns]] prevents dangerous mistakes during clinical trials.", "zh": "誠實的科學家坦承現有模型無法預測的部分。了解這些局限性能避免臨床試驗期間發生危險的錯誤。", "clue": "第一句 <b>what current models cannot predict</b>（現有模型無法預測之處）就是模型的「局限、限制」。第二句以 <code>these</code> 回指，故填複數名詞 <b>limitations</b>。", "analysis": "<b>limitation</b> (n.) 局限性、限制、缺點。<br><b>詞族：</b>limit (n./v.) 限制；limited (adj.) 有限的。<br><b>常見搭配：</b>understand/recognize/know one's limitations（了解自身的極限／模型的局限）、time/budget limitations（時間／預算限制）。", "confuse": [["locations", "n. 地點", "與模型無法預測的科學限制無關。<b>何時才對：</b>指「拍攝地點或分店位置（store locations）」時。"], ["lessons", "n. 教訓、課程", "雖能從錯誤中學教訓，但無法精準對應第一句「現有模型無法預測之處（what current models cannot predict）」。<b>何時才對：</b>指「記取教訓（learn one's lesson）」時。"]]}, {"n": 47, "ans": "boomed", "hint": "b____med", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：詞性活用（boom 作不及物動詞：蓬勃發展）", "en": "Online shopping became incredibly convenient over the past decade. Delivery services [[47|boomed|b____med]] as millions ordered groceries from home.", "zh": "過去十年間，網路購物變得極為便利。隨著數百萬人在家訂購雜貨，外送與物流服務蓬勃發展。", "clue": "網購大為便利，數百萬人在家訂購日用品（<b>millions ordered groceries from home</b>），帶動外送服務「迅速繁榮、蓬勃發展」。配合前句 <code>became</code> 與後句 <code>ordered</code>（過去式），填不及物動詞過去式 <b>boomed</b>。", "analysis": "<b>boom</b> (v.) 蓬勃發展、激增、發出轟鳴聲；(n.) 經濟繁榮、激增。三態：boom – boomed – boomed。<br><b>常見搭配：</b>Business is booming.（生意興隆）、tourism/delivery services boomed（觀光／外送業蓬勃起飛）。", "confuse": [["bloomed", "v. 開花、綻放", "多用於花朵盛開或青春／友誼綻放；商業、產業或經濟迅速起飛固定使用 boom（無 l）。<b>何時才對：</b>指「花朵在春天盛開（Roses bloomed in May.）」時。"], ["blamed", "v. 責怪", "及物動詞，且語意與外送業隨網購興起完全無關。<b>何時才對：</b>指「把錯誤歸咎於某人（blame sb. for sth.）」時。"]]}, {"n": 48, "ans": "hooked", "hint": "h____ked", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：詞性活用（hook 作動詞：釣到魚）", "en": "The fisherman cast the line patiently into the quiet lake. Ten minutes later, Liam finally [[48|hooked|h____ked]] a huge trout.", "zh": "漁夫耐心地將釣魚線拋入寧靜的湖中。十分鐘後，連恩終於釣到了一條大鱒魚。", "clue": "前句是釣魚情境 <b>The fisherman cast the line</b>（拋出釣線），十分鐘後「（用魚鉤）釣到」一條大鱒魚（<b>a huge trout</b>）。配合前句過去式 <code>cast</code>（cast 三態同形）與過去時間 <code>Ten minutes later</code>，填過去式動詞 <b>hooked</b>。", "analysis": "<b>hook</b> (v.) 釣到（魚）、鉤住、迷住；(n.) 魚鉤、掛鉤。三態：hook – hooked – hooked。<br><b>常見搭配：</b>hook a fish（釣到魚）、be hooked on a show/game（對影集／遊戲上癮著迷）、hook up（連接設備）。", "confuse": [["hacked", "v. 駭入、亂砍", "指入侵電腦系統或用力劈砍，非用釣線釣魚。<b>何時才對：</b>指「帳號被駭客入侵（hacked into the account）」時。"], ["hiked", "v. 健行", "不及物動詞，不能接 a huge trout。<b>何時才對：</b>指「在山區健行（hiked up the mountain）」時。"]]}, {"n": 49, "ans": "fragments", "hint": "f____ts", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：語意推理（摔破玻璃花瓶→尖銳碎片）＋複數形", "en": "Hannah accidentally dropped the antique glass vase onto the tile floor. Sharp [[49|fragments|f____ts]] spread quickly across the kitchen.", "zh": "漢娜不小心把古董玻璃花瓶摔在磁磚地板上。尖銳的碎片迅速四散在整個廚房。", "clue": "古董玻璃花瓶摔落磁磚地（<b>dropped the antique glass vase onto the tile floor</b>），四散在廚房的是「尖銳的碎片」（<b>Sharp _____</b>）。前無冠詞且四散各處，填複數名詞 <b>fragments</b>。", "analysis": "<b>fragment</b> (n.) 碎片、斷片、片段；(v.) 碎裂。<br><b>詞族：</b>fragmented (adj.) 零碎的。<br><b>常見搭配：</b>glass/bone/pottery fragments（玻璃／骨頭／陶器碎片）、fragments of a song/memory（歌曲／記憶片段）。", "confuse": [["footprints", "n. 腳印", "摔破花瓶不會讓「尖銳的腳印」四散廚房。<b>何時才對：</b>指「沙灘上的腳印」或「碳足跡（carbon footprint）」時。"], ["flights", "n. 航班、飛行", "與摔碎玻璃花瓶毫無關聯。<b>何時才對：</b>指「國際航班（international flights）」時。"]]}, {"n": 50, "ans": "absorbed", "hint": "a____bed", "pos_tag": "詞性需求：形容詞（過去分詞）", "focus_tag": "考點：固定片語（be/stay absorbed in 全神貫注於）", "en": "Maya read the fascinating history book from cover to cover. Maya stayed completely [[50|absorbed|a____bed]] in the story all afternoon.", "zh": "瑪雅把這本引人入勝的歷史書從頭到尾讀完。瑪雅整個下午都完全沉浸在故事裡。", "clue": "前句稱這本歷史書極為精彩（<b>fascinating</b>），讓她從頭讀到尾（<b>from cover to cover</b>）；後句搭配固定片語 <code>be/stay absorbed in...</code>（全神貫注於……、沉浸在……之中），填過去分詞形容詞 <b>absorbed</b>。", "analysis": "<b>be/stay absorbed in...</b> 全神貫注於……、沉浸於……（= be immersed in / be engrossed in）。<br><b>原形動詞：</b>absorb (v.) 吸收（液體／知識）、吸引全部注意力。<br><b>常見搭配：</b>completely/deeply absorbed in reading/work（完全沉浸於閱讀／工作）。", "confuse": [["abandoned", "adj./v. 被遺棄的", "字尾是 ned（非 bed），且語意完全相反。<b>何時才對：</b>指「廢棄的倉庫（abandoned warehouses，見第 23 題）」時。"], ["ascribed", "v. 歸因於", "常用於 be ascribed to（歸因於），不接 in the story 表專心沉浸。<b>何時才對：</b>指「將成功歸因於努力（ascribe success to hard work）」時。"]]}, {"n": 51, "ans": "deserves", "hint": "d____es", "pos_tag": "詞性需求：動詞（第三人稱單數現在式）", "focus_tag": "考點：語意推理＋不可數主詞單數動詞（effort）", "en": "Owen practiced the difficult violin concerto for eight months straight. Such remarkable effort certainly [[51|deserves|d____es]] first place today.", "zh": "歐文連續八個月勤練這首高難度的小提琴協奏曲。如此非凡的努力今天絕對值得獲得第一名。", "clue": "連續八個月苦練高難度協奏曲，這樣的努力「確實值得／應得」第一名（<b>certainly _____ first place today</b>）。主詞 <code>Such remarkable effort</code> 為單數，時間為 <code>today</code>，現在簡單式三單動詞加 -s 填 <b>deserves</b>。", "analysis": "<b>deserve</b> (v.) 應得、值得。<br><b>常見搭配：</b>deserve first place/credit/a break（值得第一名／肯定／休息一下）、deserve to win（值得獲勝）。", "confuse": [["declares", "v. 宣布、宣告", "「努力」本身不能開口宣布第一名，而是「值得」第一名。<b>何時才對：</b>指「裁判宣布獲勝者（declare the winner）」或「海關申報」時。"], ["delays", "v. 延誤", "字尾不是 es（且為負面語意），與努力換來第一名相反。<b>何時才對：</b>指「惡劣天氣延誤班機」時。"]]}, {"n": 52, "ans": "drift", "hint": "d____t", "pos_tag": "詞性需求：動詞原形（感官動詞受詞補語）", "focus_tag": "考點：感官動詞用法（watch + O + V 原形）", "en": "Thick gray fog began to cover the mountain road quickly. Drivers watched the mist [[52|drift|d____t]] across the highway.", "zh": "濃厚的灰霧開始迅速籠罩山路。駕駛們看著薄霧飄過高速公路。", "clue": "感官動詞 <code>watch + O (the mist) + V（原形）</code>，描述薄霧隨風緩緩「飄過、飄移」（<b>across the highway</b>），故填原形動詞 <b>drift</b>。", "analysis": "<b>drift</b> (v.) 飄動、漂流、逐漸移動；(n.) 漂流物、大意。<br><b>常見搭配：</b>mist/clouds/smoke drift across...（霧／雲／煙飄過……）、drift apart（漸行漸遠）、drift off to sleep（迷迷糊糊睡著）。", "confuse": [["draft", "v. 起草；n. 草稿、冷風", "拼法只差一個母音（i vs. a），霧氣不會「起草」高速公路。<b>何時才對：</b>指「起草法案」（見第 7 題）或「論文初稿」時。"], ["drop", "v. 掉落、下降", "字尾不是 t，且薄霧是水平飄移過公路（across the highway），而非垂直掉落。<b>何時才對：</b>指「氣溫驟降（temperatures drop，見第 4 題）」時。"]]}, {"n": 53, "ans": "tournaments", "hint": "t____ts", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：體育賽事詞彙＋複數形", "en": "Nora trains daily to qualify for professional tennis rankings. Competing in international [[53|tournaments|t____ts]] builds valuable experience under pressure.", "zh": "諾拉每天訓練以取得職業網球排名資格。參加國際錦標賽能在高壓下累積寶貴經驗。", "clue": "職業網球選手（<b>professional tennis rankings</b>）透過參加國際「錦標賽／巡迴賽」（<b>Competing in international _____</b>）累積經驗。前無冠詞，填複數名詞 <b>tournaments</b>。", "analysis": "<b>tournament</b> (n.) 錦標賽、巡迴賽、淘汰賽。<br><b>常見搭配：</b>international/tennis/golf tournaments（國際／網球／高爾夫錦標賽）、compete in / win a tournament（參加／贏得錦標賽）。", "confuse": [["treatments", "n. 治療、對待", "不會與 Competing in（參賽）及網球排名搭配。<b>何時才對：</b>指「醫療療程（medical treatments）」時。"], ["talents", "n. 天賦、人才", "選手參加的是「賽事」，不是參加「國際人才」。<b>何時才對：</b>指「發掘年輕人才（young talents）」時。"]]}, {"n": 54, "ans": "percent", "hint": "p____t", "pos_tag": "詞性需求：名詞（比例單位，單複數同形）", "focus_tag": "考點：數字比例表達（by fifteen percent）", "en": "Retail prices rose sharply throughout the busy holiday shopping season. Store profits increased by fifteen [[54|percent|p____t]] this quarter.", "zh": "在繁忙的假日購物季期間，零售價格大幅上漲。本季商店利潤成長了百分之十五。", "clue": "動詞片語 <b>increased by fifteen _____</b>（增加了百分之十五），接在具體數字 <code>fifteen</code> 後面表示百分比，填 <b>percent</b>（特別注意：percent 接在數字後<b>絕對不加 s</b>）。", "analysis": "<b>percent</b> (n./adv.) 百分之……（不加 s）。<br><b>易錯辨析：</b><code>fifteen percent</code>（具體數字用 percent） vs. <code>a high percentage of...</code>（泛指高比例用 percentage）。<br><b>常見搭配：</b>increase/drop by + 數字 + percent（成長／下降百分之……）。", "confuse": [["part", "n. 部分", "不能說 increased by fifteen part（文法與數值概念皆錯）。<b>何時才對：</b>指「一部分（part of the profits）」時。"], ["point", "n. 點數、百分點", "若說「十五個點」需用複數 points（且提示字尾為 t 非 ts）。<b>何時才對：</b>表示「分數、論點或百分點（percentage points）」時。"]]}, {"n": 55, "ans": "humanity", "hint": "h____y", "pos_tag": "詞性需求：不可數名詞", "focus_tag": "考點：一字多義（人性光輝／仁慈）", "en": "Doctors worked tirelessly throughout the severe winter flu outbreak. Such selfless compassion showed the very best of [[55|humanity|h____y]].", "zh": "在嚴重的冬季流感爆發期間，醫生們不知疲倦地工作。如此無私的同理心展現了人性最美好的一面。", "clue": "醫生在疫情中無私奉獻與關懷（<b>selfless compassion</b>），展現出「人性／人類」最光輝的一面（<code>the very best of _____</code>），填不可數名詞 <b>humanity</b>。", "analysis": "<b>humanity</b> (n.) [U] 人性、仁慈、全人類。<br><b>詞族：</b>human (n./adj.) 人類；humane (adj.) 人道的、仁慈的。<br><b>常見搭配：</b>the best/worst of humanity（人性最美好／醜陋的一面）、restore one's faith in humanity（重拾對人性的信心）。", "confuse": [["humidity", "n. 濕度", "與醫護無私奉獻所展現的人性美德完全無關（見第 3 題）。<b>何時才對：</b>指「空氣濕度」時。"], ["honesty", "n. 誠實", "前句重點是醫生不知疲倦的「無私憐憫（selfless compassion）」，對應「人性光輝（humanity）」，而非「誠實」。<b>何時才對：</b>強調「不說謊、誠信（Honesty is the best policy.）」時。"]]}, {"n": 56, "ans": "microscopes", "hint": "m____es", "pos_tag": "詞性需求：可數名詞（複數）", "focus_tag": "考點：字根構詞（micro- 微小 + -scope 鏡）＋複數形", "en": "Medical researchers searched for the virus causing the rare fever. High-powered [[56|microscopes|m____es]] revealed bacteria swimming in blood samples.", "zh": "醫學研究人員尋找引發這種罕見發燒的病毒。高倍數顯微鏡顯現出在血液樣本中游動的細菌。", "clue": "主詞為 <b>High-powered _____</b>（高倍數／高功率的……），能看見 <b>bacteria swimming in blood samples</b>（血液樣本中的細菌），且前無冠詞，故填複數名詞「顯微鏡」<b>microscopes</b>。", "analysis": "<b>microscope</b> (n.) 顯微鏡（複數加 -s）。<br><b>詞族：</b>microscopic (adj.) 極微小的。<br><b>常見搭配：</b>high-powered/electron microscopes（高倍數／電子顯微鏡）、examine sth. under a microscope（在顯微鏡下檢視）。", "confuse": [["microphones", "n. 麥克風", "麥克風用來收音，看不到血液裡的細菌。<b>何時才對：</b>指「舞台或錄音室麥克風」時。"], ["microwaves", "n. 微波爐、微波", "不能用來觀察血液樣本裡的細菌。<b>何時才對：</b>指「用微波爐加熱食物」時。"]]}, {"n": 57, "ans": "crammed", "hint": "c____med", "pos_tag": "詞性需求：過去分詞（被動語態）", "focus_tag": "考點：一字多義（塞滿）＋短母音重複字尾 m", "en": "Sophia packed far too many sweaters for the short trip. Every single corner of the suitcase was [[57|crammed|c____med]] tight.", "zh": "蘇菲亞為這趟短途旅行塞了太多毛衣。行李箱的每一個角落都被塞得滿滿緊緊的。", "clue": "短途旅行卻打包太多毛衣（<b>packed far too many sweaters</b>），導致行李箱每個角落都被「塞滿、擠滿」（<code>was _____ tight</code>）。<code>cram</code> 為短母音單音節動詞，被動語態過去分詞須重複字尾 m，填 <b>crammed</b>。", "analysis": "<b>cram</b> (v.) 塞滿、硬塞；臨時抱佛腳。三態：cram – crammed – crammed。<br><b>常見搭配：</b>be crammed tight / be crammed with...（塞滿了……）、cram for an exam（考前臨時抱佛腳）。", "confuse": [["claimed", "v. 聲稱、認領", "字尾只有一個 m，且行李箱角落不會「被緊緊聲稱」。<b>何時才對：</b>指「宣稱某事」或「在機場認領行李（claim baggage）」時。"], ["calmed", "v. 使冷靜", "字尾無重複 m，且與打包過多毛衣塞爆行李箱無關。<b>何時才對：</b>指「安撫情緒（calmed the baby down）」時。"]]}, {"n": 58, "ans": "recalled", "hint": "r____led", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：動詞後接動名詞（recall + V-ing）＋過去式", "en": "The police officer showed Nathan several photographs of possible suspects. Nathan immediately [[58|recalled|r____led]] seeing the tall man earlier.", "zh": "警官給奈森看了幾張可能嫌犯的照片。奈森立刻回想起稍早曾見過那名高個子男子。", "clue": "看了嫌犯照片後，奈森立刻「回想起」稍早見過那人（<b>seeing the tall man earlier</b>）。配合前句過去式 <code>showed</code> 及結構 <code>recall + V-ing</code>（回想起做過某事），填過去式 <b>recalled</b>。", "analysis": "<b>recall</b> (v.) 回想起、召回（瑕疵商品）。三態：recall – recalled – recalled。<br><b>文法重點：</b><code>recall</code> 後方若接動詞動作，必須用動名詞 <b>V-ing</b>（<i>recalled seeing...</i>），不可接 <i>to V</i>。", "confuse": [["revealed", "v. 揭露", "reveal 後接名詞或 that 子句，且看照片想起之前見過的人應用「回想（recalled）」。<b>何時才對：</b>指「揭開秘密或研究結果（revealed bacteria，見第 56 題）」時。"], ["resembled", "v. 像、類似", "不能接動名詞 seeing the tall man earlier。<b>何時才對：</b>指「外貌或形狀相似」（見第 22 題）時。"]]}, {"n": 59, "ans": "yielded", "hint": "y____ded", "pos_tag": "詞性需求：動詞（過去式）", "focus_tag": "考點：抽象搭配詞（yield evidence 產生證據）＋過去式", "en": "Detectives interviewed twenty witnesses about the mysterious bank robbery. Surprisingly, the long investigation [[59|yielded|y____ded]] no useful evidence.", "zh": "警探就這起神秘的銀行搶案訊問了二十名目擊者。令人驚訝的是，這場漫長的調查卻沒有產出任何有用的證據。", "clue": "警探訊問二十位目擊者進行漫長調查，卻以 <b>Surprisingly</b>（令人驚訝地）轉折，結果「沒有帶來／產生」任何有用證據（<b>_____ no useful evidence</b>）。配合前句過去式 <code>interviewed</code>，填 <b>yielded</b>。", "analysis": "<b>yield</b> (v.) 產生、帶來（結果／證據／收成）；屈服（yield to）；(n.) 產量、報酬率。三態：yield – yielded – yielded。<br><b>常見搭配：</b>yield evidence/results/clues/data（產出證據／結果／線索／數據）、yield to pressure（向壓力屈服）。", "confuse": [["yelled", "v. 大喊", "字尾是 led（非 ded），且調查行動無法大喊。<b>何時才對：</b>指「氣憤地大吼（yelled at sb.）」時。"], ["yearned", "v. 渴望、嚮往", "字尾是 ned，且是不及物動詞（yearn for...），不合語意。<b>何時才對：</b>指「深切思念家鄉（yearned for home）」時。"]]}];
+const TRANS_DATA = [{"n": 60, "tnum": 1, "focus_tag": "考點：動詞片語（構成挑戰）＋三單現在式", "pos_tag": "詞性需求：動詞片語（第三人稱單數現在式）", "zh_prompt": "人口老化對台灣的醫療系統構成挑戰。", "en": "An aging population [[60|poses a challenge to|______ ______ ______ ______]] Taiwan's healthcare system.", "ans_display": "poses a challenge to（若中文改為風險／危險／威脅，亦可換為 poses a risk to / poses a danger to / poses a threat to）", "accepted": ["poses a challenge to", "poses a risk to", "poses a danger to", "poses a threat to"], "placeholder": "請填入 4 個字（例：poses a challenge to）", "clue": "「對……構成挑戰」對應固定片語 <code>pose a challenge to + N</code>（四格）。主詞 <code>An aging population</code> 為單數，陳述目前社會現象，動詞需加 -s 寫成 <b>poses</b>。", "note": "<b>高頻延伸家族：</b><code>pose a challenge/threat/risk/danger/problem to + N</code>（對……構成挑戰／威脅／風險／危險／問題），全部都搭配介系詞 <b>to</b>，且作答時務必留意主詞單複數決定是否加 <b>-s</b>。"}, {"n": 61, "tnum": 2, "focus_tag": "考點：三字因果片語（引發）＋過去式", "pos_tag": "詞性需求：動詞片語（過去式）", "zh_prompt": "工廠上個月的廢水排放引發了當地居民的抗議。", "en": "The factory's wastewater discharge last month [[61|gave rise to|______ ______ ______]] protests from local residents.", "ans_display": "gave rise to（若為兩格可用 resulted in / brought about / led to；若為一格可用 caused）", "accepted": ["gave rise to", "resulted in", "brought about", "led to", "caused"], "placeholder": "請填入 3 個字（注意過去式）", "clue": "表示「引發、導致」且題目給了<b>三個空格</b>，精準對應片語 <code>give rise to</code>。由時間副詞 <b>last month</b>（上個月）可知必須使用過去式，<code>give</code> 改為不規則過去式 <b>gave</b>，填 <b>gave rise to</b>。", "note": "<b>依空格數秒殺「導致」家族（過去式）：</b>一格：<code>caused</code>；兩格：<code>led to</code> / <code>resulted in</code> / <code>brought about</code>；三格：<code>gave rise to</code>。記得檢查 <code>give → gave</code> 與 <code>lead → led</code>（非 <i>leaded</i>）！"}, {"n": 62, "tnum": 3, "focus_tag": "考點：虛主詞慣用語（It pays to V）", "pos_tag": "詞性需求：虛主詞句首結構（三格）", "zh_prompt": "在簽署租屋合約前，仔細閱讀所有條款是划算的（值得的）。", "en": "[[62|It pays to|______ ______ ______]] read all the terms carefully before signing a rental contract.", "ans_display": "It pays to（若為四格可用 It is worthwhile to / It is beneficial to / It is rewarding to）", "accepted": ["it pays to", "it is worthwhile to", "it is beneficial to", "it is rewarding to"], "placeholder": "請填入 3 個字（注意句首大寫）", "clue": "後方直接接原形動詞 <code>read</code>，中文意思為「做……是划算的／值得的」，且題目只給了<b>三個空格</b>，正是道地慣用語 <code>It pays to + V</code>（句首 <b>It</b> 大寫，主詞 It 為三單故 <code>pay</code> 加 -s 寫成 <b>pays</b>）。", "note": "<b>三格 vs. 四格對照：</b>三格必考 <code>It pays to + V</code>（字面：這麼做會有回報 → 划算／值得）；四格則可用 <code>It is worthwhile / beneficial / rewarding to + V</code>。"}, {"n": 63, "tnum": 4, "focus_tag": "考點：固定介系詞片語（一口氣）", "pos_tag": "詞性需求：副詞片語", "zh_prompt": "丹尼爾在週末一口氣看完了這部熱門影集的全部六集。", "en": "Daniel watched all six episodes of the popular drama [[63|in one sitting|______ ______ ______]] over the weekend.", "ans_display": "in one sitting", "accepted": ["in one sitting"], "placeholder": "請填入 3 個字", "clue": "「一口氣（一次坐著不中斷地看完六集）」固定翻譯為三字片語 <code>in one sitting</code>。", "note": "<b>用法提醒：</b>此處 <code>sitting</code> 為名詞「一次就座的時間」，前面搭配介系詞 <b>in</b>（不可誤寫為 <i>at one sitting</i> 以外的錯誤介系詞如 <i>with</i> 或漏掉動名詞字尾 -ing）。"}, {"n": 64, "tnum": 5, "focus_tag": "考點：英文慣用語（成功的一半）", "pos_tag": "詞性需求：名詞片語（三格）", "zh_prompt": "找到問題的根源就成功一半了；提出可行的解決方案才是關鍵。", "en": "Identifying the root of the problem is [[64|half the battle|______ ______ ______]]; proposing a workable solution is the key.", "ans_display": "half the battle（若為四格可用 only half the battle）", "accepted": ["half the battle", "only half the battle"], "placeholder": "請填入 3 個字", "clue": "本題中文沒有「只是」，且空格剛好為<b>三格</b>，對應慣用語 <code>half the battle</code>（成功的一半）。", "note": "<b>易錯檢查：</b>① 中間的定冠詞 <b>the</b> 絕不能漏寫；② 比較：四格「只是成功的一半」填 <code>only half the battle</code>，三格「成功一半」填 <code>half the battle</code>；③ <code>workable</code> 意為「可行的」。"}, {"n": 65, "tnum": 6, "focus_tag": "考點：動詞片語（對某人有利）＋過去式＋性別代名詞", "pos_tag": "詞性需求：動詞片語（過去式）", "zh_prompt": "傑森豐富的跨文化經驗在去年的海外工作面試中對他有利。", "en": "Jason's rich cross-cultural experience [[65|worked in his favor|______ ______ ______ ______]] during last year's overseas job interview.", "ans_display": "worked in his favor", "accepted": ["worked in his favor", "worked in his favour"], "placeholder": "請填入 4 個字（注意時態與代名詞）", "clue": "「對某人有利」的片語為 <code>work in one's favor</code>。由時間副詞 <b>during last year's overseas job interview</b>（去年的面試）可知動詞需用過去式 <b>worked</b>；主角是傑森（Jason，男性），所有格填 <b>his</b>，故為 <b>worked in his favor</b>。", "note": "<b>考卷對照陷阱：</b>在順序卷中主角是女生 Clara（填 <i>worked in her favor</i>），本題換成男生 Jason，作答時務必隨題目人稱調整為 <b>his</b>，切忌死背！"}, {"n": 66, "tnum": 7, "focus_tag": "考點：使役動詞慣用語（make ... count）", "pos_tag": "詞性需求：動詞原形＋受詞補語（原形動詞）", "zh_prompt": "為了在畢業前存夠旅費，艾蜜莉精打細算，讓每一塊錢都花得有價值。", "en": "To save enough travel money before graduation, Emily budgeted carefully to [[66|make|______]] every dollar [[66|count|______]].", "ans_display": "make ... count", "accepted": ["make ... count", "make count", "make every dollar count", "make, count", "make / count"], "placeholder": "請填入兩格答案（如：make count 或 make every dollar count）", "clue": "「讓每一塊錢都花得有價值／發揮作用」使用固定結構 <code>make + O + count</code>。不定詞 <code>to</code> 後面接原形 <b>make</b>，使役動詞 <code>make</code> 後面受詞補語亦用原形 <b>count</b>（不及物動詞：有價值、重要）。", "note": "<b>實用替換與語法：</b>本句 <code>budgeted</code> 作動詞意為「編列預算、精打細算」；<code>make every dollar/minute/opportunity count</code> 是英文寫作極佳的加分表達。"}, {"n": 67, "tnum": 8, "focus_tag": "考點：動詞片語（以……為樂）＋三單現在式", "pos_tag": "詞性需求：動詞片語（第三人稱單數現在式）", "zh_prompt": "搬到山城之後，林奶奶現在以簡樸的生活為樂。", "en": "After moving to the mountain town, Grandma Lin now [[67|takes pleasure in|______ ______ ______]] a simple life.", "ans_display": "takes pleasure in", "accepted": ["takes pleasure in"], "placeholder": "請填入 3 個字", "clue": "「以……為樂、樂於……」對應三字片語 <code>take pleasure in + N/V-ing</code>（本句受詞為名詞片語 <code>a simple life</code>）。由時間副詞 <b>now</b> 及單數主詞 <code>Grandma Lin</code> 可知用現在簡單式三單 <b>takes pleasure in</b>。", "note": "<b>結構注意：</b><code>take pleasure in</code> 後方既可接動名詞（<i>volunteering</i>），也可直接接名詞片語（如本題 <i>a simple life</i>），切記不要多加不必要的動詞。"}, {"n": 68, "tnum": 9, "focus_tag": "考點：兩字片語（date from）＋複數主詞＋主動語態", "pos_tag": "詞性需求：動詞片語（複數現在式主動）", "zh_prompt": "博物館裡展出的這批精美青銅器可以追溯自西元前五世紀。", "en": "The exquisite bronze artifacts displayed in the museum [[68|date from|______ ______]] the fifth century BCE.", "ans_display": "date from（若為三格可用 date back to）", "accepted": ["date from", "date back to"], "placeholder": "請填入 2 個字（注意主詞為複數！）", "clue": "「追溯自……」且本題只有<b>兩個空格</b>，應填 <code>date from</code>（三格才填 <code>date back to</code>）。最關鍵陷阱在於主詞是複數 <b>The exquisite bronze artifacts</b>（精美的青銅器，後方的 <code>displayed in the museum</code> 是分詞片語修飾主詞），因此動詞<b>不可加 -s</b>，填原形 <b>date from</b>！", "note": "<b>三大必考地雷總整理：</b>① <b>兩格用 date from</b>，三格用 date back to；② <b>主詞是複數 artifacts</b>，故寫 <code>date</code>（不能寫 <i>dates</i>）；③ 表「追溯至……」永遠用<b>現在簡單式主動語態</b>，絕不可寫被動 <i>are dated from</i> 或過去式。"}, {"n": 69, "tnum": 10, "focus_tag": "考點：動詞片語（look to sb./sth. for N.）＋字形變化", "pos_tag": "詞性需求：名詞＋動詞片語＋介系詞", "zh_prompt": "面對經濟的不確定性，許多人期待政府提供協助。", "en": "Faced with economic [[69|uncertainty|__________]], many people [[69|look|__________]] [[69|to|__________]] the government [[69|for|__________]] help.", "ans_display": "uncertainty / look / to / for", "accepted": ["uncertainty look to for", "uncertainty look to the government for"], "placeholder": "請依序填入 4 格答案（以空白或 / 分隔，例：uncertainty / look / to / for）", "clue": "核心片語為 <code>look to sb./sth. for N.</code>（指望／期待某人提供……，亦可接 <code>to V</code>）。第一格在形容詞 <b>economic</b> 後面，依中文「不確定性」填名詞 <b>uncertainty</b>；主詞 <code>many people</code> 為複數，現在簡單式填 <b>look to</b>，後方接名詞 <code>help</code> 搭配介系詞 <b>for</b>。", "note": "<b>核心句型與字族：</b>① <code>look to sb./sth. for N.</code>（＝期待／仰賴某人提供某物）；亦可接不定詞 <code>look to sb. to V</code>（如 <i>look to the government to solve the crisis</i>）；② 字族：<code>certain</code> (adj.) 確定的 → <code>uncertain</code> (adj.) 不確定的 → <code>uncertainty</code> (n.) 不確定性；③ 句首 <code>Faced with...</code> 為分詞構句（源自 <i>When they are faced with...</i>），表示「面對……」。"}, {"n": 70, "tnum": 11, "focus_tag": "考點：動詞片語（take/draw inspiration from）＋過去式", "pos_tag": "詞性需求：名詞＋動詞片語（過去式）", "zh_prompt": "這位設計師從大自然汲取靈感，創作出一系列環保包包。", "en": "The [[70|designer|__________]] [[70|took|__________]] [[70|inspiration|__________]] [[70|from|__________]] nature and created a series of eco-friendly bags.", "ans_display": "designer / took / inspiration / from（動詞亦可填 drew）", "accepted": ["designer took inspiration from", "designer drew inspiration from"], "placeholder": "請依序填入 4 格答案（例：designer took inspiration from）", "clue": "「從……汲取靈感」的慣用片語為 <code>take/draw inspiration from...</code>。由對等連接詞後方的過去式動詞 <b>and created</b> 可知時態為過去簡單式，故動詞須寫成過去式 <b>took</b>（或 <b>drew</b>）；主詞「設計師」為 <b>designer</b>。", "note": "<b>字彙與搭配提醒：</b>① <code>take inspiration from...</code> 與 <code>draw inspiration from...</code> 皆表「從……汲取靈感」，過去式分別為 <b>took</b> / <b>drew</b>；② 字族：<code>inspire</code> (v.) 啟發、激勵 → <code>inspiration</code> (n.) [U] 靈感 → <code>inspiring</code> (adj.) 鼓舞人心的；③ <code>a series of...</code>（一系列……）。"}, {"n": 71, "tnum": 12, "focus_tag": "考點：動詞片語（take sb./sth. for granted）", "pos_tag": "詞性需求：動詞原形＋介系詞片語＋動詞原形", "zh_prompt": "我們常把健康視為理所當然，直到生病時才懂得珍惜。", "en": "We often [[71|take|__________]] our health [[71|for|__________]] [[71|granted|__________]] and only [[71|learn|__________]] to cherish it when we fall ill.", "ans_display": "take / for / granted / learn", "accepted": ["take for granted learn", "take our health for granted learn"], "placeholder": "請依序填入 4 格答案（以空白或 / 分隔，例：take / for / granted / learn）", "clue": "「把……視為理所當然」為必背高頻片語 <code>take sb./sth. for granted</code>。由頻率副詞 <b>often</b> 及 <b>when we fall ill</b> 可知全句為現在簡單式，主詞為 <code>We</code>，故填 <b>take</b> ... <b>for granted</b>；後半句「才懂得／學會珍惜」配合 <code>to cherish</code> 填原形動詞 <b>learn</b>（與 <code>take</code> 並列）。", "note": "<b>高頻考點提醒：</b>① <code>for granted</code> 裡的 <b>granted</b> 是過去分詞，<b>絕對不可漏掉 -ed</b>；② 若受詞是名詞子句，須用虛受詞 <code>it</code>：<code>take it for granted that + S + V</code>（如 <i>We shouldn't take it for granted that we are always healthy.</i>）；③ <code>fall ill</code>＝生病，<code>cherish</code>＝珍惜。"}, {"n": 72, "tnum": 13, "focus_tag": "考點：情緒介系詞片語（(much) to the surprise of sb.）", "pos_tag": "詞性需求：程度副詞＋介系詞片語（句首大寫）", "zh_prompt": "令所有人驚訝的是，這位新人在決賽中擊敗了世界冠軍。", "en": "[[72|Much|__________]] [[72|to|__________]] [[72|the|__________]] [[72|surprise|__________]] [[72|of|__________]] everyone, the newcomer defeated the world champion in the final.", "ans_display": "Much / to / the / surprise / of", "accepted": ["much to the surprise of"], "placeholder": "請填入 5 個字（注意句首大寫）", "clue": "「令某人（非常）驚訝的是」對應經典句型 <code>(Much) to the surprise of + 人</code>（或 <code>Much to + 所有格 + surprise</code>）。本題空格後方直接接 <code>everyone</code>（無所有格 's），且剛好給了<b>五個空格</b>，因此完整填入 <b>Much to the surprise of</b>（句首 <b>Much</b> 務必大寫）。", "note": "<b>情緒名詞替換家族：</b><code>(much) to the + 情緒名詞 + of + sb.</code> ＝ <code>(much) to sb.'s + 情緒名詞</code>。常見替換名詞：<code>surprise</code>（驚訝）、<code>relief</code>（寬慰）、<code>delight</code>（欣喜）、<code>disappointment</code>（失望）、<code>regret</code>（遺憾）。注意這裡必須用<b>名詞</b>（如 <i>surprise</i>），不可誤寫成形容詞 <i>surprised</i>！"}, {"n": 73, "tnum": 14, "focus_tag": "考點：動詞片語（make a name for oneself）＋過去式", "pos_tag": "詞性需求：動詞（過去式）＋名詞＋介系詞＋反身代名詞", "zh_prompt": "她憑著廚藝在這座城市闖出了名號。", "en": "She [[73|made|__________]] a [[73|name|__________]] [[73|for|__________]] [[73|herself|__________]] in the city with her cooking skills.", "ans_display": "made / name / for / herself", "accepted": ["made name for herself", "made a name for herself"], "placeholder": "請依序填入 4 格答案（以空白或 / 分隔，注意過去式與反身代名詞）", "clue": "「闖出名號、成名」的道地英文片語為 <code>make a name for oneself</code>（亦可用 <code>make one's name</code>，但題目已有冠詞 <code>a</code> 且後方給三格，故必選前者）。主詞為 <code>She</code>，中文「闖出了名號」表已完成的過去事實，動詞用過去式 <b>made</b>，反身代名詞對應女性主詞填 <b>herself</b>。", "note": "<b>易錯檢查：</b>① 反身代名詞必須與主詞人稱、性別一致（<i>She → herself</i>；若主詞為 <i>He</i> 則用 <i>himself</i>）；② 注意介系詞為 <b>for</b>（不是 <i>to</i> 或 <i>of</i>）；③ 亦可替換成 <code>make one's name (as...)</code>（無須冠詞 a）。"}, {"n": 74, "tnum": 15, "focus_tag": "考點：動詞片語（stand out among...）＋字形變化", "pos_tag": "詞性需求：不可數名詞＋動詞片語（原形）＋介系詞", "zh_prompt": "她的創意使她在眾多應徵者中脫穎而出。", "en": "Her [[74|creativity|__________]] helped her [[74|stand|__________]] [[74|out|__________]] [[74|among|__________]] the many applicants.", "ans_display": "creativity / stand / out / among（介系詞亦可依語境換為 from）", "accepted": ["creativity stand out among", "creativity stand out from", "creativity helped her stand out among"], "placeholder": "請依序填入 4 格答案（以空白或 / 分隔，例：creativity / stand / out / among）", "clue": "第一格在所有格 <b>Her</b> 後面，依中文「創意」填不可數名詞 <b>creativity</b>；「在……之中脫穎而出」使用固定片語 <code>stand out among/in/from/as N.</code>（表示在「眾多應徵者之中」最常用 <b>among</b>）。前方為 <code>helped her + (to) V</code>，因此動詞用原形 <b>stand</b>。", "note": "<b>介系詞辨析與字族：</b>① <code>stand out among/from + 群體</code>（在群體中脫穎而出，如 <i>among the many applicants</i>）、<code>stand out in + 領域／場所</code>（在某領域表現突出）、<code>stand out as + 身分</code>（以……身分脫穎而出）；② 字族：<code>create</code> (v.) 創造 → <code>creative</code> (adj.) 有創意的 → <code>creativity</code> (n.) 創意、創造力。"}, {"n": 75, "tnum": 16, "focus_tag": "考點：形容詞片語（be determined to V）＋動詞片語（break into）", "pos_tag": "詞性需求：形容詞＋動詞片語（不定詞後用原形）", "zh_prompt": "這家新創公司決心打入亞洲市場。", "en": "The start-up is [[75|determined|__________]] to [[75|break|__________]] [[75|into|__________]] the Asian market.", "ans_display": "determined / break / into", "accepted": ["determined break into", "determined to break into"], "placeholder": "請依序填入 3 格答案（以空白或 / 分隔，例：determined / break / into）", "clue": "「決心做某事」為固定結構 <code>be determined to + V</code>，前面已有 be 動詞 <code>is</code>，第一格填形容詞 <b>determined</b>；「打入（市場／某行業）」對應片語 <code>break into + N.</code>，放在不定詞 <code>to</code> 之後用原形 <b>break into</b>。", "note": "<b>一詞多義與易錯點：</b>① <code>break into + N.</code> 有兩大高頻義：(1) <b>打入、成功進入</b>（某市場／領域，如 <i>break into the Asian market / film industry</i>），(2) <b>闖入、破門而入</b>（如 <i>Thieves broke into the house.</i>）；② <code>be determined to V</code> 中的 <b>determined</b> 別漏掉字尾 <b>-d</b>。"}, {"n": 76, "tnum": 17, "focus_tag": "考點：動詞片語（hold sb. back from V-ing）", "pos_tag": "詞性需求：不可數名詞（句首大寫）＋動詞原形＋副詞＋介系詞", "zh_prompt": "恐懼不該阻止你追求夢想。", "en": "[[76|Fear|__________]] should not [[76|hold|__________]] you [[76|back|__________]] [[76|from|__________]] pursuing your dreams.", "ans_display": "Fear / hold / back / from", "accepted": ["fear hold back from", "fear should not hold you back from"], "placeholder": "請依序填入 4 格答案（以空白或 / 分隔，注意句首大寫）", "clue": "第一格為句首主詞「恐懼」，填不可數名詞 <b>Fear</b>（句首大寫）；「阻止／阻礙某人做某事」搭配後方動名詞 <code>pursuing</code>，使用四字結構 <code>hold sb. back from N./V-ing</code>。助動詞 <code>should not</code> 後面接原形 <b>hold</b>，後面兩格接 <b>back from</b>。", "note": "<b>同義阻止句型整理：</b>① <code>hold sb. back from + N./V-ing</code>（阻礙、拖住某人使其不敢前進）；② 常見同義替換：<code>keep / stop / prevent sb. from + V-ing</code>（三格結構）；③ <code>hold back</code> 另有「忍住（眼淚／情緒）」之意（如 <i>hold back one's tears</i>）。"}, {"n": 77, "tnum": 18, "focus_tag": "考點：動詞片語（pay off）＋被動語態（be admitted to）", "pos_tag": "詞性需求：動詞片語（過去式）＋過去分詞（被動）", "zh_prompt": "她多年的努力終於有了回報，她也被醫學院錄取。", "en": "Her years of hard work finally [[77|paid|__________]] [[77|off|__________]], and she was [[77|admitted|__________]] to medical school.", "ans_display": "paid / off / admitted", "accepted": ["paid off admitted"], "placeholder": "請依序填入 3 格答案（以空白或 / 分隔，注意不規則過去式與重複字尾 t）", "clue": "「（努力）有了回報、得到好結果」為不及物片語 <code>pay off</code>；由後句過去式 <b>was ...</b> 可知時態為過去簡單式，<code>pay</code> 的不規則過去式為 <b>paid</b>（切勿拼成 <i>payed</i>），填 <b>paid off</b>。後半句「被錄取進入某校」為固定被動句型 <code>be admitted to + 學校</code>，<code>admit</code> 重音在後音節且為短母音＋單子音，過去分詞須<b>重複 t</b> 寫成 <b>admitted</b>。", "note": "<b>兩大必考拼字與語法地雷：</b>① <code>pay</code> 三態為 <b>pay – paid – paid</b>，<code>pay off</code> 表「努力有回報」時主詞是<b>事物（hard work / effort）</b>且為<b>不及物主動語態</b>（不可寫 <i>was paid off</i>）；當受詞是「債務（pay off a debt）」時才作及物動詞「還清」；② <code>admit → admitted</code> 必重複字尾 <b>t</b>，搭配介系詞 <b>to</b>（<i>be admitted to medical school</i>）。"}];
+
+function renderVocabCard(v) {
+  Q_META[v.n] = { label: '第 ' + v.n + ' 題', accepted: [v.ans] };
+  const body =
+    '<div class="stem">' +
+      '<div class="en">' + fx(v.en) + '</div>' +
+      '<div class="zh">' + v.zh + '</div>' +
+    '</div>' +
+    '<div class="fill-wrap">' +
+      '<input type="text" class="fill-input" id="inp-' + v.n + '" placeholder="請拼出完整單字（提示：' + v.hint + '）" autocomplete="off" spellcheck="false">' +
+    '</div>' +
+    clue(v.clue) +
+    '<div class="vocab-detail">' +
+      '<ul class="op">' +
+        '<li class="ok"><b>' + v.ans + '</b> <i>✔ 正解精析</i><div class="exp">' + v.analysis + '</div></li>' +
+        v.confuse.map(c =>
+          '<li class="no"><b>' + c[0] + '</b> <small>' + c[1] + '</small> <i>✘ 易混淆詞辨析</i><div class="exp">' + c[2] + '</div></li>'
+        ).join('') +
+      '</ul>' +
+    '</div>';
+  return card(v.n, String(v.n), [v.focus_tag, v.pos_tag], v.ans, body);
+}
+
+function renderTransCard(t) {
+  Q_META[t.n] = { label: '翻譯 ' + t.tnum, accepted: t.accepted };
+  const body =
+    '<div class="stem">' +
+      '<div class="prompt-text">' + t.tnum + '. ' + t.zh_prompt + '</div>' +
+      '<div class="en">' + fx(t.en) + '</div>' +
+    '</div>' +
+    '<input type="text" class="trans-input" id="inp-' + t.n + '" placeholder="' + t.placeholder + '" autocomplete="off" spellcheck="false">' +
+    '<div class="trans-ans">✅ <b>參考答案：</b>' + t.ans_display + '</div>' +
+    clue(t.clue) +
+    '<p class="note">' + t.note + '</p>';
+  return card(t.n, '翻譯 ' + t.tnum, [t.focus_tag, t.pos_tag], t.ans_display, body);
+}
+
+let out = '';
+
+// Part I: 文意字彙（分 4 組便於分段練習與批改）
+out += '<h2 id="sec-v1">I. 文意字彙（第 1–15 題）</h2>';
+out += VOCAB_DATA.slice(0, 15).map(renderVocabCard).join('');
+out += groupGradeBox('v1', '文意字彙（第一組）', 1, 15, 1);
+
+out += '<h2 id="sec-v2">I. 文意字彙（第 16–30 題）</h2>';
+out += VOCAB_DATA.slice(15, 30).map(renderVocabCard).join('');
+out += groupGradeBox('v2', '文意字彙（第二組）', 16, 30, 1);
+
+out += '<h2 id="sec-v3">I. 文意字彙（第 31–45 題）</h2>';
+out += VOCAB_DATA.slice(30, 45).map(renderVocabCard).join('');
+out += groupGradeBox('v3', '文意字彙（第三組）', 31, 45, 1);
+
+out += '<h2 id="sec-v4">I. 文意字彙（第 46–59 題）</h2>';
+out += VOCAB_DATA.slice(45, 59).map(renderVocabCard).join('');
+out += groupGradeBox('v4', '文意字彙（第四組）', 46, 59, 1);
+
+// Part II: 引導式翻譯（分 2 組：第 1–9 題與第 10–18 題）
+out += '<h2 id="sec-trans1">II. 引導式翻譯（第 1–9 題）</h2>';
+out += '<section class="pas graded" id="pas-trans"><h3>作答說明</h3><div class="prompt-text">請依各題中文句意與空格數，填入最適當的英文片語或句型，並特別留意<b>動詞時態</b>、<b>主詞單複數一致</b>、<b>反身代名詞／人稱代名詞</b>及<b>句首大小寫</b>。練習模式下可直接在輸入框依序鍵入各格答案（分散於句中的多格答案可用空白或 <code>/</code> 分隔），再點擊下方按鈕批改。</div></section>';
+out += TRANS_DATA.slice(0, 9).map(renderTransCard).join('');
+out += groupGradeBox('trans1', '引導式翻譯（第一組）', 60, 68, 2, '引導式翻譯 第 1–9 題');
+
+out += '<h2 id="sec-trans2">II. 引導式翻譯（第 10–18 題）</h2>';
+out += TRANS_DATA.slice(9, 18).map(renderTransCard).join('');
+out += groupGradeBox('trans2', '引導式翻譯（第二組）', 69, 77, 2, '引導式翻譯 第 10–18 題');
+
+// 全卷總批改面板
+out += '<div class="grade-box all-box" id="gbox-all">' +
+  '<div class="grade-title">🏆 全卷總批改面板（文意字彙 59 題＋引導式翻譯 18 題，共 77 題 / 滿分 95 分）</div>' +
+  '<div class="grade-btns">' +
+    '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+    '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+  '</div>' +
+  '<div class="grade-res" id="gres-all"></div>' +
+'</div>';
+
+document.getElementById('app').innerHTML = out;
+
+// 動態產生導覽列連結
+const navEl = document.getElementById('nav');
+[
+  ['#sec-v1', '字彙 1–15'],
+  ['#sec-v2', '字彙 16–30'],
+  ['#sec-v3', '字彙 31–45'],
+  ['#sec-v4', '字彙 46–59'],
+  ['#sec-trans1', '翻譯 1–9'],
+  ['#sec-trans2', '翻譯 10–18'],
+  ['#gbox-all', '🏆 全卷批改']
+].forEach(([href, text]) => {
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  navEl.appendChild(a);
+});
+</script>
+<script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
+</body>
+</html>
