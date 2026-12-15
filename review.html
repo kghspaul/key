@@ -17,54 +17,161 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC",
 .top p{margin:2px 0;color:var(--mut);font-size:.92rem}
 nav.top-nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px}
 nav.top-nav button,nav.top-nav select,nav.top-nav input{padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);font:inherit;font-size:.86rem;cursor:pointer}
-nav.top-nav button.active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+nav.top-nav button.active, nav.top-nav button.pm-active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 main{max-width:960px;margin:auto;padding:16px 16px 70px}
 
 .q,.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;position:relative}
 .bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
 details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.q>summary::-webkit-details-marker{display:none}
 .n,.qnum{background:var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:.95rem}
 .tag,.badge-tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:1px 9px}
+.tag.pos{border-color:var(--ok);color:var(--ok)}
 .ans,.answer-line{margin-left:auto;font-weight:700;color:var(--ok)}
+.qb{margin-top:10px}
 .stem{margin:8px 0;padding:8px 10px;background:var(--bg);border-radius:6px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.zh{color:var(--mut);font-size:.93rem}
 .clue,.clue-box{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--clue-bg);border-radius:0 6px 6px 0}
+.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
 .correct-box{background:var(--correct-bg);border-left:3px solid var(--correct);padding:8px 10px;border-radius:0 6px 6px 0;margin:6px 0}
 .wrong-item{background:var(--wrong-bg);border-left:3px solid var(--wrong);padding:8px 10px;border-radius:0 6px 6px 0;margin:6px 0}
 ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line)}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s;cursor:pointer}
 ul.op li.ok,tr.correct td{background:var(--correct-bg);border-color:var(--ok)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
+li.ok i{color:var(--ok)}
+li.no i{color:var(--no)}
+.exp{margin-top:4px}
+small{color:var(--mut)}
 table.opts{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 table.opts td{padding:6px 8px;border-bottom:1px solid var(--line)}
 
-.exam-source{font-size:.78rem;background:var(--hl);color:var(--acc);padding:2px 10px;border-radius:99px;font-weight:700;display:inline-block;margin-bottom:6px}
+.exam-source{font-size:.78rem;background:var(--hl);color:var(--acc);padding:2px 10px;border-radius:99px;font-weight:700;display:inline-block}
 .user-note{margin-top:10px;padding:8px 12px;background:var(--hl);border-left:4px solid var(--acc);border-radius:4px;font-size:.9rem}
-.del-btn{border:1px solid var(--line);background:var(--bg);color:var(--no);border-radius:99px;padding:2px 10px;font-size:.78rem;cursor:pointer;float:right}
+.del-btn{border:1px solid var(--line);background:var(--bg);color:var(--no);border-radius:99px;padding:2px 10px;font-size:.78rem;cursor:pointer;margin-left:6px}
 .del-btn:hover{background:var(--no);color:#fff}
 
-/* 跨版型自我重測模式：隱藏答案與解析 */
-body.quiz-mode .bl, body.quiz-mode .ans, body.quiz-mode .answer-line, body.quiz-mode .badge-tag.bg-emerald-100, body.quiz-mode .text-emerald-600, body.quiz-mode .qnum-ans-part { filter: blur(8px); user-select: none; cursor: pointer; }
-body.quiz-mode .clue, body.quiz-mode .clue-box, body.quiz-mode .correct-box, body.quiz-mode .wrong-item, body.quiz-mode .expl, body.quiz-mode .bg-amber-50\/70, body.quiz-mode .bg-rose-50 { display: none !important; }
-body.quiz-mode table.opts tr.correct td, body.quiz-mode table.opts tr.wrong td { background: transparent !important; color: var(--fg) !important; }
-body.quiz-mode .opt-zh-hint { display: none !important; }
-body.quiz-mode article table tr { background: transparent !important; }
-body.quiz-mode article table td:first-child { color: var(--fg) !important; }
-body.quiz-mode article table th:nth-child(n+2), body.quiz-mode article table td:nth-child(n+2) { display: none !important; }
-body.quiz-mode ul.op li { background: transparent !important; border-color: var(--line) !important; }
-body.quiz-mode ul.op li small, body.quiz-mode ul.op li i, body.quiz-mode ul.op li .op-exp-detail { display: none !important; }
+/* === 練習模式與批改狀態樣式（移植自詳解練習模式） === */
+body.practice-mode details.q:not(.graded) .ans,
+body.practice-mode details.q:not(.graded) .answer-line,
+body.practice-mode details.q:not(.graded) .badge-tag.bg-emerald-100,
+body.practice-mode details.q:not(.graded) .text-emerald-600,
+body.practice-mode details.q:not(.graded) .qnum-ans-part { visibility: hidden; }
 
-/* 點擊揭曉後，還原顏色並顯示 SRS 按鈕 */
-body.quiz-mode .revealed-card .bl, body.quiz-mode .revealed-card .ans, body.quiz-mode .revealed-card .answer-line, body.quiz-mode .revealed-card .badge-tag.bg-emerald-100, body.quiz-mode .revealed-card .text-emerald-600, body.quiz-mode .revealed-card .qnum-ans-part { filter: none !important; }
-body.quiz-mode .revealed-card .clue, body.quiz-mode .revealed-card .clue-box, body.quiz-mode .revealed-card .correct-box, body.quiz-mode .revealed-card .wrong-item, body.quiz-mode .revealed-card .expl, body.quiz-mode .revealed-card .bg-amber-50\/70, body.quiz-mode .revealed-card .bg-rose-50 { display: block !important; }
-body.quiz-mode .revealed-card .opt-zh-hint, body.quiz-mode .revealed-card ul.op li small, body.quiz-mode .revealed-card ul.op li i, body.quiz-mode .revealed-card ul.op li .op-exp-detail { display: inline !important; }
-body.quiz-mode .revealed-card article table th:nth-child(n+2), body.quiz-mode .revealed-card article table td:nth-child(n+2) { display: table-cell !important; }
-body.quiz-mode .revealed-card table.opts tr.correct td { background: var(--correct-bg) !important; }
+body.practice-mode details.q:not(.graded) .clue,
+body.practice-mode details.q:not(.graded) .clue-box,
+body.practice-mode details.q:not(.graded) .correct-box,
+body.practice-mode details.q:not(.graded) .wrong-item,
+body.practice-mode details.q:not(.graded) .expl,
+body.practice-mode details.q:not(.graded) .tag,
+body.practice-mode details.q:not(.graded) .stem .zh,
+body.practice-mode details.q:not(.graded) .zh,
+body.practice-mode details.q:not(.graded) .user-note,
+body.practice-mode details.q:not(.graded) .opt-zh-hint,
+body.practice-mode details.q:not(.graded) .bg-amber-50\/70,
+body.practice-mode details.q:not(.graded) .bg-rose-50 { display: none !important; }
 
-.reveal-exp-btn{display:none;margin-top:10px;padding:6px 16px;border-radius:99px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;font-size:.86rem;font-weight:700;width:100%}
-body.quiz-mode .reveal-exp-btn{display:block}
+body.practice-mode details.q:not(.graded) .bl {
+  color: transparent !important;
+  background: var(--bg) !important;
+  border-bottom: 2px solid var(--acc) !important;
+  padding: 0 18px;
+  user-select: none;
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+}
+body.practice-mode details.q:not(.graded) .bl sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+
+body.practice-mode details.q:not(.graded) ul.op li small,
+body.practice-mode details.q:not(.graded) ul.op li i,
+body.practice-mode details.q:not(.graded) ul.op li .exp,
+body.practice-mode details.q:not(.graded) ul.op li .op-exp-detail { display: none !important; }
+
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line) !important; background: transparent !important; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl) !important; }
+
+body.practice-mode details.q:not(.graded) table.opts tr.correct td,
+body.practice-mode details.q:not(.graded) table.opts tr.wrong td { background: transparent !important; color: var(--fg) !important; }
+body.practice-mode details.q:not(.graded) article table th:nth-child(n+2),
+body.practice-mode details.q:not(.graded) article table td:nth-child(n+2) { display: none !important; }
+
+/* 選項選取與已批改作答回饋 */
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+
+.user-status { font-weight: 700; font-size: .85rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+.reveal-exp-btn{display:none;margin-top:10px;padding:7px 16px;border-radius:99px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;font-size:.88rem;font-weight:700;width:100%;transition:opacity .2s}
+.reveal-exp-btn:hover{opacity:.9}
+body.practice-mode details.q:not(.graded) .reveal-exp-btn{display:block}
+
+/* 總批改面板 */
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 26px 0 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.12rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 8px 20px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
 
 /* Anki 間隔重複按鈕 (SRS) */
 .srs-bar { display: none; margin-top: 16px; gap: 8px; flex-wrap: wrap; padding-top: 14px; border-top: 2px dashed var(--line); }
-body.quiz-mode .revealed-card .srs-bar { display: flex; }
+body.practice-mode details.q.graded .srs-bar,
+body.vocab-quiz-mode .v-card.revealed-card .srs-bar { display: flex; }
 .srs-btn { flex: 1; min-width: 60px; padding: 10px 4px; border: none; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .srs-btn:hover { opacity: 0.85; transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
 .srs-btn span { font-size: 11px; opacity: 0.8; font-weight: normal; }
@@ -83,7 +190,7 @@ body.quiz-mode .revealed-card .srs-bar { display: flex; }
 
 <div class="top">
   <h1>📚 跨考卷錯題與單字總複習中心</h1>
-  <p>內建「間隔記憶演算法」，點擊自我重測模式，今天該複習的卡片會自動浮現！</p>
+  <p>內建「互動練習模式」與「間隔記憶演算法（SRS）」：開啟練習模式可直接點選選項作答、單題或全區批改，並安排下次複習時間！</p>
 </div>
 
 <nav class="top-nav">
@@ -96,7 +203,7 @@ body.quiz-mode .revealed-card .srs-bar { display: flex; }
   </select>
 
   <select id="exam-filter" onchange="render()"><option value="ALL">所有考卷</option></select>
-  <button id="quiz-btn" onclick="toggleQuizMode()" style="border-color:var(--acc); color:var(--acc);">🎯 自我重測模式 (開啟記憶回饋)</button>
+  <button id="quiz-btn" onclick="togglePracticeMode()" style="border-color:var(--acc); color:var(--acc);">🎯 切換練習模式</button>
 
   <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
     <input type="text" id="sid-input" placeholder="👤 學號/暱稱" style="width:115px">
@@ -117,6 +224,7 @@ const STUDENT_KEY = "kghs_student_id";
 
 let currentTab = "questions";
 let vocabCloze = false;
+let currentQs = [];
 
 function getData() {
   try {
@@ -165,28 +273,166 @@ async function pullCloud(showAlert = false) {
   }
 }
 
+function updateModeButton() {
+  const btn = document.getElementById("quiz-btn");
+  if (currentTab === "questions") {
+    const isPM = document.body.classList.contains("practice-mode");
+    btn.classList.toggle("pm-active", isPM);
+    btn.textContent = isPM ? "👁️ 退出練習模式（顯示全部詳解）" : "🎯 切換練習模式";
+  } else {
+    btn.classList.toggle("pm-active", vocabCloze);
+    btn.textContent = vocabCloze ? "👁️ 關閉單字背誦模式" : "🎴 單字挖空背誦模式";
+  }
+}
+
 function switchTab(tab) {
   currentTab = tab;
   document.getElementById("tab-q").classList.toggle("active", tab === "questions");
   document.getElementById("tab-v").classList.toggle("active", tab === "vocab");
   document.getElementById("q-list").style.display = tab === "questions" ? "block" : "none";
   document.getElementById("v-list").style.display = tab === "vocab" ? "grid" : "none";
+  updateModeButton();
 }
 
-function toggleQuizMode() {
+function enablePracticeMode() {
+  document.body.classList.add("practice-mode");
+  document.querySelectorAll("#q-list details.q").forEach(d => d.open = true);
+  updateModeButton();
+}
+
+function disablePracticeMode() {
+  document.body.classList.remove("practice-mode");
+  updateModeButton();
+}
+
+function togglePracticeMode() {
   if (currentTab === "questions") {
-    document.body.classList.toggle("quiz-mode");
-    const isQuiz = document.body.classList.contains("quiz-mode");
-    document.getElementById("quiz-btn").classList.toggle("active", isQuiz);
-    document.getElementById("quiz-btn").textContent = isQuiz ? "👁️ 關閉重測模式" : "🎯 自我重測模式 (開啟記憶回饋)";
+    if (document.body.classList.contains("practice-mode")) {
+      disablePracticeMode();
+    } else {
+      enablePracticeMode();
+    }
   } else {
     vocabCloze = !vocabCloze;
-    document.body.classList.toggle("quiz-mode", vocabCloze);
-    document.getElementById("quiz-btn").classList.toggle("active", vocabCloze);
-    document.getElementById("quiz-btn").textContent = vocabCloze ? "👁️ 關閉背誦模式" : "🎴 單字挖空背誦模式";
+    document.body.classList.toggle("vocab-quiz-mode", vocabCloze);
+    updateModeButton();
     render();
   }
 }
+
+// === 練習模式核心：點擊選項作答與批改 ===
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains("practice-mode")) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest("details.q");
+  if (qEl && qEl.classList.contains("graded")) {
+    qEl.classList.remove("graded");
+    const st = qEl.querySelector(".user-status");
+    if (st) st.style.display = "none";
+  }
+  li.parentNode.querySelectorAll("li").forEach(el => el.classList.remove("selected"));
+  li.classList.add("selected");
+};
+
+function evaluateReviewCard(idx) {
+  const qEl = document.getElementById("rev-q-" + idx);
+  if (!qEl) return "none";
+  qEl.classList.add("graded");
+  qEl.open = true;
+
+  const opts = qEl.querySelectorAll("ul.op li");
+  if (opts.length === 0) return "non-choice";
+
+  const sel = qEl.querySelector("ul.op li.selected");
+  const st = document.getElementById("rev-st-" + idx);
+
+  if (!sel) {
+    if (st) {
+      st.className = "user-status st-blank";
+      st.textContent = "⚠️ 未作答";
+      st.style.display = "inline-block";
+    }
+    return "blank";
+  }
+
+  const optCode = sel.getAttribute("data-opt") || "";
+  const isCorrect = sel.classList.contains("ok");
+
+  if (isCorrect) {
+    if (st) {
+      st.className = "user-status st-ok";
+      st.textContent = "✔ 答對" + (optCode ? " (" + optCode + ")" : "");
+      st.style.display = "inline-block";
+    }
+    return "ok";
+  } else {
+    if (st) {
+      st.className = "user-status st-no";
+      st.textContent = "✘ 答錯" + (optCode ? " (選 " + optCode + ")" : "");
+      st.style.display = "inline-block";
+    }
+    return "no";
+  }
+}
+
+window.gradeSingleReview = function(idx) {
+  if (!document.body.classList.contains("practice-mode")) {
+    enablePracticeMode();
+  }
+  evaluateReviewCard(idx);
+};
+
+window.gradeAllReview = function() {
+  if (!document.body.classList.contains("practice-mode")) {
+    enablePracticeMode();
+  }
+  let okCount = 0, totalChoice = 0, wrongList = [], blankList = [];
+  currentQs.forEach((q, idx) => {
+    const res = evaluateReviewCard(idx);
+    if (res === "ok") { totalChoice++; okCount++; }
+    else if (res === "no") { totalChoice++; wrongList.push({ idx, label: q.qNum || ("第 " + (idx + 1) + " 題") }); }
+    else if (res === "blank") { totalChoice++; blankList.push({ idx, label: q.qNum || ("第 " + (idx + 1) + " 題") }); }
+  });
+
+  const resEl = document.getElementById("gres-all");
+  if (!resEl) return;
+
+  let html = "";
+  if (totalChoice > 0) {
+    const pct = Math.round((okCount / totalChoice) * 100);
+    html += `<div><b>📊 批改結果：</b>選擇題答對 <b>${okCount} / ${totalChoice}</b> 題（正確率 <b style="color:var(--acc);font-size:1.15rem;">${pct}%</b>）${okCount === totalChoice ? " 🎉 全部答對！" : ""}</div>`;
+  } else {
+    html += `<div>✅ 已展開所有題目詳解，請核對答案並點擊下方記憶回饋按鈕！</div>`;
+  }
+  if (wrongList.length > 0) {
+    html += `<div style="margin-top:6px;">❌ <b>答錯題目：</b>` + wrongList.map(w => `<a href="#rev-q-${w.idx}" class="q-Jump">${w.label}</a>`).join("") + `</div>`;
+  }
+  if (blankList.length > 0) {
+    html += `<div style="margin-top:6px;">⚠️ <b>未作答題目：</b>` + blankList.map(b => `<a href="#rev-q-${b.idx}" class="q-Jump">${b.label}</a>`).join("") + `</div>`;
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add("show");
+};
+
+window.resetAllReview = function() {
+  enablePracticeMode();
+  currentQs.forEach((_, idx) => {
+    const qEl = document.getElementById("rev-q-" + idx);
+    if (qEl) {
+      qEl.classList.remove("graded");
+      qEl.querySelectorAll("ul.op li").forEach(li => li.classList.remove("selected"));
+    }
+    const st = document.getElementById("rev-st-" + idx);
+    if (st) st.style.display = "none";
+  });
+  const resEl = document.getElementById("gres-all");
+  if (resEl) {
+    resEl.innerHTML = "";
+    resEl.classList.remove("show");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 function removeItem(type, id, e) {
   if (e) e.stopPropagation();
@@ -219,7 +465,6 @@ function processSRS(type, id, quality, e) {
   let interval = item.interval || 0;
   let reps = item.reps || 0;
 
-  // Quality: 0(Again), 1(Hard), 2(Good), 3(Easy)
   if (quality === 0) {
     reps = 0; interval = 0; ease = Math.max(1.3, ease - 0.2);
   } else if (quality === 1) {
@@ -242,8 +487,7 @@ function processSRS(type, id, quality, e) {
   item.nextReview = Date.now() + (interval * 24 * 60 * 60 * 1000);
 
   saveData(data);
-  
-  // 同步更新回雲端 (Upsert)
+
   const sid = sidInput.value.trim();
   if (sid && GAS_URL.startsWith("https://script.google.com") && !GAS_URL.includes("請替換")) {
     fetch(GAS_URL, {
@@ -254,12 +498,13 @@ function processSRS(type, id, quality, e) {
 }
 
 function getSRSBarHtml(type, id, reps) {
-  // 動態生成四個按鈕與預估天數
-  let dHard = "1天"; let dGood = reps === 0 ? "1天" : (reps === 1 ? "3天" : "順延"); let dEasy = reps === 0 ? "4天" : "大延";
+  let dHard = "1天";
+  let dGood = reps === 0 ? "1天" : (reps === 1 ? "3天" : "順延");
+  let dEasy = reps === 0 ? "4天" : "大延";
   return `
     <div class="srs-bar">
       <div style="width:100%; text-align:center; color:#64748b; font-size:12px; margin-bottom:2px;">請誠實評估你的記憶力，決定下次複習時間：</div>
-      <button class="srs-btn btn-again" onclick="processSRS('${type}', '${id}', 0, event)">🔴 重來<span>< 10分</span></button>
+      <button class="srs-btn btn-again" onclick="processSRS('${type}', '${id}', 0, event)">🔴 重來<span>&lt; 10分</span></button>
       <button class="srs-btn btn-hard" onclick="processSRS('${type}', '${id}', 1, event)">🟠 困難<span>${dHard}</span></button>
       <button class="srs-btn btn-good" onclick="processSRS('${type}', '${id}', 2, event)">🟢 良好<span>${dGood}</span></button>
       <button class="srs-btn btn-easy" onclick="processSRS('${type}', '${id}', 3, event)">🔵 簡單<span>${dEasy}</span></button>
@@ -282,6 +527,7 @@ function render() {
 
   const qs = data.questions.filter(q => (filterEl.value === "ALL" || q.examTitle === filterEl.value) && (dueFilter === "ALL" || isDue(q)));
   const vs = data.vocab.filter(v => (filterEl.value === "ALL" || v.examTitle === filterEl.value) && (dueFilter === "ALL" || isDue(v)));
+  currentQs = qs;
 
   document.getElementById("q-count").textContent = qs.length;
   document.getElementById("v-count").textContent = vs.length;
@@ -291,9 +537,10 @@ function render() {
     qList.innerHTML = `<div class="q" style="text-align:center;color:var(--mut);padding:40px 20px;">🎉 太棒了！${dueFilter === "TODAY" ? "今天的錯題複習任務已全部清空！" : "目前還沒有標記的題目。"}</div>`;
   } else {
     qList.innerHTML = "";
-    qs.forEach(q => {
+    qs.forEach((q, idx) => {
       const det = document.createElement("details");
       det.className = "q";
+      det.id = "rev-q-" + idx;
       det.open = true;
 
       const temp = document.createElement("div");
@@ -301,9 +548,21 @@ function render() {
       const innerDetails = temp.querySelector("details.q");
       det.innerHTML = innerDetails ? innerDetails.innerHTML : (q.htmlContent || "");
 
-      det.querySelectorAll("ul.op li").forEach(li => {
+      // 移除原本詳解中可能殘留的 user-status，避免 ID 衝突
+      det.querySelectorAll(".user-status").forEach(el => el.remove());
+
+      // 為所有選項加上互動點擊事件與 data-opt
+      det.querySelectorAll("ul.op li").forEach((li, optIdx) => {
+        li.classList.remove("selected");
         const parts = li.innerHTML.split(/<br\s*\/?>/i);
-        if (parts.length > 1) li.innerHTML = parts[0] + `<span class="op-exp-detail"><br>` + parts.slice(1).join("<br>") + `</span>`;
+        if (parts.length > 1 && !li.querySelector(".op-exp-detail") && !li.querySelector(".exp")) {
+          li.innerHTML = parts[0] + `<span class="op-exp-detail"><br>` + parts.slice(1).join("<br>") + `</span>`;
+        }
+        if (!li.getAttribute("data-opt")) {
+          const m = li.textContent.match(/\(([A-J])\)/);
+          li.setAttribute("data-opt", m ? m[1] : String.fromCharCode(65 + optIdx));
+        }
+        li.setAttribute("onclick", "selectOpt(this)");
       });
 
       let summary = det.querySelector("summary") || document.createElement("summary");
@@ -313,6 +572,14 @@ function render() {
       srcBadge.className = "exam-source";
       srcBadge.textContent = `${q.examTitle || "考卷"} - ${q.qNum || ""}`;
       summary.insertBefore(srcBadge, summary.firstChild);
+
+      const stBadge = document.createElement("span");
+      stBadge.className = "user-status";
+      stBadge.id = "rev-st-" + idx;
+      stBadge.style.display = "none";
+      const ansEl = summary.querySelector(".ans");
+      if (ansEl) summary.insertBefore(stBadge, ansEl);
+      else summary.appendChild(stBadge);
 
       const delBtn = document.createElement("button");
       delBtn.className = "del-btn";
@@ -327,19 +594,33 @@ function render() {
         noteDiv.innerHTML = `<b>📝 我的筆記：</b>${q.note}`;
         qb.insertBefore(noteDiv, qb.firstChild);
       }
-      
+
+      // 單題批改 / 揭曉詳解按鈕
       const revealBtn = document.createElement("button");
       revealBtn.className = "reveal-exp-btn";
-      revealBtn.textContent = "👁️ 點擊揭曉對答案 (並安排下次複習)";
-      revealBtn.onclick = () => det.classList.add("revealed-card");
-      
-      const stemEl = qb.querySelector(".stem");
-      if (stemEl) stemEl.after(revealBtn); else qb.appendChild(revealBtn);
+      const hasOpts = det.querySelectorAll("ul.op li").length > 0;
+      revealBtn.textContent = hasOpts ? "✅ 批改本題並顯示詳解（開啟記憶回饋）" : "👁️ 揭曉答案與詳解（開啟記憶回饋）";
+      revealBtn.onclick = () => gradeSingleReview(idx);
+      qb.appendChild(revealBtn);
 
       // 加入記憶回饋按鈕
       qb.insertAdjacentHTML("beforeend", getSRSBarHtml("questions", q.id, q.reps || 0));
       qList.appendChild(det);
     });
+
+    // 加入全區總批改面板
+    const allBox = document.createElement("div");
+    allBox.className = "grade-box all-box";
+    allBox.id = "gbox-all";
+    allBox.innerHTML = `
+      <div class="grade-title">🏆 錯題總批改（目前共 ${qs.length} 題）</div>
+      <div class="grade-btns">
+        <button class="btn-grade" onclick="gradeAllReview()">🏆 一次批改全部錯題</button>
+        <button class="btn-reset" onclick="resetAllReview()">🔄 一次清空重練</button>
+      </div>
+      <div class="grade-res" id="gres-all"></div>
+    `;
+    qList.appendChild(allBox);
   }
 
   const vList = document.getElementById("v-list");
