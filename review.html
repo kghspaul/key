@@ -38,7 +38,8 @@ details.q>summary::-webkit-details-marker{display:none}
 .correct-box{background:var(--correct-bg);border-left:3px solid var(--correct);padding:8px 10px;border-radius:0 6px 6px 0;margin:6px 0}
 .wrong-item{background:var(--wrong-bg);border-left:3px solid var(--wrong);padding:8px 10px;border-radius:0 6px 6px 0;margin:6px 0}
 ul.op{list-style:none;margin:6px 0 0;padding:0}
-ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s;cursor:pointer}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s}
+ul.op.is-choice-op li{cursor:pointer}
 ul.op li.ok,tr.correct td{background:var(--correct-bg);border-color:var(--ok)}
 ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
 ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
@@ -54,6 +55,22 @@ table.opts td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .del-btn{border:1px solid var(--line);background:var(--bg);color:var(--no);border-radius:99px;padding:2px 10px;font-size:.78rem;cursor:pointer;margin-left:6px}
 .del-btn:hover{background:var(--no);color:#fff}
 
+/* 翻譯題練習輸入框 */
+.trans-input {
+  display: none;
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode details.q.is-trans-q .trans-input { display: block; }
+
 /* === 練習模式與批改狀態樣式（移植自詳解練習模式） === */
 body.practice-mode details.q:not(.graded) .ans,
 body.practice-mode details.q:not(.graded) .answer-line,
@@ -61,18 +78,18 @@ body.practice-mode details.q:not(.graded) .badge-tag.bg-emerald-100,
 body.practice-mode details.q:not(.graded) .text-emerald-600,
 body.practice-mode details.q:not(.graded) .qnum-ans-part { visibility: hidden; }
 
-body.practice-mode details.q:not(.graded) .clue,
-body.practice-mode details.q:not(.graded) .clue-box,
-body.practice-mode details.q:not(.graded) .correct-box,
-body.practice-mode details.q:not(.graded) .wrong-item,
-body.practice-mode details.q:not(.graded) .expl,
-body.practice-mode details.q:not(.graded) .tag,
-body.practice-mode details.q:not(.graded) .stem .zh,
-body.practice-mode details.q:not(.graded) .zh,
-body.practice-mode details.q:not(.graded) .user-note,
-body.practice-mode details.q:not(.graded) .opt-zh-hint,
-body.practice-mode details.q:not(.graded) .bg-amber-50\/70,
-body.practice-mode details.q:not(.graded) .bg-rose-50 { display: none !important; }
+body.practice-mode details.q:not(.graded) .tag { display: none !important; }
+
+/* 未批改前，隱藏 .qb 內除題幹、真正選擇題選項、翻譯輸入框與揭曉按鈕外的所有解析區塊 */
+body.practice-mode details.q:not(.graded) .qb > :not(.stem):not(ul.op.is-choice-op):not(.reveal-exp-btn):not(.trans-input) {
+  display: none !important;
+}
+
+/* 一般題目隱藏中文翻譯；翻譯題則保留中文題目、隱藏英文參考譯文 */
+body.practice-mode details.q:not(.graded):not(.is-trans-q) .stem .zh,
+body.practice-mode details.q:not(.graded):not(.is-trans-q) .zh { display: none !important; }
+body.practice-mode details.q.is-trans-q:not(.graded) .stem .zh { display: block !important; color: var(--fg) !important; font-size: 1rem; font-weight: 500; }
+body.practice-mode details.q.is-trans-q:not(.graded) .stem .en { display: none !important; }
 
 body.practice-mode details.q:not(.graded) .bl {
   color: transparent !important;
@@ -89,14 +106,14 @@ body.practice-mode details.q:not(.graded) .bl sup {
   font-weight: 700;
 }
 
-body.practice-mode details.q:not(.graded) ul.op li small,
-body.practice-mode details.q:not(.graded) ul.op li i,
-body.practice-mode details.q:not(.graded) ul.op li .exp,
-body.practice-mode details.q:not(.graded) ul.op li .op-exp-detail { display: none !important; }
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li small,
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li i,
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li .exp,
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li .op-exp-detail { display: none !important; }
 
-body.practice-mode details.q:not(.graded) ul.op li.ok,
-body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line) !important; background: transparent !important; }
-body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl) !important; }
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li.ok,
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li.no { border-color: var(--line) !important; background: transparent !important; }
+body.practice-mode details.q:not(.graded) ul.op.is-choice-op li:hover { background: var(--hl) !important; }
 
 body.practice-mode details.q:not(.graded) table.opts tr.correct td,
 body.practice-mode details.q:not(.graded) table.opts tr.wrong td { background: transparent !important; color: var(--fg) !important; }
@@ -104,9 +121,9 @@ body.practice-mode details.q:not(.graded) article table th:nth-child(n+2),
 body.practice-mode details.q:not(.graded) article table td:nth-child(n+2) { display: none !important; }
 
 /* 選項選取與已批改作答回饋 */
-ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
-details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
-details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+ul.op.is-choice-op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+details.q.graded ul.op.is-choice-op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op.is-choice-op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
 
 .user-status { font-weight: 700; font-size: .85rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
 .user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
@@ -341,10 +358,10 @@ function evaluateReviewCard(idx) {
   qEl.classList.add("graded");
   qEl.open = true;
 
-  const opts = qEl.querySelectorAll("ul.op li");
+  const opts = qEl.querySelectorAll("ul.op.is-choice-op li");
   if (opts.length === 0) return "non-choice";
 
-  const sel = qEl.querySelector("ul.op li.selected");
+  const sel = qEl.querySelector("ul.op.is-choice-op li.selected");
   const st = document.getElementById("rev-st-" + idx);
 
   if (!sel) {
@@ -422,6 +439,7 @@ window.resetAllReview = function() {
     if (qEl) {
       qEl.classList.remove("graded");
       qEl.querySelectorAll("ul.op li").forEach(li => li.classList.remove("selected"));
+      qEl.querySelectorAll(".trans-input").forEach(inp => inp.value = "");
     }
     const st = document.getElementById("rev-st-" + idx);
     if (st) st.style.display = "none";
@@ -551,18 +569,41 @@ function render() {
       // 移除原本詳解中可能殘留的 user-status，避免 ID 衝突
       det.querySelectorAll(".user-status").forEach(el => el.remove());
 
-      // 為所有選項加上互動點擊事件與 data-opt
-      det.querySelectorAll("ul.op li").forEach((li, optIdx) => {
-        li.classList.remove("selected");
-        const parts = li.innerHTML.split(/<br\s*\/?>/i);
-        if (parts.length > 1 && !li.querySelector(".op-exp-detail") && !li.querySelector(".exp")) {
-          li.innerHTML = parts[0] + `<span class="op-exp-detail"><br>` + parts.slice(1).join("<br>") + `</span>`;
+      // 判斷是否為「中譯英」題型（.stem .en 包含參考譯文/參考答案）
+      const stemEn = det.querySelector(".stem .en");
+      const stemZh = det.querySelector(".stem .zh");
+      if (stemEn && stemZh && /參考譯文|參考答案/.test(stemEn.textContent)) {
+        det.classList.add("is-trans-q");
+      }
+
+      // 區分「真正選擇題 ul.op」與「純誤答分析清單 ul.op」
+      let hasChoiceOpts = false;
+      det.querySelectorAll("ul.op").forEach(ul => {
+        const lis = Array.from(ul.querySelectorAll("li"));
+        const hasOk = lis.some(li => li.classList.contains("ok"));
+        const isErrorList = lis.length > 0 && lis.every(li => /誤答\s*[：:]/.test(li.textContent));
+
+        if (hasOk && !isErrorList) {
+          ul.classList.add("is-choice-op");
+          hasChoiceOpts = true;
+          lis.forEach((li, optIdx) => {
+            li.classList.remove("selected");
+            const parts = li.innerHTML.split(/<br\s*\/?>/i);
+            if (parts.length > 1 && !li.querySelector(".op-exp-detail") && !li.querySelector(".exp")) {
+              li.innerHTML = parts[0] + `<span class="op-exp-detail"><br>` + parts.slice(1).join("<br>") + `</span>`;
+            }
+            if (!li.getAttribute("data-opt")) {
+              const m = li.textContent.match(/\(([A-J])\)/);
+              li.setAttribute("data-opt", m ? m[1] : String.fromCharCode(65 + optIdx));
+            }
+            li.setAttribute("onclick", "selectOpt(this)");
+          });
+        } else {
+          lis.forEach(li => {
+            li.classList.remove("selected");
+            li.removeAttribute("onclick");
+          });
         }
-        if (!li.getAttribute("data-opt")) {
-          const m = li.textContent.match(/\(([A-J])\)/);
-          li.setAttribute("data-opt", m ? m[1] : String.fromCharCode(65 + optIdx));
-        }
-        li.setAttribute("onclick", "selectOpt(this)");
       });
 
       let summary = det.querySelector("summary") || document.createElement("summary");
@@ -595,11 +636,21 @@ function render() {
         qb.insertBefore(noteDiv, qb.firstChild);
       }
 
+      // 若為翻譯題，在題幹下方自動插入練習輸入框
+      if (det.classList.contains("is-trans-q")) {
+        const stemEl = qb.querySelector(".stem");
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "trans-input";
+        inp.placeholder = "✏️ 在此練習輸入英文翻譯...";
+        if (stemEl) stemEl.after(inp);
+        else qb.prepend(inp);
+      }
+
       // 單題批改 / 揭曉詳解按鈕
       const revealBtn = document.createElement("button");
       revealBtn.className = "reveal-exp-btn";
-      const hasOpts = det.querySelectorAll("ul.op li").length > 0;
-      revealBtn.textContent = hasOpts ? "✅ 批改本題並顯示詳解（開啟記憶回饋）" : "👁️ 揭曉答案與詳解（開啟記憶回饋）";
+      revealBtn.textContent = hasChoiceOpts ? "✅ 批改本題並顯示詳解（開啟記憶回饋）" : "👁️ 揭曉答案與詳解（開啟記憶回饋）";
       revealBtn.onclick = () => gradeSingleReview(idx);
       qb.appendChild(revealBtn);
 
