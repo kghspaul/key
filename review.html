@@ -50,6 +50,35 @@ small{color:var(--mut)}
 table.opts{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 table.opts td{padding:6px 8px;border-bottom:1px solid var(--line)}
 
+/* 閱讀測驗 / 混合題全文折疊區 */
+.rev-pas-box {
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--acc);
+  border-radius: 8px;
+}
+.rev-pas-box > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--acc);
+  font-size: .92rem;
+  user-select: none;
+}
+.rev-pas-box .pas {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0 4px;
+}
+.rev-pas-box .pas h3 { margin: 0 0 8px; font-size: 1rem; color: var(--acc); font-weight: 700; }
+.rev-pas-box .para { margin-bottom: 12px; }
+.rev-pas-box .s { margin: 0 0 8px; padding-left: 10px; border-left: 3px solid var(--line); }
+.rev-pas-box .bank { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .92rem; margin: 8px 0; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.rev-pas-box .note { color: var(--mut); font-size: .85rem; margin: 6px 0 0; }
+
 .exam-source{font-size:.78rem;background:var(--hl);color:var(--acc);padding:2px 10px;border-radius:99px;font-weight:700;display:inline-block}
 .user-note{margin-top:10px;padding:8px 12px;background:var(--hl);border-left:4px solid var(--acc);border-radius:4px;font-size:.9rem}
 .del-btn{border:1px solid var(--line);background:var(--bg);color:var(--no);border-radius:99px;padding:2px 10px;font-size:.78rem;cursor:pointer;margin-left:6px}
@@ -80,10 +109,15 @@ body.practice-mode details.q:not(.graded) .qnum-ans-part { visibility: hidden; }
 
 body.practice-mode details.q:not(.graded) .tag { display: none !important; }
 
-/* 未批改前，隱藏 .qb 內除題幹、真正選擇題選項、翻譯輸入框與揭曉按鈕外的所有解析區塊 */
-body.practice-mode details.q:not(.graded) .qb > :not(.stem):not(ul.op.is-choice-op):not(.reveal-exp-btn):not(.trans-input) {
+/* 未批改前，隱藏 .qb 內除原文區、題幹、真正選擇題選項、翻譯輸入框與揭曉按鈕外的所有解析區塊 */
+body.practice-mode details.q:not(.graded) .qb > :not(.rev-pas-box):not(.bm-passage-wrap):not(.stem):not(ul.op.is-choice-op):not(.reveal-exp-btn):not(.trans-input) {
   display: none !important;
 }
+
+/* 原文區在練習模式未批改前隱藏中譯、註解與字庫中文提示 */
+body.practice-mode details.q:not(.graded) .rev-pas-box .zh,
+body.practice-mode details.q:not(.graded) .rev-pas-box .note,
+body.practice-mode details.q:not(.graded) .rev-pas-box .bank small { display: none !important; }
 
 /* 一般題目隱藏中文翻譯；翻譯題則保留中文題目、隱藏英文參考譯文 */
 body.practice-mode details.q:not(.graded):not(.is-trans-q) .stem .zh,
@@ -197,10 +231,37 @@ body.vocab-quiz-mode .v-card.revealed-card .srs-bar { display: flex; }
 .btn-good { background: #10b981; }
 .btn-easy { background: #3b82f6; }
 
+/* 單字卡分類篩選列 */
+.v-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0 14px;
+}
+.v-filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .15s;
+}
+.v-filter-btn:hover { border-color: var(--acc); color: var(--acc); }
+.v-filter-btn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
+
 .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
-.v-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:16px;position:relative}
-.v-word{font-size:1.25rem;font-weight:700;color:var(--acc);margin:8px 0;display:flex;align-items:center;gap:8px}
-.speak-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:2px 8px;font-size:.8rem;cursor:pointer}
+.v-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:16px;position:relative;cursor:default}
+body.vocab-quiz-mode .v-card{cursor:pointer}
+.v-word{font-size:1.25rem;font-weight:700;color:var(--acc);margin:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v-card.is-sentence-card .v-word{font-size:1.05rem;line-height:1.6}
+.v-flip-hint{font-size:.8rem;color:var(--mut);margin-top:8px;text-align:center}
+.v-card.revealed-card .v-flip-hint{display:none}
+.speak-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:2px 8px;font-size:.8rem;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -230,7 +291,14 @@ body.vocab-quiz-mode .v-card.revealed-card .srs-bar { display: flex; }
 
 <main>
   <div id="q-list"></div>
-  <div id="v-list" class="vocab-grid" style="display:none"></div>
+  <div id="v-section" style="display:none">
+    <div class="v-filter-bar">
+      <button id="vf-all" class="v-filter-btn active" onclick="setVocabTypeFilter('ALL')">📂 全部 (<span id="vf-all-count">0</span>)</button>
+      <button id="vf-word" class="v-filter-btn" onclick="setVocabTypeFilter('WORD')">🔤 單字與片語 (<span id="vf-word-count">0</span>)</button>
+      <button id="vf-sent" class="v-filter-btn" onclick="setVocabTypeFilter('SENTENCE')">💬 整句 (<span id="vf-sent-count">0</span>)</button>
+    </div>
+    <div id="v-list" class="vocab-grid"></div>
+  </div>
 </main>
 
 <script>
@@ -241,7 +309,15 @@ const STUDENT_KEY = "kghs_student_id";
 
 let currentTab = "questions";
 let vocabCloze = false;
+let vocabTypeFilter = "ALL"; // ALL | WORD | SENTENCE
 let currentQs = [];
+
+function isSentenceItem(v) {
+  const wordStr = String(v.word || "").trim();
+  const sentStr = String(v.contextSentence || "").trim();
+  const wordCount = wordStr.split(/\s+/).filter(Boolean).length;
+  return v.category === "整句" || wordCount > 5 || /[.?!。？！]$/.test(wordStr) || (!sentStr && wordCount > 4);
+}
 
 function getData() {
   try {
@@ -307,8 +383,16 @@ function switchTab(tab) {
   document.getElementById("tab-q").classList.toggle("active", tab === "questions");
   document.getElementById("tab-v").classList.toggle("active", tab === "vocab");
   document.getElementById("q-list").style.display = tab === "questions" ? "block" : "none";
-  document.getElementById("v-list").style.display = tab === "vocab" ? "grid" : "none";
+  document.getElementById("v-section").style.display = tab === "vocab" ? "block" : "none";
   updateModeButton();
+}
+
+function setVocabTypeFilter(type) {
+  vocabTypeFilter = type;
+  document.getElementById("vf-all").classList.toggle("active", type === "ALL");
+  document.getElementById("vf-word").classList.toggle("active", type === "WORD");
+  document.getElementById("vf-sent").classList.toggle("active", type === "SENTENCE");
+  render();
 }
 
 function enablePracticeMode() {
@@ -544,11 +628,18 @@ function render() {
   const isDue = (item) => !item.nextReview || item.nextReview <= now;
 
   const qs = data.questions.filter(q => (filterEl.value === "ALL" || q.examTitle === filterEl.value) && (dueFilter === "ALL" || isDue(q)));
-  const vs = data.vocab.filter(v => (filterEl.value === "ALL" || v.examTitle === filterEl.value) && (dueFilter === "ALL" || isDue(v)));
+  const vsAll = data.vocab.filter(v => (filterEl.value === "ALL" || v.examTitle === filterEl.value) && (dueFilter === "ALL" || isDue(v)));
   currentQs = qs;
 
+  const wordItems = vsAll.filter(v => !isSentenceItem(v));
+  const sentItems = vsAll.filter(v => isSentenceItem(v));
+  const vs = vocabTypeFilter === "WORD" ? wordItems : (vocabTypeFilter === "SENTENCE" ? sentItems : vsAll);
+
   document.getElementById("q-count").textContent = qs.length;
-  document.getElementById("v-count").textContent = vs.length;
+  document.getElementById("v-count").textContent = vsAll.length;
+  document.getElementById("vf-all-count").textContent = vsAll.length;
+  document.getElementById("vf-word-count").textContent = wordItems.length;
+  document.getElementById("vf-sent-count").textContent = sentItems.length;
 
   const qList = document.getElementById("q-list");
   if (qs.length === 0) {
@@ -566,17 +657,25 @@ function render() {
       const innerDetails = temp.querySelector("details.q");
       det.innerHTML = innerDetails ? innerDetails.innerHTML : (q.htmlContent || "");
 
-      // 移除原本詳解中可能殘留的 user-status，避免 ID 衝突
       det.querySelectorAll(".user-status").forEach(el => el.remove());
 
-      // 判斷是否為「中譯英」題型（.stem .en 包含參考譯文/參考答案）
+      const pasWrap = det.querySelector(".bm-passage-wrap");
+      if (pasWrap) {
+        const pasBox = document.createElement("details");
+        pasBox.className = "rev-pas-box";
+        pasBox.open = true;
+        pasBox.innerHTML = `<summary>📖 閱讀原文／題組文章（點擊展開／收合）</summary>`;
+        pasBox.appendChild(pasWrap);
+        const qbTarget = det.querySelector(".qb") || det;
+        qbTarget.insertBefore(pasBox, qbTarget.firstChild);
+      }
+
       const stemEn = det.querySelector(".stem .en");
       const stemZh = det.querySelector(".stem .zh");
       if (stemEn && stemZh && /參考譯文|參考答案/.test(stemEn.textContent)) {
         det.classList.add("is-trans-q");
       }
 
-      // 區分「真正選擇題 ul.op」與「純誤答分析清單 ul.op」
       let hasChoiceOpts = false;
       det.querySelectorAll("ul.op").forEach(ul => {
         const lis = Array.from(ul.querySelectorAll("li"));
@@ -633,10 +732,9 @@ function render() {
         const noteDiv = document.createElement("div");
         noteDiv.className = "user-note";
         noteDiv.innerHTML = `<b>📝 我的筆記：</b>${q.note}`;
-        qb.insertBefore(noteDiv, qb.firstChild);
+        qb.appendChild(noteDiv);
       }
 
-      // 若為翻譯題，在題幹下方自動插入練習輸入框
       if (det.classList.contains("is-trans-q")) {
         const stemEl = qb.querySelector(".stem");
         const inp = document.createElement("input");
@@ -647,19 +745,16 @@ function render() {
         else qb.prepend(inp);
       }
 
-      // 單題批改 / 揭曉詳解按鈕
       const revealBtn = document.createElement("button");
       revealBtn.className = "reveal-exp-btn";
       revealBtn.textContent = hasChoiceOpts ? "✅ 批改本題並顯示詳解（開啟記憶回饋）" : "👁️ 揭曉答案與詳解（開啟記憶回饋）";
       revealBtn.onclick = () => gradeSingleReview(idx);
       qb.appendChild(revealBtn);
 
-      // 加入記憶回饋按鈕
       qb.insertAdjacentHTML("beforeend", getSRSBarHtml("questions", q.id, q.reps || 0));
       qList.appendChild(det);
     });
 
-    // 加入全區總批改面板
     const allBox = document.createElement("div");
     allBox.className = "grade-box all-box";
     allBox.id = "gbox-all";
@@ -676,40 +771,63 @@ function render() {
 
   const vList = document.getElementById("v-list");
   if (vs.length === 0) {
-    vList.innerHTML = `<div class="q" style="grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 20px;">🎉 恭喜！${dueFilter === "TODAY" ? "今天的單字背誦任務已清空！" : "目前還沒有收藏的單字。"}</div>`;
+    const emptyMsg = vsAll.length === 0
+      ? (dueFilter === "TODAY" ? "今天的單字背誦任務已清空！" : "目前還沒有收藏的單字。")
+      : (vocabTypeFilter === "WORD" ? "目前篩選條件下沒有收藏的「單字與片語」。" : "目前篩選條件下沒有收藏的「整句」。");
+    vList.innerHTML = `<div class="q" style="grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 20px;">🎉 ${emptyMsg}</div>`;
   } else {
     vList.innerHTML = "";
     vs.forEach(v => {
       const card = document.createElement("div");
-      card.className = "v-card";
-      const wordStr = String(v.word || "");
-      const sentStr = String(v.contextSentence || "");
+      const wordStr = String(v.word || "").trim();
+      const sentStr = String(v.contextSentence || "").trim();
+      const isSentence = isSentenceItem(v);
+
+      card.className = "v-card" + (isSentence ? " is-sentence-card" : "");
+
       const safeRegex = new RegExp(`(${wordStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "gi");
-      const highlightedSent = sentStr.replace(safeRegex, `<span class="bl">$1</span>`);
-      const maskedSent = sentStr.replace(safeRegex, `<span class="bl" style="color:transparent!important;background:var(--line)!important">______</span>`);
+      const highlightedSent = sentStr ? sentStr.replace(safeRegex, `<span class="bl">$1</span>`) : "";
+      const maskedSent = sentStr
+        ? sentStr.replace(safeRegex, `<span class="bl" style="color:transparent!important;background:var(--line)!important">______</span>`)
+        : `<span class="bl" style="color:transparent!important;background:var(--line)!important">______</span>`;
+
+      const displayWord = vocabCloze && !isSentence ? "❓ 點擊卡片翻開" : wordStr;
+      const displayStem = isSentence
+        ? (sentStr ? `<div class="stem"><div class="en">${sentStr}</div></div>` : "")
+        : `<div class="stem"><div class="en">${vocabCloze ? maskedSent : (highlightedSent || wordStr)}</div></div>`;
+      // 背誦模式下：單字/片語顯示中譯；整句隱藏中譯
+      const showNoteInitially = !vocabCloze || !isSentence;
+      const escapedWord = wordStr.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="exam-source">${v.examTitle || "考卷"}</span>
+          <span class="exam-source">${v.examTitle || "考卷"}${isSentence ? " · 整句" : ""}</span>
           <button class="del-btn" onclick="removeItem('vocab', '${v.id}', event)">✕ 移除</button>
         </div>
         <div class="v-word">
-          <span class="v-word-text">${vocabCloze ? "❓ 點擊卡片翻開" : wordStr}</span>
-          <button class="speak-btn" onclick="speak('${wordStr.replace(/'/g, "\\'")}', event)">🔊 發音</button>
+          <span class="v-word-text">${displayWord}</span>
+          <button class="speak-btn" onclick="speak('${escapedWord}', event)">🔊 發音</button>
         </div>
-        <div class="stem"><div class="en">${vocabCloze ? maskedSent : highlightedSent}</div></div>
-        ${v.note ? `<div class="user-note" style="display:${vocabCloze ? 'none' : 'block'}">${v.note}</div>` : ""}
+        ${displayStem}
+        ${v.note ? `<div class="user-note" style="display:${showNoteInitially ? 'block' : 'none'}">${v.note}</div>` : ""}
+        ${vocabCloze ? `<div class="v-flip-hint">${isSentence ? "👆 點擊卡片顯示中譯與記憶回饋" : "👆 點擊卡片翻開正解與記憶回饋"}</div>` : ""}
         ${getSRSBarHtml("vocab", v.id, v.reps || 0)}
       `;
+
       card.onclick = () => {
         if (!vocabCloze) return;
         card.classList.add("revealed-card");
         const wordEl = card.querySelector(".v-word-text");
         const enEl = card.querySelector(".en");
         const noteEl = card.querySelector(".user-note");
-        wordEl.textContent = wordStr;
-        enEl.innerHTML = highlightedSent;
-        if (noteEl) noteEl.style.display = "block";
+
+        if (isSentence) {
+          if (noteEl) noteEl.style.display = "block";
+        } else {
+          if (wordEl) wordEl.textContent = wordStr;
+          if (enEl) enEl.innerHTML = highlightedSent || wordStr;
+          if (noteEl) noteEl.style.display = "block";
+        }
       };
       vList.appendChild(card);
     });
