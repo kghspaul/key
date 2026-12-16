@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>307–309 文意字彙練習詳解（依每課排列）</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.top{max-width:900px;margin:auto;padding:28px 18px 10px}
+.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
+.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
+main{max-width:900px;margin:auto;padding:0 16px 70px}
+h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
+.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:14px}
+.s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.zh{color:var(--mut);font-size:.93rem}
+.prompt-text{color:var(--fg);font-size:.96rem;line-height:1.8}
+.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 5px;border-radius:3px;font-weight:600}
+.bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
+.bl .bl-hint{display:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.5px}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin-bottom:8px}
+details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.q>summary::-webkit-details-marker{display:none}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.pos{border-color:var(--ok);color:var(--ok)}
+.ans{margin-left:auto;font-weight:700;color:var(--ok)}
+.qb{margin-top:10px}
+.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+.clue code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em;color:var(--acc)}
+ul.op{list-style:none;margin:6px 0 0;padding:0}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s;cursor:pointer}
+ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
+li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px}
+small{color:var(--mut)}
+
+/* === 文意字彙拼字輸入框 === */
+.vocab-input-wrap{display:none;margin-top:8px;align-items:center;gap:8px;flex-wrap:wrap}
+body.practice-mode .vocab-input-wrap{display:flex}
+.vocab-input{
+  flex:1;
+  min-width:220px;
+  padding:8px 12px;
+  border:1.5px solid var(--line);
+  border-radius:6px;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1rem;
+  transition:border-color .15s,background .15s;
+}
+.vocab-input:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.vocab-input.inp-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.vocab-input.inp-no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--card))}
+.vocab-input.inp-blank{border-color:var(--acc);background:var(--hl)}
+.btn-check-one{
+  padding:7px 14px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--fg);
+  font:inherit;
+  font-size:.86rem;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn-check-one:hover{border-color:var(--acc);color:var(--acc)}
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode details.q:not(.graded) .ans { visibility: hidden; }
+body.practice-mode details.q:not(.graded) .clue { display: none; }
+body.practice-mode details.q:not(.graded) .tag { display: none; }
+body.practice-mode details.q:not(.graded) .stem .zh { display: none; }
+body.practice-mode .pas:not(.graded) .zh { display: none; }
+body.practice-mode .pas:not(.graded) .trans-ans { display: none; }
+body.practice-mode .pas:not(.graded) .note { display: none; }
+.trans-input {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode .trans-input { display: block; }
+body.practice-mode .bl:not(.revealed) {
+  background: var(--bg);
+  border-bottom: 2px solid var(--acc);
+  padding: 0 6px;
+  color: var(--acc);
+}
+body.practice-mode .bl:not(.revealed) .bl-ans { display: none; }
+body.practice-mode .bl:not(.revealed) .bl-hint { display: inline; }
+body.practice-mode .bl:not(.revealed) sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+body.practice-mode .bank:not(.graded) small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line); background: transparent; }
+body.practice-mode details.q:not(.graded) ul.op li i { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li .exp { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl); }
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+
+/* 已批改題目的作答回饋樣式 */
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+.user-status { font-weight: 700; font-size: .88rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box {
+  background: var(--card);
+  border: 2px dashed var(--acc);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  padding: 20px 22px;
+  margin: 30px 0 40px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.02rem; }
+.all-box .grade-title { font-size: 1.2rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.all-box .btn-grade, .all-box .btn-reset { padding: 8px 22px; font-size: 1rem; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><span id="exam-title">307–309 文意字彙練習詳解（依每課排列）</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>每題含：考點與詞性標籤 → 題幹逐句中英對照 → 解題線索與字族補充 → 互動拼字練習與自動批改（共 123 題）</p>
+  <p>📌 <b>作業繳交提醒：</b>月考前任一節英文課，上課前放在電腦桌的鍵盤上。</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動將所有黃底正解還原為字首字尾填空提示（如 <code>e____n</code>），並隱藏中譯、詞性標籤與解析；在輸入框直接打字作答（按 <code>Enter</code> 可自動跳至下一題），再點擊各題組下方的「<b>✅ 批改本題組</b>」或最底部的「<b>🏆 一次批改全卷</b>」查看得分並自動展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！若對詳解仍有疑問，可點擊每題右上角的「<b>🤖 複製問 AI</b>」一鍵複製題目上下文追問；點擊「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
+</div>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
+<main id="app"></main>
+<footer>
+  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位。<br>
+  💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+</footer>
+
+<script>
+const L="ABCD";
+const fx=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\d*)\|([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,n,a,h)=>'<span class="bl"'+(n?' data-q="'+n+'"':'')+'>'+(n?'<sup>'+n+'</sup>':'')+'<span class="bl-ans">'+a+'</span><span class="bl-hint">'+(h||'____')+'</span></span>');
+const SENT={};
+const Q_ANS={};
+const Q_ACCEPTED={};
+
+function passage(title,paras,note,gid,extraCls){
+  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[(\d+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
+  return '<section class="pas'+(extraCls?' '+extraCls:'')+'"'+(gid?' id="pas-'+gid+'"':'')+'><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+}
+function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+function ops(list,ans,lab){
+  lab=lab||'ABCDEF';
+  return '<ul class="op">'+list.map((o,i)=>{
+    const optCode = (lab==='ABCDEF'&&list.length<=4) ? L[i] : lab[i];
+    const k=ans.indexOf(optCode)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+optCode+'" onclick="selectOpt(this)"><b>('+optCode+') '+fx(o[0])+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+function card(n,tags,ans,body){
+  Q_ANS[n] = ans;
+  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="user-status" id="st'+n+'" style="display:none"></span><span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+}
+
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ) {
+  ptsPerQ = ptsPerQ || 1;
+  const totalPts = (endQ - startQ + 1) * ptsPerQ;
+  return '<div class="grade-box" id="gbox-'+gid+'">' +
+    '<div class="grade-title">📝 '+title+'（第 '+startQ+'–'+endQ+' 題，共 '+totalPts+' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-'+gid+'"></div>' +
+  '</div>';
+}
+
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest('details.q');
+  if (qEl && qEl.classList.contains('graded')) {
+    qEl.classList.remove('graded');
+    const qNum = qEl.id.replace('q', '');
+    const st = document.getElementById('st' + qNum);
+    if (st) st.style.display = 'none';
+  }
+  li.parentNode.querySelectorAll('li').forEach(el => el.classList.remove('selected'));
+  li.classList.add('selected');
+};
+
+function normInput(v) {
+  return (v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.add('revealed'));
+
+  const st = document.getElementById('st' + n);
+  const inp = document.getElementById('inp-' + n);
+
+  if (inp) {
+    const rawVal = inp.value.trim();
+    const userVal = normInput(rawVal);
+    const accepted = Q_ACCEPTED[n] || [normInput(Q_ANS[n])];
+    inp.classList.remove('inp-ok', 'inp-no', 'inp-blank');
+
+    if (!userVal) {
+      inp.classList.add('inp-blank');
+      if (st) {
+        st.className = 'user-status st-blank';
+        st.textContent = '⚠️ 未作答';
+        st.style.display = 'inline-block';
+      }
+      return 'blank';
+    }
+    if (accepted.includes(userVal)) {
+      inp.classList.add('inp-ok');
+      if (st) {
+        st.className = 'user-status st-ok';
+        st.textContent = '✔ 答對';
+        st.style.display = 'inline-block';
+      }
+      return 'ok';
+    } else {
+      inp.classList.add('inp-no');
+      if (st) {
+        st.className = 'user-status st-no';
+        st.textContent = '✘ 答錯（填 ' + rawVal + '）';
+        st.style.display = 'inline-block';
+      }
+      return 'no';
+    }
+  }
+
+  const sel = qEl.querySelector('ul.op li.selected');
+  const ans = Q_ANS[n];
+  if (!sel) {
+    if (st) {
+      st.className = 'user-status st-blank';
+      st.textContent = '⚠️ 未作答';
+      st.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+  const userOpt = sel.getAttribute('data-opt');
+  if (ans.indexOf(userOpt) >= 0) {
+    if (st) {
+      st.className = 'user-status st-ok';
+      st.textContent = '✔ 答對 (' + userOpt + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (st) {
+      st.className = 'user-status st-no';
+      st.textContent = '✘ 答錯 (選 ' + userOpt + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.checkOne = function(n) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  evaluateSingleQ(n);
+};
+
+window.onVocabKey = function(ev, n) {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    const next = document.getElementById('inp-' + (n + 1));
+    if (next) {
+      next.focus();
+      next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      evaluateSingleQ(n);
+    }
+  }
+};
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) {
+      qEl.classList.remove('graded');
+      qEl.querySelectorAll('ul.op li').forEach(li => li.classList.remove('selected'));
+    }
+    const inp = document.getElementById('inp-' + n);
+    if (inp) {
+      inp.value = '';
+      inp.classList.remove('inp-ok', 'inp-no', 'inp-blank');
+    }
+    const st = document.getElementById('st' + n);
+    if (st) st.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+
+if(comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+  if(comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+// === 題庫資料與動態渲染 ===
+const SECTIONS = [{"gid": "l7", "title": "Part 1：Lesson 7 文意字彙（依課次排列）", "nav": "Lesson 7 (1–45)", "startQ": 1, "endQ": 45, "items": [{"en": "The art [[1|exhibition|e____n]] showcased works from around the world. Many visitors were impressed by its diversity.", "zh": "藝術展覽展示了來自世界各地的作品。許多參觀者對其多樣性感到印象深刻。", "ans": "exhibition", "acc": ["exhibition"], "hint": "e____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The art (e____n) showcased works from around</code>」與中文語意可知，搭配拼字提示 <code>e____n</code>，此處應填入 <b>exhibition</b>（n. 展覽；展覽會）。<br><b>2. 字彙解析與補充：</b>衍生字：exhibit (v. 展出；n. 展品)。常見搭配：art / photography exhibition（藝術／攝影展）。", "n": 1}, {"en": "He [[2|initially|i____y]] planned to join the meeting online. However, technical issues forced him to attend in person.", "zh": "他最初計劃線上參加會議。然而，技術問題迫使他親自參加。", "ans": "initially", "acc": ["initially"], "hint": "i____y", "tags": ["考點：副詞修飾與轉折", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (i____y) planned to join the</code>」與中文語意可知，搭配拼字提示 <code>i____y</code>，此處應填入 <b>initially</b>（adv. 起初；最初）。<br><b>2. 字彙解析與補充：</b>衍生字：initial (adj. 最初的；n. 字首)。常置於句首或動詞前，與後文 however / later 形成「起初……後來……」對比。", "n": 2}, {"en": "He [[3|scratches|s____hes]] his arm on the rough tree bark. It left a small mark but didn’t hurt much.", "zh": "他在粗糙的樹皮上抓傷了手臂。雖然留下了一個小痕跡，但並不疼。", "ans": "scratches", "acc": ["scratches"], "hint": "s____hes", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (s____hes) his arm on the</code>」與中文語意可知，搭配拼字提示 <code>s____hes</code>，此處應填入 <b>scratches</b>（v. 刮傷；抓傷（scratch 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>可作動詞「抓、刮」或名詞「刮痕」。主詞 He 為第三人稱單數，字尾 ch 加 -es。", "n": 3}, {"en": "She is a talented musician. [[4|moreover|M____r]], she writes her own songs.", "zh": "她是一位才華橫溢的音樂家。此外，她還創作自己的歌曲。", "ans": "moreover", "acc": ["moreover"], "hint": "M____r", "tags": ["考點：副詞修飾與轉折", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>a talented musician. (M____r) , she writes her</code>」與中文語意可知，搭配拼字提示 <code>M____r</code>，此處應填入 <b>moreover</b>（adv. 此外；而且）。<br><b>2. 字彙解析與補充：</b>表「遞進」的轉折副詞，同義詞有 furthermore、in addition、besides，常置於句首或分號後補充更進一步的正面資訊。", "n": 4}, {"en": "The [[5|reverse|r____e]] in their fortunes surprised everyone. They went from struggling to thriving in months.", "zh": "他們命運的逆轉令所有人驚訝。他們在幾個月內從掙扎變得成功。", "ans": "reverse", "acc": ["reverse"], "hint": "r____e", "tags": ["考點：一字多義與搭配", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (r____e) in their fortunes surprised</code>」與中文語意可知，搭配拼字提示 <code>r____e</code>，此處應填入 <b>reverse</b>（n. 逆轉；相反的情況）。<br><b>2. 字彙解析與補充：</b>一字多詞性：reverse 可作名詞（逆轉）、形容詞（相反的）與動詞（扭轉）。常見搭配：a reverse in fortune（命運的逆轉）。", "n": 5}, {"en": "She [[6|adores|a____es]] her little brother and spends hours playing with him. He enjoys her attention.", "zh": "她非常喜愛她的弟弟，花了好幾個小時和他玩。他很喜歡她的關注。", "ans": "adores", "acc": ["adores"], "hint": "a____es", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She (a____es) her little brother and</code>」與中文語意可知，搭配拼字提示 <code>a____es</code>，此處應填入 <b>adores</b>（v. 極度喜愛；愛慕（adore 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>衍生字：adorable (adj. 可愛的)、adoration (n. 愛慕)。主詞 She 為第三人稱單數，動詞加 -s。", "n": 6}, {"en": "The book explores human [[7|psychology|p____y]] and its influence on decision-making. It provides real-life examples.", "zh": "這本書探討了人類心理學及其對決策的影響。書中提供了真實生活的例子。", "ans": "psychology", "acc": ["psychology"], "hint": "p____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>book explores human (p____y) and its influence on</code>」與中文語意可知，搭配拼字提示 <code>p____y</code>，此處應填入 <b>psychology</b>（n. 心理學；心理狀態）。<br><b>2. 字彙解析與補充：</b>衍生字：psychological (adj. 心理的)、psychologist (n. 心理學家)。字首 p 不發音。", "n": 7}, {"en": "The scientists [[8|determined|d____ed]] the cause of the problem after several experiments. Their findings were accurate.", "zh": "科學家在幾次實驗後確定了問題的原因。他們的發現非常準確。", "ans": "determined", "acc": ["determined"], "hint": "d____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The scientists (d____ed) the cause of the</code>」與中文語意可知，搭配拼字提示 <code>d____ed</code>，此處應填入 <b>determined</b>（v. 查明；確定（determine 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：determination (n. 決心)。determine 除「決定」外，在科學與調查語境常表「查明、測定」。", "n": 8}, {"en": "The [[9|theoretical|t____l]] framework provided a solid basis for the research. The study tested its real-world applications.", "zh": "理論框架為研究提供了堅實的基礎。該研究測試了其實際應用。", "ans": "theoretical", "acc": ["theoretical"], "hint": "t____l", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (t____l) framework provided a solid</code>」與中文語意可知，搭配拼字提示 <code>t____l</code>，此處應填入 <b>theoretical</b>（adj. 理論的；理論上的）。<br><b>2. 字彙解析與補充：</b>衍生字：theory (n. 理論)。常與 practical / real-world（實際的）形成對比，如 theoretical framework / model。", "n": 9}, {"en": "The gift was small but [[10|meaningful|m____l]]. It showed how much he cared for her.", "zh": "這份禮物雖小但意義深遠。它表達了他對她的關心。", "ans": "meaningful", "acc": ["meaningful"], "hint": "m____l", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>was small but (m____l) . It showed how</code>」與中文語意可知，搭配拼字提示 <code>m____l</code>，此處應填入 <b>meaningful</b>（adj. 有意義的；意味深長的）。<br><b>2. 字彙解析與補充：</b>字根 mean + -ing + -ful；反義詞 meaningless（無意義的）。常見搭配：meaningful conversation / gift。", "n": 10}, {"en": "Under difficult [[11|circumstances|c____es]], he managed to complete the project. Everyone admired his determination.", "zh": "在困難的情況下，他設法完成了這項計畫。每個人都欽佩他的決心。", "ans": "circumstances", "acc": ["circumstances"], "hint": "c____es", "tags": ["考點：名詞單複數與語意", "詞性需求：複數名詞 (n. pl.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Under difficult (c____es) , he managed to</code>」與中文語意可知，搭配拼字提示 <code>c____es</code>，此處應填入 <b>circumstances</b>（n. 情況；處境（常用複數））。<br><b>2. 字彙解析與補充：</b>固定片語：under the circumstances（在這種情況下）、under difficult circumstances（在困難情況下）。", "n": 11}, {"en": "Her [[12|determination|d____n]] to succeed kept her going through tough times. She never gave up on her dreams.", "zh": "她對成功的決心讓她在困難時期堅持下去。她從未放棄自己的夢想。", "ans": "determination", "acc": ["determination"], "hint": "d____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Her (d____n) to succeed kept her</code>」與中文語意可知，搭配拼字提示 <code>d____n</code>，此處應填入 <b>determination</b>（n. 決心；毅力）。<br><b>2. 字彙解析與補充：</b>衍生字：determine (v. 決定；查明)、determined (adj. 堅決的)。常見搭配：determination to + V（做某事的決心）。", "n": 12}, {"en": "The mother’s [[13|affection|a____n]] for her child was evident in every gesture. She always put his needs first.", "zh": "母親對孩子的愛顯而易見。她總是把他的需求放在第一位。", "ans": "affection", "acc": ["affection"], "hint": "a____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The mother’s (a____n) for her child was</code>」與中文語意可知，搭配拼字提示 <code>a____n</code>，此處應填入 <b>affection</b>（n. 喜愛；關愛）。<br><b>2. 字彙解析與補充：</b>衍生字：affectionate (adj. 深情的)。固定搭配：affection for sb./sth.（對某人／某物的喜愛）。注意勿與 effect（影響）混淆。", "n": 13}, {"en": "She became [[14|conscious|c____s]] of her mistakes during the discussion. She apologized immediately to resolve the issue.", "zh": "她在討論中意識到了自己的錯誤。她立即道歉以解決問題。", "ans": "conscious", "acc": ["conscious"], "hint": "c____s", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She became (c____s) of her mistakes during</code>」與中文語意可知，搭配拼字提示 <code>c____s</code>，此處應填入 <b>conscious</b>（adj. 意識到的；神志清醒的）。<br><b>2. 字彙解析與補充：</b>衍生字：consciousness (n. 意識)、unconscious (adj. 無意識的)。固定搭配：be / become conscious of（意識到……）。", "n": 14}, {"en": "After the long hike, his legs felt [[15|stiff|s____f]] and sore. A good stretch helped him relax.", "zh": "長途徒步後，他的腿感到僵硬且酸痛。適當的伸展幫助他放鬆。", "ans": "stiff", "acc": ["stiff"], "hint": "s____f", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>his legs felt (s____f) and sore. A good</code>」與中文語意可知，搭配拼字提示 <code>s____f</code>，此處應填入 <b>stiff</b>（adj. 僵硬的；硬邦邦的）。<br><b>2. 字彙解析與補充：</b>可形容肌肉「僵硬酸痛」（legs felt stiff and sore），亦可形容布料洗後「發硬」。", "n": 15}, {"en": "The [[16|interaction|i____n]] between students and teachers is crucial for effective learning. It fosters a collaborative environment.", "zh": "學生和老師之間的互動對於有效學習至關重要。這促進了一個合作的環境。", "ans": "interaction", "acc": ["interaction"], "hint": "i____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (i____n) between students and teachers</code>」與中文語意可知，搭配拼字提示 <code>i____n</code>，此處應填入 <b>interaction</b>（n. 互動；交流）。<br><b>2. 字彙解析與補充：</b>衍生字：interact (v. 互動)、interactive (adj. 互動式的)。固定搭配：interaction between A and B（A 與 B 之間的互動）。", "n": 16}, {"en": "His [[17|observation|o____n]] of the stars inspired him to study astronomy. He spent nights learning about constellations.", "zh": "他對星星的觀察激發了他學習天文學的興趣。他花了很多夜晚研究星座。", "ans": "observation", "acc": ["observation"], "hint": "o____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (o____n) of the stars inspired</code>」與中文語意可知，搭配拼字提示 <code>o____n</code>，此處應填入 <b>observation</b>（n. 觀察；觀測）。<br><b>2. 字彙解析與補充：</b>衍生字：observe (v. 觀察；遵守)、observer (n. 觀察者)。常見搭配：make an observation（進行觀察）。", "n": 17}, {"en": "She [[18|glanced|g____ed]] quickly at her phone to check the time. It was almost time for her meeting.", "zh": "她迅速瞥了一眼手機查看時間。會議即將開始了。", "ans": "glanced", "acc": ["glanced"], "hint": "g____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She (g____ed) quickly at her phone</code>」與中文語意可知，搭配拼字提示 <code>g____ed</code>，此處應填入 <b>glanced</b>（v. 瞥見；匆匆看一眼（glance 之過去式））。<br><b>2. 字彙解析與補充：</b>固定搭配：glance at / out...（匆匆看一眼……）。注意與 gaze（凝視）、stare（盯著看）區分。", "n": 18}, {"en": "The [[19|demonstration|d____n]] of the new technology attracted many attendees. They were impressed by its efficiency.", "zh": "新技術的展示吸引了許多參加者。他們對其高效性印象深刻。", "ans": "demonstration", "acc": ["demonstration"], "hint": "d____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (d____n) of the new technology</code>」與中文語意可知，搭配拼字提示 <code>d____n</code>，此處應填入 <b>demonstration</b>（n. 示範；展示；遊行示威）。<br><b>2. 字彙解析與補充：</b>衍生字：demonstrate (v. 示範；證明)。本句表技術或廚藝的「展示／示範」。", "n": 19}, {"en": "The [[20|significant|s____t]] changes in the system improved its performance greatly. Users noticed the difference immediately.", "zh": "系統的顯著改變大大提高了性能。用戶立刻注意到了不同。", "ans": "significant", "acc": ["significant"], "hint": "s____t", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (s____t) changes in the system</code>」與中文語意可知，搭配拼字提示 <code>s____t</code>，此處應填入 <b>significant</b>（adj. 顯著的；重大的）。<br><b>2. 字彙解析與補充：</b>衍生字：significance (n. 重要性)、significantly (adv. 顯著地)。常見搭配：significant changes / discovery。", "n": 20}, {"en": "Her [[21|fellow|f____w]] travelers shared their stories during the long train ride. It made the journey enjoyable.", "zh": "她的同行旅客在長途火車上分享了他們的故事。這讓旅途充滿樂趣。", "ans": "fellow", "acc": ["fellow"], "hint": "f____w", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Her (f____w) travelers shared their stories</code>」與中文語意可知，搭配拼字提示 <code>f____w</code>，此處應填入 <b>fellow</b>（adj. 同行的；同班的；同儕的）。<br><b>2. 字彙解析與補充：</b>作形容詞置於名詞前，表「同屬一團體或處境的」，如 fellow travelers（同行旅客）、fellow classmates / students（同學）。", "n": 21}, {"en": "The teacher asked her to [[22|account|a____t]] for her absence. She explained that she was unwell.", "zh": "老師要求她解釋缺席的原因。她解釋說自己不舒服。", "ans": "account", "acc": ["account"], "hint": "a____t", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>asked her to (a____t) for her absence. She</code>」與中文語意可知，搭配拼字提示 <code>a____t</code>，此處應填入 <b>account</b>（v. 解釋；佔（比例））。<br><b>2. 字彙解析與補充：</b>固定片語：account for（解釋……的原因；佔……比例）。不定詞 to 後或複數主詞現在式用原形 account。", "n": 22}, {"en": "She was asked to [[23|interpret|i____t]] the ancient texts for the museum. Her translations revealed fascinating details.", "zh": "她被要求為博物館翻譯古文。她的翻譯揭示了迷人的細節。", "ans": "interpret", "acc": ["interpret"], "hint": "i____t", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>was asked to (i____t) the ancient texts for</code>」與中文語意可知，搭配拼字提示 <code>i____t</code>，此處應填入 <b>interpret</b>（v. 解讀；詮釋；口譯）。<br><b>2. 字彙解析與補充：</b>衍生字：interpretation (n. 詮釋)、interpreter (n. 口譯員)。常用於解讀古文、詩作或資料。", "n": 23}, {"en": "The teacher [[24|demonstrated|d____ed]] how to solve the equation. The students followed her instructions step by step.", "zh": "老師示範了如何解這道方程式。學生們一步步地按照她的指示進行操作。", "ans": "demonstrated", "acc": ["demonstrated"], "hint": "d____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The teacher (d____ed) how to solve the</code>」與中文語意可知，搭配拼字提示 <code>d____ed</code>，此處應填入 <b>demonstrated</b>（v. 示範；展示（demonstrate 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：demonstration (n. 示範)。常見句型：demonstrate how to + V（示範如何做……）。", "n": 24}, {"en": "The [[25|significance|s____e]] of this discovery cannot be overstated. It could change the way we understand history.", "zh": "這一發現的重要性無法被誇大。它可能會改變我們理解歷史的方式。", "ans": "significance", "acc": ["significance"], "hint": "s____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (s____e) of this discovery cannot</code>」與中文語意可知，搭配拼字提示 <code>s____e</code>，此處應填入 <b>significance</b>（n. 重要性；意義）。<br><b>2. 字彙解析與補充：</b>衍生字：significant (adj. 重大的)。固定搭配：the significance of...（……的重要性）。", "n": 25}, {"en": "Children learn better when they can [[26|interact|i____t]] with each other during class. Group activities enhance their skills.", "zh": "孩子們在課堂上能相互交流時學習得更好。小組活動能提高他們的能力。", "ans": "interact", "acc": ["interact"], "hint": "i____t", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>when they can (i____t) with each other during</code>」與中文語意可知，搭配拼字提示 <code>i____t</code>，此處應填入 <b>interact</b>（v. 互動；交流）。<br><b>2. 字彙解析與補充：</b>衍生字：interaction (n. 互動)。固定搭配：interact with sb.（與某人互動）。助動詞 can 後接原形動詞。", "n": 26}, {"en": "The friendly [[27|gesture|g____e]] made her feel welcome. She smiled in response and said thank you.", "zh": "這個友好的手勢讓她感到受歡迎。她微笑著回應並說謝謝。", "ans": "gesture", "acc": ["gesture"], "hint": "g____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The friendly (g____e) made her feel welcome.</code>」與中文語意可知，搭配拼字提示 <code>g____e</code>，此處應填入 <b>gesture</b>（n. 手勢；姿態；善意的舉動）。<br><b>2. 字彙解析與補充：</b>可指具體的「手勢」（friendly gesture），也可引申為抽象的「善意舉動」（kind gesture of offering his seat）。", "n": 27}, {"en": "The lights turn off [[28|automatically|a____ly]] when no one is in the room. This helps save energy.", "zh": "當房間裡沒有人時，燈會自動熄滅。這有助於節省能源。", "ans": "automatically", "acc": ["automatically"], "hint": "a____ly", "tags": ["考點：副詞派生與拼字", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>lights turn off (a____ly) when no one is</code>」與中文語意可知，搭配拼字提示 <code>a____ly</code>，此處應填入 <b>automatically</b>（adv. 自動地）。<br><b>2. 字彙解析與補充：</b>衍生字：automatic (adj. 自動的)。修飾動詞 turn off / saves，副詞字尾 -ically 須注意拼字。", "n": 28}, {"en": "He [[29|tracked|t____ked]] his package online to check its delivery status. It arrived two days later.", "zh": "他線上追蹤包裹以確認送達狀態。兩天後包裹送達。", "ans": "tracked", "acc": ["tracked"], "hint": "t____ked", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (t____ked) his package online to</code>」與中文語意可知，搭配拼字提示 <code>t____ked</code>，此處應填入 <b>tracked</b>（v. 追蹤（track 之過去式））。<br><b>2. 字彙解析與補充：</b>作名詞表「軌道、足跡」，作動詞表「追蹤包裹、進度」。與後句 arrived 呼應，須用過去式 tracked。", "n": 29}, {"en": "There was a small [[30|scratch|s____h]] on the car door after the accident. Luckily, it was easy to fix.", "zh": "事故後，車門上有一道小刮痕。幸運的是，修理起來很容易。", "ans": "scratch", "acc": ["scratch"], "hint": "s____h", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>was a small (s____h) on the car door</code>」與中文語意可知，搭配拼字提示 <code>s____h</code>，此處應填入 <b>scratch</b>（n. 刮痕；擦傷）。<br><b>2. 字彙解析與補充：</b>可作名詞「刮痕」或動詞「抓、刮」。常見片語：from scratch（從零開始）。", "n": 30}, {"en": "His [[31|theory|t____y]] about climate change is supported by years of data. However, more evidence is still needed.", "zh": "他關於氣候變化的理論得到了多年的資料支持。然而，仍需要更多的證據。", "ans": "theory", "acc": ["theory"], "hint": "t____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (t____y) about climate change is</code>」與中文語意可知，搭配拼字提示 <code>t____y</code>，此處應填入 <b>theory</b>（n. 理論；學說）。<br><b>2. 字彙解析與補充：</b>衍生字：theoretical (adj. 理論的)。常見搭配：according to the theory（根據該理論）、theory about...（關於……的理論）。", "n": 31}, {"en": "She read the instructions in [[32|reverse|r____e]] order, starting from the last step. This caused some confusion.", "zh": "她以相反的順序閱讀了指令，從最後一步開始。這導致了一些混亂。", "ans": "reverse", "acc": ["reverse"], "hint": "r____e", "tags": ["考點：一字多義與搭配", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>the instructions in (r____e) order, starting from the</code>」與中文語意可知，搭配拼字提示 <code>r____e</code>，此處應填入 <b>reverse</b>（adj. 相反的；逆向的）。<br><b>2. 字彙解析與補充：</b>一字多詞性：in reverse order（以相反順序）、reverse psychology（逆向心理學）。", "n": 32}, {"en": "The company hopes to [[33|reverse|r____e]] its declining sales. They are introducing new strategies to attract customers.", "zh": "該公司希望扭轉銷售下滑的情況。他們正在採取新策略吸引顧客。", "ans": "reverse", "acc": ["reverse"], "hint": "r____e", "tags": ["考點：一字多義與搭配", "詞性需求：原形動詞 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>company hopes to (r____e) its declining sales. They</code>」與中文語意可知，搭配拼字提示 <code>r____e</code>，此處應填入 <b>reverse</b>（v. 扭轉；徹底改變）。<br><b>2. 字彙解析與補充：</b>一字多詞性：reverse declining sales / a decision（扭轉下滑銷售／撤回決定）。", "n": 33}, {"en": "His [[34|interpretation|i____n]] of the poem was unique. It gave the audience a fresh perspective.", "zh": "他對這首詩的解釋非常獨特。這為觀眾帶來了新的視角。", "ans": "interpretation", "acc": ["interpretation"], "hint": "i____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (i____n) of the poem was</code>」與中文語意可知，搭配拼字提示 <code>i____n</code>，此處應填入 <b>interpretation</b>（n. 詮釋；解讀）。<br><b>2. 字彙解析與補充：</b>衍生字：interpret (v. 詮釋)。常見搭配：one's interpretation of...（某人對……的解讀）。", "n": 34}, {"en": "With just a quick [[35|glance|g____e]] at the map, he figured out the correct direction. His sense of orientation was remarkable.", "zh": "只看了一眼地圖，他就找到了正確的方向。他的方向感令人驚嘆。", "ans": "glance", "acc": ["glance"], "hint": "g____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>just a quick (g____e) at the map, he</code>」與中文語意可知，搭配拼字提示 <code>g____e</code>，此處應填入 <b>glance</b>（n. 一瞥；匆匆一看）。<br><b>2. 字彙解析與補充：</b>固定片語：at a glance（乍看之下）、with a quick glance at...（快速瞥一眼……）。", "n": 35}, {"en": "His [[36|fellow|f____w]] classmates supported him during the competition. Their encouragement gave him confidence.", "zh": "他的同班同學在比賽期間支持他。他們的鼓勵給了他信心。", "ans": "fellow", "acc": ["fellow"], "hint": "f____w", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (f____w) classmates supported him during</code>」與中文語意可知，搭配拼字提示 <code>f____w</code>，此處應填入 <b>fellow</b>（adj. 同行的；同班的；同儕的）。<br><b>2. 字彙解析與補充：</b>作形容詞置於名詞前，表「同屬一團體或處境的」，如 fellow travelers（同行旅客）、fellow classmates / students（同學）。", "n": 36}, {"en": "The [[37|automatic|a____c]] response of the system ensured a quick solution. It required no manual intervention.", "zh": "系統的自動化反應確保了快速解決問題。這不需要人工干預。", "ans": "automatic", "acc": ["automatic"], "hint": "a____c", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (a____c) response of the system</code>」與中文語意可知，搭配拼字提示 <code>a____c</code>，此處應填入 <b>automatic</b>（adj. 自動的；自動化的）。<br><b>2. 字彙解析與補充：</b>衍生字：automatically (adv. 自動地)。常見搭配：automatic response（自動反應）、automatic transmission（自排變速箱）。", "n": 37}, {"en": "The artist [[38|exhibited|e____ted]] her latest paintings at the gallery. Visitors admired her creativity and talent.", "zh": "藝術家在畫廊展出了她的最新畫作。參觀者讚賞她的創造力和才華。", "ans": "exhibited", "acc": ["exhibited"], "hint": "e____ted", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The artist (e____ted) her latest paintings at</code>」與中文語意可知，搭配拼字提示 <code>e____ted</code>，此處應填入 <b>exhibited</b>（v. 展出（exhibit 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：exhibition (n. 展覽)。句中為過去事件，動詞須用過去式 exhibited。", "n": 38}, {"en": "The [[39|initial|i____l]] phase of the project required detailed planning. The team worked together to create a roadmap.", "zh": "該計畫的初始階段需要詳細的計劃。團隊一起合作制定了一份路線圖。", "ans": "initial", "acc": ["initial"], "hint": "i____l", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (i____l) phase of the project</code>」與中文語意可知，搭配拼字提示 <code>i____l</code>，此處應填入 <b>initial</b>（adj. 最初的；初始的）。<br><b>2. 字彙解析與補充：</b>衍生字：initially (adv. 最初)。常見搭配：initial phase（初始階段）、initial reaction（最初反應）。", "n": 39}, {"en": "He [[40|observed|o____ed]] the birds’ behavior from a distance. His notes contributed to the research on migration patterns.", "zh": "他從遠處觀察鳥類的行為。他的筆記為遷徙模式的研究做出了貢獻。", "ans": "observed", "acc": ["observed"], "hint": "o____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (o____ed) the birds’ behavior from</code>」與中文語意可知，搭配拼字提示 <code>o____ed</code>，此處應填入 <b>observed</b>（v. 觀察；注意到（observe 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：observation (n. 觀察)。常見感官動詞用法：observe + O + V-ing（觀察某人正在做……）。", "n": 40}, {"en": "He [[41|gestured|g____ed]] towards the door to indicate they should leave. His subtle movement conveyed the message.", "zh": "他朝門的方向做了個手勢，表示他們應該離開。他的細微動作傳達了這個資訊。", "ans": "gestured", "acc": ["gestured"], "hint": "g____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (g____ed) towards the door to</code>」與中文語意可知，搭配拼字提示 <code>g____ed</code>，此處應填入 <b>gestured</b>（v. 做手勢；示意（gesture 之過去式））。<br><b>2. 字彙解析與補充：</b>固定搭配：gesture towards...（朝……比手勢）、gesture for sb. to + V（示意某人做……）。", "n": 41}, {"en": "The [[42|psychological|p____l]] impact of stress on health is often underestimated. Managing it is crucial for well-being.", "zh": "壓力對健康的心理影響往往被低估。管理壓力對健康至關重要。", "ans": "psychological", "acc": ["psychological"], "hint": "p____l", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (p____l) impact of stress on</code>」與中文語意可知，搭配拼字提示 <code>p____l</code>，此處應填入 <b>psychological</b>（adj. 心理的；心理學的）。<br><b>2. 字彙解析與補充：</b>衍生字：psychology (n. 心理學)。常見搭配：psychological impact / effects（心理影響）。", "n": 42}, {"en": "He lost [[43|consciousness|c____s]] after falling from the ladder. Fortunately, he regained it quickly without serious injury.", "zh": "他從梯子上摔下後失去了意識。幸運的是，他很快恢復了意識，沒有嚴重受傷。", "ans": "consciousness", "acc": ["consciousness"], "hint": "c____s", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He lost (c____s) after falling from the</code>」與中文語意可知，搭配拼字提示 <code>c____s</code>，此處應填入 <b>consciousness</b>（n. 意識；知覺）。<br><b>2. 字彙解析與補充：</b>衍生字：conscious (adj. 有意識的)。固定搭配：lose consciousness（失去意識）、regain consciousness（恢復意識）。", "n": 43}, {"en": "When one student volunteered to clean the classroom, the others decided to follow [[44|suit|s____t]] and help out too.", "zh": "當一名學生自願清理教室時，其他人也決定效仿並幫忙。", "ans": "suit", "acc": ["suit"], "hint": "s____t", "tags": ["考點：固定片語", "詞性需求：名詞／固定片語 (phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>decided to follow (s____t) and help out too.</code>」與中文語意可知，搭配拼字提示 <code>s____t</code>，此處應填入 <b>suit</b>（n. 牌組（片語用））。<br><b>2. 字彙解析與補充：</b>固定慣用語：follow suit（效仿；跟進），原指紙牌遊戲「跟出同花色」。", "n": 44}, {"en": "[[45|Aside|A____e]] from his busy schedule, he manages to spend quality time with his family.", "zh": "除了繁忙的日程外，他還能抽出時間與家人共度美好時光。", "ans": "Aside", "acc": ["aside"], "hint": "A____e", "tags": ["考點：副詞修飾與轉折", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>(A____e) from his busy schedule,</code>」與中文語意可知，搭配拼字提示 <code>A____e</code>，此處應填入 <b>Aside</b>（adv. 在旁邊；除外）。<br><b>2. 字彙解析與補充：</b>固定片語：aside from（除了……之外，等同 besides / apart from），句首須大寫 Aside。", "n": 45}]}, {"gid": "l8", "title": "Part 2：Lesson 8 文意字彙（依課次排列）", "nav": "Lesson 8 (46–81)", "startQ": 46, "endQ": 81, "items": [{"en": "A large [[46|herd|h____d]] of elephants crossed the river together. It was a magnificent sight to behold.", "zh": "一大群大象一起過河，這是一個壯觀的景象。", "ans": "herd", "acc": ["herd"], "hint": "h____d", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>A large (h____d) of elephants crossed the</code>」與中文語意可知，搭配拼字提示 <code>h____d</code>，此處應填入 <b>herd</b>（n. 獸群（牛、象等大型草食動物））。<br><b>2. 字彙解析與補充：</b>集合名詞：a herd of elephants / cows（一群大象／牛）。注意區分：a flock of birds/sheep、a pack of wolves、a school of fish。", "n": 46}, {"en": "The AI system demonstrated remarkable [[47|intelligence|i____e]] by solving complex problems. Researchers were impressed.", "zh": "人工智慧系統展現出解決複雜問題的非凡智慧，研究人員印象深刻。", "ans": "intelligence", "acc": ["intelligence"], "hint": "i____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>system demonstrated remarkable (i____e) by solving complex problems.</code>」與中文語意可知，搭配拼字提示 <code>i____e</code>，此處應填入 <b>intelligence</b>（n. 智慧；智力；情報）。<br><b>2. 字彙解析與補充：</b>衍生字：intelligent (adj. 聰明的)。AI 即 Artificial Intelligence（人工智慧）。", "n": 47}, {"en": "The human brain is a highly [[48|complex|c____x]] organ, capable of incredible feats of memory and reasoning.", "zh": "人腦是一個極其複雜的器官，能夠完成令人難以置信的記憶和推理能力。", "ans": "complex", "acc": ["complex"], "hint": "c____x", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>is a highly (c____x) organ, capable of incredible</code>」與中文語意可知，搭配拼字提示 <code>c____x</code>，此處應填入 <b>complex</b>（adj. 複雜的）。<br><b>2. 字彙解析與補充：</b>同義詞：complicated；反義詞：simple。可形容器官（complex organ）或議題（more complex than it seems）。", "n": 48}, {"en": "The workers decided to [[49|strike|s____e]] for better working conditions. The management promised to negotiate.", "zh": "工人決定罷工以爭取更好的工作條件，管理層承諾會談判。", "ans": "strike", "acc": ["strike"], "hint": "s____e", "tags": ["考點：一字多義", "詞性需求：原形動詞 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>workers decided to (s____e) for better working conditions.</code>」與中文語意可知，搭配拼字提示 <code>s____e</code>，此處應填入 <b>strike</b>（v. 罷工；打擊）。<br><b>2. 字彙解析與補充：</b>一字多義：strike 作動詞可表「罷工」（strike for better working conditions），不定詞 to 後接原形。", "n": 49}, {"en": "Poor diet and lack of exercise often [[50|lead|l____d]] to health problems in the long term. Prevention is key.", "zh": "不良的飲食習慣和缺乏運動往往會導致長期的健康問題，預防是關鍵。", "ans": "lead", "acc": ["lead"], "hint": "l____d", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>of exercise often (l____d) to health problems in</code>」與中文語意可知，搭配拼字提示 <code>l____d</code>，此處應填入 <b>lead</b>（v. 導致；引領）。<br><b>2. 字彙解析與補充：</b>固定片語：lead to + N（導致……，to 為介系詞）。三態不規則：lead - led - led。", "n": 50}, {"en": "He secured a [[51|permanent|p____t]] position at the company after years of hard work. It was a major milestone in his career.", "zh": "他在多年的努力後獲得了公司的永久職位，這是他職業生涯中的一個重要里程碑。", "ans": "permanent", "acc": ["permanent"], "hint": "p____t", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He secured a (p____t) position at the company</code>」與中文語意可知，搭配拼字提示 <code>p____t</code>，此處應填入 <b>permanent</b>（adj. 永久的；常設的）。<br><b>2. 字彙解析與補充：</b>反義詞：temporary（暫時的）。常見搭配：permanent position（正式／永久職位）、permanent damage（永久性破壞）。", "n": 51}, {"en": "His [[52|commitment|c____t]] to volunteering inspired many others. He dedicated his weekends to helping the community.", "zh": "他對志工服務的承諾激勵了許多人，他將週末奉獻給社區服務。", "ans": "commitment", "acc": ["commitment"], "hint": "c____t", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (c____t) to volunteering inspired many</code>」與中文語意可知，搭配拼字提示 <code>c____t</code>，此處應填入 <b>commitment</b>（n. 承諾；投入；奉獻）。<br><b>2. 字彙解析與補充：</b>衍生字：commit (v. 承諾；致力於)。固定搭配：commitment to + N/V-ing（對……的承諾與投入）。", "n": 52}, {"en": "He took [[53|pleasure|p____e]] in helping others achieve their goals. It brought him genuine happiness.", "zh": "他樂於幫助他人實現目標，這給他帶來了真正的快樂。", "ans": "pleasure", "acc": ["pleasure"], "hint": "p____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He took (p____e) in helping others achieve</code>」與中文語意可知，搭配拼字提示 <code>p____e</code>，此處應填入 <b>pleasure</b>（n. 快樂；樂趣）。<br><b>2. 字彙解析與補充：</b>固定片語：take pleasure in + N/V-ing（樂於做某事；從……中獲得樂趣）。衍生字：pleasant (adj. 令人愉快的)。", "n": 53}, {"en": "The contract was reviewed to ensure it was [[54|legal|l____l]] under international law. Both parties agreed to the terms.", "zh": "合約經過審查以確保符合國際法，雙方同意了條款。", "ans": "legal", "acc": ["legal"], "hint": "l____l", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>ensure it was (l____l) under international law. Both</code>」與中文語意可知，搭配拼字提示 <code>l____l</code>，此處應填入 <b>legal</b>（adj. 合法的；法律的）。<br><b>2. 字彙解析與補充：</b>反義詞：illegal（非法的）。常見搭配：legal under international law、legal requirements（法律要求）。", "n": 54}, {"en": "The [[55|operator|o____r]] of the crane carefully moved the heavy materials. The construction process went smoothly.", "zh": "吊車操作員小心地移動重型材料，施工過程進行順利。", "ans": "operator", "acc": ["operator"], "hint": "o____r", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (o____r) of the crane carefully</code>」與中文語意可知，搭配拼字提示 <code>o____r</code>，此處應填入 <b>operator</b>（n. 操作員；接線員；經營者）。<br><b>2. 字彙解析與補充：</b>衍生字：operate (v. 操作；營運)、operation (n. 營運；手術)。字尾 -or 表「人」。", "n": 55}, {"en": "The [[56|lure|l____e]] of fame can sometimes lead people to make risky decisions. Many regret their choices later.", "zh": "名聲的誘惑有時會讓人做出冒險的決定。許多人後來感到後悔。", "ans": "lure", "acc": ["lure"], "hint": "l____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (l____e) of fame can sometimes</code>」與中文語意可知，搭配拼字提示 <code>l____e</code>，此處應填入 <b>lure</b>（n. 誘惑；吸引力）。<br><b>2. 字彙解析與補充：</b>一字多詞性：作名詞常搭配 the lure of fame / easy money（名聲／快錢的誘惑）。", "n": 56}, {"en": "She [[57|deals|d____ls]] with every challenge with determination and a positive attitude.", "zh": "她以決心和積極的態度應對每個挑戰。", "ans": "deals", "acc": ["deals"], "hint": "d____ls", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She (d____ls) with every challenge with</code>」與中文語意可知，搭配拼字提示 <code>d____ls</code>，此處應填入 <b>deals</b>（v. 處理；應對（deal 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>固定片語：deal with（處理；應對）。主詞 She 為第三人稱單數，動詞加 -s。", "n": 57}, {"en": "The elderly are especially [[58|vulnerable|v____e]] during flu season and should take precautions. Vaccinations are recommended.", "zh": "老年人在流感季節特別脆弱，應該採取預防措施，建議接種疫苗。", "ans": "vulnerable", "acc": ["vulnerable"], "hint": "v____e", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>elderly are especially (v____e) during flu season and</code>」與中文語意可知，搭配拼字提示 <code>v____e</code>，此處應填入 <b>vulnerable</b>（adj. 脆弱的；易受傷害／影響的）。<br><b>2. 字彙解析與補充：</b>固定搭配：be vulnerable to...（易受……傷害／影響），如 vulnerable to economic downturns。", "n": 58}, {"en": "The teacher [[59|highlighted|h____ted]] the key points of the lesson for the exam review. Students took detailed notes.", "zh": "老師為考試複習強調了課程的重點，學生做了詳細的筆記。", "ans": "highlighted", "acc": ["highlighted"], "hint": "h____ted", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The teacher (h____ted) the key points of</code>」與中文語意可知，搭配拼字提示 <code>h____ted</code>，此處應填入 <b>highlighted</b>（v. 強調；突出（highlight 之過去式））。<br><b>2. 字彙解析與補充：</b>highlight 作動詞表「強調重點」，作名詞表「最精彩的部分／亮點」。", "n": 59}, {"en": "The villagers tried to [[60|tame|t____e]] the wild horse with patience and kindness. Eventually, it grew more docile.", "zh": "村民試圖用耐心和善良馴服那匹野馬，最終它變得溫順了。", "ans": "tame", "acc": ["tame"], "hint": "t____e", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>villagers tried to (t____e) the wild horse with</code>」與中文語意可知，搭配拼字提示 <code>t____e</code>，此處應填入 <b>tame</b>（v. 馴服（亦可作 adj. 溫順的））。<br><b>2. 字彙解析與補充：</b>不定詞 to 後接原形動詞 tame（馴服野馬），後句 docile（溫順的）為強烈語意線索。", "n": 60}, {"en": "The smuggling of rare animals is an [[61|illegal|i____l]] activity that threatens biodiversity. Authorities are cracking down on it.", "zh": "走私稀有動物是非法活動，威脅了生物多樣性，當局正在嚴厲打擊。", "ans": "illegal", "acc": ["illegal"], "hint": "i____l", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>animals is an (i____l) activity that threatens biodiversity.</code>」與中文語意可知，搭配拼字提示 <code>i____l</code>，此處應填入 <b>illegal</b>（adj. 非法的；違法的）。<br><b>2. 字彙解析與補充：</b>字首 il- 表否定（用於 l 開頭字根前），反義詞 legal（合法的）。", "n": 61}, {"en": "The judge showed [[62|mercy|m____y]] to the first-time offender. His sentence was reduced.", "zh": "法官對初犯者表示憐憫，減輕了他的刑罰。", "ans": "mercy", "acc": ["mercy"], "hint": "m____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The judge showed (m____y) to the first-time offender.</code>」與中文語意可知，搭配拼字提示 <code>m____y</code>，此處應填入 <b>mercy</b>（n. 憐憫；仁慈）。<br><b>2. 字彙解析與補充：</b>衍生字：merciless (adj. 無情的)、mercilessly (adv. 無情地)。固定搭配：show mercy to sb. / plead for mercy。", "n": 62}, {"en": "The dog’s [[63|obedience|o____e]] to commands amazed the trainer. It performed every trick flawlessly.", "zh": "狗對指令的服從讓訓練師驚訝，它完美地完成了每一個動作。", "ans": "obedience", "acc": ["obedience"], "hint": "o____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The dog’s (o____e) to commands amazed the</code>」與中文語意可知，搭配拼字提示 <code>o____e</code>，此處應填入 <b>obedience</b>（n. 服從；順從）。<br><b>2. 字彙解析與補充：</b>衍生字：obey (v. 服從)、obedient (adj. 順從的)。固定搭配：obedience to commands / orders。", "n": 63}, {"en": "The rain poured [[64|mercilessly|m____ly]] for hours, flooding the streets and causing chaos.", "zh": "雨無情地傾瀉了好幾個小時，淹沒了街道並造成混亂。", "ans": "mercilessly", "acc": ["mercilessly"], "hint": "m____ly", "tags": ["考點：副詞派生與拼字", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The rain poured (m____ly) for hours, flooding the</code>」與中文語意可知，搭配拼字提示 <code>m____ly</code>，此處應填入 <b>mercilessly</b>（adv. 無情地；殘忍地）。<br><b>2. 字彙解析與補充：</b>由形容詞 merciless + -ly 構成副詞，修飾動詞 poured（傾瀉）或 mocked（嘲笑）。", "n": 64}, {"en": "The rain ruined our picnic, and [[65|worse|____]] still, we forgot to bring umbrellas.", "zh": "雨毀了我們的野餐，更糟的是，我們忘了帶雨傘。", "ans": "worse", "acc": ["worse"], "hint": "____", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>our picnic, and (____) still, we forgot to</code>」與中文語意可知，搭配拼字提示 <code>____</code>，此處應填入 <b>worse</b>（adj./adv. 更糟的（bad/badly 之比較級））。<br><b>2. 字彙解析與補充：</b>固定插入語片語：worse still（更糟的是，同義 what's worse），用來連接更不幸的情況。", "n": 65}, {"en": "The customers [[66|demand|d____d]] better service after experiencing long delays in delivery. The company promised to improve.", "zh": "客戶在經歷長時間延遲後要求更好的服務。公司承諾會改進。", "ans": "demand", "acc": ["demand"], "hint": "d____d", "tags": ["考點：字彙語意與詞性", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The customers (d____d) better service after experiencing</code>」與中文語意可知，搭配拼字提示 <code>d____d</code>，此處應填入 <b>demand</b>（v. 要求；強烈請求）。<br><b>2. 字彙解析與補充：</b>一字多詞性：作動詞表「要求」（主詞 The customers 為複數，用原形 demand）。", "n": 66}, {"en": "The storm was [[67|merciless|m____s]] in its destruction, leaving no building untouched. Residents were devastated.", "zh": "風暴無情地摧毀了一切，沒有一棟建築倖免，居民深受打擊。", "ans": "merciless", "acc": ["merciless"], "hint": "m____s", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The storm was (m____s) in its destruction, leaving</code>」與中文語意可知，搭配拼字提示 <code>m____s</code>，此處應填入 <b>merciless</b>（adj. 無情的；殘酷的）。<br><b>2. 字彙解析與補充：</b>字根 mercy 去 y 改 i + -less（表「無」）。形容風暴或批評「毫不留情」。", "n": 67}, {"en": "Dolphins are considered highly [[68|intelligent|i____t]] animals, often displaying problem-solving skills.", "zh": "海豚被認為是高度聰明的動物，經常表現出解決問題的能力。", "ans": "intelligent", "acc": ["intelligent"], "hint": "i____t", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>are considered highly (i____t) animals, often displaying problem-solving</code>」與中文語意可知，搭配拼字提示 <code>i____t</code>，此處應填入 <b>intelligent</b>（adj. 聰明的；有智慧的）。<br><b>2. 字彙解析與補充：</b>衍生字：intelligence (n. 智慧)。常見搭配：highly intelligent animals / an intelligent response。", "n": 68}, {"en": "The promise of high salaries [[69|lures|l____es]] many young people to move to the city. However, not everyone finds success there.", "zh": "高薪的承諾吸引了許多年輕人搬到城市，但並非所有人都能成功。", "ans": "lures", "acc": ["lures"], "hint": "l____es", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>of high salaries (l____es) many young people to</code>」與中文語意可知，搭配拼字提示 <code>l____es</code>，此處應填入 <b>lures</b>（v. 吸引；引誘（lure 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>主詞 The promise 為第三人稱單數（of high salaries 為修飾語），故動詞須加 -s。", "n": 69}, {"en": "The [[70|economic|e____c]] growth of the country has improved living standards. People now have access to better opportunities.", "zh": "國家的經濟增長改善了生活水平，人們現在有更多的機會。", "ans": "economic", "acc": ["economic"], "hint": "e____c", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (e____c) growth of the country</code>」與中文語意可知，搭配拼字提示 <code>e____c</code>，此處應填入 <b>economic</b>（adj. 經濟（學）的）。<br><b>2. 字彙解析與補充：</b>易混淆比較：economic（與經濟體制／成長／危機相關）vs. economical（節儉的；經濟實惠的）。", "n": 70}, {"en": "A strong [[71|economy|e____y]] can lead to better job opportunities. However, it requires careful planning by governments.", "zh": "強勁的經濟可以帶來更好的就業機會，但需要政府謹慎規劃。", "ans": "economy", "acc": ["economy"], "hint": "e____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>A strong (e____y) can lead to better</code>」與中文語意可知，搭配拼字提示 <code>e____y</code>，此處應填入 <b>economy</b>（n. 經濟；經濟體）。<br><b>2. 字彙解析與補充：</b>衍生字：economic (adj. 經濟的)、economical (adj. 省錢的)。常見搭配：strong / global economy。", "n": 71}, {"en": "The dog was surprisingly [[72|obedient|o____t]] and followed every command its owner gave. It was well-trained.", "zh": "這隻狗出乎意料地服從，聽從主人給出的每個指令，訓練得非常好。", "ans": "obedient", "acc": ["obedient"], "hint": "o____t", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>dog was surprisingly (o____t) and followed every command</code>」與中文語意可知，搭配拼字提示 <code>o____t</code>，此處應填入 <b>obedient</b>（adj. 服從的；順從的）。<br><b>2. 字彙解析與補充：</b>衍生字：obey (v.)、obedience (n.)。連綴動詞 was / remained 後接形容詞作主詞補語。", "n": 72}, {"en": "The article [[73|highlighted|h____ted]] the importance of mental health in the workplace. It provided useful tips for employers.", "zh": "這篇文章強調了職場心理健康的重要性，並提供了實用的建議。", "ans": "highlighted", "acc": ["highlighted"], "hint": "h____ted", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The article (h____ted) the importance of mental</code>」與中文語意可知，搭配拼字提示 <code>h____ted</code>，此處應填入 <b>highlighted</b>（v. 強調；突出（highlight 之過去式））。<br><b>2. 字彙解析與補充：</b>highlight 作動詞表「強調重點」，作名詞表「最精彩的部分／亮點」。", "n": 73}, {"en": "Running a marathon completely [[74|exhausted|e____ted]] him. He needed several days to recover.", "zh": "跑馬拉松讓他徹底筋疲力盡，他需要幾天時間恢復。", "ans": "exhausted", "acc": ["exhausted"], "hint": "e____ted", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>a marathon completely (e____ted) him. He needed several</code>」與中文語意可知，搭配拼字提示 <code>e____ted</code>，此處應填入 <b>exhausted</b>（v. 使筋疲力盡；耗盡（exhaust 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：exhaustion (n. 筋疲力盡)。注意雙義：exhaust sb.（使某人精疲力竭）與 exhaust resources（耗盡資源）。", "n": 74}, {"en": "The [[75|operation|o____n]] of the new subway line improved traffic in the city. Commuters were pleased with the changes.", "zh": "新地鐵線的營運改善了城市的交通，通勤者對此變化感到滿意。", "ans": "operation", "acc": ["operation"], "hint": "o____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (o____n) of the new subway</code>」與中文語意可知，搭配拼字提示 <code>o____n</code>，此處應填入 <b>operation</b>（n. 營運；操作；運作；手術）。<br><b>2. 字彙解析與補充：</b>衍生字：operate (v.)、operator (n.)。可指地鐵「營運」或精密團隊「操作／行動」。", "n": 75}, {"en": "The manager [[76|abused|a____ed]] his authority by making unreasonable demands. The staff decided to report him.", "zh": "經理濫用他的權力，提出不合理的要求，員工決定舉報他。", "ans": "abused", "acc": ["abused"], "hint": "a____ed", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The manager (a____ed) his authority by making</code>」與中文語意可知，搭配拼字提示 <code>a____ed</code>，此處應填入 <b>abused</b>（v. 濫用；虐待（abuse 之過去式））。<br><b>2. 字彙解析與補充：</b>常見搭配：abuse one's authority / power（濫用職權）。注意作名詞與動詞發音差異：v. /z/，n. /s/。", "n": 76}, {"en": "After hiking for hours, she felt [[77|exhaustion|e____n]] and needed a break. The trail was more challenging than she had expected.", "zh": "經過數小時的徒步旅行後，她感到筋疲力盡，需要休息，這條路比她預期的更具挑戰性。", "ans": "exhaustion", "acc": ["exhaustion"], "hint": "e____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>hours, she felt (e____n) and needed a break.</code>」與中文語意可知，搭配拼字提示 <code>e____n</code>，此處應填入 <b>exhaustion</b>（n. 筋疲力盡；極度疲憊）。<br><b>2. 字彙解析與補充：</b>衍生字：exhaust (v.)、exhausted (adj. 疲憊的)、exhausting (adj. 令人疲憊的)。動詞 felt 後或冠詞 The 後接名詞。", "n": 77}, {"en": "The rising [[78|demand|d____d]] for electric cars is reshaping the automotive industry. Manufacturers are adjusting quickly.", "zh": "對電動車日益增長的需求正在重塑汽車產業，製造商正在迅速調整。", "ans": "demand", "acc": ["demand"], "hint": "d____d", "tags": ["考點：字彙語意與搭配", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The rising (d____d) for electric cars is</code>」與中文語意可知，搭配拼字提示 <code>d____d</code>，此處應填入 <b>demand</b>（n. 需求；要求）。<br><b>2. 字彙解析與補充：</b>一字多詞性：作名詞固定搭配 demand for...（對……的需求／要求）。", "n": 78}, {"en": "The emergency supplies were [[79|adequate|a____e]] for the entire group to survive the harsh winter. Everyone stayed safe.", "zh": "緊急物資足夠整個團隊度過嚴冬，所有人都保持安全。", "ans": "adequate", "acc": ["adequate"], "hint": "a____e", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>emergency supplies were (a____e) for the entire group</code>」與中文語意可知，搭配拼字提示 <code>a____e</code>，此處應填入 <b>adequate</b>（adj. 足夠的；充分的）。<br><b>2. 字彙解析與補充：</b>同義詞：sufficient、enough；反義詞：inadequate（不足的）。常用於物資或資源是否充足。", "n": 79}, {"en": "The dictator's reign was marked by [[80|brutal|b____l]] violence and oppression. Many suffered under his rule.", "zh": "獨裁者的統治以殘酷的暴力和壓迫為特徵，許多人在他的統治下受苦。", "ans": "brutal", "acc": ["brutal"], "hint": "b____l", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>was marked by (b____l) violence and oppression. Many</code>」與中文語意可知，搭配拼字提示 <code>b____l</code>，此處應填入 <b>brutal</b>（adj. 殘酷的；野蠻的；嚴酷的）。<br><b>2. 字彙解析與補充：</b>衍生字：brutality (n. 殘暴)。可形容暴力統治（brutal violence），也可形容極端嚴酷的競賽。", "n": 80}, {"en": "Choosing an [[81|economical|e____l]] car saved her money on fuel expenses. It was a practical decision.", "zh": "選擇一輛經濟型汽車讓她在燃料費用上省了錢，這是個實際的決定。", "ans": "economical", "acc": ["economical"], "hint": "e____l", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Choosing an (e____l) car saved her money</code>」與中文語意可知，搭配拼字提示 <code>e____l</code>，此處應填入 <b>economical</b>（adj. 經濟實惠的；節省的）。<br><b>2. 字彙解析與補充：</b>易混淆比較：economical（省錢／省油的，如 economical car / lifestyle）vs. economic（經濟的）。", "n": 81}]}, {"gid": "l9", "title": "Part 3：Lesson 9 文意字彙（依課次排列）", "nav": "Lesson 9 (82–123)", "startQ": 82, "endQ": 123, "items": [{"en": "A large [[82|throng|t____g]] gathered outside the concert hall, waiting for the doors to open. They were all eager to see their favorite band perform live.", "zh": "一大群人聚集在音樂會廳外，等待大門開放。他們都迫不及待想看到自己喜愛的樂隊現場演出。", "ans": "throng", "acc": ["throng"], "hint": "t____g", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>A large (t____g) gathered outside the concert</code>」與中文語意可知，搭配拼字提示 <code>t____g</code>，此處應填入 <b>throng</b>（n. 一大群人；人群）。<br><b>2. 字彙解析與補充：</b>同義詞：crowd。常見搭配：a large throng / a throng of shoppers（一大群購物者）。", "n": 82}, {"en": "The town is proud of its rich [[83|heritage|h____e]], with buildings and traditions that date back hundreds of years. They work hard to preserve their history.", "zh": "小鎮為其豐富的文化遺產感到驕傲，擁有數百年的歷史建築和傳統。他們努力保護自己的歷史。", "ans": "heritage", "acc": ["heritage"], "hint": "h____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>of its rich (h____e) , with buildings and</code>」與中文語意可知，搭配拼字提示 <code>h____e</code>，此處應填入 <b>heritage</b>（n. 文化遺產；傳統）。<br><b>2. 字彙解析與補充：</b>常見搭配：cultural heritage（文化遺產）、rich heritage（豐富的文化遺產）。", "n": 83}, {"en": "He [[84|cast|c____t]] a fishing line into the river and waited patiently. After a while, he caught a big fish.", "zh": "他把魚線拋進河裡並耐心等待。不久之後，他釣到了一條大魚。", "ans": "cast", "acc": ["cast"], "hint": "c____t", "tags": ["考點：不規則動詞三態", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (c____t) a fishing line into</code>」與中文語意可知，搭配拼字提示 <code>c____t</code>，此處應填入 <b>cast</b>（v. 拋；投；撒（cast 之過去式））。<br><b>2. 字彙解析與補充：</b>三態同形不規則動詞：cast - cast - cast！常見搭配：cast a fishing line / net（拋釣線／撒網）。", "n": 84}, {"en": "They [[85|set out|s____ ____]] on their journey early in the morning, eager to explore the world and experience new things.", "zh": "他們一大早就出發旅行，渴望探索世界並體驗新事物。", "ans": "set out", "acc": ["set out"], "hint": "s____ ____", "tags": ["考點：固定片語", "詞性需求：動詞片語 (v. phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>They (s____ ____) on their journey early</code>」與中文語意可知，搭配拼字提示 <code>s____ ____</code>，此處應填入 <b>set out</b>（v. phr. 出發；動身（set 過去式同形））。<br><b>2. 字彙解析與補充：</b>固定片語：set out on a journey（踏上旅程）。三態同形：set - set - set。", "n": 85}, {"en": "He [[86|knelt|k____t]] down to tie his shoes, making sure they were snug and secure.", "zh": "他跪下來綁鞋帶，確保鞋帶綁得緊實又牢固。", "ans": "knelt", "acc": ["knelt"], "hint": "k____t", "tags": ["考點：不規則動詞三態", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He (k____t) down to tie his</code>」與中文語意可知，搭配拼字提示 <code>k____t</code>，此處應填入 <b>knelt</b>（v. 跪下（kneel 之過去式））。<br><b>2. 字彙解析與補充：</b>不規則動詞變化：kneel - knelt - knelt（字首 k 不發音）。常見搭配：kneel down（跪下）。", "n": 86}, {"en": "His [[87|belief|b____f]] in justice motivated him to become a lawyer. It gave him the courage to stand up for others.", "zh": "他對正義的信念促使他成為律師。這給了他為他人發聲的勇氣。", "ans": "belief", "acc": ["belief"], "hint": "b____f", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>His (b____f) in justice motivated him</code>」與中文語意可知，搭配拼字提示 <code>b____f</code>，此處應填入 <b>belief</b>（n. 信念；信仰）。<br><b>2. 字彙解析與補充：</b>衍生字：believe (v. 相信)。常見搭配：belief in justice（對正義的信念）、hold a strong belief that...（堅信……）。", "n": 87}, {"en": "He spoke [[88|enthusiastically|e____y]] about his new book. His excitement was infectious, and the audience eagerly listened.", "zh": "他熱情地談論他的書。他的興奮情緒很具感染力，觀眾們也興奮地聆聽。", "ans": "enthusiastically", "acc": ["enthusiastically"], "hint": "e____y", "tags": ["考點：副詞派生與拼字", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>He spoke (e____y) about his new book.</code>」與中文語意可知，搭配拼字提示 <code>e____y</code>，此處應填入 <b>enthusiastically</b>（adv. 熱情地；熱烈地）。<br><b>2. 字彙解析與補充：</b>衍生字：enthusiasm (n.)、enthusiastic (adj.)。修飾動詞 spoke / worked，須用副詞形式。", "n": 88}, {"en": "His story about catching a fish was pure [[89|exaggeration|e____n]]. The fish he claimed to catch was impossible to be that big.", "zh": "他講的捕魚故事完全是誇張。他所說的魚不可能那麼大。", "ans": "exaggeration", "acc": ["exaggeration"], "hint": "e____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>fish was pure (e____n) . The fish he</code>」與中文語意可知，搭配拼字提示 <code>e____n</code>，此處應填入 <b>exaggeration</b>（n. 誇張；誇大其詞）。<br><b>2. 字彙解析與補充：</b>衍生字：exaggerate (v. 誇大)。形容詞 pure 或冠詞 an 後須接名詞。", "n": 89}, {"en": "Finding suitable [[90|accommodation|a____n]] in the city center can be expensive. It’s best to book early.", "zh": "在市中心尋找合適的住宿可能會很昂貴。最好提前預訂。", "ans": "accommodation", "acc": ["accommodation"], "hint": "a____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Finding suitable (a____n) in the city center</code>」與中文語意可知，搭配拼字提示 <code>a____n</code>，此處應填入 <b>accommodation</b>（n. 住宿；住處）。<br><b>2. 字彙解析與補充：</b>衍生字：accommodate (v. 容納；提供住宿)。拼字重點：雙 c 雙 m（a-c-c-o-m-m-o-d-a-t-i-o-n）。", "n": 90}, {"en": "She is [[91|looking|l____king]] to expand her business into new markets. It’s a bold move.", "zh": "她正期待將業務擴展到新的市場。這是一個大膽的舉動。", "ans": "looking", "acc": ["looking"], "hint": "l____king", "tags": ["考點：固定片語", "詞性需求：動詞片語 (v. phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She is (l____king) to expand her business</code>」與中文語意可知，搭配拼字提示 <code>l____king</code>，此處應填入 <b>looking</b>（v. phr. 打算；尋求（be looking to + V））。<br><b>2. 字彙解析與補充：</b>固定片語：be looking to + 原形動詞（正打算／正尋求做某事），be 動詞 is / are 後接現在分詞 looking。", "n": 91}, {"en": "She tends to [[92|exaggerate|e____e]] when describing her vacation. What she calls \"a small adventure\" was actually a week at a luxury resort.", "zh": "她在描述度假時往往會誇大其詞。她所謂的“小冒險”其實是住在豪華度假村的一周。", "ans": "exaggerate", "acc": ["exaggerate"], "hint": "e____e", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She tends to (e____e) when describing her vacation.</code>」與中文語意可知，搭配拼字提示 <code>e____e</code>，此處應填入 <b>exaggerate</b>（v. 誇大；誇張）。<br><b>2. 字彙解析與補充：</b>衍生字：exaggeration (n. 誇張)。不定詞 to 或祈使句助動詞 Don't 後接原形動詞。", "n": 92}, {"en": "The birth of her baby was a [[93|blessing|b____g]] to the family. They celebrated the joyful event with friends and neighbors.", "zh": "她的孩子出生對全家來說是一個祝福。他們與朋友和鄰居一起慶祝。", "ans": "blessing", "acc": ["blessing"], "hint": "b____g", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>baby was a (b____g) to the family. They</code>」與中文語意可知，搭配拼字提示 <code>b____g</code>，此處應填入 <b>blessing</b>（n. 祝福；幸事）。<br><b>2. 字彙解析與補充：</b>衍生字：bless (v. 祝福)。冠詞 a 後接單數名詞，常見語境：a blessing to the family / a blessing in disguise。", "n": 93}, {"en": "She was [[94|enthusiastic|e____c]] about her promotion at work. It was a long-awaited achievement that made her feel proud.", "zh": "她對工作上的晉升感到非常熱情。這是她期待已久的成就，讓她感到自豪。", "ans": "enthusiastic", "acc": ["enthusiastic"], "hint": "e____c", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>She was (e____c) about her promotion at</code>」與中文語意可知，搭配拼字提示 <code>e____c</code>，此處應填入 <b>enthusiastic</b>（adj. 熱情的；熱衷的）。<br><b>2. 字彙解析與補充：</b>固定搭配：be enthusiastic about...（對……充滿熱情）。be 動詞 was 後接形容詞作補語。", "n": 94}, {"en": "Her [[95|enthusiasm|e____m]] for painting is evident in every brushstroke. She pours her heart into each canvas.", "zh": "她對繪畫的熱情在每一筆畫中都表現得很明顯。她把心思投入到每一幅畫作中。", "ans": "enthusiasm", "acc": ["enthusiasm"], "hint": "e____m", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>Her (e____m) for painting is evident</code>」與中文語意可知，搭配拼字提示 <code>e____m</code>，此處應填入 <b>enthusiasm</b>（n. 熱情；熱忱）。<br><b>2. 字彙解析與補充：</b>衍生字：enthusiastic (adj.)。所有格 Her / children's 後接名詞，搭配介系詞 for（enthusiasm for...）。", "n": 95}, {"en": "The villagers asked the priest to [[96|bless|b____s]] their new homes. They believed it would bring them good fortune.", "zh": "村民請牧師祝福他們的新家。他們相信這會帶來好運。", "ans": "bless", "acc": ["bless"], "hint": "b____s", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>the priest to (b____s) their new homes. They</code>」與中文語意可知，搭配拼字提示 <code>b____s</code>，此處應填入 <b>bless</b>（v. 祝福；保佑）。<br><b>2. 字彙解析與補充：</b>衍生字：blessing (n. 祝福)。ask sb. to + 原形動詞，故填 bless。", "n": 96}, {"en": "The family gathered every year to perform a [[97|ritual|r____l]] in honor of their ancestors, keeping the tradition alive.", "zh": "每年家人會聚在一起進行祭祀儀式，以紀念他們的祖先，讓傳統得以延續。", "ans": "ritual", "acc": ["ritual"], "hint": "r____l", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>to perform a (r____l) in honor of their</code>」與中文語意可知，搭配拼字提示 <code>r____l</code>，此處應填入 <b>ritual</b>（n. 儀式；典禮；慣例）。<br><b>2. 字彙解析與補充：</b>常見搭配：perform a ritual（舉行儀式）、morning ritual（晨間儀式）。", "n": 97}, {"en": "The loud noise seemed to [[98|pierce|p____e]] through the silence, startling everyone in the room.", "zh": "那聲音像刺破沉默一樣響亮，把房間裡的每個人都嚇了一跳。", "ans": "pierce", "acc": ["pierce"], "hint": "p____e", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>noise seemed to (p____e) through the silence, startling</code>」與中文語意可知，搭配拼字提示 <code>p____e</code>，此處應填入 <b>pierce</b>（v. 刺穿；劃破（寂靜））。<br><b>2. 字彙解析與補充：</b>常見搭配：pierce through the silence（劃破寂靜）。seem to 後接原形動詞。", "n": 98}, {"en": "The committee [[99|designates|d____es]] this area as a wildlife sanctuary. It aims to protect endangered species.", "zh": "委員會指定該地區為野生動物保護區。其目的是保護瀕危物種。", "ans": "designates", "acc": ["designates"], "hint": "d____es", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The committee (d____es) this area as a</code>」與中文語意可知，搭配拼字提示 <code>d____es</code>，此處應填入 <b>designates</b>（v. 指定；指派（designate 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>固定搭配：designate A as B（指定 A 為 B）。主詞 The committee 視為單數，動詞加 -s。", "n": 99}, {"en": "The [[100|religious|r____s]] leader gave a sermon about forgiveness and compassion, urging everyone to live with kindness.", "zh": "宗教領袖講了關於寬恕和同情的講道，呼籲每個人都要以善良為本。", "ans": "religious", "acc": ["religious"], "hint": "r____s", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (r____s) leader gave a sermon</code>」與中文語意可知，搭配拼字提示 <code>r____s</code>，此處應填入 <b>religious</b>（adj. 宗教的；虔誠的）。<br><b>2. 字彙解析與補充：</b>衍生字：religion (n. 宗教)。修飾名詞 leader / lifestyle，須用形容詞。", "n": 100}, {"en": "The [[101|religion|r____n]] of the community is based on deep spiritual values and practices that have been passed down for generations.", "zh": "社區的宗教建立在深厚的精神價值觀和傳承多代的信仰實踐上。", "ans": "religion", "acc": ["religion"], "hint": "r____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (r____n) of the community is</code>」與中文語意可知，搭配拼字提示 <code>r____n</code>，此處應填入 <b>religion</b>（n. 宗教；信仰）。<br><b>2. 字彙解析與補充：</b>衍生字：religious (adj. 宗教的)。定冠詞 The 後接名詞，表該社區的宗教信仰。", "n": 101}, {"en": "The children ran across the [[102|pavement|p____t]], laughing and playing tag. The street was bustling with people walking to and from work.", "zh": "孩子們在街道上跑來跑去，邊笑邊玩捉迷藏。街道上人來人往，大家都在上班和下班。", "ans": "pavement", "acc": ["pavement"], "hint": "p____t", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>ran across the (p____t) , laughing and playing</code>」與中文語意可知，搭配拼字提示 <code>p____t</code>，此處應填入 <b>pavement</b>（n. 路面；人行道）。<br><b>2. 字彙解析與補充：</b>英式英文常指「人行道」（美式 sidewalk），亦泛指鋪設好的「路面」。", "n": 102}, {"en": "The repairs will take several days, but in the [[103|meantime|m____e]], you can use the other room for meetings. It’s not as spacious, but it will work.", "zh": "修理工作需要幾天時間，但在此期間，你可以使用另一間房間開會。雖然沒有那麼寬敞，但還能應急。", "ans": "meantime", "acc": ["meantime"], "hint": "m____e", "tags": ["考點：固定片語", "詞性需求：名詞／固定片語 (phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>but in the (m____e) , you can use</code>」與中文語意可知，搭配拼字提示 <code>m____e</code>，此處應填入 <b>meantime</b>（n. 同時；其間）。<br><b>2. 字彙解析與補充：</b>固定片語：in the meantime（在此期間；與此同時，同義 meanwhile）。", "n": 103}, {"en": "The family was at the airport to [[104|send off|s____ ____]] their relatives who were leaving for a long trip abroad. They wished them a safe journey.", "zh": "家人們在機場送別即將出國長途旅行的親戚，並祝他們一路平安。", "ans": "send off", "acc": ["send off", "send…off", "send...off"], "hint": "s____ ____", "tags": ["考點：固定片語", "詞性需求：動詞片語 (v. phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>the airport to (s____ ____) their relatives who were</code>」與中文語意可知，搭配拼字提示 <code>s____ ____</code>，此處應填入 <b>send off</b>（v. phr. 送別；為……送行）。（原稿作 send…off；本句不定詞 to 後接原形，故填 <b>send off</b>。）<br><b>2. 字彙解析與補充：</b>固定片語：send sb. off / send off sb.（為某人送行）。", "n": 104}, {"en": "The fireworks [[105|exploded|e____ded]] in a burst of color and sound. It was an impressive display that lit up the entire sky.", "zh": "煙火綻放出色彩和聲音的爆炸。這是一場令人印象深刻的表演，照亮了整個天空。", "ans": "exploded", "acc": ["exploded"], "hint": "e____ded", "tags": ["考點：動詞時態與拼字", "詞性需求：動詞過去式 (v.-ed)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The fireworks (e____ded) in a burst of</code>」與中文語意可知，搭配拼字提示 <code>e____ded</code>，此處應填入 <b>exploded</b>（v. 爆炸；綻放（explode 之過去式））。<br><b>2. 字彙解析與補充：</b>衍生字：explosion (n. 爆炸)、explosive (adj. 易爆的)。描述過去事件須用過去式 exploded。", "n": 105}, {"en": "[[106|undoubtedly|U____y]], this is one of the best movies I have ever seen. The storyline was unique, and the acting was incredible.", "zh": "毫無疑問，這是我看過的最棒的電影之一。故事情節獨特，演技出色。", "ans": "undoubtedly", "acc": ["undoubtedly"], "hint": "U____y", "tags": ["考點：副詞修飾與轉折", "詞性需求：副詞 (adv.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>(U____y) , this is one</code>」與中文語意可知，搭配拼字提示 <code>U____y</code>，此處應填入 <b>undoubtedly</b>（adv. 毫無疑問地；無疑地）。<br><b>2. 字彙解析與補充：</b>字根 un-（不）+ doubt（懷疑）+ -ed + -ly。可置於句首修飾全句，或置於 be 動詞後加強語氣。", "n": 106}, {"en": "The country is known for its warm [[107|hospitality|h____y]]. Visitors are always welcomed with open arms and treated like family.", "zh": "這個國家以其熱情好客而聞名。遊客總是受到熱情的接待，像對待家人一樣對待。", "ans": "hospitality", "acc": ["hospitality"], "hint": "h____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>for its warm (h____y) . Visitors are always</code>」與中文語意可知，搭配拼字提示 <code>h____y</code>，此處應填入 <b>hospitality</b>（n. 好客；熱情款待）。<br><b>2. 字彙解析與補充：</b>衍生字：hospitable (adj. 好客的)。注意勿與 hospital（醫院）混淆！", "n": 107}, {"en": "The charity’s goal is to promote [[108|humanity|h____y]] by helping those in need, regardless of their background or beliefs.", "zh": "這個慈善機構的目標是促進人道主義，幫助有需要的人，無論他們的背景或信仰如何。", "ans": "humanity", "acc": ["humanity"], "hint": "h____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>is to promote (h____y) by helping those in</code>」與中文語意可知，搭配拼字提示 <code>h____y</code>，此處應填入 <b>humanity</b>（n. 人道精神；人性；人類）。<br><b>2. 字彙解析與補充：</b>衍生字：human (n./adj.)。常見搭配：promote humanity（弘揚人道精神）、acts of humanity（人道義舉）。", "n": 108}, {"en": "The family was incredibly [[109|hospitable|h____e]] to the visitors, offering them drinks and snacks as soon as they arrived. They made sure everyone felt at home.", "zh": "這家人對來訪者非常好客，客人一到就提供飲品和小吃。他們確保每個人都感到賓至如歸。", "ans": "hospitable", "acc": ["hospitable"], "hint": "h____e", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>family was incredibly (h____e) to the visitors, offering</code>」與中文語意可知，搭配拼字提示 <code>h____e</code>，此處應填入 <b>hospitable</b>（adj. 好客的；殷勤的）。<br><b>2. 字彙解析與補充：</b>衍生字：hospitality (n. 好客)。固定搭配：be hospitable to sb.（對某人很好客）。", "n": 109}, {"en": "The hotel can [[110|accommodate|a____e]] up to 300 guests during peak seasons. It’s a popular choice for tourists.", "zh": "這家飯店在旺季可以容納多達300位客人。它是遊客的熱門選擇。", "ans": "accommodate", "acc": ["accommodate"], "hint": "a____e", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The hotel can (a____e) up to 300 guests</code>」與中文語意可知，搭配拼字提示 <code>a____e</code>，此處應填入 <b>accommodate</b>（v. 容納；提供住宿）。<br><b>2. 字彙解析與補充：</b>衍生字：accommodation (n. 住宿)。拼字重點：雙 c 雙 m。情態助動詞 can 或 be able to 後接原形動詞。", "n": 110}, {"en": "The colors of the painting began to [[111|fade|f____e]] after many years in the sun. It was once vibrant, but now it looks dull.", "zh": "這幅畫的顏色在陽光下經過多年後開始褪色。曾經很生動，但現在看起來黯淡。", "ans": "fade", "acc": ["fade"], "hint": "f____e", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>painting began to (f____e) after many years in</code>」與中文語意可知，搭配拼字提示 <code>f____e</code>，此處應填入 <b>fade</b>（v. 褪色；逐漸消失）。<br><b>2. 字彙解析與補充：</b>begin to 後接原形動詞 fade（顏色褪色）。", "n": 111}, {"en": "The museum displays all [[112|manner|m____r]] of artifacts from ancient civilizations. Each piece tells a story.", "zh": "博物館展示了各種來自古代文明的文物。每件文物都講述了一個故事。", "ans": "manner", "acc": ["manner"], "hint": "m____r", "tags": ["考點：固定片語", "詞性需求：名詞／固定片語 (phr.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>museum displays all (m____r) of artifacts from ancient</code>」與中文語意可知，搭配拼字提示 <code>m____r</code>，此處應填入 <b>manner</b>（n. 種類；方式）。<br><b>2. 字彙解析與補充：</b>固定片語：all manner of + 複數名詞（各式各樣的……，等同 all kinds of）。", "n": 112}, {"en": "The [[113|pilgrimage|p____e]] to the ancient temple was an important spiritual event for many people. They believed that visiting the site would bring blessings.", "zh": "朝聖之旅對許多人來說是一次重要的精神事件。他們相信拜訪這個地方會帶來祝福。", "ans": "pilgrimage", "acc": ["pilgrimage"], "hint": "p____e", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (p____e) to the ancient temple</code>」與中文語意可知，搭配拼字提示 <code>p____e</code>，此處應填入 <b>pilgrimage</b>（n. 朝聖之旅）。<br><b>2. 字彙解析與補充：</b>衍生字：pilgrim (n. 朝聖者)。固定搭配：go on a pilgrimage to...（前往……朝聖）。", "n": 113}, {"en": "The [[114|pilgrim|p____m]] traveled for weeks to reach the holy city, where they would offer prayers and sacrifices. Their journey was long, but full of devotion.", "zh": "朝聖者跋涉了幾週，終於抵達聖城，他們在那裡祈禱和獻祭。他們的旅程漫長，但充滿了虔誠。", "ans": "pilgrim", "acc": ["pilgrim"], "hint": "p____m", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (p____m) traveled for weeks to</code>」與中文語意可知，搭配拼字提示 <code>p____m</code>，此處應填入 <b>pilgrim</b>（n. 朝聖者）。<br><b>2. 字彙解析與補充：</b>衍生字：pilgrimage (n. 朝聖之旅)。指踏上宗教聖地旅程的「人」。", "n": 114}, {"en": "The new sports [[115|facilities|f____ies]] include a gym, swimming pool, and tennis courts. They are open to the public every day.", "zh": "新的運動設施包括健身房、游泳池和網球場。它們每天對外開放。", "ans": "facilities", "acc": ["facilities"], "hint": "f____ies", "tags": ["考點：名詞單複數與語意", "詞性需求：複數名詞 (n. pl.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The new sports (f____ies) include a gym, swimming</code>」與中文語意可知，搭配拼字提示 <code>f____ies</code>，此處應填入 <b>facilities</b>（n. 設施；設備（常用複數））。<br><b>2. 字彙解析與補充：</b>衍生字：facility (n. 單數設施)。後文列舉多項設施設備，故用複數 facilities。", "n": 115}, {"en": "The new leader worked hard to [[116|unify|u____y]] the divided country, striving to bring together people from different regions and backgrounds.", "zh": "新領導人努力使分裂的國家團結起來，力求將來自不同地區和背景的人們凝聚在一起。", "ans": "unify", "acc": ["unify"], "hint": "u____y", "tags": ["考點：字彙語意與搭配", "詞性需求：動詞原形 (v.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>worked hard to (u____y) the divided country, striving</code>」與中文語意可知，搭配拼字提示 <code>u____y</code>，此處應填入 <b>unify</b>（v. 使統一；使團結）。<br><b>2. 字彙解析與補充：</b>字根 uni-（單一）+ -fy（使……化）。不定詞 to 後接原形動詞，與後文 bring together 呼應。", "n": 116}, {"en": "The [[117|authorities|a____ies]] are investigating the cause of the accident. They hope to find answers soon.", "zh": "當局正在調查事故原因。他們希望很快能找到答案。", "ans": "authorities", "acc": ["authorities"], "hint": "a____ies", "tags": ["考點：名詞單複數與語意", "詞性需求：複數名詞 (n. pl.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (a____ies) are investigating the cause</code>」與中文語意可知，搭配拼字提示 <code>a____ies</code>，此處應填入 <b>authorities</b>（n. 當局；官方機構（常用複數））。<br><b>2. 字彙解析與補充：</b>單數 authority 表「權威／權力」，複數 the authorities 專指「政府當局／有關單位」。", "n": 117}, {"en": "After years of hard work, she [[118|emerges|e____es]] as a leader in her field. Her efforts finally paid off.", "zh": "經過多年的努力，她成為該領域的領導者。她的努力終於得到了回報。", "ans": "emerges", "acc": ["emerges"], "hint": "e____es", "tags": ["考點：主詞動詞一致", "詞性需求：第三人稱單數動詞 (v.-s)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>hard work, she (e____es) as a leader in</code>」與中文語意可知，搭配拼字提示 <code>e____es</code>，此處應填入 <b>emerges</b>（v. 浮現；嶄露頭角（emerge 之第三人稱單數現在式））。<br><b>2. 字彙解析與補充：</b>常見搭配：emerge as...（以……身分嶄露頭角）、emerge from...（從……浮現）。主詞為單數，動詞加 -s。", "n": 118}, {"en": "The [[119|cast|c____t]] of the play worked hard to memorize their lines. Their teamwork made the performance a great success.", "zh": "該劇的演員努力記住台詞。他們的團隊合作使表演大獲成功。", "ans": "cast", "acc": ["cast"], "hint": "c____t", "tags": ["考點：一字多義", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (c____t) of the play worked</code>」與中文語意可知，搭配拼字提示 <code>c____t</code>，此處應填入 <b>cast</b>（n. 全體演員；演員陣容）。<br><b>2. 字彙解析與補充：</b>一字多義：the cast of the play（該劇全體演員），亦可指「石膏」。", "n": 119}, {"en": "The substance in the laboratory was highly [[120|explosive|e____ve]], and the researchers had to follow strict safety protocols.", "zh": "實驗室中的物質是高爆炸性的，研究人員必須遵循嚴格的安全規範。", "ans": "explosive", "acc": ["explosive"], "hint": "e____ve", "tags": ["考點：形容詞派生與語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>laboratory was highly (e____ve) , and the researchers</code>」與中文語意可知，搭配拼字提示 <code>e____ve</code>，此處應填入 <b>explosive</b>（adj. 具爆炸性的；一觸即發的）。<br><b>2. 字彙解析與補充：</b>衍生字：explode (v.)、explosion (n.)。可指物質「高爆炸性」，也可引申為局勢「一觸即發」。", "n": 120}, {"en": "The doctor gave an [[121|exact|e____t]] diagnosis based on the test results. He was confident in his assessment.", "zh": "醫生根據檢查結果給出了精確的診斷。他對自己的評估充滿信心。", "ans": "exact", "acc": ["exact"], "hint": "e____t", "tags": ["考點：字彙語意", "詞性需求：形容詞 (adj.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>doctor gave an (e____t) diagnosis based on the</code>」與中文語意可知，搭配拼字提示 <code>e____t</code>，此處應填入 <b>exact</b>（adj. 精確的；確切的）。<br><b>2. 字彙解析與補充：</b>衍生字：exactly (adv. 確切地)。常見搭配：exact diagnosis（精確診斷）、exact page number（確切頁碼）。", "n": 121}, {"en": "The hospital has state-of-the-art [[122|facility|f____y]] to treat all kinds of injuries. The doctors use the latest technology to ensure the best care.", "zh": "醫院擁有最先進的設施來治療各種傷害。醫生們使用最新的技術來確保最佳的照顧。", "ans": "facility", "acc": ["facility"], "hint": "f____y", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>hospital has state-of-the-art (f____y) to treat all kinds</code>」與中文語意可知，搭配拼字提示 <code>f____y</code>，此處應填入 <b>facility</b>（n. 設施；場所（單數））。<br><b>2. 字彙解析與補充：</b>常見搭配：state-of-the-art facility（最先進的設施）、office facility（辦公設施）。", "n": 122}, {"en": "The [[123|explosion|e____n]] rocked the city, leaving buildings damaged and streets covered in debris. Emergency teams rushed to the site.", "zh": "爆炸震撼了整個城市，留下了受損的建築和滿地的碎片。緊急救援隊趕到現場。", "ans": "explosion", "acc": ["explosion"], "hint": "e____n", "tags": ["考點：字彙語意與詞性", "詞性需求：名詞 (n.)"], "clue": "<b>1. 句構與語境線索：</b>由空格前後文「<code>The (e____n) rocked the city, leaving</code>」與中文語意可知，搭配拼字提示 <code>e____n</code>，此處應填入 <b>explosion</b>（n. 爆炸；爆炸聲）。<br><b>2. 字彙解析與補充：</b>衍生字：explode (v.)、explosive (adj.)。定冠詞 The 後接名詞作主詞。", "n": 123}]}];
+const ALL_GROUPS = SECTIONS.map(s => ({ gid: s.gid, title: s.title, startQ: s.startQ, endQ: s.endQ, ptsPerQ: 1 }));
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, wrongAll = [], blankAll = [];
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.startQ, g.endQ, g.ptsPerQ);
+    for (let n = g.startQ; n <= g.endQ; n++) {
+      totalQ++;
+      const st = document.getElementById('st' + n);
+      if (st && st.classList.contains('st-ok')) totalOk++;
+      else if (st && st.classList.contains('st-no')) wrongAll.push(n);
+      else blankAll.push(n);
+    }
+  });
+  const pct = totalQ ? Math.round((totalOk / totalQ) * 1000) / 10 : 0;
+  const resEl = document.getElementById('gres-all');
+  let html = '<div><b>🏆 全卷批改結果：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題（正確率 <b style="color:var(--acc);font-size:1.15rem;">' + pct + '%</b>）' + (totalOk === totalQ ? ' 🎉 滿分通關！' : '') + '</div>';
+  if (wrongAll.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>答錯題號（共 ' + wrongAll.length + ' 題）：</b>' + wrongAll.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (blankAll.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>未作答題號（共 ' + blankAll.length + ' 題）：</b>' + blankAll.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.startQ, g.endQ));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+(function renderAll() {
+  const nav = document.getElementById('nav');
+  let html = '';
+
+  SECTIONS.forEach(sec => {
+    const a = document.createElement('a');
+    a.href = '#sec-' + sec.gid;
+    a.textContent = sec.nav;
+    nav.appendChild(a);
+
+    html += '<h2 id="sec-' + sec.gid + '">' + sec.title + '（第 ' + sec.startQ + '–' + sec.endQ + ' 題）</h2>';
+
+    sec.items.forEach(it => {
+      SENT[it.n] = [it.en, it.zh];
+      Q_ACCEPTED[it.n] = it.acc;
+      const inputHtml =
+        '<div class="vocab-input-wrap">' +
+          '<input type="text" class="vocab-input" id="inp-' + it.n + '" data-q="' + it.n + '" placeholder="請輸入完整單字或片語（提示：' + it.hint + '）" autocomplete="off" spellcheck="false" onkeydown="onVocabKey(event,' + it.n + ')">' +
+          '<button type="button" class="btn-check-one" onclick="checkOne(' + it.n + ')">對這題答案</button>' +
+        '</div>';
+      html += card(it.n, it.tags, it.ans, stem(it.n) + inputHtml + clue(it.clue));
+    });
+
+    html += groupGradeBox(sec.gid, sec.title, sec.startQ, sec.endQ, 1);
+  });
+
+  const allLink = document.createElement('a');
+  allLink.href = '#gbox-all';
+  allLink.textContent = '🏆 全卷總批改';
+  nav.appendChild(allLink);
+
+  html += '<div class="grade-box all-box" id="gbox-all">' +
+    '<div class="grade-title">🏆 全卷文意字彙總批改（第 1–' + (SECTIONS[SECTIONS.length - 1].endQ) + ' 題，共 ' + (SECTIONS[SECTIONS.length - 1].endQ) + ' 題）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+      '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-all"></div>' +
+  '</div>';
+
+  document.getElementById('app').innerHTML = html;
+})();
+</script>
+<script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
+</body>
+</html>
