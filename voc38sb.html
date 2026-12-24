@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字彙字識+ Levels 3&4 複習卷（第三十八回）Chapter 13-3 互動詳解</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.top{max-width:900px;margin:auto;padding:28px 18px 10px}
+.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
+.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
+main{max-width:900px;margin:auto;padding:0 16px 70px}
+h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
+.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:14px}
+.s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.zh{color:var(--mut);font-size:.93rem}
+.prompt-text{color:var(--fg);font-size:.96rem;line-height:1.8}
+.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.q>summary::-webkit-details-marker{display:none}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.pos{border-color:var(--ok);color:var(--ok)}
+.ans{margin-left:auto;font-weight:700;color:var(--ok)}
+.qb{margin-top:10px}
+.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+ul.op{list-style:none;margin:6px 0 0;padding:0}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s;cursor:pointer}
+ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
+li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px}
+small{color:var(--mut)}
+
+/* 拼字填空練習輸入框 */
+.spell-box {
+  display: none;
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: var(--hl);
+  border-radius: 6px;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.practice-mode details.q:not(.graded) .spell-box { display: flex; }
+.spell-input {
+  padding: 6px 10px;
+  border: 1px solid var(--acc);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  width: 220px;
+}
+.spell-input:focus { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 25%, transparent); }
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode details.q:not(.graded) .ans { visibility: hidden; }
+body.practice-mode details.q:not(.graded) .clue { display: none; }
+body.practice-mode details.q:not(.graded) .tag { display: none; }
+body.practice-mode details.q:not(.graded) .stem .zh { display: none; }
+body.practice-mode .pas:not(.graded) .zh { display: none; }
+body.practice-mode .pas:not(.graded) .trans-ans { display: none; }
+body.practice-mode .pas:not(.graded) .note { display: none; }
+.trans-input {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode .trans-input { display: block; }
+body.practice-mode .bl:not(.revealed) {
+  color: transparent;
+  background: var(--bg);
+  border-bottom: 2px solid var(--acc);
+  padding: 0 18px;
+  user-select: none;
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+}
+body.practice-mode .bl:not(.revealed) sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+body.practice-mode .bank:not(.graded) small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line); background: transparent; }
+body.practice-mode details.q:not(.graded) ul.op li i { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li .exp { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl); }
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+
+/* 已批改題目的作答回饋樣式 */
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+.user-status { font-weight: 700; font-size: .88rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box {
+  background: var(--card);
+  border: 2px dashed var(--acc);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  padding: 20px 22px;
+  margin: 30px 0 40px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.02rem; }
+.all-box .grade-title { font-size: 1.2rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.all-box .btn-grade, .all-box .btn-reset { padding: 8px 22px; font-size: 1rem; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><span id="exam-title">字彙字識+ Levels 3&4 複習卷（第三十八回）Chapter 13-3</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動挖空題幹答案並隱藏中譯與解析；直接點選各題選項（或於第四大題輸入拼字）作答後，可點擊各題組下方的「<b>✅ 批改本題組</b>」或最後的「<b>🏆 一次批改全卷</b>」查看得分並自動展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！點擊每題右上角的「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
+</div>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
+<main id="app"></main>
+<footer>
+  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位（空中美語 AMC）。<br>
+  💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+</footer>
+
+<script>
+const L="ABCD";
+const fx=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl"'+(n?' data-q="'+n+'"':'')+'>'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+const SENT={};
+const Q_ANS={};
+const Q_SPELL={};
+
+function passage(title,paras,note,gid,extraCls){
+  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[(\d+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
+  return '<section class="pas'+(extraCls?' '+extraCls:'')+'"'+(gid?' id="pas-'+gid+'"':'')+'><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+}
+function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+function ops(list,ans,lab){
+  lab=lab||'ABCDEF';
+  return '<ul class="op">'+list.map((o,i)=>{
+    const optCode = (lab==='ABCDEF'&&list.length<=4) ? L[i] : lab[i];
+    const k=ans.indexOf(optCode)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+optCode+'" onclick="selectOpt(this)"><b>('+optCode+') '+fx(o[0])+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+function card(n,tags,ans,body,spellWord){
+  Q_ANS[n] = ans;
+  if(spellWord) Q_SPELL[n] = spellWord.toLowerCase();
+  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="user-status" id="st'+n+'" style="display:none"></span><span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+}
+
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ) {
+  ptsPerQ = ptsPerQ || 4;
+  const totalPts = (endQ - startQ + 1) * ptsPerQ;
+  return '<div class="grade-box" id="gbox-'+gid+'">' +
+    '<div class="grade-title">📝 '+title+'（第 '+startQ+'–'+endQ+' 題，每題 '+ptsPerQ+' 分，共 '+totalPts+' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-'+gid+'"></div>' +
+  '</div>';
+}
+
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest('details.q');
+  if (qEl && qEl.classList.contains('graded')) {
+    qEl.classList.remove('graded');
+    const qNum = qEl.id.replace('q', '');
+    const st = document.getElementById('st' + qNum);
+    if (st) st.style.display = 'none';
+  }
+  li.parentNode.querySelectorAll('li').forEach(el => el.classList.remove('selected'));
+  li.classList.add('selected');
+};
+
+window.onSpellInput = function(inp, n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return;
+  const val = inp.value.trim().toLowerCase();
+  const lis = qEl.querySelectorAll('ul.op li');
+  lis.forEach(li => li.classList.remove('selected'));
+  if (!val) return;
+  if (val === Q_SPELL[n]) {
+    const okLi = qEl.querySelector('ul.op li[data-opt="A"]');
+    if (okLi) okLi.classList.add('selected');
+  } else {
+    const noLi = qEl.querySelector('ul.op li[data-opt="B"]');
+    if (noLi) noLi.classList.add('selected');
+  }
+};
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+
+  const spellInp = document.getElementById('spell-inp-' + n);
+  if (spellInp && spellInp.value.trim() !== '') {
+    onSpellInput(spellInp, n);
+  }
+
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.add('revealed'));
+
+  const sel = qEl.querySelector('ul.op li.selected');
+  const st = document.getElementById('st' + n);
+  const ans = Q_ANS[n];
+
+  if (!sel) {
+    if (st) {
+      st.className = 'user-status st-blank';
+      st.textContent = '⚠️ 未作答';
+      st.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+
+  const userOpt = sel.getAttribute('data-opt');
+  const spellTyped = spellInp && spellInp.value.trim() ? ' [' + spellInp.value.trim() + ']' : '';
+  if (ans.indexOf(userOpt) >= 0) {
+    if (st) {
+      st.className = 'user-status st-ok';
+      st.textContent = '✔ 答對 (' + (Q_SPELL[n] ? Q_SPELL[n] : userOpt) + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (st) {
+      st.className = 'user-status st-no';
+      st.textContent = '✘ 答錯' + (spellTyped ? spellTyped : ' (選 ' + userOpt + ')');
+      st.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+  const bankEl = document.getElementById('bank-' + gid);
+  if (bankEl) bankEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) {
+      qEl.classList.remove('graded');
+      qEl.querySelectorAll('ul.op li').forEach(li => li.classList.remove('selected'));
+    }
+    const spellInp = document.getElementById('spell-inp-' + n);
+    if (spellInp) spellInp.value = '';
+    const st = document.getElementById('st' + n);
+    if (st) st.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const bankEl = document.getElementById('bank-' + gid);
+  if (bankEl) bankEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+
+if(comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+  if(comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+const ALL_GROUPS = [
+  { gid: 'sec1', title: 'I. Multiple Choice 單選詞彙題', startQ: 1, endQ: 10, ptsPerQ: 4 },
+  { gid: 'sec2', title: 'II. Complete each sentence 選詞填空', startQ: 11, endQ: 15, ptsPerQ: 4 },
+  { gid: 'cloze', title: 'III. Cloze 克漏字測驗', startQ: 16, endQ: 20, ptsPerQ: 4 },
+  { gid: 'sec4', title: 'IV. Fill in each blank 文意字彙填空', startQ: 21, endQ: 25, ptsPerQ: 4 }
+];
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, totalEarned = 0, totalMax = 0;
+  let allWrong = [], allBlank = [];
+
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.startQ, g.endQ, g.ptsPerQ);
+    for (let n = g.startQ; n <= g.endQ; n++) {
+      totalQ++;
+      totalMax += g.ptsPerQ;
+      const st = document.getElementById('st' + n);
+      if (st && st.classList.contains('st-ok')) {
+        totalOk++;
+        totalEarned += g.ptsPerQ;
+      } else if (st && st.classList.contains('st-no')) {
+        allWrong.push(n);
+      } else {
+        allBlank.push(n);
+      }
+    }
+  });
+
+  const resEl = document.getElementById('gres-all');
+  let html = '<div style="font-size:1.08rem;"><b>🏆 全卷批改總結：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題，總分 <b style="color:var(--acc);font-size:1.35rem;">' + totalEarned + ' / ' + totalMax + '</b> 分' + (totalOk === totalQ ? ' 🎉 滿分全對！太優秀了！' : '') + '</div>';
+  if (allWrong.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>全卷答錯題號：</b>' + allWrong.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (allBlank.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>全卷未作答題號：</b>' + allBlank.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.startQ, g.endQ));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+// === 各大題題目與詳解資料（第三十八回 Chapter 13-3） ===
+
+// I. Multiple Choice (Q1-Q10)
+const SEC1_STEMS = [
+  ['I used a few [[1|screws]] to put the pieces of my desk together.', '我用了幾顆螺絲把我書桌的零件組裝起來。'],
+  ['My [[2|plastic]] spoon broke, so I decided to use a stronger metal one instead.', '我的塑膠湯匙斷掉了，所以我決定改用一支更堅固的金屬湯匙。'],
+  ['John prefers to shave his face with an electric [[3|razor]] rather than a regular one.', 'John 喜歡用電動刮鬍刀刮鬍子，而不是一般的刮鬍刀。'],
+  ['People were scared when they saw the floor was covered in a strange [[4|substance]].', '當人們看到地板上覆蓋著一種奇怪的物質時，他們感到很害怕。'],
+  ['Can I use your power [[5|socket]] to recharge my cellphone?', '我可以用你的電源插座幫我的手機充電嗎？'],
+  ['You need your [[6|passport]] to prove your identity when traveling overseas.', '出國旅遊時，你需要護照來證明你的身分。'],
+  ['The beggar was dressed in [[7|rags]] because he couldn\'t buy any clothes.', '那名乞丐穿著破布（衣衫襤褸），因為他買不起任何衣服。'],
+  ['The [[8|tag]] on the jacket showed that it cost NT$15,000. I couldn\'t afford it.', '夾克上的標籤顯示它要價新台幣一萬五千元。我買不起。'],
+  ['Knights often used [[9|swords]] to protect themselves or fight their enemies.', '騎士們經常使用刀劍來保護自己或與敵人戰鬥。'],
+  ['Can you [[10|pull up the zipper]] on the back of my dress? I can\'t do it myself.', '你能幫我拉上洋裝背後的拉鍊嗎？我自己拉不到。']
+];
+SEC1_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC1_DATA = [
+  [1, ['考點：名詞語意（家具組裝工具零件）', '詞性需求：複數可數名詞（a few ...）'], 'D',
+    '後文目的不定詞 <i>to put the pieces of my desk together</i>（把我書桌的零件組裝在一起）點出用來固定木板零件的五金耗材是「螺絲」，故選 <b>screws</b>。',
+    [
+      ['stripes', 'n. 條紋', '指衣服或動物身上的條紋，無法用來組裝書桌。<br><b>何時才對：</b>形容斑馬條紋或條紋襯衫時（例：a shirt with blue stripes）。'],
+      ['statues', 'n. 雕像', '雕像無法用來鎖緊書桌零件。<br><b>何時才對：</b>指立於廣場或宮殿外的國王雕像時（即第 15 題）。'],
+      ['spades', 'n. 鏟子；黑桃', '鏟子用來挖土，無法將書桌零件固定在一起。<br><b>何時才對：</b>園藝挖土或撲克牌花色黑桃時。'],
+      ['screws', 'n. 螺絲', '組裝家具（<i>put the pieces of my desk together</i>）最常使用的五金固定件即 <b>screws</b>。']
+    ]
+  ],
+  [2, ['考點：材質形容詞對比（plastic vs. metal）', '詞性需求：形容詞（修飾名詞 spoon）'], 'C',
+    '後半句說 <i>so I decided to use a stronger metal one instead</i>（所以我決定改用一支更堅固的金屬湯匙），與堅固的金屬（stronger metal）相對、容易折斷的材質即「塑膠製的」，故選 <b>plastic</b>。',
+    [
+      ['poisonous', 'adj. 有毒的', '「有毒的湯匙斷了」與換成更堅固的金屬湯匙無材質對比邏輯。<br><b>何時才對：</b>形容毒蛇、毒蘑菇或有毒化學物質時。'],
+      ['prompt', 'adj. 敏捷的；迅速的', '不可用來形容湯匙的材質。<br><b>何時才對：</b>修飾迅速的回覆或準時行動時（例：a prompt reply）。'],
+      ['plastic', 'adj. 塑膠製的', '與後文的 <i>stronger metal one</i>（更堅固的金屬製湯匙）形成完美的材質對比。'],
+      ['promising', 'adj. 有希望的；有前途的', '不可修飾湯匙。<br><b>何時才對：</b>形容有前途的年輕人或前景看好的計畫時。']
+    ]
+  ],
+  [3, ['考點：生活用品名詞（electric razor 電動刮鬍刀）', '詞性需求：單數可數名詞（an electric ...）'], 'B',
+    '關鍵動詞片語為 <i>shave his face</i>（刮鬍子），刮鬍子所用的電動器具即「電動剃刀／電動刮鬍刀」，故選 <b>razor</b>。',
+    [
+      ['pottery', 'n. 陶器', '陶器為不可數名詞，且無法用來刮鬍子。<br><b>何時才對：</b>討論陶藝作品或手工陶器時。'],
+      ['razor', 'n. 剃刀；刮鬍刀', '<i>an electric razor</i>（電動刮鬍刀），完全對應 <i>shave his face</i>。'],
+      ['sword', 'n. 刀；劍', '中古兵器，並非日常刮鬍用具。<br><b>何時才對：</b>描述騎士作戰武器時（即第 9 題）。'],
+      ['tray', 'n. 托盤', '端送餐點用的托盤，不可用來刮鬍子。<br><b>何時才對：</b>服務生端菜用的托盤時（即第 14 題）。']
+    ]
+  ],
+  [4, ['考點：名詞語意（不明物質）', '詞性需求：單數可數名詞（a strange ...）'], 'A',
+    '句意為「當人們看到地板上覆蓋著一種奇怪的……時，他們感到很害怕（<i>the floor was covered in a strange <u>&nbsp;&nbsp;&nbsp;&nbsp;</u></i>）」，覆蓋在地板上的實體不明物體或液體即「物質」，故選 <b>substance</b>。',
+    [
+      ['substance', 'n. 物質；東西', '<i>a strange substance</i>（一種奇怪的物質），完全符合覆蓋在地板上令人害怕的情境。'],
+      ['alternative', 'n. 替代方案', '抽象概念，不會覆蓋在地板上。<br><b>何時才對：</b>討論計畫的備案或替代選擇時（例：an alternative to driving）。'],
+      ['benefit', 'n. 利益；好處', '抽象名詞，無法覆蓋在地板上。<br><b>何時才對：</b>討論運動的好處或員工福利時。'],
+      ['objective', 'n. 目標；目的', '抽象名詞，無法覆蓋在地板上。<br><b>何時才對：</b>指遊戲或計畫的目標時。']
+    ]
+  ],
+  [5, ['考點：複合名詞搭配 power socket（電源插座）', '詞性需求：單數可數名詞（your power ...）'], 'D',
+    '後文目的不定詞 <i>to recharge my cellphone</i>（幫我的手機充電）點出需要借用對方的「電源插座」，構成固定搭配 <b>power socket</b>，故選 <b>socket</b>。',
+    [
+      ['statue', 'n. 雕像', '雕像無法幫手機充電。<br><b>何時才對：</b>指藝術或歷史人物雕像時（即第 15 題）。'],
+      ['hammer', 'n. 鐵鎚', '敲釘子用的工具，無法替手機充電。<br><b>何時才對：</b>敲打釘子修繕物品時。'],
+      ['stool', 'n. 凳子', '無靠背的矮凳，無法替手機充電。<br><b>何時才對：</b>坐在吧台或廚房高腳凳時（例：sit on a bar stool）。'],
+      ['socket', 'n. 插座；窩', '<i>power socket</i>（電源插座），完美對應手機充電需求。']
+    ]
+  ],
+  [6, ['考點：旅遊證件名詞', '詞性需求：單數可數名詞（your ...）'], 'D',
+    '後文明確指出用途與場合：<i>to prove your identity when traveling overseas</i>（出國旅遊時用來證明你的身分），出國必備的身分證明文件即「護照」，故選 <b>passport</b>。',
+    [
+      ['horn', 'n. 角；喇叭', '動物的角或汽車喇叭，無法在海外證明身分。<br><b>何時才對：</b>指犀牛角或按汽車喇叭（honk the horn）時。'],
+      ['hanger', 'n. 衣架', '掛衣服用的衣架，與出國身分證明無關。<br><b>何時才對：</b>將外套掛在衣架上時（例：coat hanger）。'],
+      ['parachute', 'n. 降落傘', '跳傘用的裝備，不是身分證件。<br><b>何時才對：</b>從飛機跳傘時（即第 13 題）。'],
+      ['passport', 'n. 護照', '出國旅遊（<i>traveling overseas</i>）證明身分必備的證件即 <b>passport</b>。']
+    ]
+  ],
+  [7, ['考點：固定搭配 be dressed in rags（衣衫襤褸）', '詞性需求：複數名詞（dressed in ...）'], 'A',
+    '主詞為 <i>The beggar</i>（乞丐），原因子句為 <i>because he couldn\'t buy any clothes</i>（因為他買不起任何衣服），買不起衣服的乞丐身上穿的自然是「破布、破爛衣物」，構成片語 <b>dressed in rags</b>，故選 <b>rags</b>。',
+    [
+      ['rags', 'n. 破布；破爛衣服（常作複數）', '<i>dressed in rags</i>（衣衫襤褸、穿著破衣），與乞丐買不起衣服完美呼應。'],
+      ['tubs', 'n. 浴缸；盆', '人不會「穿著浴缸」。<br><b>何時才對：</b>指泡澡的浴缸（bathtub）或一桶冰淇淋時。'],
+      ['stools', 'n. 凳子', '人不會「穿著凳子」。<br><b>何時才對：</b>指酒吧或餐桌旁的無背凳子時。'],
+      ['scissors', 'n. 剪刀', '人不會「穿著剪刀」。<br><b>何時才對：</b>裁剪紙張或布料時（例：a pair of scissors）。']
+    ]
+  ],
+  [8, ['考點：購物情境名詞（標價標籤）', '詞性需求：單數名詞（The ... on the jacket）'], 'A',
+    '後文說 <i>on the jacket showed that it cost NT$15,000</i>（夾克上的……顯示它要價新台幣一萬五千元），衣服上標示價格的吊牌即「標籤（price tag）」，故選 <b>tag</b>。',
+    [
+      ['tag', 'n. 標籤；吊牌', '<i>The tag on the jacket</i>（夾克上的價格標籤），準確對應顯示售價 NT$15,000。'],
+      ['tub', 'n. 盆；浴缸', '夾克上不會有「盆子」。<br><b>何時才對：</b>指裝水的盆子或浴缸時。'],
+      ['web', 'n. 網；蜘蛛網', '夾克上顯示價格的不是蜘蛛網。<br><b>何時才對：</b>指蜘蛛網（spider web）或網際網路時。'],
+      ['tent', 'n. 帳篷', '夾克上不會有帳篷。<br><b>何時才對：</b>露營搭帳篷（pitch a tent）時。']
+    ]
+  ],
+  [9, ['考點：歷史與武器名詞', '詞性需求：複數可數名詞（used ... to fight their enemies）'], 'D',
+    '主詞為 <i>Knights</i>（中古世紀的騎士），目的為 <i>to protect themselves or fight their enemies</i>（保護自己或與敵人戰鬥），騎士作戰使用的經典兵器即「刀劍」，故選 <b>swords</b>。',
+    [
+      ['knobs', 'n. 門把；旋鈕', '騎士不會用門把來跟敵人作戰。<br><b>何時才對：</b>指轉動圓形門把（turn the doorknob）或收音機旋鈕時。'],
+      ['hoses', 'n. 水管；軟管', '騎士作戰不用澆花水管。<br><b>何時才對：</b>消防員拉水帶滅火或院子澆水時。'],
+      ['jewels', 'n. 珠寶', '珠寶是貴重飾品，並非戰場武器。<br><b>何時才對：</b>指皇冠上的寶石或珠寶首飾時。'],
+      ['swords', 'n. 刀；劍', '騎士（Knights）保護自己與禦敵的標準武器即 <b>swords</b>。']
+    ]
+  ],
+  [10, ['考點：日常慣用片語（pull up the zipper）', '詞性需求：原形動詞片語（Can you ... on the back of my dress?）'], 'B',
+    '後文關鍵位置為 <i>on the back of my dress? I can\'t do it myself.</i>（在我洋裝背後……？我自己做不到），穿露背或背後拉鍊洋裝時常需要別人幫忙「拉上拉鍊」，故選 <b>pull up the zipper</b>。',
+    [
+      ['put up a statue', 'phr. 豎立雕像', '無法在洋裝背後豎立雕像。<br><b>何時才對：</b>紀念英雄而在公園豎立雕像時。'],
+      ['pull up the zipper', 'phr. 拉上拉鍊', '完全符合請人幫忙拉上洋裝背後拉鍊的生活情境。'],
+      ['show your true stripes', 'phr. 露出真面目（本性）', '與洋裝背後自己弄不到的動作無關。<br><b>何時才對：</b>形容偽善者在危機中露出真面目時。'],
+      ['go from rags to riches', 'phr. 由貧窮到富有（白手起家）', '與穿洋裝的動作無關。<br><b>何時才對：</b>描述企業家白手起家的勵志故事時。']
+    ]
+  ]
+];
+
+// II. Complete each sentence with the correct word (Q11-Q15)
+const SEC2_BANK = [
+  ['A', 'shampoo', 'n. 洗髮精'],
+  ['B', 'statue', 'n. 雕像'],
+  ['C', 'quilt', 'n. 涼被；棉被'],
+  ['D', 'parachute', 'n. 降落傘'],
+  ['E', 'tray', 'n. 托盤']
+];
+
+const SEC2_STEMS = [
+  ['Bob\'s hair smells good today because he used a new lemon-scented [[11|shampoo]] this morning.', 'Bob 的頭髮今天聞起來很香，因為他今天早上用了新的檸檬香味洗髮精。'],
+  ['The old woman knitted a [[12|quilt]] for her granddaughter\'s new bed.', '這位老婦人為她孫女的新床編織（縫製）了一條被子。'],
+  ['If you are going to jump out of a plane, be sure that your [[13|parachute]] works.', '如果你打算從飛機上跳下來，請務必確認你的降落傘運作正常。'],
+  ['The waiter took our meals off the [[14|tray]] and placed them on the table.', '服務生把我們的餐點從托盤上拿下來並放到桌上。'],
+  ['A [[15|statue]] of this country\'s first king was placed outside its royal palace.', '這個國家第一任國王的雕像被安放在皇宮外面。']
+];
+SEC2_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC2_DATA = [
+  [11, ['考點：生活用品名詞（洗髮精）', '詞性需求：名詞（a new lemon-scented ...）'], 'A',
+    '前半句說 <i>Bob\'s hair smells good today</i>（Bob 的頭髮今天聞起來很香），早上洗頭用來讓頭髮散發檸檬清香的沐浴用品即「洗髮精」，故選 <b>(A) shampoo</b>。',
+    [
+      ['shampoo', 'n. 洗髮精', '<i>lemon-scented shampoo</i>（檸檬香味洗髮精），完美呼應頭髮聞起來很香。'],
+      ['statue', 'n. 雕像', '不會用檸檬香味的雕像洗頭。<br><b>何時才對：</b>指皇宮外的國王雕像時（即第 15 題）。'],
+      ['quilt', 'n. 涼被；棉被', '寢具，與早上洗頭無關。<br><b>何時才對：</b>為孫女的新床準備被子時（即第 12 題）。'],
+      ['parachute', 'n. 降落傘', '與洗頭無關。<br><b>何時才對：</b>從飛機跳傘時（即第 13 題）。'],
+      ['tray', 'n. 托盤', '餐飲用具，與洗頭無關。<br><b>何時才對：</b>服務生端菜時（即第 14 題）。']
+    ]
+  ],
+  [12, ['考點：寢具名詞與情境搭配', '詞性需求：單數可數名詞（knitted a ... for her granddaughter\'s new bed）'], 'C',
+    '關鍵線索為 <i>knitted a <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> for her granddaughter\'s new bed</i>（為她孫女的新床編織了一條……），放在新床上的手工寢具即「被子、涼被」，故選 <b>(C) quilt</b>。',
+    [
+      ['shampoo', 'n. 洗髮精', '無法用織毛線的方式「編織」洗髮精。<br><b>何時才對：</b>用於第 11 題洗頭髮。'],
+      ['statue', 'n. 雕像', '雕像是雕刻或鑄造的，不是編織放在床上的。<br><b>何時才對：</b>用於第 15 題國王雕像。'],
+      ['quilt', 'n. 涼被；棉被；拼布被', '符合放在 <i>granddaughter\'s new bed</i>（孫女的新床）上的寢具語境。'],
+      ['parachute', 'n. 降落傘', '不會為孫女的新床編織降落傘。<br><b>何時才對：</b>用於第 13 題跳傘。'],
+      ['tray', 'n. 托盤', '不會編織托盤放在床上。<br><b>何時才對：</b>用於第 14 題服務生端菜。']
+    ]
+  ],
+  [13, ['考點：跳傘安全裝備名詞', '詞性需求：單數可數名詞（your ... works）'], 'D',
+    '條件子句為 <i>If you are going to jump out of a plane</i>（如果你打算從飛機上跳下去），跳傘時保命的必備裝備即「降落傘」，故選 <b>(D) parachute</b>。',
+    [
+      ['shampoo', 'n. 洗髮精', '從飛機跳下時不需要洗髮精。<br><b>何時才對：</b>用於第 11 題。'],
+      ['statue', 'n. 雕像', '與跳傘無關。<br><b>何時才對：</b>用於第 15 題。'],
+      ['quilt', 'n. 涼被；棉被', '棉被無法在跳傘時減速救命。<br><b>何時才對：</b>用於第 12 題。'],
+      ['parachute', 'n. 降落傘', '從飛機跳下（<i>jump out of a plane</i>）必須確保降落傘（parachute）能正常打開。'],
+      ['tray', 'n. 托盤', '與跳傘無關。<br><b>何時才對：</b>用於第 14 題。']
+    ]
+  ],
+  [14, ['考點：餐廳服務情境名詞', '詞性需求：單數可數名詞（off the ...）'], 'E',
+    '主詞為 <i>The waiter</i>（服務生），動作為 <i>took our meals off the <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> and placed them on the table</i>（把我們的餐點從……拿下來並放到桌上），服務生端送餐點所用的器具即「托盤」，故選 <b>(E) tray</b>。',
+    [
+      ['shampoo', 'n. 洗髮精', '服務生不會把餐點放在洗髮精上。<br><b>何時才對：</b>用於第 11 題。'],
+      ['statue', 'n. 雕像', '服務生不會從雕像上端菜。<br><b>何時才對：</b>用於第 15 題。'],
+      ['quilt', 'n. 涼被', '與餐廳上菜無關。<br><b>何時才對：</b>用於第 12 題。'],
+      ['parachute', 'n. 降落傘', '與餐廳上菜無關。<br><b>何時才對：</b>用於第 13 題。'],
+      ['tray', 'n. 托盤', '<i>took our meals off the tray</i>（把餐點從托盤上端下來），為餐廳標準情境。']
+    ]
+  ],
+  [15, ['考點：歷史建築與人物雕像搭配', '詞性需求：單數可數名詞（A ... of this country\'s first king）'], 'B',
+    '句意為「這個國家第一任國王的……被安放在皇宮外面（<i>A <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> of this country\'s first king was placed outside its royal palace</i>）」，放在皇宮外紀念開國君主的藝術品即「雕像」，故選 <b>(B) statue</b>。',
+    [
+      ['shampoo', 'n. 洗髮精', '不會把國王的洗髮精放在皇宮外。<br><b>何時才對：</b>用於第 11 題。'],
+      ['statue', 'n. 雕像；塑像', '<i>A statue of this country\'s first king</i>（開國國王的雕像），完全吻合皇宮外的莊嚴場景。'],
+      ['quilt', 'n. 涼被', '不會把棉被放在皇宮外面。<br><b>何時才對：</b>用於第 12 題。'],
+      ['parachute', 'n. 降落傘', '與開國國王和皇宮無關。<br><b>何時才對：</b>用於第 13 題。'],
+      ['tray', 'n. 托盤', '不會把托盤放在皇宮外紀念國王。<br><b>何時才對：</b>用於第 14 題。']
+    ]
+  ]
+];
+
+// III. Cloze (Q16-Q20)
+const CLOZE_BANK = [
+  ['A', 'timber', 'n. 木料；木材'],
+  ['B', 'vase', 'n. 花瓶'],
+  ['C', 'silk', 'n. 絲綢'],
+  ['D', 'porcelain', 'n. 瓷；瓷器'],
+  ['E', 'sack', 'n. 大袋子；麻袋']
+];
+
+const CLOZE_PARAS = [
+  [
+    ['In a quiet suburb, Jacob was searching for a house for his family.', '在一個安靜的郊區，Jacob 正在為他的家人尋找一棟房子。'],
+    ['He dreamed of a house with a vast yard and a swimming pool.', '他夢想著有一棟附帶寬廣庭院和游泳池的房子。'],
+    ['After visiting many houses, Jacob finally found an ideal one.', '在看過許多房子之後，Jacob 終於找到了一棟理想的房子。'],
+    ['Its external design featured [[16|timber]] walls, making it blend in perfectly with the surrounding trees.', '它的外觀設計以木料牆面為特色，使它與周圍的樹木完美融為一體。']
+  ],
+  [
+    ['Inside, the floors were wooden.', '在室內，地板是木頭製的。'],
+    ['Soft [[17|silk]] curtains hung beside French windows brought elegance to the rooms.', '掛在落地窗旁的柔軟絲綢窗簾為房間帶來了優雅的氣息。'],
+    ['Among the various decorative items in the house, a few [[18|porcelain]] containers caught Jacob\'s attention.', '在屋內各式各樣的裝飾品中，幾個瓷器容器吸引了 Jacob 的目光。'],
+    ['The home owner excitedly introduced these delicate beauties to him; however, as Jacob admired them, he accidentally knocked a beautiful [[19|vase]] over.', '屋主興奮地向他介紹這些精緻的美麗藝品；然而，當 Jacob 欣賞它們時，他不小心撞倒了一個漂亮的花瓶。'],
+    ['It broke into pieces.', '它摔得粉碎。']
+  ],
+  [
+    ['Both the owner and Jacob were shocked.', '屋主和 Jacob 都嚇呆了。'],
+    ['Carefully, Jacob put the broken pieces into a [[20|sack]] and cleaned the room.', 'Jacob 小心翼翼地把碎片放進一個大袋子裡，並把房間清理乾淨。'],
+    ['Seeing this, the owner proposed that if Jacob bought the house, he wouldn\'t need to pay for his loss.', '看到這一幕，屋主提議如果 Jacob 買下這棟房子，他就不需要賠償這項損失。'],
+    ['In the end, Jacob happily agreed, looking forward to moving into the new home with his family.', '最後，Jacob 開心地答應了，期待著與家人一起搬進這個新家。']
+  ]
+];
+
+const CLOZE_DATA = [
+  [16, ['考點：名詞作形容詞（建築材質）', '詞性需求：不可數名詞（修飾複數名詞 walls）'], 'A',
+    '後文分詞構句指出效果：<i>making it blend in perfectly with the surrounding trees</i>（使房子與周圍的樹木完美融為一體），能與周遭樹木自然融合的外牆材質即「木料、木材」，故選 <b>(A) timber</b>。',
+    [
+      ['timber', 'n. 木料；木材', '<i>timber walls</i>（木造外牆），與後文 <i>surrounding trees</i>（周圍樹木）完美呼應。'],
+      ['vase', 'n. 花瓶', '不會用花瓶蓋房子外牆。<br><b>何時才對：</b>用於第 19 題不小心撞倒的漂亮花瓶。'],
+      ['silk', 'n. 絲綢', '絲綢是柔軟布料，不可能用來蓋房屋外牆。<br><b>何時才對：</b>用於第 17 題柔軟的絲綢窗簾。'],
+      ['porcelain', 'n. 瓷；瓷器', '瓷器不會用來與周圍樹木融為一體。<br><b>何時才對：</b>用於第 18 題精緻的瓷器容器。'],
+      ['sack', 'n. 大袋子', '不會用大袋子蓋外牆。<br><b>何時才對：</b>用於第 20 題裝碎片的大袋子。']
+    ]
+  ],
+  [17, ['考點：名詞作形容詞（窗簾布料材質）', '詞性需求：不可數名詞（Soft ... curtains）'], 'C',
+    '空格位於形容詞 <i>Soft</i>（柔軟的）與名詞 <i>curtains</i>（窗簾）之間，且後文說 <i>brought elegance to the rooms</i>（為房間帶來優雅氣息），既柔軟又顯得高雅的窗簾布料即「絲綢」，故選 <b>(C) silk</b>。',
+    [
+      ['timber', 'n. 木料', '木頭不是「柔軟的（Soft）」窗簾材質。<br><b>何時才對：</b>用於第 16 題木料外牆。'],
+      ['vase', 'n. 花瓶', '花瓶不是窗簾材質。<br><b>何時才對：</b>用於第 19 題。'],
+      ['silk', 'n. 絲綢', '<i>Soft silk curtains</i>（柔軟的絲綢窗簾），完全符合優雅高貴的室內裝潢。'],
+      ['porcelain', 'n. 瓷器', '瓷器質地堅硬易碎，不可能做「柔軟的窗簾」。<br><b>何時才對：</b>用於第 18 題瓷器容器。'],
+      ['sack', 'n. 大袋子', '粗糙的麻袋不會帶來優雅氣息。<br><b>何時才對：</b>用於第 20 題。']
+    ]
+  ],
+  [18, ['考點：名詞作形容詞（易碎工藝品材質）', '詞性需求：不可數名詞（a few ... containers）'], 'D',
+    '空格修飾 <i>containers</i>（容器），下一句屋主稱這些物品為 <i>these delicate beauties</i>（這些精緻易碎的美麗藝品），且撞倒後立刻 <i>broke into pieces</i>（摔成碎片），可見它們是精緻易碎的「瓷器」容器，故選 <b>(D) porcelain</b>。',
+    [
+      ['timber', 'n. 木料', '木頭容器較耐摔，不像瓷器被形容為 <i>delicate beauties</i> 且一撞倒就摔碎。<br><b>何時才對：</b>用於第 16 題。'],
+      ['vase', 'n. 花瓶', '不說 <i>vase containers</i>（花瓶本身就是一種容器）。<br><b>何時才對：</b>用於第 19 題 <i>knocked a beautiful vase over</i>。'],
+      ['silk', 'n. 絲綢', '絲綢做成的東西不會摔得粉碎。<br><b>何時才對：</b>用於第 17 題絲綢窗簾。'],
+      ['porcelain', 'n. 瓷；瓷器', '<i>porcelain containers</i>（瓷器容器），精準呼應後文精緻易碎的描述。'],
+      ['sack', 'n. 大袋子', '大袋子不是精緻的屋內擺飾。<br><b>何時才對：</b>用於第 20 題。']
+    ]
+  ],
+  [19, ['考點：單數可數名詞語意（撞倒摔碎的擺飾）', '詞性需求：單數可數名詞（a beautiful ...）'], 'B',
+    '空格位於 <i>knocked a beautiful <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> over</i>（不小心撞倒了一個漂亮的……），且前句剛介紹了精緻的瓷器容器，撞倒後摔得粉碎（<i>It broke into pieces</i>），故選 <b>(B) vase</b>（花瓶）。',
+    [
+      ['timber', 'n. 木料', '不可數名詞，不可加冠詞 <i>a</i>。<br><b>何時才對：</b>用於第 16 題。'],
+      ['vase', 'n. 花瓶', '<i>knocked a beautiful vase over</i>（撞倒了一個漂亮的花瓶），與前文瓷器容器及後文摔成碎片完美銜接。'],
+      ['silk', 'n. 絲綢', '不可數名詞，且絲綢不會被撞倒摔碎。<br><b>何時才對：</b>用於第 17 題。'],
+      ['porcelain', 'n. 瓷器', '通常作不可數名詞，此處指具體的一件易碎容器，應選 <i>vase</i>。<br><b>何時才對：</b>用於第 18 題 <i>porcelain containers</i>。'],
+      ['sack', 'n. 大袋子', '大袋子不是屋內展示的漂亮藝品，撞倒也不會摔碎。<br><b>何時才對：</b>用於第 20 題裝碎片的大袋子。']
+    ]
+  ],
+  [20, ['考點：名詞語意（盛裝碎片的容器）', '詞性需求：單數可數名詞（put the broken pieces into a ...）'], 'E',
+    '花瓶摔碎後，Jacob 清理現場：<i>put the broken pieces into a <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> and cleaned the room</i>（小心翼翼地把碎片放進一個……裡並把房間清理乾淨），用來盛裝垃圾碎片的是「大袋子」，故選 <b>(E) sack</b>。',
+    [
+      ['timber', 'n. 木料', '無法把碎片放進「木料」裡。<br><b>何時才對：</b>用於第 16 題。'],
+      ['vase', 'n. 花瓶', '花瓶就是剛才摔破的東西。<br><b>何時才對：</b>用於第 19 題。'],
+      ['silk', 'n. 絲綢', '不可數名詞，不可說 <i>into a silk</i>。<br><b>何時才對：</b>用於第 17 題。'],
+      ['porcelain', 'n. 瓷器', '不可數名詞，不可說 <i>into a porcelain</i>。<br><b>何時才對：</b>用於第 18 題。'],
+      ['sack', 'n. 大袋子；麻袋', '<i>put the broken pieces into a sack</i>（把碎片裝進大袋子裡），符合善後清理的情境。']
+    ]
+  ]
+];
+
+// IV. Read the sentences and fill in each blank (Q21-Q25)
+const SEC4_STEMS = [
+  ['Rita wrapped the Christmas gifts with beautiful [[21|ribbons]].', 'Rita 用漂亮的緞帶包裝聖誕禮物。（字首與字尾提示：r_____ns）'],
+  ['Alicia moved her keys, wallet, and phone out of her ordinary [[22|purse]] into a fancy evening bag.', 'Alicia 把她的鑰匙、皮夾和手機從她平常的（女式）手提包移到一個華麗的晚宴包裡。（字首與字尾提示：p_____e）'],
+  ['Ted used a [[23|shovel]] to clear the snow in front of his house.', 'Ted 用一把鏟子清理他家門前的積雪。（字首與字尾提示：s_____l）'],
+  ['No [[24|tobacco]] products are sold in this city, so you can\'t get cigarettes here.', '這座城市不販售任何菸草產品，所以你在這裡買不到香菸。（字首與字尾提示：t_____o）'],
+  ['William decided to order two [[25|scoops]] of strawberry ice cream.', 'William 決定點兩球（兩勺）草莓冰淇淋。（字首與字尾提示：s_____ps）']
+];
+SEC4_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC4_DATA = [
+  [21, ['考點：文意字彙填空（r_____ns）與禮物包裝', '詞性需求：複數可數名詞（with beautiful ...）'], 'A', 'ribbons', 'r_____ns',
+    '前半句說 <i>Rita wrapped the Christmas gifts with beautiful <u>&nbsp;&nbsp;&nbsp;&nbsp;</u></i>（Rita 用漂亮的……包裝聖誕禮物），包裝禮盒常繫上的裝飾帶即「緞帶」。配合字首 <b>r</b> 與複數字尾 <b>ns</b>，應填 <b>ribbons</b> [ˈrɪbənz] (n. 緞帶)。',
+    [
+      ['ribbons', 'n. 緞帶（正確拼寫）', '<i>wrap gifts with ribbons</i>（用緞帶包裝禮物），注意須用複數形。'],
+      ['需再複習拼字', '（若拼錯或漏寫雙 b 請選此項）', '請注意中間有雙 b：<b>rib-bons</b>，且題目提示字尾為 <b>ns</b>（複數）。']
+    ]
+  ],
+  [22, ['考點：文意字彙填空（p_____e）與包款對比', '詞性需求：單數可數名詞（her ordinary ...）'], 'A', 'purse', 'p_____e',
+    '句意為「Alicia 把她的鑰匙、皮夾和手機從平常的……換裝到一個華麗的晚宴包（fancy evening bag）裡」，與晚宴包對比、日常裝隨身物品的包包即「女式手提包、皮包」。配合字首 <b>p</b> 與字尾 <b>e</b>，應填 <b>purse</b> [pɝs] (n. 女式手提包；錢包)。',
+    [
+      ['purse', 'n. 女式手提包（正確拼寫）', '美式英語中 <i>purse</i> 常指女性日常背的手提包（handbag）。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '請注意母音為 u、字尾為 se：<b>p-u-r-s-e</b>（勿與 nurse 混淆）。']
+    ]
+  ],
+  [23, ['考點：文意字彙填空（s_____l）與除雪工具', '詞性需求：單數可數名詞（used a ... to clear the snow）'], 'A', 'shovel', 's_____l',
+    '後文目的不定詞 <i>to clear the snow in front of his house</i>（清理他家門前的積雪），冬天用來剷除門前積雪的工具即「鏟子、雪鏟」。配合字首 <b>s</b> 與字尾 <b>l</b>，應填 <b>shovel</b> [ˈʃʌvḷ] (n. 鏟子)。',
+    [
+      ['shovel', 'n. 鏟子（正確拼寫）', '<i>use a shovel to clear the snow</i>（用鏟子剷雪），亦常作動詞 <i>shovel snow</i>。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '請拆解記憶：<b>shov-el</b>（注意中間為 o，非 u）。']
+    ]
+  ],
+  [24, ['考點：文意字彙填空（t_____o）與因果線索', '詞性需求：不可數名詞（修飾 products）'], 'A', 'tobacco', 't_____o',
+    '後半句結果為 <i>so you can\'t get cigarettes here</i>（所以你在這裡買不到香菸），香菸屬於「菸草」製品（<i>tobacco products</i>）。配合字首 <b>t</b> 與字尾 <b>o</b>，應填 <b>tobacco</b> [təˈbæko] (n. 菸草)。',
+    [
+      ['tobacco', 'n. 菸草（正確拼寫）', '<i>tobacco products</i>（菸草製品），與後文買不到香菸（cigarettes）完美呼應。'],
+      ['需再複習拼字', '（若拼錯或漏寫雙 c 請選此項）', '請注意後面有雙 c：<b>to-bac-co</b>（一個 b、兩個 c）。']
+    ]
+  ],
+  [25, ['考點：文意字彙填空（s_____ps）與冰淇淋量詞', '詞性需求：複數可數名詞（two ... of strawberry ice cream）'], 'A', 'scoops', 's_____ps',
+    '點購冰淇淋時，<i>two <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> of strawberry ice cream</i> 指「兩球／兩勺草莓冰淇淋」，英文中用冰淇淋勺挖出的一球／一勺量詞即 <b>scoop</b>。配合數量詞 <i>two</i> 及字首 <b>s</b>、字尾 <b>ps</b>，應填 <b>scoops</b> [skups] (n. 一勺之量；一球冰淇淋)。',
+    [
+      ['scoops', 'n. 一勺之量；一球（正確拼寫）', '<i>two scoops of ice cream</i>（兩球冰淇淋）為點餐必備道地用法。'],
+      ['需再複習拼字', '（若拼錯或漏寫雙 o 請選此項）', '請注意中間有雙 o：<b>sc-oo-ps</b>，配合 <i>two</i> 務必加 s。']
+    ]
+  ]
+];
+
+// === 渲染全部內容至 #app ===
+let html = '';
+
+// Section I
+html += '<h2 id="sec-1">I. Multiple Choice 單選詞彙題（40%，每題 4 分）</h2>';
+SEC1_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2]));
+});
+html += groupGradeBox('sec1', 'I. Multiple Choice 單選詞彙題', 1, 10, 4);
+
+// Section II
+html += '<h2 id="sec-2">II. Complete each sentence with the correct word 選詞填空（20%，每題 4 分）</h2>';
+html += '<div class="bank" id="bank-sec2">' + SEC2_BANK.map(b => '<span><b>('+b[0]+') '+b[1]+'</b> <small>'+b[2]+'</small></span>').join('') + '</div>';
+SEC2_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2], 'ABCDE'));
+});
+html += groupGradeBox('sec2', 'II. Complete each sentence 選詞填空', 11, 15, 4);
+
+// Section III
+html += '<h2 id="sec-3">III. Cloze 克漏字測驗（20%，每題 4 分）</h2>';
+html += passage('克漏字全文：Jacob\'s Ideal House（Jacob 的理想新家）', CLOZE_PARAS, '💡 <b>文章主旨：</b>敘述 Jacob 為家人找到一棟附有木料（timber）外牆、柔軟絲綢（silk）窗簾與精緻瓷器（porcelain）擺飾的理想郊區住宅。看房時他不小心撞倒並摔碎了一個漂亮的花瓶（vase），但他誠懇地將碎片裝進大袋子（sack）並清理乾淨，最終與屋主達成買房免賠的愉快協議。', 'cloze');
+html += '<div class="bank" id="bank-cloze">' + CLOZE_BANK.map(b => '<span><b>('+b[0]+') '+b[1]+'</b> <small>'+b[2]+'</small></span>').join('') + '</div>';
+CLOZE_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2], 'ABCDE'));
+});
+html += groupGradeBox('cloze', 'III. Cloze 克漏字測驗', 16, 20, 4);
+
+// Section IV
+html += '<h2 id="sec-4">IV. Read the sentences and fill in each blank 文意字彙填空（20%，每題 4 分）</h2>';
+html += '<div class="feature-box">✏️ <b>作答提示：</b>在「練習模式」下，您可以直接在每題的<b>拼字輸入框</b>輸入完整英文單字（不分大小寫），或點擊下方選項自我檢核，完成後點擊「批改本題組」即可自動核對拼字！</div>';
+SEC4_DATA.forEach(q => {
+  const spellBoxHtml = '<div class="spell-box"><b>✍️ 拼字作答（提示：<code>'+q[4]+'</code>）：</b><input type="text" class="spell-input" id="spell-inp-'+q[0]+'" placeholder="請輸入完整英文單字..." oninput="onSpellInput(this, '+q[0]+')"></div>';
+  html += card(q[0], q[1], q[2] + ' (' + q[3] + ')', stem(q[0]) + spellBoxHtml + clue(q[5]) + ops(q[6], q[2], 'AB'), q[3]);
+});
+html += groupGradeBox('sec4', 'IV. Read the sentences and fill in each blank 文意字彙填空', 21, 25, 4);
+
+// 全卷總批改面板
+html += '<div class="grade-box all-box" id="gbox-all">' +
+  '<div class="grade-title">🏆 全卷總批改（第 1–25 題，滿分 100 分）</div>' +
+  '<div class="grade-btns">' +
+    '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+    '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+  '</div>' +
+  '<div class="grade-res" id="gres-all"></div>' +
+'</div>';
+
+document.getElementById('app').innerHTML = html;
+
+const navEl = document.getElementById('nav');
+const navLinks = [
+  ['#sec-1', 'I. 單選題 (1–10)'],
+  ['#sec-2', 'II. 選詞填空 (11–15)'],
+  ['#sec-3', 'III. 克漏字 (16–20)'],
+  ['#sec-4', 'IV. 文意字彙 (21–25)'],
+  ['#gbox-all', '🏆 全卷總批改']
+];
+navLinks.forEach(item => {
+  const a = document.createElement('a');
+  a.href = item[0];
+  a.textContent = item[1];
+  navEl.appendChild(a);
+});
+</script>
+<script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字彙字識+ Levels 3&4 複習卷（第三十九回）Chapter 14-1 互動詳解</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--card:#fff;--line:#e4ded3;--acc:#9a3b2e;--ok:#1f7a4d;--no:#b3261e;--mut:#6b6558;--hl:#fff1c9}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#e8e4da;--card:#201f1b;--line:#3a372f;--acc:#e08a78;--ok:#6fcf9a;--no:#f08a82;--mut:#a39d8f;--hl:#4a3f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.top{max-width:900px;margin:auto;padding:28px 18px 10px}
+.top h1{margin:0 0 4px;font-size:1.6rem;color:var(--acc)}
+.top p{margin:2px 0;color:var(--mut);font-size:.92rem}
+.feature-box{background:var(--hl);border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:0.9rem;color:var(--fg);}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+nav a,nav button{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:.88rem;cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav a.review-btn{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold;}
+nav button.pm-active { background:var(--acc); color:#fff; border-color:var(--acc); }
+main{max-width:900px;margin:auto;padding:0 16px 70px}
+h2{margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc);font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
+.pas,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.para{margin-bottom:14px}
+.s{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--line)}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.zh{color:var(--mut);font-size:.93rem}
+.prompt-text{color:var(--fg);font-size:.96rem;line-height:1.8}
+.note{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+.bl{background:var(--hl);border-bottom:2px solid var(--acc);padding:0 4px;border-radius:3px;font-weight:600}
+.bl sup{color:var(--acc);margin-right:3px;font-size:.7em}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.q>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.q>summary::-webkit-details-marker{display:none}
+.n{background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 9px;line-height:1.6}
+.tag.pos{border-color:var(--ok);color:var(--ok)}
+.ans{margin-left:auto;font-weight:700;color:var(--ok)}
+.qb{margin-top:10px}
+.stem{margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px}
+.clue{margin:8px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+.clue h4,.qb h4{margin:0 0 2px;font-size:.92rem;color:var(--acc)}
+ul.op{list-style:none;margin:6px 0 0;padding:0}
+ul.op li{padding:7px 10px;margin:5px 0;border-radius:6px;border:1px solid var(--line);font-size:.95rem;transition:background 0.2s;cursor:pointer}
+ul.op li.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+ul.op li.no{border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+ul.op i{font-style:normal;font-weight:700;font-size:.82rem}
+li.ok i{color:var(--ok)}li.no i{color:var(--no)}
+.exp{margin-top:4px}
+small{color:var(--mut)}
+
+/* 拼字填空練習輸入框 */
+.spell-box {
+  display: none;
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: var(--hl);
+  border-radius: 6px;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.practice-mode details.q:not(.graded) .spell-box { display: flex; }
+.spell-input {
+  padding: 6px 10px;
+  border: 1px solid var(--acc);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  width: 220px;
+}
+.spell-input:focus { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 25%, transparent); }
+
+/* === 練習模式與批改狀態樣式 === */
+body.practice-mode details.q:not(.graded) .ans { visibility: hidden; }
+body.practice-mode details.q:not(.graded) .clue { display: none; }
+body.practice-mode details.q:not(.graded) .tag { display: none; }
+body.practice-mode details.q:not(.graded) .stem .zh { display: none; }
+body.practice-mode .pas:not(.graded) .zh { display: none; }
+body.practice-mode .pas:not(.graded) .trans-ans { display: none; }
+body.practice-mode .pas:not(.graded) .note { display: none; }
+.trans-input {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+.trans-input:focus { outline: none; border-color: var(--acc); }
+body.practice-mode .trans-input { display: block; }
+body.practice-mode .bl:not(.revealed) {
+  color: transparent;
+  background: var(--bg);
+  border-bottom: 2px solid var(--acc);
+  padding: 0 18px;
+  user-select: none;
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+}
+body.practice-mode .bl:not(.revealed) sup {
+  color: var(--acc);
+  font-weight: 700;
+}
+body.practice-mode .bank:not(.graded) small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li small { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li.ok,
+body.practice-mode details.q:not(.graded) ul.op li.no { border-color: var(--line); background: transparent; }
+body.practice-mode details.q:not(.graded) ul.op li i { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li .exp { display: none; }
+body.practice-mode details.q:not(.graded) ul.op li:hover { background: var(--hl); }
+ul.op li.selected { border-color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent) !important; font-weight: 600; }
+
+/* 已批改題目的作答回饋樣式 */
+details.q.graded ul.op li.selected.ok { border: 2px solid var(--ok) !important; background: color-mix(in srgb, var(--ok) 15%, transparent) !important; }
+details.q.graded ul.op li.selected.no { border: 2px solid var(--no) !important; background: color-mix(in srgb, var(--no) 14%, transparent) !important; }
+.user-status { font-weight: 700; font-size: .88rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; }
+.user-status.st-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.user-status.st-no { background: color-mix(in srgb, var(--no) 15%, transparent); color: var(--no); border: 1px solid var(--no); }
+.user-status.st-blank { background: var(--hl); color: var(--acc); border: 1px solid var(--acc); }
+
+/* 題組批改面板與全卷總批改面板 */
+.grade-box {
+  background: var(--card);
+  border: 2px dashed var(--acc);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.grade-box.all-box {
+  border: 2px solid var(--acc);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  padding: 20px 22px;
+  margin: 30px 0 40px;
+}
+.grade-title { font-weight: 700; color: var(--acc); font-size: 1.02rem; }
+.all-box .grade-title { font-size: 1.2rem; }
+.grade-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-grade, .btn-reset {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--acc);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn-grade { background: var(--acc); color: #fff; }
+.all-box .btn-grade, .all-box .btn-reset { padding: 8px 22px; font-size: 1rem; }
+.btn-reset { background: var(--card); color: var(--mut); border-color: var(--line); }
+.btn-grade:hover, .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+.grade-res {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  display: none;
+}
+.grade-res.show { display: block; }
+.q-Jump {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.q-Jump:hover { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+footer{max-width:900px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);margin-top:40px;}
+footer a{color:var(--acc);text-decoration:none;font-weight:bold;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><span id="exam-title">字彙字識+ Levels 3&4 複習卷（第三十九回）Chapter 14-1</span> <span id="completed-badge" style="display:none;font-size:1rem;color:var(--ok);">✅ 已完成</span></h1>
+  <p>每題含：考點標籤 → 題幹逐句中英對照 → 解題線索 → 正解與全部誤答分析</p>
+  <div class="feature-box">
+    💡 <b>複習與作答指南：</b> 點擊「🎯 切換練習模式」可自動挖空題幹答案並隱藏中譯與解析；直接點選各題選項（或於第四大題輸入拼字）作答後，可點擊各題組下方的「<b>✅ 批改本題組</b>」或最後的「<b>🏆 一次批改全卷</b>」查看得分並自動展開詳解（亦可點擊「<b>🔄 一次清空重練</b>」重新作答）！點擊每題右上角的「標記此題」可收錄錯題；滑鼠反白任何英文字句可「收藏單字」。請前往 <a href="review.html" target="_blank" style="color:var(--acc);font-weight:bold;">錯題與單字總複習頁面</a>。
+  </div>
+  <p>圖例：<span class="bl revealed">黃底</span> ＝ 正確答案填入處 ｜ <span class="tag" id="secret-trigger" style="user-select:none;cursor:default;">考點</span> <span class="tag pos">詞性需求</span></p>
+  <div id="secret-counter" style="display:none; margin-top:8px; font-size:0.9rem; color:var(--mut);">
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    👁️ <b>本頁瀏覽人次：</b><span id="busuanzi_value_page_pv"></span> 次
+  </div>
+</div>
+<nav id="nav">
+  <button id="pm-toggle">🎯 切換練習模式</button>
+  <button id="complete-btn">📝 標記為已完成</button>
+  <a href="review.html" class="review-btn" target="_blank">📚 前往總複習</a>
+</nav>
+<main id="app"></main>
+<footer>
+  限定用途教學教材。本詳解為教學輔助，題目版權屬原出版單位（空中美語 AMC）。<br>
+  💡 <b>問題回報與建議：</b> Line: etpaul ｜ IG: <a href="https://www.instagram.com/etpaul" target="_blank">@etpaul</a>
+</footer>
+
+<script>
+const L="ABCD";
+const fx=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\d*)\|([^\]]+)\]\]/g,(m,n,a)=>'<span class="bl"'+(n?' data-q="'+n+'"':'')+'>'+(n?'<sup>'+n+'</sup>':'')+a+'</span>');
+const SENT={};
+const Q_ANS={};
+const Q_SPELL={};
+
+function passage(title,paras,note,gid,extraCls){
+  paras.forEach(p=>p.forEach(s=>{let m,r=/\[\[(\d+)\|/g;while((m=r.exec(s[0])))SENT[m[1]]=s;}));
+  return '<section class="pas'+(extraCls?' '+extraCls:'')+'"'+(gid?' id="pas-'+gid+'"':'')+'><h3>'+title+'</h3>'+paras.map(p=>'<div class="para">'+p.map(s=>'<div class="s"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>').join('')+'</div>').join('')+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+}
+function stem(n){const s=SENT[n];return s?'<div class="stem"><div class="en">'+fx(s[0])+'</div><div class="zh">'+s[1]+'</div></div>':'';}
+const clue=t=>'<div class="clue"><h4>解題線索</h4>'+t+'</div>';
+function ops(list,ans,lab){
+  lab=lab||'ABCDEF';
+  return '<ul class="op">'+list.map((o,i)=>{
+    const optCode = (lab==='ABCDEF'&&list.length<=4) ? L[i] : lab[i];
+    const k=ans.indexOf(optCode)>=0;
+    return '<li class="'+(k?'ok':'no')+'" data-opt="'+optCode+'" onclick="selectOpt(this)"><b>('+optCode+') '+fx(o[0])+'</b>'+(o[1]?' <small>'+o[1]+'</small>':'')+' <i>'+(k?'✔ 正解':'✘ 誤答')+'</i><div class="exp">'+o[2]+'</div></li>';
+  }).join('')+'</ul>';
+}
+function card(n,tags,ans,body,spellWord){
+  Q_ANS[n] = ans;
+  if(spellWord) Q_SPELL[n] = spellWord.toLowerCase();
+  return '<details class="q" id="q'+n+'" open><summary><span class="n">'+n+'</span>'+tags.map(t=>'<span class="tag'+(t.indexOf('詞性')==0?' pos':'')+'">'+t+'</span>').join('')+'<span class="user-status" id="st'+n+'" style="display:none"></span><span class="ans">答案：'+ans+'</span></summary><div class="qb">'+body+'</div></details>';
+}
+
+function groupGradeBox(gid, title, startQ, endQ, ptsPerQ) {
+  ptsPerQ = ptsPerQ || 4;
+  const totalPts = (endQ - startQ + 1) * ptsPerQ;
+  return '<div class="grade-box" id="gbox-'+gid+'">' +
+    '<div class="grade-title">📝 '+title+'（第 '+startQ+'–'+endQ+' 題，每題 '+ptsPerQ+' 分，共 '+totalPts+' 分）</div>' +
+    '<div class="grade-btns">' +
+      '<button class="btn-grade" onclick="gradeGroup(\''+gid+'\','+startQ+','+endQ+','+ptsPerQ+')">✅ 批改本題組</button>' +
+      '<button class="btn-reset" onclick="resetGroup(\''+gid+'\','+startQ+','+endQ+')">🔄 重練本題組</button>' +
+    '</div>' +
+    '<div class="grade-res" id="gres-'+gid+'"></div>' +
+  '</div>';
+}
+
+window.selectOpt = function(li) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  const qEl = li.closest('details.q');
+  if (qEl && qEl.classList.contains('graded')) {
+    qEl.classList.remove('graded');
+    const qNum = qEl.id.replace('q', '');
+    const st = document.getElementById('st' + qNum);
+    if (st) st.style.display = 'none';
+  }
+  li.parentNode.querySelectorAll('li').forEach(el => el.classList.remove('selected'));
+  li.classList.add('selected');
+};
+
+window.onSpellInput = function(inp, n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return;
+  const val = inp.value.trim().toLowerCase();
+  const lis = qEl.querySelectorAll('ul.op li');
+  lis.forEach(li => li.classList.remove('selected'));
+  if (!val) return;
+  if (val === Q_SPELL[n]) {
+    const okLi = qEl.querySelector('ul.op li[data-opt="A"]');
+    if (okLi) okLi.classList.add('selected');
+  } else {
+    const noLi = qEl.querySelector('ul.op li[data-opt="B"]');
+    if (noLi) noLi.classList.add('selected');
+  }
+};
+
+function evaluateSingleQ(n) {
+  const qEl = document.getElementById('q' + n);
+  if (!qEl) return 'blank';
+
+  const spellInp = document.getElementById('spell-inp-' + n);
+  if (spellInp && spellInp.value.trim() !== '') {
+    onSpellInput(spellInp, n);
+  }
+
+  qEl.classList.add('graded');
+  qEl.open = true;
+
+  document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.add('revealed'));
+
+  const sel = qEl.querySelector('ul.op li.selected');
+  const st = document.getElementById('st' + n);
+  const ans = Q_ANS[n];
+
+  if (!sel) {
+    if (st) {
+      st.className = 'user-status st-blank';
+      st.textContent = '⚠️ 未作答';
+      st.style.display = 'inline-block';
+    }
+    return 'blank';
+  }
+
+  const userOpt = sel.getAttribute('data-opt');
+  const spellTyped = spellInp && spellInp.value.trim() ? ' [' + spellInp.value.trim() + ']' : '';
+  if (ans.indexOf(userOpt) >= 0) {
+    if (st) {
+      st.className = 'user-status st-ok';
+      st.textContent = '✔ 答對 (' + (Q_SPELL[n] ? Q_SPELL[n] : userOpt) + ')';
+      st.style.display = 'inline-block';
+    }
+    return 'ok';
+  } else {
+    if (st) {
+      st.className = 'user-status st-no';
+      st.textContent = '✘ 答錯' + (spellTyped ? spellTyped : ' (選 ' + userOpt + ')');
+      st.style.display = 'inline-block';
+    }
+    return 'no';
+  }
+}
+
+window.gradeGroup = function(gid, startQ, endQ, ptsPerQ) {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let okCount = 0, wrongList = [], blankList = [];
+  for (let n = startQ; n <= endQ; n++) {
+    const res = evaluateSingleQ(n);
+    if (res === 'ok') okCount++;
+    else if (res === 'no') wrongList.push(n);
+    else blankList.push(n);
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.add('graded');
+  const bankEl = document.getElementById('bank-' + gid);
+  if (bankEl) bankEl.classList.add('graded');
+
+  const totalQ = endQ - startQ + 1;
+  const earnedPts = okCount * ptsPerQ;
+  const maxPts = totalQ * ptsPerQ;
+  const resEl = document.getElementById('gres-' + gid);
+
+  let html = '<div><b>📊 批改結果：</b>答對 <b>' + okCount + ' / ' + totalQ + '</b> 題，得分 <b style="color:var(--acc);font-size:1.15rem;">' + earnedPts + ' / ' + maxPts + '</b> 分' + (okCount === totalQ ? ' 🎉 全部答對！' : '') + '</div>';
+  if (wrongList.length > 0) {
+    html += '<div style="margin-top:4px;">❌ <b>答錯題號：</b>' + wrongList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (blankList.length > 0) {
+    html += '<div style="margin-top:4px;">⚠️ <b>未作答題號：</b>' + blankList.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetGroup = function(gid, startQ, endQ) {
+  enablePracticeMode();
+  for (let n = startQ; n <= endQ; n++) {
+    const qEl = document.getElementById('q' + n);
+    if (qEl) {
+      qEl.classList.remove('graded');
+      qEl.querySelectorAll('ul.op li').forEach(li => li.classList.remove('selected'));
+    }
+    const spellInp = document.getElementById('spell-inp-' + n);
+    if (spellInp) spellInp.value = '';
+    const st = document.getElementById('st' + n);
+    if (st) st.style.display = 'none';
+    document.querySelectorAll('.bl[data-q="'+n+'"]').forEach(el => el.classList.remove('revealed'));
+  }
+  const pasEl = document.getElementById('pas-' + gid);
+  if (pasEl) pasEl.classList.remove('graded');
+  const bankEl = document.getElementById('bank-' + gid);
+  if (bankEl) bankEl.classList.remove('graded');
+  const resEl = document.getElementById('gres-' + gid);
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+const pmBtn = document.getElementById('pm-toggle');
+function enablePracticeMode() {
+  document.body.classList.add('practice-mode');
+  pmBtn.classList.add('pm-active');
+  pmBtn.textContent = '退出練習模式（顯示全部詳解）';
+  document.querySelectorAll('details.q').forEach(d => d.open = true);
+}
+function disablePracticeMode() {
+  document.body.classList.remove('practice-mode');
+  pmBtn.classList.remove('pm-active');
+  pmBtn.textContent = '🎯 切換練習模式';
+}
+pmBtn.onclick = function() {
+  if (document.body.classList.contains('practice-mode')) {
+    disablePracticeMode();
+  } else {
+    enablePracticeMode();
+  }
+};
+
+const examTitle = document.getElementById('exam-title').innerText;
+const compBtn = document.getElementById('complete-btn');
+const badge = document.getElementById('completed-badge');
+let comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+
+if(comps.includes(examTitle)) {
+  badge.style.display = 'inline-block';
+  compBtn.innerText = '取消完成標記';
+}
+
+compBtn.onclick = function() {
+  comps = JSON.parse(localStorage.getItem('completed_exams')||'[]');
+  if(comps.includes(examTitle)) {
+    comps = comps.filter(t => t !== examTitle);
+    this.innerText = '📝 標記為已完成';
+    badge.style.display = 'none';
+  } else {
+    comps.push(examTitle);
+    this.innerText = '取消完成標記';
+    badge.style.display = 'inline-block';
+  }
+  localStorage.setItem('completed_exams', JSON.stringify(comps));
+};
+
+const ALL_GROUPS = [
+  { gid: 'sec1', title: 'I. Multiple Choice 單選詞彙題', startQ: 1, endQ: 10, ptsPerQ: 4 },
+  { gid: 'sec2', title: 'II. Complete each sentence 選詞填空', startQ: 11, endQ: 15, ptsPerQ: 4 },
+  { gid: 'cloze', title: 'III. Cloze 克漏字測驗', startQ: 16, endQ: 20, ptsPerQ: 4 },
+  { gid: 'sec4', title: 'IV. Fill in each blank 文意字彙填空', startQ: 21, endQ: 25, ptsPerQ: 4 }
+];
+
+window.gradeAllSingleChoice = function() {
+  if (!document.body.classList.contains('practice-mode')) {
+    enablePracticeMode();
+  }
+  let totalOk = 0, totalQ = 0, totalEarned = 0, totalMax = 0;
+  let allWrong = [], allBlank = [];
+
+  ALL_GROUPS.forEach(g => {
+    gradeGroup(g.gid, g.startQ, g.endQ, g.ptsPerQ);
+    for (let n = g.startQ; n <= g.endQ; n++) {
+      totalQ++;
+      totalMax += g.ptsPerQ;
+      const st = document.getElementById('st' + n);
+      if (st && st.classList.contains('st-ok')) {
+        totalOk++;
+        totalEarned += g.ptsPerQ;
+      } else if (st && st.classList.contains('st-no')) {
+        allWrong.push(n);
+      } else {
+        allBlank.push(n);
+      }
+    }
+  });
+
+  const resEl = document.getElementById('gres-all');
+  let html = '<div style="font-size:1.08rem;"><b>🏆 全卷批改總結：</b>共答對 <b>' + totalOk + ' / ' + totalQ + '</b> 題，總分 <b style="color:var(--acc);font-size:1.35rem;">' + totalEarned + ' / ' + totalMax + '</b> 分' + (totalOk === totalQ ? ' 🎉 滿分全對！太優秀了！' : '') + '</div>';
+  if (allWrong.length > 0) {
+    html += '<div style="margin-top:6px;">❌ <b>全卷答錯題號：</b>' + allWrong.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  if (allBlank.length > 0) {
+    html += '<div style="margin-top:6px;">⚠️ <b>全卷未作答題號：</b>' + allBlank.map(n => '<a href="#q'+n+'" class="q-Jump">第 '+n+' 題</a>').join('') + '</div>';
+  }
+  resEl.innerHTML = html;
+  resEl.classList.add('show');
+};
+
+window.resetAllSingleChoice = function() {
+  ALL_GROUPS.forEach(g => resetGroup(g.gid, g.startQ, g.endQ));
+  const resEl = document.getElementById('gres-all');
+  if (resEl) {
+    resEl.innerHTML = '';
+    resEl.classList.remove('show');
+  }
+};
+
+// === 各大題題目與詳解資料（第三十九回 Chapter 14-1） ===
+
+// I. Multiple Choice (Q1-Q10)
+const SEC1_STEMS = [
+  ['My father is a baseball fan and has a massive [[1|collection]] of baseball cards.', '我父親是一位棒球迷，並且擁有數量龐大的棒球卡收藏。'],
+  ['It\'s important that we don\'t [[2|jump to conclusions]] when we don\'t have all the facts.', '當我們還沒有掌握所有事實的時候，不要妄下結論是很重要的。'],
+  ['When I entered the theater, it took a while for my eyes to [[3|adjust]] to the darkness.', '當我走進戲院時，我的眼睛花了一會兒才適應黑暗。'],
+  ['Cake and coffee are a great [[4|combination]]. They really go well with each other.', '蛋糕和咖啡真是絕佳的組合。它們真的很搭。'],
+  ['People have to face many difficulties that have [[5|arisen from]] the financial crisis, such as losing their jobs or their homes.', '人們必須面對許多源自金融危機的困難，例如失去工作或家園。'],
+  ['Quentin caused the [[6|crash]] because he drove through a red light.', 'Quentin 闖紅燈，因而造成了這起車禍相撞事故。'],
+  ['When I heard Lola speak, I [[7|assumed]] she was American, but, in fact, she\'s from Australia.', '當我聽到 Lola 說話時，我以為（假定）她是美國人，但事實上她來自澳洲。'],
+  ['The soldier was [[8|captured]] by the enemy and taken to a dark room for questioning.', '這名士兵被敵軍俘虜（擄獲），並被帶到一間暗房裡審訊。'],
+  ['The foreign tourists tried to ask for help but the language [[9|barrier]] made it difficult.', '外國遊客試圖尋求幫助，但語言障礙讓這件事變得很困難。'],
+  ['The basketball player stood at the side of the court, lazily [[10|bouncing]] the ball.', '那名籃球員站在球場邊，懶洋洋地拍打（使彈起）著球。']
+];
+SEC1_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC1_DATA = [
+  [1, ['考點：名詞語意（收藏品搭配）', '詞性需求：單數名詞（a massive ... of baseball cards）'], 'B',
+    '前半句指出 <i>My father is a baseball fan</i>（我父親是個棒球迷），後接 <i>a massive <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> of baseball cards</i>（數量龐大的棒球卡……），棒球迷收集了大量棒球卡即「收藏、收集品」，故選 <b>collection</b>。',
+    [
+      ['barrier', 'n. 障礙；柵欄', '棒球卡不會構成「龐大的障礙」。<br><b>何時才對：</b>構成 <i>language barrier</i>（語言障礙）時（即第 9 題）。'],
+      ['collection', 'n. 收集；收藏品', '<i>a massive collection of baseball cards</i>（龐大的棒球卡收藏），完美符合棒球迷的嗜好。'],
+      ['background', 'n. 背景；學經歷', '不搭配 <i>a massive ... of baseball cards</i>。<br><b>何時才對：</b>指家庭背景、教育背景或照片背景時。'],
+      ['column', 'n. 欄；專欄；圓柱', '指報紙專欄、表格直欄或建築圓柱，與收集棒球卡無關。<br><b>何時才對：</b>指報章雜誌的定期專欄或希臘式石柱時。']
+    ]
+  ],
+  [2, ['考點：常用慣用片語 jump to conclusions', '詞性需求：原形動詞片語（we don\'t + V）'], 'C',
+    '條件子句為 <i>when we don\'t have all the facts</i>（當我們尚未掌握所有事實時），在證據不全的情況下最重要的是不要「妄下結論、太快斷定」，故選慣用語 <b>jump to conclusions</b>。',
+    [
+      ['rock a cradle', 'phr. 搖搖籃', '哄嬰兒睡覺的動作，與掌握事實無關。<br><b>何時才對：</b>描述父母輕輕搖動嬰兒搖籃時。'],
+      ['be filled to capacity', 'phr. 客滿；達到最大容量', '主詞應為場地或餐廳，且與「未掌握所有事實」無關。<br><b>何時才對：</b>形容演唱會場館或餐廳座無虛席時。'],
+      ['jump to conclusions', 'phr. 妄下結論；貿然斷定', '完美對應後文 <i>when we don\'t have all the facts</i>。'],
+      ['have a clue', 'phr. 有頭緒（註：否定形 not have a clue 才指「一無所知」）', '句中已有否定助動詞 <i>don\'t</i>，若填此項變成「沒掌握所有事實時，我們不要有頭緒」，語意相反。<br><b>何時才對：</b>表達對某事毫無頭緒時（例：I don\'t have a clue where he went）。']
+    ]
+  ],
+  [3, ['考點：動詞搭配 adjust to...（適應……）', '詞性需求：原形不及物動詞（for my eyes to + V）'], 'A',
+    '時間子句說 <i>When I entered the theater</i>（當我走進昏暗的戲院時），眼睛需要花一點時間才能「適應」裡面的黑暗（<i>to the darkness</i>），構成核心片語 <b>adjust to...</b>，故選 <b>adjust</b>。',
+    [
+      ['adjust', 'v. 適應；調整', '不及物動詞搭配介系詞 <i>to</i>，<i>eyes adjust to the darkness</i>（眼睛適應黑暗）為標準用法。'],
+      ['clip', 'v. 夾住；修剪', '眼睛無法「夾住」黑暗。<br><b>何時才對：</b>用迴紋針把文件夾起來或剪指甲時。'],
+      ['assume', 'v. 假定；認為', '為及物動詞（後常接 that 子句），不搭配 <i>to the darkness</i>。<br><b>何時才對：</b>猜想或以為某事屬實時（即第 7 題）。'],
+      ['await', 'v. 等待', '為及物動詞（後直接加受詞，不加介系詞 to），且眼睛不是在等待黑暗。<br><b>何時才對：</b>正式語體表達等待回覆或評論時（即第 17 題）。']
+    ]
+  ],
+  [4, ['考點：名詞語意與後句線索', '詞性需求：單數可數名詞（a great ...）'], 'C',
+    '後句補充說明 <i>They really go well with each other.</i>（它們彼此真的很搭），蛋糕配咖啡非常合拍，是一組絕佳的「組合、搭配」，故選 <b>combination</b>。',
+    [
+      ['clip', 'n. 迴紋針；夾子；影片片段', '蛋糕和咖啡不是迴紋針。<br><b>何時才對：</b>指辦公文具迴紋針（paper clip）或短片時。'],
+      ['chip', 'n. 洋芋片；晶片；缺口', '與蛋糕配咖啡無關。<br><b>何時才對：</b>指洋芋片（potato chips）或電腦晶片（computer chip）時。'],
+      ['combination', 'n. 組合；結合', '<i>a great combination</i>（絕佳組合），與後句 <i>go well with each other</i> 完美呼應。'],
+      ['cradle', 'n. 搖籃；發源地', '與飲食搭配無關。<br><b>何時才對：</b>指嬰兒搖籃或文明發源地（the cradle of civilization）時。']
+    ]
+  ],
+  [5, ['考點：動詞片語 arise from...（源自……／由……引起）', '詞性需求：過去分詞片語（現在完成式 have + V-pp）'], 'A',
+    '先行詞為 <i>many difficulties</i>（許多困難，例如失業或失去家園），後面是原因 <i>the financial crisis</i>（金融危機），失業與無家可歸都是「源自、起因於」金融危機的困難，構成核心片語 <b>arise from...</b>（三態：<i>arise - arose - arisen</i>），故選 <b>arisen from</b>。',
+    [
+      ['arisen from', 'phr. 源自；起因於', '精準表達困難（<i>difficulties</i>）是由金融危機（<i>the financial crisis</i>）所引起的。'],
+      ['bumped into', 'phr. 偶然遇見；撞到', '困難不會「撞到」金融危機。<br><b>何時才對：</b>在街上巧遇老朋友（bumped into an old friend）時。'],
+      ['chopped up', 'phr. 剁碎；切碎', '烹飪切菜動作，不可用於抽象困難。<br><b>何時才對：</b>把蔬菜或肉類切碎時（類似第 14 題）。'],
+      ['cast aside', 'phr. 丟掉；拋棄', '為及物片語，且困難不會主動「丟棄」金融危機。<br><b>何時才對：</b>拋棄舊習慣或成見時。']
+    ]
+  ],
+  [6, ['考點：名詞語意與交通因果', '詞性需求：單數可數名詞（caused the ...）'], 'C',
+    '原因子句為 <i>because he drove through a red light</i>（因為他開車闖紅燈），闖紅燈直接導致的交通事故即「車禍、相撞」，故選 <b>crash</b>。',
+    [
+      ['clue', 'n. 線索', '闖紅燈不會「造成線索」。<br><b>何時才對：</b>偵探尋找破案線索時（例：find a clue）。'],
+      ['category', 'n. 種類；類別', '闖紅燈不會「造成種類」。<br><b>何時才對：</b>將書籍、電影或商品分類時。'],
+      ['crash', 'n. 相撞；車禍；墜毀', '<i>caused the crash</i>（造成車禍相撞），與後文闖紅燈具直接因果關係。'],
+      ['concept', 'n. 觀念；概念', '闖紅燈不會「造成觀念」。<br><b>何時才對：</b>解釋抽象的科學或哲學概念時。']
+    ]
+  ],
+  [7, ['考點：轉折語氣與認知動詞', '詞性需求：過去式及物動詞（後接省略 that 之名詞子句）'], 'C',
+    '後半句由 <i>but, in fact</i> 轉折：<i>she\'s from Australia</i>（但事實上她來自澳洲），可見聽到 Lola 說話時，我原本在沒有求證的情況下「以為、假定」她是美國人，故選 <b>assumed</b>。',
+    [
+      ['attached', 'v. 使附著；附上', '不可接名詞子句 <i>she was American</i>。<br><b>何時才對：</b>寄送電子郵件附上檔案（attach a file）時。'],
+      ['blended', 'v. 混合；融合', '不可接 <i>she was American</i>。<br><b>何時才對：</b>將食材打勻混合或色彩融合時。'],
+      ['assumed', 'v. 認為；假定；以為', '指未經證實就主觀「以為、猜想」，與後文 <i>but, in fact...</i> 形成完美對比。'],
+      ['awarded', 'v. 頒發；授予', '不可接 <i>she was American</i>。<br><b>何時才對：</b>頒發獎學金或勳章給得獎者時。']
+    ]
+  ],
+  [8, ['考點：被動語態與軍事戰爭情境', '詞性需求：過去分詞（was + V-pp by the enemy）'], 'B',
+    '主詞為 <i>The soldier</i>（士兵），後接 <i>by the enemy and taken to a dark room for questioning</i>（被敵軍……並被帶到暗房裡審訊），士兵被敵人抓住帶去審問即「俘虜、擄獲」，故選 <b>captured</b>。',
+    [
+      ['blended', 'v. 混合', '士兵不會被敵人「混合」。<br><b>何時才對：</b>調製飲品或混合香料時。'],
+      ['captured', 'v. 擄獲；俘虜；捕獲', '<i>was captured by the enemy</i>（被敵軍俘虜），完全符合戰時審訊情境。'],
+      ['awarded', 'v. 頒發', '敵人不會給敵方士兵頒獎再關進暗房審訊。<br><b>何時才對：</b>士兵因英勇作戰獲頒勳章時。'],
+      ['buzzed', 'v. 嗡嗡叫', '不及物動詞，不可用於被動語態修飾士兵。<br><b>何時才對：</b>形容蜜蜂嗡嗡飛舞或手機震動時。']
+    ]
+  ],
+  [9, ['考點：高頻複合名詞 language barrier（語言障礙）', '詞性需求：單數名詞（the language ...）'], 'D',
+    '前半句說 <i>The foreign tourists tried to ask for help</i>（外國遊客試圖求助），但因為語言不通導致困難重重，英文中「語言隔閡／語言障礙」的標準說法即 <b>language barrier</b>，故選 <b>barrier</b>。',
+    [
+      ['cradle', 'n. 搖籃', '不構成 <i>language cradle</i>。<br><b>何時才對：</b>指嬰兒搖籃或文化發源地時。'],
+      ['clip', 'n. 迴紋針；夾子', '不構成 <i>language clip</i>。<br><b>何時才對：</b>指文件夾或短片時。'],
+      ['boot', 'n. 靴子', '不構成 <i>language boot</i>。<br><b>何時才對：</b>指雨靴、皮靴或汽車後車廂（英式）時。'],
+      ['barrier', 'n. 障礙；隔閡', '<i>the language barrier</i>（語言障礙），為外國旅客溝通困難的必考搭配詞。']
+    ]
+  ],
+  [10, ['考點：動詞語意（籃球運動動作）', '詞性需求：現在分詞（分詞構句表伴隨動作）'], 'C',
+    '主詞為 <i>The basketball player</i>（籃球員），站在球場邊，懶洋洋地拍打著籃球（<i>lazily <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> the ball</i>），拍球使球在地上反覆彈起即 <b>bouncing</b>。',
+    [
+      ['buzzing', 'v. 嗡嗡叫', '無法對籃球發出嗡嗡叫。<br><b>何時才對：</b>形容蜜蜂或蚊子在耳邊嗡嗡作響時。'],
+      ['banging', 'v. 砰然作響；猛敲', '籃球員在場邊懶洋洋地拍球（lazily）是用 <i>bouncing</i>，而非猛烈敲擊。<br><b>何時才對：</b>生氣地用力甩門或拍桌子時（例：banging on the door）。'],
+      ['bouncing', 'v. 使彈起；拍（球）', '<i>bouncing the ball</i>（拍球、運球），為籃球運動最精準的動詞。'],
+      ['burying', 'v. 埋葬', '籃球員不會站在球場邊把籃球「埋起來」。<br><b>何時才對：</b>埋葬過世的寵物時（即第 13 題）。']
+    ]
+  ]
+];
+
+// II. Complete each sentence with the correct word (Q11-Q15)
+const SEC2_BANK = [
+  ['A', 'acquired', 'v. 獲得；購得'],
+  ['B', 'clarify', 'v. 闡明；澄清'],
+  ['C', 'chopped', 'v. 剁；切碎'],
+  ['D', 'bury', 'v. 埋葬'],
+  ['E', 'adopt', 'v. 收養；領養']
+];
+
+const SEC2_STEMS = [
+  ['The couple decided to [[11|adopt]] a child after discovering they couldn\'t conceive one naturally.', '這對夫妻在發現無法自然受孕後，決定收養一個孩子。'],
+  ['I\'ll have to ask you to [[12|clarify]] that last point, as it didn\'t make sense to me.', '我得請你闡明最後那一點，因為我聽不太懂。'],
+  ['After Barry\'s pet tortoise died, he decided to [[13|bury]] it in his backyard.', '在 Barry 的寵物烏龜死後，他決定把牠埋葬在後院。'],
+  ['The chef quickly [[14|chopped]] the onions and garlic and threw them into the saucepan.', '主廚迅速切碎洋蔥和大蒜，並把它們丟進平底深鍋裡。'],
+  ['At the auction, Penelope [[15|acquired]] an old violin, a Chinese vase, and an antique necklace.', '在拍賣會上，Penelope 購得（獲得）了一把舊小提琴、一個中國花瓶和一條古董項鍊。']
+];
+SEC2_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC2_DATA = [
+  [11, ['考點：動詞語意（家庭收養）', '詞性需求：原形及物動詞（decided to + V）'], 'E',
+    '後文說明原因：<i>after discovering they couldn\'t conceive one naturally</i>（發現無法自然受孕之後），因此夫妻倆決定「收養、領養」一個孩子，故選 <b>(E) adopt</b>。',
+    [
+      ['acquired', 'v. 獲得；購得', '為過去式（不可接在 to 後），且小孩是用領養而非購得。<br><b>何時才對：</b>在拍賣會上購得古董時（即第 15 題）。'],
+      ['clarify', 'v. 闡明', '受詞應為觀點或問題，不能「闡明」一個孩子。<br><b>何時才對：</b>請對方說清楚最後一個論點時（即第 12 題）。'],
+      ['chopped', 'v. 剁碎', '為過去式，且語意完全不合。<br><b>何時才對：</b>主廚切洋蔥與大蒜時（即第 14 題）。'],
+      ['bury', 'v. 埋葬', '與無法自然受孕想養育孩子的語境完全相反。<br><b>何時才對：</b>埋葬過世的寵物時（即第 13 題）。'],
+      ['adopt', 'v. 收養；領養', '<i>adopt a child</i>（收養孩子），完全契合夫妻求子的情境。']
+    ]
+  ],
+  [12, ['考點：動詞語意（溝通澄清）', '詞性需求：原形及物動詞（ask you to + V）'], 'B',
+    '原因子句為 <i>as it didn\'t make sense to me</i>（因為那點對我來說說不通／我聽不懂），聽不懂對方的最後一個論點（<i>that last point</i>），就需要請對方進一步「闡明、解釋清楚」，故選 <b>(B) clarify</b>。',
+    [
+      ['acquired', 'v. 獲得', '為過去式，不可放在不定詞 <i>to</i> 後。<br><b>何時才對：</b>用於第 15 題拍賣會購得古董。'],
+      ['clarify', 'v. 闡明；澄清', '<i>clarify that last point</i>（闡明最後那一點），完美呼應後文「我聽不懂」。'],
+      ['chopped', 'v. 剁碎', '為過去式，不可放在 <i>to</i> 後。<br><b>何時才對：</b>用於第 14 題切菜。'],
+      ['bury', 'v. 埋葬', '不會請對方「埋葬」最後一個論點。<br><b>何時才對：</b>用於第 13 題埋葬寵物。'],
+      ['adopt', 'v. 收養；採納', '雖然 <i>adopt</i> 可表「採納意見」，但後文說「我聽不懂（didn\'t make sense）」，所以是要求解釋清楚（clarify）而非採納。<br><b>何時才對：</b>用於第 11 題收養孩子。']
+    ]
+  ],
+  [13, ['考點：動詞語意（寵物身後事）', '詞性需求：原形及物動詞（decided to + V）'], 'D',
+    '時間子句說 <i>After Barry\'s pet tortoise died</i>（在 Barry 的寵物烏龜死後），地點為 <i>in his backyard</i>（在他的後院裡），寵物過世後在自家後院土葬即「埋葬」，故選 <b>(D) bury</b>。',
+    [
+      ['acquired', 'v. 獲得', '為過去式，不可接在 <i>to</i> 後。<br><b>何時才對：</b>用於第 15 題。'],
+      ['clarify', 'v. 闡明', '無法在後院「闡明」過世的烏龜。<br><b>何時才對：</b>用於第 12 題。'],
+      ['chopped', 'v. 剁碎', '為過去式，且語意不合。<br><b>何時才對：</b>用於第 14 題。'],
+      ['bury', 'v. 埋葬；掩埋', '<i>bury it in his backyard</i>（把牠埋葬在後院），符合寵物過世的常理。'],
+      ['adopt', 'v. 收養', '寵物已經死了，不會再收養牠。<br><b>何時才對：</b>用於第 11 題。']
+    ]
+  ],
+  [14, ['考點：烹飪動詞語意與平行時態', '詞性需求：過去式及物動詞（與 threw 平行）'], 'C',
+    '主詞為 <i>The chef</i>（主廚），受詞為 <i>the onions and garlic</i>（洋蔥和大蒜），後面動作為 <i>and threw them into the saucepan</i>（並把它們丟進鍋裡），下鍋前主廚迅速把洋蔥和大蒜「切碎、剁碎」，故選過去式 <b>(C) chopped</b>。',
+    [
+      ['acquired', 'v. 獲得', '主廚備料下鍋的動作是切菜而非獲得。<br><b>何時才對：</b>用於第 15 題在拍賣會購得古董。'],
+      ['clarify', 'v. 闡明', '時態不符（原形）且語意與切菜無關。<br><b>何時才對：</b>用於第 12 題。'],
+      ['chopped', 'v. 剁；切碎', '與過去式 <i>threw</i> 時態一致，<i>chopped the onions and garlic</i> 為標準烹飪搭配。'],
+      ['bury', 'v. 埋葬', '時態不符且主廚不會埋葬洋蔥。<br><b>何時才對：</b>用於第 13 題。'],
+      ['adopt', 'v. 收養', '時態不符且語意無關。<br><b>何時才對：</b>用於第 11 題。']
+    ]
+  ],
+  [15, ['考點：動詞語意（拍賣會購得珍品）', '詞性需求：過去式及物動詞'], 'A',
+    '場合為 <i>At the auction</i>（在拍賣會上），受詞是一連串貴重收藏品 <i>an old violin, a Chinese vase, and an antique necklace</i>（舊小提琴、中國花瓶與古董項鍊），在拍賣會上標下買到這些珍品即「獲得、購得」，故選 <b>(A) acquired</b>。',
+    [
+      ['acquired', 'v. 獲得；購得；取得', '正式用語，常用於收購藝術品、古董或企業（<i>acquired ... at the auction</i>）。'],
+      ['clarify', 'v. 闡明', '時態與語意皆不合。<br><b>何時才對：</b>用於第 12 題。'],
+      ['chopped', 'v. 剁碎', '不會在拍賣會上把小提琴和花瓶「剁碎」。<br><b>何時才對：</b>用於第 14 題。'],
+      ['bury', 'v. 埋葬', '不會在拍賣會上埋葬古董。<br><b>何時才對：</b>用於第 13 題。'],
+      ['adopt', 'v. 收養', '不會收養小提琴和項鍊。<br><b>何時才對：</b>用於第 11 題。']
+    ]
+  ]
+];
+
+// III. Cloze (Q16-Q20)
+const CLOZE_BANK = [
+  ['A', 'award', 'n. 獎；獎項'],
+  ['B', 'aspect', 'n. 層面；面向'],
+  ['C', 'await', 'v. 等待；期待'],
+  ['D', 'cast', 'n. 卡司；全體演員'],
+  ['E', 'announce', 'v. 宣布；公布']
+];
+
+const CLOZE_PARAS = [
+  [
+    ['He\'s just 34 centimeters tall, and he weighs just 3.85 kilograms, but this little guy is one of the most important people in the movie industry.', '他身高只有 34 公分，體重只有 3.85 公斤，但這個小傢伙卻是電影界最重要的人物之一。'],
+    ['This gold-plated little man goes by the name of Oscar, and he\'s instantly recognizable to film fans everywhere.', '這個鍍金小人名叫奧斯卡（Oscar），世界各地的影迷一眼就能認出他。']
+  ],
+  [
+    ['Few actors haven\'t dreamed of winning this special [[16|award]].', '幾乎沒有演員不曾夢想過贏得這個特別的獎項。'],
+    ['Every year, the world\'s most respected actors and actresses attempt to give more convincing and more moving performances than their peers.', '每年，世界上最受敬重的男女演員都試圖展現比同儕更具說服力、更動人的演技。'],
+    ['Then, they [[17|await]] the reviews to see what people thought of their work.', '接著，他們等待影評出爐，看看人們對他們作品的評價。'],
+    ['Each time a film is well-received by critics and audiences, the movie\'s [[18|cast]] begins to look forward to awards night.', '每當一部電影廣受影評人與觀眾好評時，這部電影的卡司（全體演員）就開始期待頒獎之夜的到來。'],
+    ['All of them wonder, "Will I be nominated?"', '他們每個人都在想：「我會獲得提名嗎？」'],
+    ['It\'s every Hollywood star\'s desire to hear the ceremony host [[19|announce]] their name following the words: "And the Oscar for the Best Actor goes to..."', '每位好萊塢明星的渴望，就是聽到典禮主持人接著「獲得奧斯卡最佳男主角獎的是……」這句話後，宣布他們的名字。']
+  ],
+  [
+    ['For the rest of us, the exciting mystery of the big night is the [[20|aspect]] of the Oscars that makes people watch the ceremony.', '對我們其他人而言，這個盛大夜晚令人興奮的懸念，正是奧斯卡金像獎讓人想收看頒獎典禮的面向（層面）。'],
+    ['From the time the nominations are made public, movie-lovers do nothing but passionately debate who they think should win.', '從入圍名單公布的那一刻起，影迷們滿腦子都在熱情地爭論他們認為誰該得獎。'],
+    ['The Oscars certainly bring excitement and glamour to those cold winter months!', '奧斯卡金像獎確實為那些寒冷的冬日帶來了興奮感與璀璨魅力！']
+  ]
+];
+
+const CLOZE_DATA = [
+  [16, ['考點：動詞與名詞搭配（win an award）', '詞性需求：單數可數名詞（winning this special ...）'], 'A',
+    '首段介紹了奧斯卡小金人（Oscar），本句說「幾乎沒有演員不曾夢想過贏得這個特別的……（<i>dreamed of winning this special <u>&nbsp;&nbsp;&nbsp;&nbsp;</u></i>）」，贏得的自然是「獎項」，故選 <b>(A) award</b>。',
+    [
+      ['award', 'n. 獎；獎項', '<i>winning this special award</i>（贏得這個特別的獎項），完美指涉奧斯卡金像獎。'],
+      ['aspect', 'n. 層面', '演員不會夢想「贏得一個層面」。<br><b>何時才對：</b>用於第 20 題奧斯卡吸引觀眾收看的「層面」。'],
+      ['await', 'v. 等待', '為動詞，不可放在形容詞 <i>this special</i> 後。<br><b>何時才對：</b>用於第 17 題等待影評。'],
+      ['cast', 'n. 卡司；全體演員', '演員不會夢想贏得「卡司」。<br><b>何時才對：</b>用於第 18 題 <i>the movie\'s cast</i>。'],
+      ['announce', 'v. 宣布', '為動詞，不可作 <i>winning</i> 的受詞。<br><b>何時才對：</b>用於第 19 題主持人宣布名字。']
+    ]
+  ],
+  [17, ['考點：及物動詞 await（等待）', '詞性需求：現在式複數及物動詞（they ... the reviews）'], 'C',
+    '主詞為 <i>they</i>（演員們），受詞為 <i>the reviews</i>（影評），後接目的 <i>to see what people thought of their work</i>（看看大家對作品的評價），交出作品後自然是「等待」影評出爐。注意 <i>await</i> 為及物動詞，後面直接加受詞不需介系詞 <i>for</i>，故選 <b>(C) await</b>。',
+    [
+      ['award', 'n./v. 獎項；頒發', '演員不會自己「頒發影評」。<br><b>何時才對：</b>用於第 16 題贏得獎項。'],
+      ['aspect', 'n. 層面', '為名詞，不可作子句動詞。<br><b>何時才對：</b>用於第 20 題。'],
+      ['await', 'v. 等待；期待', '及物動詞 <i>await the reviews</i>（＝ wait for the reviews），文法與語意完全吻合。'],
+      ['cast', 'n./v. 卡司；投射', '演員不會「投射影評」。<br><b>何時才對：</b>用於第 18 題電影卡司。'],
+      ['announce', 'v. 宣布', '影評是由影評人寫的，不是由演員自己宣布。<br><b>何時才對：</b>用於第 19 題主持人宣布得獎者姓名。']
+    ]
+  ],
+  [18, ['考點：電影專業詞彙 cast（全體演員／卡司）', '詞性需求：單數集合名詞（the movie\'s ... begins）'], 'D',
+    '空格位於所有格 <i>the movie\'s</i> 之後作主詞，動詞為單數 <i>begins to look forward to awards night</i>（開始期待頒獎之夜），且下一句 <i>All of them wonder, "Will I be nominated?"</i>（他們每個人都在想：「我會被提名嗎？」）點出主詞是電影的「全體演員、卡司」，故選 <b>(D) cast</b>。',
+    [
+      ['award', 'n. 獎項', '獎項不會自己期待頒獎之夜並想著是否會被提名。<br><b>何時才對：</b>用於第 16 題。'],
+      ['aspect', 'n. 層面', '層面不會期待頒獎之夜。<br><b>何時才對：</b>用於第 20 題。'],
+      ['await', 'v. 等待', '為動詞，不可放在所有格 <i>the movie\'s</i> 後作主詞。<br><b>何時才對：</b>用於第 17 題。'],
+      ['cast', 'n. 卡司；全體演員', '<i>the movie\'s cast</i>（該電影的全體演員陣容），作集合名詞配單數動詞 <i>begins</i>。'],
+      ['announce', 'v. 宣布', '為動詞，不可作主詞。<br><b>何時才對：</b>用於第 19 題。']
+    ]
+  ],
+  [19, ['考點：感官動詞句型 hear + O + 原形 V', '詞性需求：原形及物動詞（hear the ceremony host ... their name）'], 'E',
+    '句構為感官動詞 <i>hear + 受詞（the ceremony host 典禮主持人）+ 原形動詞 + their name</i>，後面緊接著頒獎台詞 <i>"And the Oscar for the Best Actor goes to..."</i>，好萊塢明星最渴望聽到典禮主持人公開「宣布」自己的名字，故選 <b>(E) announce</b>。',
+    [
+      ['award', 'n./v. 獎；頒發', '可以說頒發獎項（award a prize），但不說「頒發他們的名字（award their name）」。<br><b>何時才對：</b>用於第 16 題。'],
+      ['aspect', 'n. 層面', '為名詞，不可作感官動詞的受詞補語。<br><b>何時才對：</b>用於第 20 題。'],
+      ['await', 'v. 等待', '主持人是念出名字的人，不是在「等待他們的名字」。<br><b>何時才對：</b>用於第 17 題。'],
+      ['cast', 'n./v. 卡司；投射', '不搭配 <i>cast their name</i>。<br><b>何時才對：</b>用於第 18 題。'],
+      ['announce', 'v. 宣布；公布', '<i>hear the ceremony host announce their name</i>（聽到典禮主持人宣布他們的名字），情境與文法完全貼切。']
+    ]
+  ],
+  [20, ['考點：名詞語意（事物的面向／層面）', '詞性需求：單數可數名詞（the ... of the Oscars that makes...）'], 'B',
+    '主詞為 <i>the exciting mystery of the big night</i>（頒獎大夜令人興奮的懸念），本句說「這正是奧斯卡金像獎中讓人們想收看典禮的那個『層面、面向』」，故選 <b>(B) aspect</b>。',
+    [
+      ['award', 'n. 獎項', '懸念（mystery）不是奧斯卡的「獎項」。<br><b>何時才對：</b>用於第 16 題。'],
+      ['aspect', 'n. 層面；面向；方面', '<i>the aspect of the Oscars that makes people watch the ceremony</i>（奧斯卡吸引觀眾收看的面向）。'],
+      ['await', 'v. 等待', '為動詞，不可放在定冠詞 <i>the</i> 後。<br><b>何時才對：</b>用於第 17 題。'],
+      ['cast', 'n. 卡司', '懸念不是奧斯卡的「卡司」。<br><b>何時才對：</b>用於第 18 題。'],
+      ['announce', 'v. 宣布', '為動詞，不可放在 <i>the</i> 後。<br><b>何時才對：</b>用於第 19 題。']
+    ]
+  ]
+];
+
+// IV. Read the sentences and fill in each blank (Q21-Q25)
+const SEC4_STEMS = [
+  ['The old lady placed her groceries on the [[21|counter]] and took out some money from her purse to pay for them.', '老婦人把她的食品雜貨放在櫃檯上，並從皮包裡拿出一些錢來結帳。（字首與字尾提示：c_____r）'],
+  ['After seeing the stray dog for many days, the man took it home, realizing someone had [[22|abandoned]] the animal.', '在看到這隻流浪狗很多天之後，這名男子把牠帶回家，意識到有人拋棄了這隻動物。（字首與字尾提示：a_____ned）'],
+  ['William used a sponge to [[23|absorb]] the coffee he had spilled all over his desk.', 'William 用一塊海綿來吸收他灑得滿桌都是的咖啡。（字首與字尾提示：a_____b）'],
+  ['A bar of chocolate does not [[24|constitute]] a proper healthy lunch.', '一條巧克力並不能構成一頓適當且健康的午餐。（字首與字尾提示：c_____te）'],
+  ['Many of Karen\'s ideas were [[25|abstract]]; I doubt they would work in a real-world situation.', 'Karen 的許多想法都很抽象；我懷疑它們在現實世界的狀況中是否行得通。（字首與字尾提示：a_____t）']
+];
+SEC4_STEMS.forEach(s => {
+  let m, r = /\[\[(\d+)\|/g;
+  while ((m = r.exec(s[0]))) SENT[m[1]] = s;
+});
+
+const SEC4_DATA = [
+  [21, ['考點：文意字彙填空（c_____r）與購物結帳情境', '詞性需求：單數可數名詞（on the ...）'], 'A', 'counter', 'c_____r',
+    '後文動作為 <i>and took out some money from her purse to pay for them</i>（從皮包掏錢結帳），買完雜貨要結帳時會把商品放在商店的「櫃檯」上。配合字首 <b>c</b> 與字尾 <b>r</b>，應填 <b>counter</b> [ˈkaʊntɚ] (n. 櫃檯)。',
+    [
+      ['counter', 'n. 櫃檯（正確拼寫）', '<i>placed her groceries on the counter</i>（把雜貨放在結帳櫃檯上）。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '結構記憶：<b>count</b>（計算）+ <b>er</b> = <b>counter</b>（算帳的櫃檯）。']
+    ]
+  ],
+  [22, ['考點：文意字彙填空（a_____ned）與過去完成式', '詞性需求：過去分詞（had + V-pp）'], 'A', 'abandoned', 'a_____ned',
+    '前半句提到這是一隻「流浪狗（stray dog）」，男子意識到是有人「拋棄、遺棄」了這隻動物。過去完成式 <i>had</i> 後接過去分詞，配合字首 <b>a</b> 與字尾 <b>ned</b>，應填 <b>abandoned</b> [əˈbændənd] (v. 拋棄；遺棄)。',
+    [
+      ['abandoned', 'v. 拋棄；遺棄（正確拼寫）', '原形為 <i>abandon</i>，過去分詞加 <b>-ed</b> 成為 <b>abandoned</b>。'],
+      ['需再複習拼字', '（若拼錯或漏加 ed 請選此項）', '請拆解音節記憶：<b>a-ban-don-ed</b>（注意最後一個母音為 o，勿拼成 abandened）。']
+    ]
+  ],
+  [23, ['考點：文意字彙填空（a_____b）與海綿功能', '詞性需求：原形及物動詞（used a sponge to + V）'], 'A', 'absorb', 'a_____b',
+    '工具為 <i>a sponge</i>（一塊海綿），受詞為 <i>the coffee he had spilled all over his desk</i>（他灑滿桌子的咖啡），海綿的用途就是「吸收」液體。不定詞 <i>to</i> 後接原形動詞，配合字首 <b>a</b> 與字尾 <b>b</b>，應填 <b>absorb</b> [əbˈsɔrb] (v. 吸收)。',
+    [
+      ['absorb', 'v. 吸收（正確拼寫）', '<i>use a sponge to absorb the coffee</i>（用海綿吸乾咖啡）。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '請拆解記憶：<b>ab-sorb</b>（字尾為 -rb）。']
+    ]
+  ],
+  [24, ['考點：文意字彙填空（c_____te）', '詞性需求：原形及物動詞（助動詞 does not 後）'], 'A', 'constitute', 'c_____te',
+    '主詞為 <i>A bar of chocolate</i>（一條巧克力），受詞為 <i>a proper healthy lunch</i>（一頓適當且健康的午餐），光吃一條巧克力並不能「構成、算是」一頓健康的午餐。配合字首 <b>c</b> 與字尾 <b>te</b>，應填 <b>constitute</b> [ˈkɑnstəˌtjut] (v. 構成；組成；等同於)。',
+    [
+      ['constitute', 'v. 構成；組成（正確拼寫）', '正式動詞，意為「構成／算得上是某事物」。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '請拆解音節記憶：<b>con-sti-tute</b>（與 <i>constitution</i> 憲法同源）。']
+    ]
+  ],
+  [25, ['考點：文意字彙填空（a_____t）與反義對比', '詞性需求：形容詞（主詞補語，修飾 ideas）'], 'A', 'abstract', 'a_____t',
+    '分號後說 <i>I doubt they would work in a real-world situation.</i>（我懷疑它們在現實世界的狀況中是否行得通），與「現實世界具體可行（real-world）」相對的即「抽象的、空泛的」。配合字首 <b>a</b> 與字尾 <b>t</b>，應填 <b>abstract</b> [ˈæbstrækt] (adj. 抽象的)。',
+    [
+      ['abstract', 'adj. 抽象的（正確拼寫）', '與後文的 <i>real-world situation</i>（現實情況）及 <i>concrete</i>（具體的）形成對比。'],
+      ['需再複習拼字', '（若拼錯或未熟記請選此項）', '請拆解記憶：<b>ab</b>（離開）+ <b>stract</b>（拉）= <b>abstract</b>（抽離現實的→抽象的）。']
+    ]
+  ]
+];
+
+// === 渲染全部內容至 #app ===
+let html = '';
+
+// Section I
+html += '<h2 id="sec-1">I. Multiple Choice 單選詞彙題（40%，每題 4 分）</h2>';
+SEC1_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2]));
+});
+html += groupGradeBox('sec1', 'I. Multiple Choice 單選詞彙題', 1, 10, 4);
+
+// Section II
+html += '<h2 id="sec-2">II. Complete each sentence with the correct word 選詞填空（20%，每題 4 分）</h2>';
+html += '<div class="bank" id="bank-sec2">' + SEC2_BANK.map(b => '<span><b>('+b[0]+') '+b[1]+'</b> <small>'+b[2]+'</small></span>').join('') + '</div>';
+SEC2_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2], 'ABCDE'));
+});
+html += groupGradeBox('sec2', 'II. Complete each sentence 選詞填空', 11, 15, 4);
+
+// Section III
+html += '<h2 id="sec-3">III. Cloze 克漏字測驗（20%，每題 4 分）</h2>';
+html += passage('克漏字全文：The Glamour of the Oscars（奧斯卡金像獎的魅力）', CLOZE_PARAS, '💡 <b>文章主旨：</b>介紹電影界最具代表性的奧斯卡小金人獎項（award）。每年全球頂尖演員演完作品後等待（await）影評出爐，獲好評的電影卡司（cast）便滿心期待頒獎夜，盼望聽到典禮主持人宣布（announce）自己的名字；而典禮令人興奮的懸念正是吸引全球觀眾收看奧斯卡的一大層面（aspect）。', 'cloze');
+html += '<div class="bank" id="bank-cloze">' + CLOZE_BANK.map(b => '<span><b>('+b[0]+') '+b[1]+'</b> <small>'+b[2]+'</small></span>').join('') + '</div>';
+CLOZE_DATA.forEach(q => {
+  html += card(q[0], q[1], q[2], stem(q[0]) + clue(q[3]) + ops(q[4], q[2], 'ABCDE'));
+});
+html += groupGradeBox('cloze', 'III. Cloze 克漏字測驗', 16, 20, 4);
+
+// Section IV
+html += '<h2 id="sec-4">IV. Read the sentences and fill in each blank 文意字彙填空（20%，每題 4 分）</h2>';
+html += '<div class="feature-box">✏️ <b>作答提示：</b>在「練習模式」下，您可以直接在每題的<b>拼字輸入框</b>輸入完整英文單字（不分大小寫），或點擊下方選項自我檢核，完成後點擊「批改本題組」即可自動核對拼字！</div>';
+SEC4_DATA.forEach(q => {
+  const spellBoxHtml = '<div class="spell-box"><b>✍️ 拼字作答（提示：<code>'+q[4]+'</code>）：</b><input type="text" class="spell-input" id="spell-inp-'+q[0]+'" placeholder="請輸入完整英文單字..." oninput="onSpellInput(this, '+q[0]+')"></div>';
+  html += card(q[0], q[1], q[2] + ' (' + q[3] + ')', stem(q[0]) + spellBoxHtml + clue(q[5]) + ops(q[6], q[2], 'AB'), q[3]);
+});
+html += groupGradeBox('sec4', 'IV. Read the sentences and fill in each blank 文意字彙填空', 21, 25, 4);
+
+// 全卷總批改面板
+html += '<div class="grade-box all-box" id="gbox-all">' +
+  '<div class="grade-title">🏆 全卷總批改（第 1–25 題，滿分 100 分）</div>' +
+  '<div class="grade-btns">' +
+    '<button class="btn-grade" onclick="gradeAllSingleChoice()">🏆 一次批改全卷</button>' +
+    '<button class="btn-reset" onclick="resetAllSingleChoice()">🔄 一次清空重練</button>' +
+  '</div>' +
+  '<div class="grade-res" id="gres-all"></div>' +
+'</div>';
+
+document.getElementById('app').innerHTML = html;
+
+const navEl = document.getElementById('nav');
+const navLinks = [
+  ['#sec-1', 'I. 單選題 (1–10)'],
+  ['#sec-2', 'II. 選詞填空 (11–15)'],
+  ['#sec-3', 'III. 克漏字 (16–20)'],
+  ['#sec-4', 'IV. 文意字彙 (21–25)'],
+  ['#gbox-all', '🏆 全卷總批改']
+];
+navLinks.forEach(item => {
+  const a = document.createElement('a');
+  a.href = item[0];
+  a.textContent = item[1];
+  navEl.appendChild(a);
+});
+</script>
+<script src="bookmark.js"></script>
+<script>
+  let secretClickCount = 0;
+  let secretTimer;
+  document.getElementById('secret-trigger').addEventListener('click', function() {
+    secretClickCount++;
+    if (secretClickCount === 3) {
+      const counter = document.getElementById('secret-counter');
+      counter.style.display = counter.style.display === 'none' ? 'block' : 'none';
+      secretClickCount = 0;
+    }
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
+  });
+</script>
+</body>
+</html>
